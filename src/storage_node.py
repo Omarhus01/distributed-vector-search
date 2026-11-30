@@ -34,7 +34,8 @@ class StorageNode:
     writes, or a replica, which applies the primary's writes in order.
 
     ack_mode decides when the primary answers a write:
-        async: once the primary has logged and applied it.
+        async: once the primary has logged and applied it. The primary sends
+            the write on to the replicas replication_delay_ms later.
         sync: once every replica in the write's wait_for list has acked it.
     """
 
@@ -45,6 +46,7 @@ class StorageNode:
     shards: dict[str, dict[str, list[float]]] = field(default_factory=dict)
     shard_states: dict[str, ShardState] = field(default_factory=dict)
     ack_mode: str = "async"
+    replication_delay_ms: int = 100  # async only: how long the primary waits before sending a write on
 
     def load_shard(self, shard_id, songs, role="primary", replicas=()):
         """Store a shard on this node.
@@ -120,9 +122,11 @@ class StorageNode:
             entry = {"seq": state.last_seq + 1, "op": "delete", "song_id": msg["song_id"]}
 
         self.apply(shard, entry)
-        for replica in state.replicas:
-            self.transport.send(replica, {"type": "replicate", "shard": shard,
-                                          "epoch": state.epoch, "entry": entry})
+        if self.ack_mode == "async":
+            # async replication runs in the background, so replicas lag behind the primary
+            self.scheduler.call_later(self.replication_delay_ms, lambda: self.send_to_replicas(shard, entry))
+        else:
+            self.send_to_replicas(shard, entry)
 
         waiting = set(msg["wait_for"]) - {self.node_id}
         if self.ack_mode == "async" or not waiting:
@@ -130,6 +134,13 @@ class StorageNode:
         else:
             state.waiting_acks[entry["seq"]] = {"write_id": msg["write_id"], "reply_to": msg["from"],
                                                 "waiting": waiting}
+
+    def send_to_replicas(self, shard, entry):
+        """Send one log entry to every replica of the shard."""
+        state = self.shard_states[shard]
+        for replica in state.replicas:
+            self.transport.send(replica, {"type": "replicate", "shard": shard,
+                                        "epoch": state.epoch, "entry": entry})
 
     def apply(self, shard, entry):
         """Append a log entry and change the songs it names."""
@@ -177,7 +188,7 @@ class StorageNode:
         """Tell the coordinator how a write ended."""
         self.transport.send(to, {"type": "write_result", "write_id": write_id,
                                  "shard": shard, "status": status})
-        
+    
     def brief_state(self):
         """Return {shard_id: "songs, seq"} for the viewer."""
         return {shard_id: f"{len(songs)} songs, seq {self.shard_states[shard_id].last_seq}"
