@@ -23,6 +23,8 @@ class Coordinator:
     a timer and marks each node alive, suspected or dead by how long the node
     has been silent. A query ends when every shard answered or after
     query_timeout_ms.
+    A write goes to the primary of the song's shard, which orders it and
+    sends it on to the replicas.
     """
 
     node_id: str
@@ -39,6 +41,10 @@ class Coordinator:
     dead_after_ms: int = 2000     # silent this long: dead
     last_heard: dict[str, int] = field(default_factory=dict)  # node -> time of its last pong
     status: dict[str, str] = field(default_factory=dict)      # node -> alive / suspected / dead
+    write_timeout_ms: int = 1000
+    pending_writes: dict[int, dict] = field(default_factory=dict)   # write_id -> write still waiting
+    finished_writes: dict[int, str] = field(default_factory=dict)   # write_id -> final status
+    next_write_id: int = 1
 
     def search(self, vector, k):
         """Start a query and return its query id.
@@ -78,6 +84,63 @@ class Coordinator:
         self.pending[query_id]["cancel_timeout"] = self.scheduler.call_later(self.query_timeout_ms, timeout)
         return query_id
 
+    def put(self, song):
+        """Start adding a song and return its write id.
+
+        The final status appears in self.finished_writes[write_id]: ok,
+        exists, timeout or retry_later.
+
+        Args:
+            song: dict with "id" and "vector".
+        """
+        return self.send_write({"type": "put", "song": song}, song["id"])
+
+    def delete(self, song_id):
+        """Start deleting a song and return its write id.
+
+        The final status appears in self.finished_writes[write_id]: ok,
+        not_found, timeout or retry_later.
+        """
+        return self.send_write({"type": "delete", "song_id": song_id}, song_id)
+
+    def send_write(self, msg, song_id):
+        """Send a write to the primary of the song's shard.
+
+        If the primary is not alive, the write ends at once with
+        "retry_later". Otherwise it ends with the primary's write_result or
+        with "timeout" after write_timeout_ms. wait_for lists the shard's
+        alive copies: in sync mode the primary answers once they all acked.
+
+        Args:
+            msg: the put or delete message, without write_id and shard.
+            song_id: id of the song the write is about.
+        """
+        write_id = self.next_write_id
+        self.next_write_id += 1
+        shard = shard_for(song_id, len(self.shard_map))
+        primary = self.shard_map[shard][0]
+        if self.status.get(primary, "alive") != "alive":
+            self.finished_writes[write_id] = "retry_later"
+            return write_id
+
+        alive_copies = [node for node in self.shard_map[shard] if self.status.get(node, "alive") == "alive"]
+        msg.update({"write_id": write_id, "shard": shard, "wait_for": alive_copies})
+        self.transport.send(primary, msg)
+
+        def timeout():
+            self.finish_write(write_id, "timeout")
+
+        self.pending_writes[write_id] = {"cancel_timeout": self.scheduler.call_later(self.write_timeout_ms, timeout)}
+        return write_id
+
+    def finish_write(self, write_id, status):
+        """End a write and store its status. The first result counts; later ones are ignored."""
+        write = self.pending_writes.pop(write_id, None)
+        if write is None:
+            return  # already finished
+        write["cancel_timeout"]()
+        self.finished_writes[write_id] = status
+
     def pick_node(self, nodes):
         """Return the node to ask for a shard.
 
@@ -95,9 +158,11 @@ class Coordinator:
         return None
 
     def on_message(self, msg: Message) -> None:
-        """Handle a results or pong message. Raises ValueError for other types."""
+        """Handle a results, write_result or pong message. Raises ValueError for other types."""
         if msg["type"] == "results":
             self.handle_results(msg)
+        elif msg["type"] == "write_result":
+            self.finish_write(msg["write_id"], msg["status"])
         elif msg["type"] == "pong":
             self.last_heard[msg["from"]] = self.scheduler.now_ms()
             self.check_nodes()
@@ -141,8 +206,9 @@ class Coordinator:
         }
 
     def brief_state(self):
-        """Return node status and query counts for the viewer."""
-        return {"nodes": dict(self.status), "waiting": len(self.pending), "done": len(self.finished)}
+        """Return node status, query counts and write counts for the viewer."""
+        return {"nodes": dict(self.status), "waiting": len(self.pending), "done": len(self.finished),
+                "writes waiting": len(self.pending_writes), "writes done": len(self.finished_writes)}
 
     def start(self):
         """Mark every node alive and start the heartbeat."""
