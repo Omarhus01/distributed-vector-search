@@ -61,16 +61,18 @@ def split_into_shards(songs):
     return shards
 
 
-def build_cluster(songs, seed=1, replication_factor=2):
+def build_cluster(songs, seed=1, replication_factor=2, ack_mode="async"):
     """Create the network, the storage nodes and the coordinator.
 
     Each shard is loaded on every node that placement assigns to it. The
-    coordinator starts its heartbeat.
+    first node in the list is the shard's primary, the rest are replicas.
+    The coordinator starts its heartbeat.
 
     Args:
         songs: list of dicts with "id" and "vector".
         seed: seed for the simulated network.
         replication_factor: copies of each shard.
+        ack_mode: "async" or "sync", when the primary answers a write.
 
     Returns:
         A SimCluster.
@@ -80,11 +82,13 @@ def build_cluster(songs, seed=1, replication_factor=2):
     all_ids = ["c1"] + STORAGE_NODES
     shard_map = placement(replication_factor)
 
-    nodes = {node_id: StorageNode(node_id, all_ids, network.endpoint(node_id), scheduler)
+    nodes = {node_id: StorageNode(node_id, all_ids, network.endpoint(node_id), scheduler, ack_mode=ack_mode)
              for node_id in STORAGE_NODES}
     for shard, songs_in_shard in split_into_shards(songs).items():
-        for node_id in shard_map[shard]:
-            nodes[node_id].load_shard(shard, songs_in_shard)
+        primary, *replicas = shard_map[shard]
+        nodes[primary].load_shard(shard, songs_in_shard, role="primary", replicas=replicas)
+        for node_id in replicas:
+            nodes[node_id].load_shard(shard, songs_in_shard, role="replica")
 
     coordinator = Coordinator("c1", all_ids, network.endpoint("c1"), scheduler, shard_map=shard_map)
 
