@@ -17,7 +17,7 @@ class ShardState:
     role: str                     # "primary" or "replica"
     replicas: list[str]           # other nodes holding this shard (the primary sends writes to them)
     base: dict[str, list[float]]  # songs loaded at startup; the log holds only later writes
-    epoch: int = 1
+    epoch: int = 1                # goes up by one each time the shard gets a new primary
     log: list[dict] = field(default_factory=list)
     last_seq: int = 0
     held_back: dict[int, dict] = field(default_factory=dict)       # seq -> entry that arrived early
@@ -37,6 +37,12 @@ class StorageNode:
         async: once the primary has logged and applied it. The primary sends
             the write on to the replicas replication_delay_ms later.
         sync: once every replica in the write's wait_for list has acked it.
+    
+    When a primary dies, the coordinator promotes a replica with a higher
+    epoch. Messages with an older epoch are rejected, and a node that falls
+    behind asks its primary to catch it up. coord_epoch does the same for
+    coordinators: a node rejects orders from a coordinator older than the
+    newest one it has heard from.
     """
 
     node_id: str
@@ -47,6 +53,7 @@ class StorageNode:
     shard_states: dict[str, ShardState] = field(default_factory=dict)
     ack_mode: str = "async"
     replication_delay_ms: int = 100  # async only: how long the primary waits before sending a write on
+    coord_epoch: int = 0  # the epoch of the newest coordinator this node has heard from
 
     def load_shard(self, shard_id, songs, role="primary", replicas=()):
         """Store a shard on this node.
@@ -64,19 +71,30 @@ class StorageNode:
         """Handle a message from the network.
 
         A search message gets a results reply. A ping message gets a pong
-        reply. Put, delete, replicate and replicate_ack are writes. Raises
-        ValueError for other message types.
+        reply. Put, delete, replicate and replicate_ack are writes. Promote,
+        follow, catch_up and catch_up_reply are failover. Raises ValueError
+        for other message types.
         """
         if msg["type"] == "search":
             self.handle_search(msg)
         elif msg["type"] == "ping":
-            self.transport.send(msg["from"], {"type": "pong"})
+            if self.from_old_coordinator(msg):
+                return
+            self.transport.send(msg["from"], {"type": "pong", "shards": self.shard_report()})
         elif msg["type"] in ("put", "delete"):
             self.handle_write(msg)
         elif msg["type"] == "replicate":
             self.handle_replicate(msg)
         elif msg["type"] == "replicate_ack":
             self.handle_replicate_ack(msg)
+        elif msg["type"] == "promote":
+            self.handle_promote(msg)
+        elif msg["type"] == "follow":
+            self.handle_follow(msg)
+        elif msg["type"] == "catch_up":
+            self.handle_catch_up(msg)
+        elif msg["type"] == "catch_up_reply":
+            self.handle_catch_up_reply(msg)
         else:
             raise ValueError(f"Unknown message type in {msg!r}")
 
@@ -100,12 +118,19 @@ class StorageNode:
         Checks the write, gives it the next seq, logs and applies it, and
         sends it to every replica. Adding a song that exists returns "exists",
         deleting a missing song returns "not_found", so a retried write
-        changes nothing.
+        changes nothing. A write from an old coordinator, to a node that is
+        not the primary, or with another epoch than the shard's is rejected.
         """
         shard = msg["shard"]
+        if self.from_old_coordinator(msg):
+            self.send_write_result(msg["from"], msg["write_id"], shard, "stale_coord")
+            return
         state = self.shard_states.get(shard)
         if state is None or state.role != "primary":
             self.send_write_result(msg["from"], msg["write_id"], shard, "not_primary")
+            return
+        if msg["epoch"] != state.epoch:
+            self.send_write_result(msg["from"], msg["write_id"], shard, "stale_epoch")
             return
 
         songs = self.shards[shard]
@@ -140,7 +165,7 @@ class StorageNode:
         state = self.shard_states[shard]
         for replica in state.replicas:
             self.transport.send(replica, {"type": "replicate", "shard": shard,
-                                        "epoch": state.epoch, "entry": entry})
+                                          "epoch": state.epoch, "entry": entry})
 
     def apply(self, shard, entry):
         """Append a log entry and change the songs it names."""
@@ -157,15 +182,24 @@ class StorageNode:
 
         An entry that arrives before the ones it follows waits in held_back.
         The ack carries last_seq, which tells the primary every entry up to
-        last_seq is applied.
+        last_seq is applied. A message from an older epoch is ignored. A
+        newer epoch or a gap in the log makes the replica ask to catch up.
         """
         shard = msg["shard"]
         state = self.shard_states[shard]
+        if msg["epoch"] < state.epoch:
+            # the primary is old, ignore it
+            return
+        if msg["epoch"] > state.epoch:
+            self.ask_catch_up_request(shard, msg["from"])  #  a new primary: our log may differ from its log
+            return
         entry = msg["entry"]
         if entry["seq"] > state.last_seq:
             state.held_back[entry["seq"]] = entry
         while state.last_seq + 1 in state.held_back:
             self.apply(shard, state.held_back.pop(state.last_seq + 1))
+        if state.held_back:
+            self.ask_catch_up(shard, msg["from"])  # we are missing an entry, ask the primary for it
         # ack even a duplicate, in case the earlier ack was lost
         self.transport.send(msg["from"], {"type": "replicate_ack", "shard": shard, "seq": state.last_seq})
 
@@ -188,8 +222,104 @@ class StorageNode:
         """Tell the coordinator how a write ended."""
         self.transport.send(to, {"type": "write_result", "write_id": write_id,
                                  "shard": shard, "status": status})
+
+    def from_old_coordinator(self, msg):
+        """Return True, and tell the sender, if msg comes from an older coordinator.
+
+        Otherwise remember the sender's coord_epoch if it is newer.
+        """
+        coord_epoch = msg.get("coord_epoch", 0)
+        if coord_epoch < self.coord_epoch:
+            self.transport.send(msg["from"], {"type": "stale_coord", "coord_epoch": self.coord_epoch})
+            return True
+        self.coord_epoch = coord_epoch
+        return False
+
+    def shard_report(self):
+        """Return {shard_id: {role, epoch, last_seq}}, sent in every pong."""
+        return {shard_id: {"role": state.role, "epoch": state.epoch, "last_seq": state.last_seq}
+                for shard_id, state in self.shard_states.items()}
+
+    def handle_promote(self, msg):
+        """Become the shard's primary for a new epoch.
+
+        Keeps the songs and the log as they are and keeps counting seq from
+        last_seq. Entries held back from the old primary are dropped.
+        """
+        if self.from_old_coordinator(msg):
+            return
+        state = self.shard_states[msg["shard"]]
+        if msg["epoch"] <= state.epoch:
+            return  # a repeat of a promotion we already have
+        state.role = "primary"
+        state.epoch = msg["epoch"]
+        state.replicas = list(msg["replicas"])
+        state.held_back.clear()
+        self.transport.note(f"{msg['shard']}: promoted to primary, epoch {state.epoch}")
+
+    def handle_follow(self, msg):
+        """Become, or stay, a replica of msg["primary"] and ask it to catch us up.
+
+        Sent to a node that comes back after being dead, including an old
+        primary. Sync writes it was still waiting on are dropped: the
+        coordinator has timed them out.
+        """
+        if self.from_old_coordinator(msg):
+            return
+        shard = msg["shard"]
+        state = self.shard_states[shard]
+        if state.role == "primary":
+            self.transport.note(f"{shard}: demoted to replica of {msg['primary']}")
+        state.role = "replica"
+        state.replicas = []
+        state.waiting_acks.clear()
+        self.ask_catch_up(shard, msg["primary"])
+
+    def ask_catch_up(self, shard, primary):
+        """Ask the primary for the log entries this node is missing."""
+        state = self.shard_states[shard]
+        self.transport.send(primary, {"type": "catch_up", "shard": shard,
+                                      "epoch": state.epoch, "last_seq": state.last_seq})
+
+    def handle_catch_up(self, msg):
+        """Send a replica the log entries it is missing, as the primary.
+
+        Same epoch: the entries after its last_seq. Older epoch: the whole
+        log, because its log may hold entries this primary never had.
+        """
+        state = self.shard_states[msg["shard"]]
+        if state.role != "primary":
+            return
+        full = msg["epoch"] != state.epoch
+        entries = state.log if full else [entry for entry in state.log if entry["seq"] > msg["last_seq"]]
+        self.transport.send(msg["from"], {"type": "catch_up_reply", "shard": msg["shard"],
+                                          "epoch": state.epoch, "entries": entries, "full": full})
+
+    def handle_catch_up_reply(self, msg):
+        """Apply the entries the primary sent and take its epoch.
+
+        A full reply rebuilds the shard from the base songs plus the
+        primary's log. That throws away writes the old primary never sent on.
+        """
+        shard = msg["shard"]
+        state = self.shard_states[shard]
+        if msg["epoch"] < state.epoch:
+            return
+        if msg["full"]:
+            self.shards[shard] = dict(state.base)
+            state.log = []
+            state.last_seq = 0
+            state.held_back.clear()
+        for entry in msg["entries"]:
+            if entry["seq"] > state.last_seq:
+                state.held_back[entry["seq"]] = entry
+        while state.last_seq + 1 in state.held_back:
+            self.apply(shard, state.held_back.pop(state.last_seq + 1))
+        state.epoch = msg["epoch"]
+        self.transport.send(msg["from"], {"type": "replicate_ack", "shard": shard, "seq": state.last_seq})
     
     def brief_state(self):
-        """Return {shard_id: "songs, seq"} for the viewer."""
-        return {shard_id: f"{len(songs)} songs, seq {self.shard_states[shard_id].last_seq}"
-                for shard_id, songs in self.shards.items()}
+        """Return {shard_id: "role, epoch, songs, seq"} for the viewer."""
+        return {shard_id: f"{state.role} e{state.epoch}, {len(self.shards[shard_id])} songs, "
+                        f"seq {state.last_seq}"
+                for shard_id, state in self.shard_states.items()}
