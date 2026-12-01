@@ -30,6 +30,12 @@ class Coordinator:
     after being dead, it is told to follow the current primary and catch up.
     A shard copy that has not answered a search after retry_after_ms is
     asked again on its next copy.
+    
+    There are two coordinators. The active one does all of the above. The
+    standby one only pings the active one; when it goes dead, the standby
+    takes over with coord_epoch + 1 and rebuilds shard_map from the storage
+    nodes' pongs. A coordinator that hears of a newer coord_epoch steps down
+    to standby.
     """
 
     node_id: str
@@ -54,7 +60,9 @@ class Coordinator:
     reports: dict[str, dict] = field(default_factory=dict)  # node -> shard report from its last pong
     coord_epoch: int = 1
     retry_after_ms: int = 500  # silent this long: ask another copy of the shard
-
+    role: str = "active"  # active or standby
+    peer_coordinator: str | None = None  # node_id of the other coordinator, if any
+    ready: bool = True # False after a takeover until every live node has reported
 
     def search(self, vector, k):
         """Start a query and return its query id.
@@ -68,6 +76,11 @@ class Coordinator:
         """
         query_id = self.next_query_id
         self.next_query_id += 1
+
+        if self.role != "active":
+            self.finished[query_id] = {"hits": [], "missing_shards": sorted(self.shard_map),
+                                       "errors": {"coordinator": f"{self.node_id} is standby"}}
+            return query_id
 
         # one node per shard: alive first, else suspected
         chosen = {}
@@ -94,6 +107,7 @@ class Coordinator:
         def retry():
             self.retry_on_next_copy(query_id)
         self.pending[query_id]["cancel_timeout"] = self.scheduler.call_later(self.query_timeout_ms, timeout)
+
         self.pending[query_id]["cancel_retry"] = self.scheduler.call_later(self.retry_after_ms, retry)
         
         return query_id
@@ -111,7 +125,7 @@ class Coordinator:
             return
         for shard in query["waiting_for"]:
             others = [node for node in self.shard_map[shard]
-                        if node != query["asked"][shard] and self.status.get(node, "alive") != "dead"]
+                      if node != query["asked"][shard] and self.status.get(node, "alive") != "dead"]
             if others:
                 query["asked"][shard] = others[0]
                 self.transport.send(others[0], {"type": "search", "query_id": query_id, "shard": shard,
@@ -142,7 +156,8 @@ class Coordinator:
         If the primary is not alive, the write ends at once with
         "retry_later". Otherwise it ends with the primary's write_result or
         with "timeout" after write_timeout_ms. wait_for lists the shard's
-        alive copies: in sync mode the primary answers once they all acked.
+        alive copies: in sync mode the primary answers once they all acked. 
+        A standby coordinator ends the write at once with "not_active".
 
         Args:
             msg: the put or delete message, without write_id and shard.
@@ -150,6 +165,9 @@ class Coordinator:
         """
         write_id = self.next_write_id
         self.next_write_id += 1
+        if self.role != "active":
+            self.finished_writes[write_id] = "not_active"
+            return write_id
         shard = shard_for(song_id, len(self.shard_map))
         primary = self.shard_map[shard][0]
         if self.status.get(primary, "alive") != "alive":
@@ -192,7 +210,10 @@ class Coordinator:
         return None
 
     def on_message(self, msg: Message) -> None:
-        """Handle a results, write_result or pong message. Raises ValueError for other types."""
+        """Handle a results, write_result, pong, ping or stale_coord message.
+
+        Raises ValueError for other types.
+        """
         if msg["type"] == "results":
             self.handle_results(msg)
         elif msg["type"] == "write_result":
@@ -202,6 +223,11 @@ class Coordinator:
             if "shards" in msg:
                 self.reports[msg["from"]] = msg["shards"]
             self.check_nodes()
+        elif msg["type"] == "ping":
+            self.transport.send(msg["from"], {"type": "pong", "role": self.role,
+                                              "coord_epoch": self.coord_epoch})
+        elif msg["type"] == "stale_coord":
+            self.step_down(msg["coord_epoch"])
         else:
             raise ValueError(f"Unknown message type in {msg!r}")
 
@@ -246,17 +272,30 @@ class Coordinator:
 
     def brief_state(self):
         """Return node status, query counts and write counts for the viewer."""
-        return {"nodes": dict(self.status), "waiting": len(self.pending), "done": len(self.finished),
+        return {"role": f"{self.role} e{self.coord_epoch}",
+                "nodes": dict(self.status), "waiting": len(self.pending), "done": len(self.finished),
                 "writes waiting": len(self.pending_writes), "writes done": len(self.finished_writes),
                 "primaries": {shard: f"{nodes[0]} e{self.shard_epochs.get(shard, 1)}"
                               for shard, nodes in self.shard_map.items()}}
 
     def start(self):
-        """Mark every node alive and start the heartbeat."""
-        for node in {node for nodes in self.shard_map.values() for node in nodes}:
-            self.last_heard[node] = self.scheduler.now_ms()
-            self.status[node] = "alive"
+        """Mark every watched node alive and start the heartbeat.
+
+        The active coordinator watches the storage nodes. The standby one
+        watches only the active coordinator.
+        """
+        self.watch([self.peer_coordinator] if self.role == "standby" else self.storage_nodes())
         self.heartbeat()
+
+    def storage_nodes(self):
+        """Return the ids of every node in shard_map."""
+        return sorted({node for nodes in self.shard_map.values() for node in nodes})
+
+    def watch(self, nodes):
+        """Ping these nodes from now on, starting them as alive."""
+        now = self.scheduler.now_ms()
+        self.last_heard = {node: now for node in nodes}
+        self.status = {node: "alive" for node in nodes}
 
     def heartbeat(self):
         """Ping every node, update node status and schedule the next heartbeat."""
@@ -294,9 +333,20 @@ class Coordinator:
             self.on_node_dead(node)
         for node in came_back:
             self.on_node_back(node)
+        if not self.ready:
+            self.try_ready()
 
     def on_node_dead(self, node):
-        """Fail over every shard whose primary is the node that went dead."""
+        """Fail over every shard whose primary is the node that went dead.
+
+        On the standby coordinator, the node is the active coordinator, so
+        take over instead.
+        """
+        if self.role == "standby":
+            self.take_over()
+            return
+        if not self.ready:
+            return
         for shard, nodes in self.shard_map.items():
             if nodes[0] == node:
                 self.fail_over(shard)
@@ -306,6 +356,8 @@ class Coordinator:
 
         If a shard was left with no live primary, this node may be the one to promote.
         """
+        if self.role == "standby" or not self.ready:
+            return
         for shard, nodes in self.shard_map.items():
             if node not in nodes:
                 continue
@@ -340,3 +392,47 @@ class Coordinator:
                                           "replicas": others, "coord_epoch": self.coord_epoch})
         self.transport.note(f"{shard}: promote {new_primary}, epoch {epoch}")
 
+    def take_over(self):
+        """Become the active coordinator, as the standby, when the active one is dead.
+
+        Starts pinging the storage nodes. Failovers wait until try_ready has
+        rebuilt shard_map from their pongs, because shard_map here may be old.
+        """
+        self.role = "active"
+        self.coord_epoch += 1
+        self.ready = False
+        self.reports = {}
+        self.watch(self.storage_nodes())
+        self.transport.note(f"{self.node_id}: taking over, coord_epoch {self.coord_epoch}")
+
+    def try_ready(self):
+        """After a takeover, rebuild shard_map once every node has reported or is dead.
+
+        The primary of each shard is the live node that reports itself as
+        primary with the highest epoch. A shard with no live primary is
+        failed over.
+        """
+        if any(node not in self.reports and self.status[node] != "dead" for node in self.last_heard):
+            return
+        self.ready = True
+        for shard, nodes in self.shard_map.items():
+            reports = {node: self.reports[node][shard] for node in nodes if node in self.reports}
+            self.shard_epochs[shard] = max((report["epoch"] for report in reports.values()), default=1)
+            primaries = [(report["epoch"], node) for node, report in reports.items()
+                         if report["role"] == "primary" and self.status[node] != "dead"]
+            if primaries:
+                primary = max(primaries)[1]
+                self.shard_map[shard] = [primary] + [node for node in nodes if node != primary]
+            else:
+                self.fail_over(shard)
+        self.transport.note(f"{self.node_id}: shard map rebuilt from pongs")
+
+    def step_down(self, coord_epoch):
+        """Become standby if another coordinator has a newer coord_epoch."""
+        if coord_epoch <= self.coord_epoch:
+            return
+        self.role = "standby"
+        self.coord_epoch = coord_epoch
+        self.ready = True
+        self.watch([self.peer_coordinator])
+        self.transport.note(f"{self.node_id}: stepping down, coord_epoch {coord_epoch} is newer")

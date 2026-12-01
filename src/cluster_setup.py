@@ -1,6 +1,7 @@
-"""Build the simulated cluster: one coordinator and three storage nodes.
+"""Build the simulated cluster: two coordinators and three storage nodes.
 
-Each shard is stored on replication_factor nodes.
+Each shard is stored on replication_factor nodes. c1 is the active
+coordinator and c2 the standby.
 """
 from dataclasses import dataclass, field
 
@@ -37,13 +38,14 @@ def placement(replication_factor):
 
 @dataclass
 class SimCluster:
-    """Everything one simulation run needs: scheduler, network, coordinator and nodes."""
+    """Everything one simulation run needs: scheduler, network, coordinators and nodes."""
 
     scheduler: SimScheduler
     network: SimNetwork
-    coordinator: Coordinator
+    coordinator: Coordinator  # c1, active at the start
     nodes: dict[str, StorageNode]
     crashed: dict = field(default_factory=dict)  # node -> the rule that cut it off
+    standby: Coordinator | None = None  # c2
 
 
 def split_into_shards(songs):
@@ -66,7 +68,8 @@ def build_cluster(songs, seed=1, replication_factor=2, ack_mode="async"):
 
     Each shard is loaded on every node that placement assigns to it. The
     first node in the list is the shard's primary, the rest are replicas.
-    The coordinator starts its heartbeat.
+    Both coordinators start their heartbeat: c1 pings the storage nodes, c2
+    pings c1.
 
     Args:
         songs: list of dicts with "id" and "vector".
@@ -79,7 +82,7 @@ def build_cluster(songs, seed=1, replication_factor=2, ack_mode="async"):
     """
     scheduler = SimScheduler()
     network = SimNetwork(scheduler, seed=seed)
-    all_ids = ["c1"] + STORAGE_NODES
+    all_ids = ["c1", "c2"] + STORAGE_NODES
     shard_map = placement(replication_factor)
 
     nodes = {node_id: StorageNode(node_id, all_ids, network.endpoint(node_id), scheduler, ack_mode=ack_mode)
@@ -90,13 +93,20 @@ def build_cluster(songs, seed=1, replication_factor=2, ack_mode="async"):
         for node_id in replicas:
             nodes[node_id].load_shard(shard, songs_in_shard, role="replica")
 
-    coordinator = Coordinator("c1", all_ids, network.endpoint("c1"), scheduler, shard_map=shard_map)
+    coordinator = Coordinator("c1", all_ids, network.endpoint("c1"), scheduler, shard_map=shard_map,
+                              peer_coordinator="c2")
+    
+    standby = Coordinator("c2", all_ids, network.endpoint("c2"), scheduler,
+                          shard_map={shard: list(nodes) for shard, nodes in shard_map.items()},
+                          role="standby", peer_coordinator="c1")
 
     # register after loading so the first viewer snapshot shows shard sizes
     for node_id, node in nodes.items():
         network.register(node_id, node.on_message)
     network.register("c1", coordinator.on_message)
+    network.register("c2", standby.on_message)
 
     coordinator.start()
+    standby.start()
 
-    return SimCluster(scheduler, network, coordinator, nodes)
+    return SimCluster(scheduler, network, coordinator, nodes, standby=standby)
