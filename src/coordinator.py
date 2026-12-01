@@ -271,10 +271,8 @@ class Coordinator:
         }
 
     def brief_state(self):
-        """Return node status, query counts and write counts for the viewer."""
-        return {"role": f"{self.role} e{self.coord_epoch}",
-                "nodes": dict(self.status), "waiting": len(self.pending), "done": len(self.finished),
-                "writes waiting": len(self.pending_writes), "writes done": len(self.finished_writes),
+        """Return role, node status and each shard's primary for the viewer."""
+        return {"role": f"{self.role} e{self.coord_epoch}", "nodes": dict(self.status),
                 "primaries": {shard: f"{nodes[0]} e{self.shard_epochs.get(shard, 1)}"
                               for shard, nodes in self.shard_map.items()}}
 
