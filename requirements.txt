@@ -4,3 +4,4 @@ pandas
 matplotlib
 jupyter
 pytest
+faiss-cpu
