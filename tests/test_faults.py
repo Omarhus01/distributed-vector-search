@@ -27,7 +27,7 @@ def test_recovered_node_comes_back_alive():
     assert cluster.coordinator.status["n2"] == "alive"
     assert cluster.crashed == {}
 
-def test_slow_node_stays_alive_but_its_answers_time_out():
+def test_slow_node_stays_alive_and_its_shard_answers_from_the_replica():
     cluster = build_cluster(SONGS)
     slow_down(cluster, "n2", 600)
     cluster.scheduler.run_until(3000)
@@ -35,4 +35,5 @@ def test_slow_node_stays_alive_but_its_answers_time_out():
 
     query_id = cluster.coordinator.search(SONGS[0]["vector"], 5)
     cluster.scheduler.run_until(5000)
-    assert cluster.coordinator.finished[query_id]["missing_shards"] == ["S2"]  # reply arrives after the 1 s timeout
+    # n2's reply would arrive after the 1 s timeout; the retry asks S2's copy on n1 instead
+    assert cluster.coordinator.finished[query_id]["missing_shards"] == []

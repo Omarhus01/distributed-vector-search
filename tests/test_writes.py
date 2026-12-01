@@ -98,7 +98,7 @@ def test_replica_holds_back_an_entry_that_arrives_early():
 
 
 def test_write_to_shard_with_dead_primary_returns_retry_later():
-    cluster = build_cluster(SONGS)
+    cluster = build_cluster(SONGS, replication_factor=1)  # no replica to promote
     shard = shard_for(NEW_SONG["id"], 3)
     crash(cluster, cluster.coordinator.shard_map[shard][0])
     cluster.scheduler.run_until(3000)  # past dead_after_ms
