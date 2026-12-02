@@ -10,12 +10,17 @@ Indexes (FAISS):
     hnsw: a graph linking each song to nearby songs; a search walks it.
     ivf:  songs grouped into clusters; a search looks in the nprobe closest.
 
+Saves two charts in results/: recall against time per query, and build time.
+
 Run from the repo root:  python -m scripts.run_ann
 """
 import time
+from pathlib import Path
 
 import faiss
+import matplotlib.pyplot as plt
 import numpy as np
+from matplotlib.ticker import NullFormatter
 
 from scripts.prepare_data import FEATURES, RAW_CSV, load_and_clean, normalize
 from src.coordinator import shard_for
@@ -28,6 +33,8 @@ HNSW_LINKS = 32    # M: links per song in the graph
 IVF_LISTS = 100    # nlist: clusters per shard
 IVF_PROBES = [1, 5, 10]
 TIE_TOLERANCE = 1e-6
+RESULTS_DIR = Path("results")
+COLORS = {"flat": "#257de0", "hnsw": "#f47230", "ivf": "#00b894"}  # one color per index kind
 
 
 def load_songs():
@@ -112,6 +119,7 @@ def main():
     setups += [("ivf", f"nlist={IVF_LISTS}, nprobe={probes}", {"probes": probes}) for probes in IVF_PROBES]
 
     print(f"{'index':<6} {'settings':<22} {'recall@5':>9} {'ms/query':>9} {'build s':>8}")
+    results = []
     for kind, settings, options in setups:
         started = time.perf_counter()
         shards = build_shards(kind, ids, vectors, **options)
@@ -123,6 +131,67 @@ def main():
 
         recall = np.mean([recall_at_k(hits, true_hits) for hits, true_hits in zip(answers, truth)])
         print(f"{kind:<6} {settings:<22} {recall:>9.2f} {ms_per_query:>9.3f} {build_seconds:>8.2f}")
+        results.append({"kind": kind, "settings": settings, "probes": options.get("probes"),
+                "recall": recall, "ms": ms_per_query, "build": build_seconds})
+
+    RESULTS_DIR.mkdir(exist_ok=True)
+    save_tradeoff_chart(results)
+    save_build_chart(results)
+
+def save_tradeoff_chart(results):
+    """Plot recall@5 against ms per query, one point per setup, the IVF points joined."""
+    figure, axes = plt.subplots(figsize=(7, 4.5))
+    for kind in ("flat", "ivf", "hnsw"):  # hnsw last, so it shows on top where it meets ivf
+        rows = [row for row in results if row["kind"] == kind]
+        axes.plot([row["ms"] for row in rows], [row["recall"] for row in rows], marker="o", markersize=9,
+                  markeredgecolor="white", markeredgewidth=1.5, linewidth=2, color=COLORS[kind], label=kind)
+        for row in rows:
+            label = f"ivf, nprobe={row['probes']}" if kind == "ivf" else kind
+            offset = (0, 10) if kind == "hnsw" else (0, -16)  # hnsw and ivf sit close together
+            axes.annotate(label, (row["ms"], row["recall"]), textcoords="offset points", xytext=offset,
+                          ha="center", fontsize=9, color="#191919")
+    axes.set_xscale("log")  # spreads out the fast indexes
+    ticks = [0.02, 0.05, 0.1, 0.2, 0.5, 1]
+    axes.set_xticks(ticks, [f"{tick:g}" for tick in ticks])
+    axes.xaxis.set_minor_formatter(NullFormatter())
+    axes.set_xlabel("time per query (ms, log scale), lower is faster")
+    axes.set_ylabel("recall@5, higher is better")
+    axes.set_title("HNSW matches exact search at half the time; IVF trades recall for speed", loc="left")
+    axes.legend(frameon=False, loc="lower right")
+    axes.margins(x=0.15, y=0.12)
+    style(axes)
+    figure.savefig(RESULTS_DIR / "ann_tradeoff.png", dpi=150, bbox_inches="tight")
+    plt.close(figure)
+
+
+def save_build_chart(results):
+    """Plot the time to build each kind of index, one bar per kind."""
+    builds = {}
+    for row in results:
+        builds.setdefault(row["kind"], row["build"])  # nprobe does not change IVF's build
+    figure, axes = plt.subplots(figsize=(7, 2.6))
+    kinds = list(builds)
+    axes.barh(kinds, [builds[kind] for kind in kinds], height=0.5, color="#257de0")
+    for position, kind in enumerate(kinds):
+        axes.annotate(f"{builds[kind]:.2f} s", (builds[kind], position), textcoords="offset points",
+                      xytext=(6, -3), fontsize=9, color="#191919")
+    axes.invert_yaxis()
+    axes.set_xlabel("build time for all 3 shards (s)")
+    axes.set_title("Time to build each index", loc="left")
+    style(axes)
+    figure.savefig(RESULTS_DIR / "ann_build_time.png", dpi=150, bbox_inches="tight")
+    plt.close(figure)
+
+
+def style(axes):
+    """Light grid behind the data, no top or right border."""
+    axes.grid(color="#e6e6e6", linewidth=0.8)
+    axes.set_axisbelow(True)
+    for side in ("top", "right"):
+        axes.spines[side].set_visible(False)
+    for side in ("left", "bottom"):
+        axes.spines[side].set_color("#9c9c9c")
+    axes.tick_params(colors="#666666")
 
 
 if __name__ == "__main__":
