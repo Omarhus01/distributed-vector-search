@@ -125,9 +125,12 @@ def main():
         shards = build_shards(kind, ids, vectors, **options)
         build_seconds = time.perf_counter() - started
 
-        started = time.perf_counter()
-        answers = [search_shards(shards, query) for query in queries]
-        ms_per_query = (time.perf_counter() - started) * 1000 / len(queries)
+        timings = []
+        for _ in range(3):
+            started = time.perf_counter()
+            answers = [search_shards(shards, query) for query in queries]
+            timings.append((time.perf_counter() - started) * 1000 / len(queries))
+        ms_per_query = min(timings)  # best of 3: the run least disturbed by other programs
 
         recall = np.mean([recall_at_k(hits, true_hits) for hits, true_hits in zip(answers, truth)])
         print(f"{kind:<6} {settings:<22} {recall:>9.2f} {ms_per_query:>9.3f} {build_seconds:>8.2f}")
@@ -138,6 +141,7 @@ def main():
     save_tradeoff_chart(results)
     print(f"charts saved to {RESULTS_DIR}/ann_tradeoff.png")
 
+
 def save_tradeoff_chart(results):
     """Plot recall@5 against ms per query, one point per setup, the IVF points joined."""
     figure, axes = plt.subplots(figsize=(7, 4.5))
@@ -146,10 +150,15 @@ def save_tradeoff_chart(results):
         axes.plot([row["ms"] for row in rows], [row["recall"] for row in rows], marker="o", markersize=9,
                   markeredgecolor="white", markeredgewidth=1.5, linewidth=2, color=COLORS[kind], label=kind)
         for row in rows:
-            label = f"ivf, nprobe={row['probes']}" if kind == "ivf" else kind
-            offset = (0, 10) if kind == "hnsw" else (0, -16)  # hnsw and ivf sit close together
+            if kind == "ivf":
+                label = f"nprobe={row['probes']}"
+                # nprobe 5 and 10 sit close together near 1.00: one label left, one right
+                offset, align = {1: ((8, -4), "left"), 5: ((-8, -14), "right"), 10: ((8, -14), "left")}[row["probes"]]
+            else:
+                label = kind
+                offset, align = ((0, 10), "center") if kind == "hnsw" else ((0, -16), "center")
             axes.annotate(label, (row["ms"], row["recall"]), textcoords="offset points", xytext=offset,
-                          ha="center", fontsize=9, color="#191919")
+                            ha=align, fontsize=9, color="#191919")
     axes.set_xscale("log")  # spreads out the fast indexes
     ticks = [0.02, 0.05, 0.1, 0.2, 0.5, 1]
     axes.set_xticks(ticks, [f"{tick:g}" for tick in ticks])
