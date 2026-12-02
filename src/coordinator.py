@@ -271,10 +271,12 @@ class Coordinator:
         }
 
     def brief_state(self):
-        """Return role, node status and each shard's primary for the viewer."""
-        return {"role": f"{self.role} e{self.coord_epoch}", "nodes": dict(self.status),
-                "primaries": {shard: f"{nodes[0]} e{self.shard_epochs.get(shard, 1)}"
-                              for shard, nodes in self.shard_map.items()}}
+        """Return a short summary for the viewer: role, nodes not alive, and each shard's primary."""
+        down = [f"{node} {status}" for node, status in self.status.items() if status != "alive"]
+        primaries = [f"{shard}:{nodes[0]} e{self.shard_epochs.get(shard, 1)}"
+                     for shard, nodes in self.shard_map.items()]
+        return {"role": f"{self.role} e{self.coord_epoch}", "down": ", ".join(down) or "none",
+                "primaries": " ".join(primaries)}
 
     def start(self):
         """Mark every watched node alive and start the heartbeat.

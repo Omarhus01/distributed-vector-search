@@ -49,7 +49,7 @@ def primary_crash(songs, uploads):
     old, new = cluster.nodes["n1"], cluster.nodes["n3"]
     print("1. sync uploads, n1 crashes at 1000 ms and comes back at 4000 ms")
     print(f"   writes: {dict(statuses)}, acked but lost: {lost}")
-    print(f"   S1 primary now: {cluster.coordinator.brief_state()['primaries']['S1']}")
+    print(f"   S1 primary now: {cluster.coordinator.shard_map['S1'][0]} e{cluster.coordinator.shard_epochs['S1']}")
     print(f"   n1 S1: {old.brief_state()['S1']}")
     print(f"   n3 S1: {new.brief_state()['S1']}")
     print(f"   n1 holds every S1 song n3 holds: {old.shards['S1'] == new.shards['S1']}")

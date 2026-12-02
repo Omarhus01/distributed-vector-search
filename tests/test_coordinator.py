@@ -102,7 +102,7 @@ def test_brief_state_shows_node_status():
     coordinator.start()
     scheduler.run_until(2200)
 
-    assert coordinator.brief_state()["nodes"] == {"n1": "alive", "n2": "dead"}
+    assert coordinator.brief_state()["down"] == "n2 dead"
 
 def test_replica_answers_when_primary_is_dead():
     # S2 lives on n2 (primary) and n1 (replica). n2 never answers.
