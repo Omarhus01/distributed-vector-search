@@ -132,11 +132,11 @@ def main():
         recall = np.mean([recall_at_k(hits, true_hits) for hits, true_hits in zip(answers, truth)])
         print(f"{kind:<6} {settings:<22} {recall:>9.2f} {ms_per_query:>9.3f} {build_seconds:>8.2f}")
         results.append({"kind": kind, "settings": settings, "probes": options.get("probes"),
-                "recall": recall, "ms": ms_per_query, "build": build_seconds})
+                        "recall": recall, "ms": ms_per_query, "build": build_seconds})
 
     RESULTS_DIR.mkdir(exist_ok=True)
     save_tradeoff_chart(results)
-    save_build_chart(results)
+    print(f"charts saved to {RESULTS_DIR}/ann_tradeoff.png")
 
 def save_tradeoff_chart(results):
     """Plot recall@5 against ms per query, one point per setup, the IVF points joined."""
@@ -156,30 +156,11 @@ def save_tradeoff_chart(results):
     axes.xaxis.set_minor_formatter(NullFormatter())
     axes.set_xlabel("time per query (ms, log scale), lower is faster")
     axes.set_ylabel("recall@5, higher is better")
-    axes.set_title("HNSW matches exact search at half the time; IVF trades recall for speed", loc="left")
+    axes.set_title("HNSW matches exact search and is faster; IVF trades recall for speed", loc="left")
     axes.legend(frameon=False, loc="lower right")
     axes.margins(x=0.15, y=0.12)
     style(axes)
     figure.savefig(RESULTS_DIR / "ann_tradeoff.png", dpi=150, bbox_inches="tight")
-    plt.close(figure)
-
-
-def save_build_chart(results):
-    """Plot the time to build each kind of index, one bar per kind."""
-    builds = {}
-    for row in results:
-        builds.setdefault(row["kind"], row["build"])  # nprobe does not change IVF's build
-    figure, axes = plt.subplots(figsize=(7, 2.6))
-    kinds = list(builds)
-    axes.barh(kinds, [builds[kind] for kind in kinds], height=0.5, color="#257de0")
-    for position, kind in enumerate(kinds):
-        axes.annotate(f"{builds[kind]:.2f} s", (builds[kind], position), textcoords="offset points",
-                      xytext=(6, -3), fontsize=9, color="#191919")
-    axes.invert_yaxis()
-    axes.set_xlabel("build time for all 3 shards (s)")
-    axes.set_title("Time to build each index", loc="left")
-    style(axes)
-    figure.savefig(RESULTS_DIR / "ann_build_time.png", dpi=150, bbox_inches="tight")
     plt.close(figure)
 
 
