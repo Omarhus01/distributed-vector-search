@@ -168,9 +168,9 @@ This script runs the 20 test queries in three rounds: first with all nodes worki
 | Copies of each shard (replication factor) | Crashed nodes | Recall during the crash, phase 1 | Recall during the crash, phase 2 |
 |---|---|---|---|
 | 1 | n2 | 0.65 | 0.65 |
-| 2 | n2 | 0.95 | 1.00 |
-| 2 | n2, n3 | 0.64 | 0.72 |
-| 3 | n2, n3 | 0.85 | 0.93 |
+| 2 | n2 | 0.97 | 1.00 |
+| 2 | n2, n3 | 0.67 | 0.72 |
+| 3 | n2, n3 | 0.88 | 0.93 |
 
 The three cases (1, 2, and 3 copies) are: each node holds only one shard, each node holds one shard and a replica of another, and each node holds one shard along with replicas of the other two.
 
@@ -178,7 +178,7 @@ With 1 copy and n2 crashed, recall drops to 0.65 in both phases. n2 is the only 
 
 In phase 1, with 2 or 3 copies, recall still dropped a bit during the crash, and that came from timing, not from missing data. Right after a crash, the coordinator doesn't know about it yet: it only suspects a node after 1 second without an answer. In that first second it kept sending queries to the crashed node, and those queries waited for the 1 second timeout and came back without that shard's songs.
 
-In phase 2, the coordinator asks a shard's other copy if the first one hasn't answered within 500 ms, so the queries in that first second get their answer from the replica. That's why 2 copies with n2 down is now 1.00. With n2 and n3 both down and 2 copies, S3 still has no live copy at all, so 0.72 is as high as it can go.
+In phase 2, the coordinator asks a shard's other copy if the first one hasn't answered within 500 ms, so the queries in that first second get their answer from the replica. That's why 2 copies with n2 down is now 1.00. With n2 and n3 both down and 2 copies, S3 still has no live copy at all, so 0.72 is as high as it can go. With 3 copies, n1 holds every shard, but recall is 0.93, not 1.00. The retry only asks the next copy in the list, and for S3 that is n2, which is also down but not marked dead yet. Those queries wait for the timeout before the coordinator knows to ask n1.
 
 The phase 1 screenshots of these runs are in `screenshots/phase1/` (`crash_drops.png`, `crash_two_down.png`, `crash_failover.png`).
 
@@ -193,7 +193,7 @@ This uses 2 copies of each shard and the same three rounds as the crash test, bu
 | Failure | Recall during the failure, phase 1 | Recall during the failure, phase 2 |
 |---|---|---|
 | n2 slow (every message to or from it takes 600 ms longer) | 0.65 | 1.00 |
-| 10% of all messages lost at random | 0.76 | 0.94 |
+| 10% of all messages lost at random | 0.76 | 0.9 |
 
 The slow node was the result I didn't expect in phase 1. n2 still answers the pings, only late, so the coordinator thinks it is alive most of the time and keeps sending it S2's queries. But a search to n2 and back takes about 1.3 seconds, longer than the 1 second timeout, so S2 counted as missing on almost every query, even though n1 holds a full copy of S2. The heartbeats only check that a node answers, not that it answers in time (`screenshots/phase1/slow_n2.png`).
 
