@@ -141,15 +141,18 @@ def save_tradeoff_chart(results):
         for axes, key in ((cost, "messages"), (quality, "recall")):
             axes.plot(counts, [row[key] for row in rows], marker="o", markersize=8, markeredgecolor="white",
                       markeredgewidth=1.5, linewidth=2, color=color, label=placement)
-    cost.set_title("Messages per query, lower is cheaper", loc="left")
-    quality.set_title("recall@5, higher is better", loc="left")
+    cost.set_ylabel("messages per query")
+    quality.set_ylabel("recall@5")
     for axes in (cost, quality):
         axes.set_xticks(SHARD_COUNTS)
         axes.set_xlabel("number of shards")
         style(axes)
     cost.legend(frameon=False, loc="upper left")
-    figure.suptitle("Hash asks every shard; similarity asks 1 or 2 but misses more neighbors as shards grow",
-                    x=0.01, ha="left")
+    figure.text(0.01, -0.1,
+                "Figure: hash vs similarity placement at 3, 8 and 16 shards.\n"
+                "Left: messages one search sends (a query out and an answer back per shard asked). "
+                "Right: how many of the true top 5 the search finds.",
+                ha="left", va="top", fontsize=10)
     figure.savefig(RESULTS_DIR / "placement_tradeoff.png", dpi=150, bbox_inches="tight")
     plt.close(figure)
 
