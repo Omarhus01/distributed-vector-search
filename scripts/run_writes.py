@@ -4,7 +4,7 @@ Runs the same upload stream in async and in sync mode over several seeds.
 A write is lost when the uploader got "ok" but no copy of the song's shard
 that is still up holds the song.
 
-Run from the repo root:  python -m scripts.run_lost_writes
+Run from the repo root:  python -m scripts.run_writes
 """
 import json
 from collections import Counter
@@ -73,10 +73,10 @@ def main():
             statuses.update(cluster.coordinator.finished_writes.values())
             lost += count_lost(cluster, writes)
             if seed == SEEDS[0]:
-                cluster.scheduler.trace.save_viewer(RESULTS_DIR / f"lost_writes_{ack_mode}.html")
+                cluster.scheduler.trace.save_viewer(RESULTS_DIR / f"writes_{ack_mode}.html")
         print(f"{ack_mode:<6} {statuses['ok']:>5} {statuses['timeout']:>8} {statuses['retry_later']:>12} "
               f"{lost:>5} {lost / len(SEEDS):>13.1f}")
-    print(f"viewers saved to {RESULTS_DIR}/lost_writes_async.html and lost_writes_sync.html")
+        print(f"viewers saved to {RESULTS_DIR}/writes_async.html and writes_sync.html")
 
 
 if __name__ == "__main__":
