@@ -193,7 +193,7 @@ This uses 2 copies of each shard and the same three rounds as the crash test, bu
 | Failure | Recall during the failure, phase 1 | Recall during the failure, phase 2 |
 |---|---|---|
 | n2 slow (every message to or from it takes 600 ms longer) | 0.65 | 1.00 |
-| 10% of all messages lost at random | 0.76 | 0.9 |
+| 10% of all messages lost at random | 0.76 | 0.93 |
 
 The slow node was the result I didn't expect in phase 1. n2 still answers the pings, only late, so the coordinator thinks it is alive most of the time and keeps sending it S2's queries. But a search to n2 and back takes about 1.3 seconds, longer than the 1 second timeout, so S2 counted as missing on almost every query, even though n1 holds a full copy of S2. The heartbeats only check that a node answers, not that it answers in time (`screenshots/phase1/slow_n2.png`).
 
