@@ -103,9 +103,12 @@ let notes = allNotes.filter(e => e.kind === "note");
 
 function stateAt(node, t) { let s = null; for (const e of states[node]) { if (e.t_ms <= t) s = e.state; else break; } return s || {}; }
 function pieceAt(pieces, t) { for (const p of pieces) if (p[0] <= t && t < p[1]) return p[2]; return pieces.length ? pieces[pieces.length - 1][2] : null; }
+const takeover = (DATA.seen.c2.find(p => p[2] === "active") || [END])[0];
 function silence(node, t) {
-  const list = DATA.pongs[node] || []; let last = null;
-  for (const x of list) { if (x <= t) last = x; else break; }
+  const watcher = node === "c1" ? "c2" : (pieceAt(DATA.seen.c2, t) === "active" ? "c2" : "c1");
+  const list = (DATA.pongs[watcher] || {})[node] || [];
+  let last = watcher === "c2" && node !== "c1" ? takeover : null;
+  for (const x of list) { if (x <= t) last = last === null ? x : Math.max(last, x); else break; }
   return last === null ? 0 : t - last;
 }
 const songName = id => (DATA.names && DATA.names[id]) || id;
@@ -216,6 +219,8 @@ function render() {
   }
   // messages
   msgLayer.innerHTML = ""; dots = [];
+    const newestDrop = {};
+  for (const m of messages) if (m.dropped && m.t0 <= t && t <= m.t1 + 350) newestDrop[`${m.frm}>${m.to}`] = m;
   for (const m of messages) {
     const isBeat = m.msg.type === "ping" || m.msg.type === "pong";
     if (isBeat && !beats) continue;
@@ -224,7 +229,7 @@ function render() {
     const [x1, y1] = POS[m.frm], [x2, y2] = POS[m.to];
     let f = (t - m.t0) / Math.max(m.t1 - m.t0, 1);
     if (m.dropped) {
-      const stop = 0.5, ff = Math.min(f, stop), x = x1 + (x2 - x1) * ff, y = y1 + (y2 - y1) * ff;
+      const stop = 0.4, ff = Math.min(f, stop), x = x1 + (x2 - x1) * ff, y = y1 + (y2 - y1) * ff;
       dots.push({ x, y, m });
       if (f < stop) {
         el("circle", { cx:x, cy:y, r:isBeat ? 4 : 7, fill:KIND_COLOR[kindOf(m)], opacity:isBeat ? .6 : 1 }, msgLayer);
@@ -233,7 +238,7 @@ function render() {
         const g = el("g", { opacity:o.toFixed(2) }, msgLayer);
         el("line", { x1:x - 8, y1:y - 8, x2:x + 8, y2:y + 8, stroke:DROP, "stroke-width":3.5 }, g);
         el("line", { x1:x + 8, y1:y - 8, x2:x - 8, y2:y + 8, stroke:DROP, "stroke-width":3.5 }, g);
-        if (labels) { const tx = el("text", { x:x + 11, y:y - 8, class:"msg-label", fill:DROP }, g); tx.textContent = `${short(describe(m))} dropped`; }
+        if (labels && newestDrop[`${m.frm}>${m.to}`] === m) { const tx = el("text", { x:x + 11, y:y - 8, class:"msg-label", fill:DROP }, g); tx.textContent = `${short(describe(m))} dropped`; }
       }
       continue;
     }
@@ -277,12 +282,14 @@ function render() {
 function plain(e) {
   if (e.kind === "client") return `client asks ${e.node}: ${e.text}`;
   const x = e.text;
+  const who = x !== "crashed" && pieceAt(DATA.really[e.node] || [], e.t_ms) === "crashed" ? `${e.node} (cut off)` : e.node;
   let m = x.match(/^(\w+): (\w+) -> (\w+)$/);
-  if (m) return `${e.node} now sees ${m[1]} as ${m[3]}`;
+  if (m) return `${who} now sees ${m[1]} as ${m[3]}`;
   if (x === "crashed") return `${e.node} crashes`;
   if (x === "recovered") return `${e.node} comes back`;
   if (x.startsWith("fault removed")) return `fault removed: ${x.split(": ")[1]}`;
-  return `${e.node}: ${x}`;
+  if (x.startsWith(`${e.node}: `)) return `${who}: ${x.slice(e.node.length + 2)}`;
+  return `${who}: ${x}`;
 }
 const KEY = /crash|recover|promot|demot|taking over|dead|suspected|slowed|loses|removed/;
 function fillEvents() {

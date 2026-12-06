@@ -43,11 +43,11 @@ def song_names(events):
 
 
 def heard_times(events):
-    """For each node, the times a coordinator received a message from it, which resets its silence."""
-    heard = {}
+    """For each coordinator, the times it received a message from each node, which resets that node's silence."""
+    heard = {"c1": {}, "c2": {}}
     for event in events:
-        if event["kind"] == "deliver" and event["to"] in ("c1", "c2"):
-            heard.setdefault(event["frm"], []).append(event["t_ms"])
+        if event["kind"] == "deliver" and event["to"] in heard:
+            heard[event["to"]].setdefault(event["frm"], []).append(event["t_ms"])
     return heard
 
 
