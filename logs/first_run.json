@@ -1,0 +1,11356 @@
+{
+ "format": "dslabs-trace/1",
+ "nodes": [
+  "n1",
+  "n2",
+  "n3",
+  "c1",
+  "c2"
+ ],
+ "end_ms": 8000,
+ "events": [
+  {
+   "t_ms": 0,
+   "kind": "state",
+   "node": "n1",
+   "state": {
+    "S1": "primary e1, 352 songs, seq 0",
+    "S2": "replica e1, 319 songs, seq 0"
+   }
+  },
+  {
+   "t_ms": 0,
+   "kind": "state",
+   "node": "n2",
+   "state": {
+    "S2": "primary e1, 319 songs, seq 0",
+    "S3": "replica e1, 329 songs, seq 0"
+   }
+  },
+  {
+   "t_ms": 0,
+   "kind": "state",
+   "node": "n3",
+   "state": {
+    "S1": "replica e1, 352 songs, seq 0",
+    "S3": "primary e1, 329 songs, seq 0"
+   }
+  },
+  {
+   "t_ms": 0,
+   "kind": "state",
+   "node": "c1",
+   "state": {
+    "role": "active e1",
+    "down": "none",
+    "primaries": "S1:n1 e1 S2:n2 e1 S3:n3 e1"
+   }
+  },
+  {
+   "t_ms": 0,
+   "kind": "state",
+   "node": "c2",
+   "state": {
+    "role": "standby e1",
+    "down": "none",
+    "primaries": "S1:n1 e1 S2:n2 e1 S3:n3 e1"
+   }
+  },
+  {
+   "t_ms": 0,
+   "kind": "send",
+   "frm": "c1",
+   "to": "n1",
+   "msg": {
+    "type": "ping",
+    "coord_epoch": 1,
+    "from": "c1"
+   },
+   "msg_id": 1
+  },
+  {
+   "t_ms": 0,
+   "kind": "send",
+   "frm": "c1",
+   "to": "n2",
+   "msg": {
+    "type": "ping",
+    "coord_epoch": 1,
+    "from": "c1"
+   },
+   "msg_id": 2
+  },
+  {
+   "t_ms": 0,
+   "kind": "send",
+   "frm": "c1",
+   "to": "n3",
+   "msg": {
+    "type": "ping",
+    "coord_epoch": 1,
+    "from": "c1"
+   },
+   "msg_id": 3
+  },
+  {
+   "t_ms": 0,
+   "kind": "send",
+   "frm": "c2",
+   "to": "c1",
+   "msg": {
+    "type": "ping",
+    "coord_epoch": 1,
+    "from": "c2"
+   },
+   "msg_id": 4
+  },
+  {
+   "t_ms": 0,
+   "kind": "client",
+   "node": "c1",
+   "text": "search: Mundo De Oz"
+  },
+  {
+   "t_ms": 0,
+   "kind": "send",
+   "frm": "c1",
+   "to": "n1",
+   "msg": {
+    "type": "search",
+    "query_id": 1,
+    "shard": "S1",
+    "vector": [
+     0.412183,
+     0.553,
+     0.409639,
+     0.331658,
+     0.603188
+    ],
+    "k": 5,
+    "from": "c1"
+   },
+   "msg_id": 5
+  },
+  {
+   "t_ms": 0,
+   "kind": "send",
+   "frm": "c1",
+   "to": "n2",
+   "msg": {
+    "type": "search",
+    "query_id": 1,
+    "shard": "S2",
+    "vector": [
+     0.412183,
+     0.553,
+     0.409639,
+     0.331658,
+     0.603188
+    ],
+    "k": 5,
+    "from": "c1"
+   },
+   "msg_id": 6
+  },
+  {
+   "t_ms": 0,
+   "kind": "send",
+   "frm": "c1",
+   "to": "n3",
+   "msg": {
+    "type": "search",
+    "query_id": 1,
+    "shard": "S3",
+    "vector": [
+     0.412183,
+     0.553,
+     0.409639,
+     0.331658,
+     0.603188
+    ],
+    "k": 5,
+    "from": "c1"
+   },
+   "msg_id": 7
+  },
+  {
+   "t_ms": 34,
+   "kind": "deliver",
+   "frm": "c2",
+   "to": "c1",
+   "msg": {
+    "type": "ping",
+    "coord_epoch": 1,
+    "from": "c2"
+   },
+   "msg_id": 4,
+   "delay_ms": 34
+  },
+  {
+   "t_ms": 34,
+   "kind": "send",
+   "frm": "c1",
+   "to": "c2",
+   "msg": {
+    "type": "pong",
+    "role": "active",
+    "coord_epoch": 1,
+    "from": "c1"
+   },
+   "msg_id": 8
+  },
+  {
+   "t_ms": 37,
+   "kind": "deliver",
+   "frm": "c1",
+   "to": "n2",
+   "msg": {
+    "type": "search",
+    "query_id": 1,
+    "shard": "S2",
+    "vector": [
+     0.412183,
+     0.553,
+     0.409639,
+     0.331658,
+     0.603188
+    ],
+    "k": 5,
+    "from": "c1"
+   },
+   "msg_id": 6,
+   "delay_ms": 37
+  },
+  {
+   "t_ms": 37,
+   "kind": "send",
+   "frm": "n2",
+   "to": "c1",
+   "msg": {
+    "type": "results",
+    "query_id": 1,
+    "shard": "S2",
+    "hits": [
+     [
+      "32if1HxSotoQJtS81Dv5Ev",
+      0.12743078580154793
+     ],
+     [
+      "4jhmJ6cJ80KrDkcZjMb4cQ",
+      0.1874799555525871
+     ],
+     [
+      "0jpH3aJTsu8PNTHO5TzWPv",
+      0.21080753200490726
+     ],
+     [
+      "1ijcQhtl61JvOGho1kF0cm",
+      0.22529502748840244
+     ],
+     [
+      "5HAGOSvZSwes4XujkPWCd2",
+      0.26628258641901464
+     ]
+    ],
+    "from": "n2"
+   },
+   "msg_id": 9
+  },
+  {
+   "t_ms": 38,
+   "kind": "deliver",
+   "frm": "c1",
+   "to": "n1",
+   "msg": {
+    "type": "ping",
+    "coord_epoch": 1,
+    "from": "c1"
+   },
+   "msg_id": 1,
+   "delay_ms": 38
+  },
+  {
+   "t_ms": 38,
+   "kind": "send",
+   "frm": "n1",
+   "to": "c1",
+   "msg": {
+    "type": "pong",
+    "shards": {
+     "S1": {
+      "role": "primary",
+      "epoch": 1,
+      "last_seq": 0
+     },
+     "S2": {
+      "role": "replica",
+      "epoch": 1,
+      "last_seq": 0
+     }
+    },
+    "from": "n1"
+   },
+   "msg_id": 10
+  },
+  {
+   "t_ms": 46,
+   "kind": "deliver",
+   "frm": "c1",
+   "to": "n1",
+   "msg": {
+    "type": "search",
+    "query_id": 1,
+    "shard": "S1",
+    "vector": [
+     0.412183,
+     0.553,
+     0.409639,
+     0.331658,
+     0.603188
+    ],
+    "k": 5,
+    "from": "c1"
+   },
+   "msg_id": 5,
+   "delay_ms": 46
+  },
+  {
+   "t_ms": 46,
+   "kind": "send",
+   "frm": "n1",
+   "to": "c1",
+   "msg": {
+    "type": "results",
+    "query_id": 1,
+    "shard": "S1",
+    "hits": [
+     [
+      "58GqU6yKrt3JqJMmNGT7ZZ",
+      0.1680009061106517
+     ],
+     [
+      "6PrnqAkxifshpNad1rFk5t",
+      0.21478917137043949
+     ],
+     [
+      "2D64r44j7UbSfrpZJrnu80",
+      0.22079496042029578
+     ],
+     [
+      "0IAgufC1FlOg1nZMmRZxRr",
+      0.22677246549790825
+     ],
+     [
+      "2cTaSKEc8OZdF6Tpg2QQsS",
+      0.2292036521393148
+     ]
+    ],
+    "from": "n1"
+   },
+   "msg_id": 11
+  },
+  {
+   "t_ms": 61,
+   "kind": "deliver",
+   "frm": "c1",
+   "to": "n3",
+   "msg": {
+    "type": "search",
+    "query_id": 1,
+    "shard": "S3",
+    "vector": [
+     0.412183,
+     0.553,
+     0.409639,
+     0.331658,
+     0.603188
+    ],
+    "k": 5,
+    "from": "c1"
+   },
+   "msg_id": 7,
+   "delay_ms": 61
+  },
+  {
+   "t_ms": 61,
+   "kind": "send",
+   "frm": "n3",
+   "to": "c1",
+   "msg": {
+    "type": "results",
+    "query_id": 1,
+    "shard": "S3",
+    "hits": [
+     [
+      "6HbysdF4MEKMSH7hphe8XW",
+      0.12812407225420214
+     ],
+     [
+      "0X7Rp8TOCxPGjqq5c9MD1r",
+      0.13183505282738722
+     ],
+     [
+      "21TKHZHZb4FWeJJjPYFqPb",
+      0.18844337484241783
+     ],
+     [
+      "7sesNXHb5NdVXmCtm6f9qo",
+      0.22059243819541957
+     ],
+     [
+      "0asl8EwEHiyOAPTHF31cAg",
+      0.23724215783034855
+     ]
+    ],
+    "from": "n3"
+   },
+   "msg_id": 12
+  },
+  {
+   "t_ms": 66,
+   "kind": "deliver",
+   "frm": "c1",
+   "to": "n2",
+   "msg": {
+    "type": "ping",
+    "coord_epoch": 1,
+    "from": "c1"
+   },
+   "msg_id": 2,
+   "delay_ms": 66
+  },
+  {
+   "t_ms": 66,
+   "kind": "send",
+   "frm": "n2",
+   "to": "c1",
+   "msg": {
+    "type": "pong",
+    "shards": {
+     "S2": {
+      "role": "primary",
+      "epoch": 1,
+      "last_seq": 0
+     },
+     "S3": {
+      "role": "replica",
+      "epoch": 1,
+      "last_seq": 0
+     }
+    },
+    "from": "n2"
+   },
+   "msg_id": 13
+  },
+  {
+   "t_ms": 78,
+   "kind": "deliver",
+   "frm": "c1",
+   "to": "n3",
+   "msg": {
+    "type": "ping",
+    "coord_epoch": 1,
+    "from": "c1"
+   },
+   "msg_id": 3,
+   "delay_ms": 78
+  },
+  {
+   "t_ms": 78,
+   "kind": "send",
+   "frm": "n3",
+   "to": "c1",
+   "msg": {
+    "type": "pong",
+    "shards": {
+     "S1": {
+      "role": "replica",
+      "epoch": 1,
+      "last_seq": 0
+     },
+     "S3": {
+      "role": "primary",
+      "epoch": 1,
+      "last_seq": 0
+     }
+    },
+    "from": "n3"
+   },
+   "msg_id": 14
+  },
+  {
+   "t_ms": 95,
+   "kind": "deliver",
+   "frm": "n2",
+   "to": "c1",
+   "msg": {
+    "type": "results",
+    "query_id": 1,
+    "shard": "S2",
+    "hits": [
+     [
+      "32if1HxSotoQJtS81Dv5Ev",
+      0.12743078580154793
+     ],
+     [
+      "4jhmJ6cJ80KrDkcZjMb4cQ",
+      0.1874799555525871
+     ],
+     [
+      "0jpH3aJTsu8PNTHO5TzWPv",
+      0.21080753200490726
+     ],
+     [
+      "1ijcQhtl61JvOGho1kF0cm",
+      0.22529502748840244
+     ],
+     [
+      "5HAGOSvZSwes4XujkPWCd2",
+      0.26628258641901464
+     ]
+    ],
+    "from": "n2"
+   },
+   "msg_id": 9,
+   "delay_ms": 58
+  },
+  {
+   "t_ms": 98,
+   "kind": "deliver",
+   "frm": "n1",
+   "to": "c1",
+   "msg": {
+    "type": "pong",
+    "shards": {
+     "S1": {
+      "role": "primary",
+      "epoch": 1,
+      "last_seq": 0
+     },
+     "S2": {
+      "role": "replica",
+      "epoch": 1,
+      "last_seq": 0
+     }
+    },
+    "from": "n1"
+   },
+   "msg_id": 10,
+   "delay_ms": 60
+  },
+  {
+   "t_ms": 112,
+   "kind": "deliver",
+   "frm": "c1",
+   "to": "c2",
+   "msg": {
+    "type": "pong",
+    "role": "active",
+    "coord_epoch": 1,
+    "from": "c1"
+   },
+   "msg_id": 8,
+   "delay_ms": 78
+  },
+  {
+   "t_ms": 115,
+   "kind": "deliver",
+   "frm": "n3",
+   "to": "c1",
+   "msg": {
+    "type": "results",
+    "query_id": 1,
+    "shard": "S3",
+    "hits": [
+     [
+      "6HbysdF4MEKMSH7hphe8XW",
+      0.12812407225420214
+     ],
+     [
+      "0X7Rp8TOCxPGjqq5c9MD1r",
+      0.13183505282738722
+     ],
+     [
+      "21TKHZHZb4FWeJJjPYFqPb",
+      0.18844337484241783
+     ],
+     [
+      "7sesNXHb5NdVXmCtm6f9qo",
+      0.22059243819541957
+     ],
+     [
+      "0asl8EwEHiyOAPTHF31cAg",
+      0.23724215783034855
+     ]
+    ],
+    "from": "n3"
+   },
+   "msg_id": 12,
+   "delay_ms": 54
+  },
+  {
+   "t_ms": 117,
+   "kind": "deliver",
+   "frm": "n1",
+   "to": "c1",
+   "msg": {
+    "type": "results",
+    "query_id": 1,
+    "shard": "S1",
+    "hits": [
+     [
+      "58GqU6yKrt3JqJMmNGT7ZZ",
+      0.1680009061106517
+     ],
+     [
+      "6PrnqAkxifshpNad1rFk5t",
+      0.21478917137043949
+     ],
+     [
+      "2D64r44j7UbSfrpZJrnu80",
+      0.22079496042029578
+     ],
+     [
+      "0IAgufC1FlOg1nZMmRZxRr",
+      0.22677246549790825
+     ],
+     [
+      "2cTaSKEc8OZdF6Tpg2QQsS",
+      0.2292036521393148
+     ]
+    ],
+    "from": "n1"
+   },
+   "msg_id": 11,
+   "delay_ms": 71
+  },
+  {
+   "t_ms": 121,
+   "kind": "deliver",
+   "frm": "n3",
+   "to": "c1",
+   "msg": {
+    "type": "pong",
+    "shards": {
+     "S1": {
+      "role": "replica",
+      "epoch": 1,
+      "last_seq": 0
+     },
+     "S3": {
+      "role": "primary",
+      "epoch": 1,
+      "last_seq": 0
+     }
+    },
+    "from": "n3"
+   },
+   "msg_id": 14,
+   "delay_ms": 43
+  },
+  {
+   "t_ms": 146,
+   "kind": "deliver",
+   "frm": "n2",
+   "to": "c1",
+   "msg": {
+    "type": "pong",
+    "shards": {
+     "S2": {
+      "role": "primary",
+      "epoch": 1,
+      "last_seq": 0
+     },
+     "S3": {
+      "role": "replica",
+      "epoch": 1,
+      "last_seq": 0
+     }
+    },
+    "from": "n2"
+   },
+   "msg_id": 13,
+   "delay_ms": 80
+  },
+  {
+   "t_ms": 300,
+   "kind": "client",
+   "node": "c1",
+   "text": "search: Take Me Home for Christmas"
+  },
+  {
+   "t_ms": 300,
+   "kind": "send",
+   "frm": "c1",
+   "to": "n1",
+   "msg": {
+    "type": "search",
+    "query_id": 2,
+    "shard": "S1",
+    "vector": [
+     0.704569,
+     0.769,
+     0.163655,
+     0.666332,
+     0.382267
+    ],
+    "k": 5,
+    "from": "c1"
+   },
+   "msg_id": 15
+  },
+  {
+   "t_ms": 300,
+   "kind": "send",
+   "frm": "c1",
+   "to": "n2",
+   "msg": {
+    "type": "search",
+    "query_id": 2,
+    "shard": "S2",
+    "vector": [
+     0.704569,
+     0.769,
+     0.163655,
+     0.666332,
+     0.382267
+    ],
+    "k": 5,
+    "from": "c1"
+   },
+   "msg_id": 16
+  },
+  {
+   "t_ms": 300,
+   "kind": "send",
+   "frm": "c1",
+   "to": "n3",
+   "msg": {
+    "type": "search",
+    "query_id": 2,
+    "shard": "S3",
+    "vector": [
+     0.704569,
+     0.769,
+     0.163655,
+     0.666332,
+     0.382267
+    ],
+    "k": 5,
+    "from": "c1"
+   },
+   "msg_id": 17
+  },
+  {
+   "t_ms": 331,
+   "kind": "deliver",
+   "frm": "c1",
+   "to": "n3",
+   "msg": {
+    "type": "search",
+    "query_id": 2,
+    "shard": "S3",
+    "vector": [
+     0.704569,
+     0.769,
+     0.163655,
+     0.666332,
+     0.382267
+    ],
+    "k": 5,
+    "from": "c1"
+   },
+   "msg_id": 17,
+   "delay_ms": 31
+  },
+  {
+   "t_ms": 331,
+   "kind": "send",
+   "frm": "n3",
+   "to": "c1",
+   "msg": {
+    "type": "results",
+    "query_id": 2,
+    "shard": "S3",
+    "hits": [
+     [
+      "7CRfakcQM3EFAWt9Rai1Xm",
+      0.113429650471118
+     ],
+     [
+      "7EI8SfODQRCTk3AMfSOgWb",
+      0.13846126184965957
+     ],
+     [
+      "2xJcg6YRu6plN23LQhvMP0",
+      0.1599378474095484
+     ],
+     [
+      "5QqSYrL0dN5fvwQYEfltOa",
+      0.18358176597363912
+     ],
+     [
+      "1pIMxRddmCGalHnRbLFkWg",
+      0.18409176727654067
+     ]
+    ],
+    "from": "n3"
+   },
+   "msg_id": 18
+  },
+  {
+   "t_ms": 336,
+   "kind": "deliver",
+   "frm": "c1",
+   "to": "n1",
+   "msg": {
+    "type": "search",
+    "query_id": 2,
+    "shard": "S1",
+    "vector": [
+     0.704569,
+     0.769,
+     0.163655,
+     0.666332,
+     0.382267
+    ],
+    "k": 5,
+    "from": "c1"
+   },
+   "msg_id": 15,
+   "delay_ms": 36
+  },
+  {
+   "t_ms": 336,
+   "kind": "send",
+   "frm": "n1",
+   "to": "c1",
+   "msg": {
+    "type": "results",
+    "query_id": 2,
+    "shard": "S1",
+    "hits": [
+     [
+      "51RtdCbXnBFGz1gvQIj9cA",
+      0.10059551503422007
+     ],
+     [
+      "6L7edR8ePoAiOEthSAfeBD",
+      0.14066522100007525
+     ],
+     [
+      "3O4DdB07AoPwvy1fsIToiT",
+      0.15294113824278932
+     ],
+     [
+      "7qmj6GXCoataBL3kBYBrII",
+      0.15640321171574448
+     ],
+     [
+      "5EA8K8bSRUbTbNSs2KoCDJ",
+      0.16871421252224128
+     ]
+    ],
+    "from": "n1"
+   },
+   "msg_id": 19
+  },
+  {
+   "t_ms": 361,
+   "kind": "deliver",
+   "frm": "c1",
+   "to": "n2",
+   "msg": {
+    "type": "search",
+    "query_id": 2,
+    "shard": "S2",
+    "vector": [
+     0.704569,
+     0.769,
+     0.163655,
+     0.666332,
+     0.382267
+    ],
+    "k": 5,
+    "from": "c1"
+   },
+   "msg_id": 16,
+   "delay_ms": 61
+  },
+  {
+   "t_ms": 361,
+   "kind": "send",
+   "frm": "n2",
+   "to": "c1",
+   "msg": {
+    "type": "results",
+    "query_id": 2,
+    "shard": "S2",
+    "hits": [
+     [
+      "4Dj3XZK1W8PdCp1SkNka0B",
+      0.11969023450557693
+     ],
+     [
+      "1HSc7UcNE3xsyhUy2keaDo",
+      0.14347831166416758
+     ],
+     [
+      "4MloswMM3eu7dHZ7MOzW3i",
+      0.15996359591169482
+     ],
+     [
+      "5swhl8mbCWW9UvSFpfSuBx",
+      0.18263936400184935
+     ],
+     [
+      "1WuUHpXs5m5DN6ZflYpIBN",
+      0.18711196835050398
+     ]
+    ],
+    "from": "n2"
+   },
+   "msg_id": 20
+  },
+  {
+   "t_ms": 385,
+   "kind": "deliver",
+   "frm": "n3",
+   "to": "c1",
+   "msg": {
+    "type": "results",
+    "query_id": 2,
+    "shard": "S3",
+    "hits": [
+     [
+      "7CRfakcQM3EFAWt9Rai1Xm",
+      0.113429650471118
+     ],
+     [
+      "7EI8SfODQRCTk3AMfSOgWb",
+      0.13846126184965957
+     ],
+     [
+      "2xJcg6YRu6plN23LQhvMP0",
+      0.1599378474095484
+     ],
+     [
+      "5QqSYrL0dN5fvwQYEfltOa",
+      0.18358176597363912
+     ],
+     [
+      "1pIMxRddmCGalHnRbLFkWg",
+      0.18409176727654067
+     ]
+    ],
+    "from": "n3"
+   },
+   "msg_id": 18,
+   "delay_ms": 54
+  },
+  {
+   "t_ms": 393,
+   "kind": "deliver",
+   "frm": "n1",
+   "to": "c1",
+   "msg": {
+    "type": "results",
+    "query_id": 2,
+    "shard": "S1",
+    "hits": [
+     [
+      "51RtdCbXnBFGz1gvQIj9cA",
+      0.10059551503422007
+     ],
+     [
+      "6L7edR8ePoAiOEthSAfeBD",
+      0.14066522100007525
+     ],
+     [
+      "3O4DdB07AoPwvy1fsIToiT",
+      0.15294113824278932
+     ],
+     [
+      "7qmj6GXCoataBL3kBYBrII",
+      0.15640321171574448
+     ],
+     [
+      "5EA8K8bSRUbTbNSs2KoCDJ",
+      0.16871421252224128
+     ]
+    ],
+    "from": "n1"
+   },
+   "msg_id": 19,
+   "delay_ms": 57
+  },
+  {
+   "t_ms": 429,
+   "kind": "deliver",
+   "frm": "n2",
+   "to": "c1",
+   "msg": {
+    "type": "results",
+    "query_id": 2,
+    "shard": "S2",
+    "hits": [
+     [
+      "4Dj3XZK1W8PdCp1SkNka0B",
+      0.11969023450557693
+     ],
+     [
+      "1HSc7UcNE3xsyhUy2keaDo",
+      0.14347831166416758
+     ],
+     [
+      "4MloswMM3eu7dHZ7MOzW3i",
+      0.15996359591169482
+     ],
+     [
+      "5swhl8mbCWW9UvSFpfSuBx",
+      0.18263936400184935
+     ],
+     [
+      "1WuUHpXs5m5DN6ZflYpIBN",
+      0.18711196835050398
+     ]
+    ],
+    "from": "n2"
+   },
+   "msg_id": 20,
+   "delay_ms": 68
+  },
+  {
+   "t_ms": 500,
+   "kind": "send",
+   "frm": "c1",
+   "to": "n1",
+   "msg": {
+    "type": "ping",
+    "coord_epoch": 1,
+    "from": "c1"
+   },
+   "msg_id": 21
+  },
+  {
+   "t_ms": 500,
+   "kind": "send",
+   "frm": "c1",
+   "to": "n2",
+   "msg": {
+    "type": "ping",
+    "coord_epoch": 1,
+    "from": "c1"
+   },
+   "msg_id": 22
+  },
+  {
+   "t_ms": 500,
+   "kind": "send",
+   "frm": "c1",
+   "to": "n3",
+   "msg": {
+    "type": "ping",
+    "coord_epoch": 1,
+    "from": "c1"
+   },
+   "msg_id": 23
+  },
+  {
+   "t_ms": 500,
+   "kind": "send",
+   "frm": "c2",
+   "to": "c1",
+   "msg": {
+    "type": "ping",
+    "coord_epoch": 1,
+    "from": "c2"
+   },
+   "msg_id": 24
+  },
+  {
+   "t_ms": 530,
+   "kind": "deliver",
+   "frm": "c1",
+   "to": "n3",
+   "msg": {
+    "type": "ping",
+    "coord_epoch": 1,
+    "from": "c1"
+   },
+   "msg_id": 23,
+   "delay_ms": 30
+  },
+  {
+   "t_ms": 530,
+   "kind": "send",
+   "frm": "n3",
+   "to": "c1",
+   "msg": {
+    "type": "pong",
+    "shards": {
+     "S1": {
+      "role": "replica",
+      "epoch": 1,
+      "last_seq": 0
+     },
+     "S3": {
+      "role": "primary",
+      "epoch": 1,
+      "last_seq": 0
+     }
+    },
+    "from": "n3"
+   },
+   "msg_id": 25
+  },
+  {
+   "t_ms": 574,
+   "kind": "deliver",
+   "frm": "c2",
+   "to": "c1",
+   "msg": {
+    "type": "ping",
+    "coord_epoch": 1,
+    "from": "c2"
+   },
+   "msg_id": 24,
+   "delay_ms": 74
+  },
+  {
+   "t_ms": 574,
+   "kind": "send",
+   "frm": "c1",
+   "to": "c2",
+   "msg": {
+    "type": "pong",
+    "role": "active",
+    "coord_epoch": 1,
+    "from": "c1"
+   },
+   "msg_id": 26
+  },
+  {
+   "t_ms": 578,
+   "kind": "deliver",
+   "frm": "c1",
+   "to": "n1",
+   "msg": {
+    "type": "ping",
+    "coord_epoch": 1,
+    "from": "c1"
+   },
+   "msg_id": 21,
+   "delay_ms": 78
+  },
+  {
+   "t_ms": 578,
+   "kind": "send",
+   "frm": "n1",
+   "to": "c1",
+   "msg": {
+    "type": "pong",
+    "shards": {
+     "S1": {
+      "role": "primary",
+      "epoch": 1,
+      "last_seq": 0
+     },
+     "S2": {
+      "role": "replica",
+      "epoch": 1,
+      "last_seq": 0
+     }
+    },
+    "from": "n1"
+   },
+   "msg_id": 27
+  },
+  {
+   "t_ms": 579,
+   "kind": "deliver",
+   "frm": "c1",
+   "to": "n2",
+   "msg": {
+    "type": "ping",
+    "coord_epoch": 1,
+    "from": "c1"
+   },
+   "msg_id": 22,
+   "delay_ms": 79
+  },
+  {
+   "t_ms": 579,
+   "kind": "send",
+   "frm": "n2",
+   "to": "c1",
+   "msg": {
+    "type": "pong",
+    "shards": {
+     "S2": {
+      "role": "primary",
+      "epoch": 1,
+      "last_seq": 0
+     },
+     "S3": {
+      "role": "replica",
+      "epoch": 1,
+      "last_seq": 0
+     }
+    },
+    "from": "n2"
+   },
+   "msg_id": 28
+  },
+  {
+   "t_ms": 588,
+   "kind": "deliver",
+   "frm": "n3",
+   "to": "c1",
+   "msg": {
+    "type": "pong",
+    "shards": {
+     "S1": {
+      "role": "replica",
+      "epoch": 1,
+      "last_seq": 0
+     },
+     "S3": {
+      "role": "primary",
+      "epoch": 1,
+      "last_seq": 0
+     }
+    },
+    "from": "n3"
+   },
+   "msg_id": 25,
+   "delay_ms": 58
+  },
+  {
+   "t_ms": 600,
+   "kind": "client",
+   "node": "c1",
+   "text": "search: Piece Of Your Heart"
+  },
+  {
+   "t_ms": 600,
+   "kind": "send",
+   "frm": "c1",
+   "to": "n1",
+   "msg": {
+    "type": "search",
+    "query_id": 3,
+    "shard": "S1",
+    "vector": [
+     0.68731,
+     0.744,
+     0.040663,
+     0.634171,
+     0.509824
+    ],
+    "k": 5,
+    "from": "c1"
+   },
+   "msg_id": 29
+  },
+  {
+   "t_ms": 600,
+   "kind": "send",
+   "frm": "c1",
+   "to": "n2",
+   "msg": {
+    "type": "search",
+    "query_id": 3,
+    "shard": "S2",
+    "vector": [
+     0.68731,
+     0.744,
+     0.040663,
+     0.634171,
+     0.509824
+    ],
+    "k": 5,
+    "from": "c1"
+   },
+   "msg_id": 30
+  },
+  {
+   "t_ms": 600,
+   "kind": "send",
+   "frm": "c1",
+   "to": "n3",
+   "msg": {
+    "type": "search",
+    "query_id": 3,
+    "shard": "S3",
+    "vector": [
+     0.68731,
+     0.744,
+     0.040663,
+     0.634171,
+     0.509824
+    ],
+    "k": 5,
+    "from": "c1"
+   },
+   "msg_id": 31
+  },
+  {
+   "t_ms": 621,
+   "kind": "deliver",
+   "frm": "c1",
+   "to": "c2",
+   "msg": {
+    "type": "pong",
+    "role": "active",
+    "coord_epoch": 1,
+    "from": "c1"
+   },
+   "msg_id": 26,
+   "delay_ms": 47
+  },
+  {
+   "t_ms": 623,
+   "kind": "deliver",
+   "frm": "n2",
+   "to": "c1",
+   "msg": {
+    "type": "pong",
+    "shards": {
+     "S2": {
+      "role": "primary",
+      "epoch": 1,
+      "last_seq": 0
+     },
+     "S3": {
+      "role": "replica",
+      "epoch": 1,
+      "last_seq": 0
+     }
+    },
+    "from": "n2"
+   },
+   "msg_id": 28,
+   "delay_ms": 44
+  },
+  {
+   "t_ms": 636,
+   "kind": "deliver",
+   "frm": "c1",
+   "to": "n2",
+   "msg": {
+    "type": "search",
+    "query_id": 3,
+    "shard": "S2",
+    "vector": [
+     0.68731,
+     0.744,
+     0.040663,
+     0.634171,
+     0.509824
+    ],
+    "k": 5,
+    "from": "c1"
+   },
+   "msg_id": 30,
+   "delay_ms": 36
+  },
+  {
+   "t_ms": 636,
+   "kind": "send",
+   "frm": "n2",
+   "to": "c1",
+   "msg": {
+    "type": "results",
+    "query_id": 3,
+    "shard": "S2",
+    "hits": [
+     [
+      "4hdUJ0v1blMd8s7RAa2efu",
+      0.037833888261715756
+     ],
+     [
+      "3TNu35sUx6HoPlAS3OF0K7",
+      0.06754776966710302
+     ],
+     [
+      "6FNR3CddkzolYzctA2CY6b",
+      0.09782548330573179
+     ],
+     [
+      "4MloswMM3eu7dHZ7MOzW3i",
+      0.10880143894269045
+     ],
+     [
+      "5aFGo8wHEntVxFI8IF7Wuj",
+      0.10926377294876834
+     ]
+    ],
+    "from": "n2"
+   },
+   "msg_id": 32
+  },
+  {
+   "t_ms": 650,
+   "kind": "deliver",
+   "frm": "c1",
+   "to": "n3",
+   "msg": {
+    "type": "search",
+    "query_id": 3,
+    "shard": "S3",
+    "vector": [
+     0.68731,
+     0.744,
+     0.040663,
+     0.634171,
+     0.509824
+    ],
+    "k": 5,
+    "from": "c1"
+   },
+   "msg_id": 31,
+   "delay_ms": 50
+  },
+  {
+   "t_ms": 650,
+   "kind": "send",
+   "frm": "n3",
+   "to": "c1",
+   "msg": {
+    "type": "results",
+    "query_id": 3,
+    "shard": "S3",
+    "hits": [
+     [
+      "1fSfbrzIlBuT1XIjqRe1eM",
+      0.06509852828597591
+     ],
+     [
+      "5PZn3Pmdih7m5lTHdiUH5i",
+      0.08137188641662427
+     ],
+     [
+      "2GFJZydzCSaaGYbU03Tw0g",
+      0.08517974701183367
+     ],
+     [
+      "2z4PMFI4qjetKHd1nFsewU",
+      0.1191396922356273
+     ],
+     [
+      "39RoL49thNQaVNXDx4T8tG",
+      0.1337535800380685
+     ]
+    ],
+    "from": "n3"
+   },
+   "msg_id": 33
+  },
+  {
+   "t_ms": 654,
+   "kind": "deliver",
+   "frm": "n1",
+   "to": "c1",
+   "msg": {
+    "type": "pong",
+    "shards": {
+     "S1": {
+      "role": "primary",
+      "epoch": 1,
+      "last_seq": 0
+     },
+     "S2": {
+      "role": "replica",
+      "epoch": 1,
+      "last_seq": 0
+     }
+    },
+    "from": "n1"
+   },
+   "msg_id": 27,
+   "delay_ms": 76
+  },
+  {
+   "t_ms": 667,
+   "kind": "deliver",
+   "frm": "c1",
+   "to": "n1",
+   "msg": {
+    "type": "search",
+    "query_id": 3,
+    "shard": "S1",
+    "vector": [
+     0.68731,
+     0.744,
+     0.040663,
+     0.634171,
+     0.509824
+    ],
+    "k": 5,
+    "from": "c1"
+   },
+   "msg_id": 29,
+   "delay_ms": 67
+  },
+  {
+   "t_ms": 667,
+   "kind": "send",
+   "frm": "n1",
+   "to": "c1",
+   "msg": {
+    "type": "results",
+    "query_id": 3,
+    "shard": "S1",
+    "hits": [
+     [
+      "7qmj6GXCoataBL3kBYBrII",
+      0.098385961163166
+     ],
+     [
+      "6Ip5YsnINOOdRR0AZQBWoG",
+      0.11508630728718335
+     ],
+     [
+      "3HvgGChFNkR9sTdBSgNbba",
+      0.13832021641105102
+     ],
+     [
+      "2zJmYDvL4DDhSFnlQ3cgnR",
+      0.14479712477117765
+     ],
+     [
+      "3O4DdB07AoPwvy1fsIToiT",
+      0.15450445420763761
+     ]
+    ],
+    "from": "n1"
+   },
+   "msg_id": 34
+  },
+  {
+   "t_ms": 667,
+   "kind": "deliver",
+   "frm": "n2",
+   "to": "c1",
+   "msg": {
+    "type": "results",
+    "query_id": 3,
+    "shard": "S2",
+    "hits": [
+     [
+      "4hdUJ0v1blMd8s7RAa2efu",
+      0.037833888261715756
+     ],
+     [
+      "3TNu35sUx6HoPlAS3OF0K7",
+      0.06754776966710302
+     ],
+     [
+      "6FNR3CddkzolYzctA2CY6b",
+      0.09782548330573179
+     ],
+     [
+      "4MloswMM3eu7dHZ7MOzW3i",
+      0.10880143894269045
+     ],
+     [
+      "5aFGo8wHEntVxFI8IF7Wuj",
+      0.10926377294876834
+     ]
+    ],
+    "from": "n2"
+   },
+   "msg_id": 32,
+   "delay_ms": 31
+  },
+  {
+   "t_ms": 681,
+   "kind": "deliver",
+   "frm": "n3",
+   "to": "c1",
+   "msg": {
+    "type": "results",
+    "query_id": 3,
+    "shard": "S3",
+    "hits": [
+     [
+      "1fSfbrzIlBuT1XIjqRe1eM",
+      0.06509852828597591
+     ],
+     [
+      "5PZn3Pmdih7m5lTHdiUH5i",
+      0.08137188641662427
+     ],
+     [
+      "2GFJZydzCSaaGYbU03Tw0g",
+      0.08517974701183367
+     ],
+     [
+      "2z4PMFI4qjetKHd1nFsewU",
+      0.1191396922356273
+     ],
+     [
+      "39RoL49thNQaVNXDx4T8tG",
+      0.1337535800380685
+     ]
+    ],
+    "from": "n3"
+   },
+   "msg_id": 33,
+   "delay_ms": 31
+  },
+  {
+   "t_ms": 698,
+   "kind": "deliver",
+   "frm": "n1",
+   "to": "c1",
+   "msg": {
+    "type": "results",
+    "query_id": 3,
+    "shard": "S1",
+    "hits": [
+     [
+      "7qmj6GXCoataBL3kBYBrII",
+      0.098385961163166
+     ],
+     [
+      "6Ip5YsnINOOdRR0AZQBWoG",
+      0.11508630728718335
+     ],
+     [
+      "3HvgGChFNkR9sTdBSgNbba",
+      0.13832021641105102
+     ],
+     [
+      "2zJmYDvL4DDhSFnlQ3cgnR",
+      0.14479712477117765
+     ],
+     [
+      "3O4DdB07AoPwvy1fsIToiT",
+      0.15450445420763761
+     ]
+    ],
+    "from": "n1"
+   },
+   "msg_id": 34,
+   "delay_ms": 31
+  },
+  {
+   "t_ms": 900,
+   "kind": "client",
+   "node": "c1",
+   "text": "search: Good bye - Previously Unreleased"
+  },
+  {
+   "t_ms": 900,
+   "kind": "send",
+   "frm": "c1",
+   "to": "n1",
+   "msg": {
+    "type": "search",
+    "query_id": 4,
+    "shard": "S1",
+    "vector": [
+     0.525888,
+     0.517,
+     0.180723,
+     0.192965,
+     0.559822
+    ],
+    "k": 5,
+    "from": "c1"
+   },
+   "msg_id": 35
+  },
+  {
+   "t_ms": 900,
+   "kind": "send",
+   "frm": "c1",
+   "to": "n2",
+   "msg": {
+    "type": "search",
+    "query_id": 4,
+    "shard": "S2",
+    "vector": [
+     0.525888,
+     0.517,
+     0.180723,
+     0.192965,
+     0.559822
+    ],
+    "k": 5,
+    "from": "c1"
+   },
+   "msg_id": 36
+  },
+  {
+   "t_ms": 900,
+   "kind": "send",
+   "frm": "c1",
+   "to": "n3",
+   "msg": {
+    "type": "search",
+    "query_id": 4,
+    "shard": "S3",
+    "vector": [
+     0.525888,
+     0.517,
+     0.180723,
+     0.192965,
+     0.559822
+    ],
+    "k": 5,
+    "from": "c1"
+   },
+   "msg_id": 37
+  },
+  {
+   "t_ms": 930,
+   "kind": "deliver",
+   "frm": "c1",
+   "to": "n3",
+   "msg": {
+    "type": "search",
+    "query_id": 4,
+    "shard": "S3",
+    "vector": [
+     0.525888,
+     0.517,
+     0.180723,
+     0.192965,
+     0.559822
+    ],
+    "k": 5,
+    "from": "c1"
+   },
+   "msg_id": 37,
+   "delay_ms": 30
+  },
+  {
+   "t_ms": 930,
+   "kind": "send",
+   "frm": "n3",
+   "to": "c1",
+   "msg": {
+    "type": "results",
+    "query_id": 4,
+    "shard": "S3",
+    "hits": [
+     [
+      "21TKHZHZb4FWeJJjPYFqPb",
+      0.16763964957610716
+     ],
+     [
+      "4JgCLSsPYhABzfDJUSOufy",
+      0.19025020652288396
+     ],
+     [
+      "3hcwsag9pLPp3JUzKeQMk1",
+      0.21631350608549618
+     ],
+     [
+      "3zNVQ2hDCiJ5QqUiS7vVxB",
+      0.2191011955832282
+     ],
+     [
+      "0Nxb56H6D3z2ZO9BniUcNj",
+      0.2402623207662824
+     ]
+    ],
+    "from": "n3"
+   },
+   "msg_id": 38
+  },
+  {
+   "t_ms": 964,
+   "kind": "deliver",
+   "frm": "c1",
+   "to": "n2",
+   "msg": {
+    "type": "search",
+    "query_id": 4,
+    "shard": "S2",
+    "vector": [
+     0.525888,
+     0.517,
+     0.180723,
+     0.192965,
+     0.559822
+    ],
+    "k": 5,
+    "from": "c1"
+   },
+   "msg_id": 36,
+   "delay_ms": 64
+  },
+  {
+   "t_ms": 964,
+   "kind": "send",
+   "frm": "n2",
+   "to": "c1",
+   "msg": {
+    "type": "results",
+    "query_id": 4,
+    "shard": "S2",
+    "hits": [
+     [
+      "5HAGOSvZSwes4XujkPWCd2",
+      0.06466301491579252
+     ],
+     [
+      "0KzY8h4ReWfvp6QruM4hof",
+      0.07808160939043203
+     ],
+     [
+      "5AqNUScERfTOTto1b5Mycg",
+      0.11190458533053953
+     ],
+     [
+      "2audluGyqhja0vfNTsyisW",
+      0.18078528417711437
+     ],
+     [
+      "1O73ZKgl0THUImkHW6dfAL",
+      0.20842370302823043
+     ]
+    ],
+    "from": "n2"
+   },
+   "msg_id": 39
+  },
+  {
+   "t_ms": 971,
+   "kind": "deliver",
+   "frm": "c1",
+   "to": "n1",
+   "msg": {
+    "type": "search",
+    "query_id": 4,
+    "shard": "S1",
+    "vector": [
+     0.525888,
+     0.517,
+     0.180723,
+     0.192965,
+     0.559822
+    ],
+    "k": 5,
+    "from": "c1"
+   },
+   "msg_id": 35,
+   "delay_ms": 71
+  },
+  {
+   "t_ms": 971,
+   "kind": "send",
+   "frm": "n1",
+   "to": "c1",
+   "msg": {
+    "type": "results",
+    "query_id": 4,
+    "shard": "S1",
+    "hits": [
+     [
+      "7Ay1JeXkSBpZRMB6dYHc3k",
+      0.1573089682154199
+     ],
+     [
+      "6s4xmXtMT7WVbmCTjC48MP",
+      0.1647176365238404
+     ],
+     [
+      "2mZEu8RtvC35q1Lwjg1zMd",
+      0.20479713841994965
+     ],
+     [
+      "2hxkbjPVAtDs2PCjvF56di",
+      0.2118715702731256
+     ],
+     [
+      "1fbjqiXopUoZiXt5JQnhLv",
+      0.22338020721406812
+     ]
+    ],
+    "from": "n1"
+   },
+   "msg_id": 40
+  },
+  {
+   "t_ms": 984,
+   "kind": "deliver",
+   "frm": "n3",
+   "to": "c1",
+   "msg": {
+    "type": "results",
+    "query_id": 4,
+    "shard": "S3",
+    "hits": [
+     [
+      "21TKHZHZb4FWeJJjPYFqPb",
+      0.16763964957610716
+     ],
+     [
+      "4JgCLSsPYhABzfDJUSOufy",
+      0.19025020652288396
+     ],
+     [
+      "3hcwsag9pLPp3JUzKeQMk1",
+      0.21631350608549618
+     ],
+     [
+      "3zNVQ2hDCiJ5QqUiS7vVxB",
+      0.2191011955832282
+     ],
+     [
+      "0Nxb56H6D3z2ZO9BniUcNj",
+      0.2402623207662824
+     ]
+    ],
+    "from": "n3"
+   },
+   "msg_id": 38,
+   "delay_ms": 54
+  },
+  {
+   "t_ms": 1000,
+   "kind": "send",
+   "frm": "c1",
+   "to": "n1",
+   "msg": {
+    "type": "ping",
+    "coord_epoch": 1,
+    "from": "c1"
+   },
+   "msg_id": 41
+  },
+  {
+   "t_ms": 1000,
+   "kind": "send",
+   "frm": "c1",
+   "to": "n2",
+   "msg": {
+    "type": "ping",
+    "coord_epoch": 1,
+    "from": "c1"
+   },
+   "msg_id": 42
+  },
+  {
+   "t_ms": 1000,
+   "kind": "send",
+   "frm": "c1",
+   "to": "n3",
+   "msg": {
+    "type": "ping",
+    "coord_epoch": 1,
+    "from": "c1"
+   },
+   "msg_id": 43
+  },
+  {
+   "t_ms": 1000,
+   "kind": "send",
+   "frm": "c2",
+   "to": "c1",
+   "msg": {
+    "type": "ping",
+    "coord_epoch": 1,
+    "from": "c2"
+   },
+   "msg_id": 44
+  },
+  {
+   "t_ms": 1014,
+   "kind": "deliver",
+   "frm": "n1",
+   "to": "c1",
+   "msg": {
+    "type": "results",
+    "query_id": 4,
+    "shard": "S1",
+    "hits": [
+     [
+      "7Ay1JeXkSBpZRMB6dYHc3k",
+      0.1573089682154199
+     ],
+     [
+      "6s4xmXtMT7WVbmCTjC48MP",
+      0.1647176365238404
+     ],
+     [
+      "2mZEu8RtvC35q1Lwjg1zMd",
+      0.20479713841994965
+     ],
+     [
+      "2hxkbjPVAtDs2PCjvF56di",
+      0.2118715702731256
+     ],
+     [
+      "1fbjqiXopUoZiXt5JQnhLv",
+      0.22338020721406812
+     ]
+    ],
+    "from": "n1"
+   },
+   "msg_id": 40,
+   "delay_ms": 43
+  },
+  {
+   "t_ms": 1031,
+   "kind": "deliver",
+   "frm": "c1",
+   "to": "n3",
+   "msg": {
+    "type": "ping",
+    "coord_epoch": 1,
+    "from": "c1"
+   },
+   "msg_id": 43,
+   "delay_ms": 31
+  },
+  {
+   "t_ms": 1031,
+   "kind": "send",
+   "frm": "n3",
+   "to": "c1",
+   "msg": {
+    "type": "pong",
+    "shards": {
+     "S1": {
+      "role": "replica",
+      "epoch": 1,
+      "last_seq": 0
+     },
+     "S3": {
+      "role": "primary",
+      "epoch": 1,
+      "last_seq": 0
+     }
+    },
+    "from": "n3"
+   },
+   "msg_id": 45
+  },
+  {
+   "t_ms": 1037,
+   "kind": "deliver",
+   "frm": "n2",
+   "to": "c1",
+   "msg": {
+    "type": "results",
+    "query_id": 4,
+    "shard": "S2",
+    "hits": [
+     [
+      "5HAGOSvZSwes4XujkPWCd2",
+      0.06466301491579252
+     ],
+     [
+      "0KzY8h4ReWfvp6QruM4hof",
+      0.07808160939043203
+     ],
+     [
+      "5AqNUScERfTOTto1b5Mycg",
+      0.11190458533053953
+     ],
+     [
+      "2audluGyqhja0vfNTsyisW",
+      0.18078528417711437
+     ],
+     [
+      "1O73ZKgl0THUImkHW6dfAL",
+      0.20842370302823043
+     ]
+    ],
+    "from": "n2"
+   },
+   "msg_id": 39,
+   "delay_ms": 73
+  },
+  {
+   "t_ms": 1057,
+   "kind": "deliver",
+   "frm": "c1",
+   "to": "n1",
+   "msg": {
+    "type": "ping",
+    "coord_epoch": 1,
+    "from": "c1"
+   },
+   "msg_id": 41,
+   "delay_ms": 57
+  },
+  {
+   "t_ms": 1057,
+   "kind": "send",
+   "frm": "n1",
+   "to": "c1",
+   "msg": {
+    "type": "pong",
+    "shards": {
+     "S1": {
+      "role": "primary",
+      "epoch": 1,
+      "last_seq": 0
+     },
+     "S2": {
+      "role": "replica",
+      "epoch": 1,
+      "last_seq": 0
+     }
+    },
+    "from": "n1"
+   },
+   "msg_id": 46
+  },
+  {
+   "t_ms": 1063,
+   "kind": "deliver",
+   "frm": "c2",
+   "to": "c1",
+   "msg": {
+    "type": "ping",
+    "coord_epoch": 1,
+    "from": "c2"
+   },
+   "msg_id": 44,
+   "delay_ms": 63
+  },
+  {
+   "t_ms": 1063,
+   "kind": "send",
+   "frm": "c1",
+   "to": "c2",
+   "msg": {
+    "type": "pong",
+    "role": "active",
+    "coord_epoch": 1,
+    "from": "c1"
+   },
+   "msg_id": 47
+  },
+  {
+   "t_ms": 1075,
+   "kind": "deliver",
+   "frm": "n3",
+   "to": "c1",
+   "msg": {
+    "type": "pong",
+    "shards": {
+     "S1": {
+      "role": "replica",
+      "epoch": 1,
+      "last_seq": 0
+     },
+     "S3": {
+      "role": "primary",
+      "epoch": 1,
+      "last_seq": 0
+     }
+    },
+    "from": "n3"
+   },
+   "msg_id": 45,
+   "delay_ms": 44
+  },
+  {
+   "t_ms": 1076,
+   "kind": "deliver",
+   "frm": "c1",
+   "to": "n2",
+   "msg": {
+    "type": "ping",
+    "coord_epoch": 1,
+    "from": "c1"
+   },
+   "msg_id": 42,
+   "delay_ms": 76
+  },
+  {
+   "t_ms": 1076,
+   "kind": "send",
+   "frm": "n2",
+   "to": "c1",
+   "msg": {
+    "type": "pong",
+    "shards": {
+     "S2": {
+      "role": "primary",
+      "epoch": 1,
+      "last_seq": 0
+     },
+     "S3": {
+      "role": "replica",
+      "epoch": 1,
+      "last_seq": 0
+     }
+    },
+    "from": "n2"
+   },
+   "msg_id": 48
+  },
+  {
+   "t_ms": 1121,
+   "kind": "deliver",
+   "frm": "c1",
+   "to": "c2",
+   "msg": {
+    "type": "pong",
+    "role": "active",
+    "coord_epoch": 1,
+    "from": "c1"
+   },
+   "msg_id": 47,
+   "delay_ms": 58
+  },
+  {
+   "t_ms": 1135,
+   "kind": "deliver",
+   "frm": "n1",
+   "to": "c1",
+   "msg": {
+    "type": "pong",
+    "shards": {
+     "S1": {
+      "role": "primary",
+      "epoch": 1,
+      "last_seq": 0
+     },
+     "S2": {
+      "role": "replica",
+      "epoch": 1,
+      "last_seq": 0
+     }
+    },
+    "from": "n1"
+   },
+   "msg_id": 46,
+   "delay_ms": 78
+  },
+  {
+   "t_ms": 1137,
+   "kind": "deliver",
+   "frm": "n2",
+   "to": "c1",
+   "msg": {
+    "type": "pong",
+    "shards": {
+     "S2": {
+      "role": "primary",
+      "epoch": 1,
+      "last_seq": 0
+     },
+     "S3": {
+      "role": "replica",
+      "epoch": 1,
+      "last_seq": 0
+     }
+    },
+    "from": "n2"
+   },
+   "msg_id": 48,
+   "delay_ms": 61
+  },
+  {
+   "t_ms": 1200,
+   "kind": "client",
+   "node": "c1",
+   "text": "search: Badam"
+  },
+  {
+   "t_ms": 1200,
+   "kind": "send",
+   "frm": "c1",
+   "to": "n1",
+   "msg": {
+    "type": "search",
+    "query_id": 5,
+    "shard": "S1",
+    "vector": [
+     0.720812,
+     0.948,
+     0.010341,
+     0.434171,
+     0.423804
+    ],
+    "k": 5,
+    "from": "c1"
+   },
+   "msg_id": 49
+  },
+  {
+   "t_ms": 1200,
+   "kind": "send",
+   "frm": "c1",
+   "to": "n2",
+   "msg": {
+    "type": "search",
+    "query_id": 5,
+    "shard": "S2",
+    "vector": [
+     0.720812,
+     0.948,
+     0.010341,
+     0.434171,
+     0.423804
+    ],
+    "k": 5,
+    "from": "c1"
+   },
+   "msg_id": 50
+  },
+  {
+   "t_ms": 1200,
+   "kind": "send",
+   "frm": "c1",
+   "to": "n3",
+   "msg": {
+    "type": "search",
+    "query_id": 5,
+    "shard": "S3",
+    "vector": [
+     0.720812,
+     0.948,
+     0.010341,
+     0.434171,
+     0.423804
+    ],
+    "k": 5,
+    "from": "c1"
+   },
+   "msg_id": 51
+  },
+  {
+   "t_ms": 1244,
+   "kind": "deliver",
+   "frm": "c1",
+   "to": "n2",
+   "msg": {
+    "type": "search",
+    "query_id": 5,
+    "shard": "S2",
+    "vector": [
+     0.720812,
+     0.948,
+     0.010341,
+     0.434171,
+     0.423804
+    ],
+    "k": 5,
+    "from": "c1"
+   },
+   "msg_id": 50,
+   "delay_ms": 44
+  },
+  {
+   "t_ms": 1244,
+   "kind": "send",
+   "frm": "n2",
+   "to": "c1",
+   "msg": {
+    "type": "results",
+    "query_id": 5,
+    "shard": "S2",
+    "hits": [
+     [
+      "0W41SRfxknKwHBc2oaYcAQ",
+      0.15567801820102922
+     ],
+     [
+      "08EcEPky2kYjSiNJ3tC1bP",
+      0.15967492990134677
+     ],
+     [
+      "68UW3plyDDNg1dkNIZRezJ",
+      0.177085355345946
+     ],
+     [
+      "4Haz8DCrtorRcaHKR1R8yo",
+      0.18105336424656682
+     ],
+     [
+      "1Thv8uCYzyOFC7PME9J936",
+      0.1828680403077585
+     ]
+    ],
+    "from": "n2"
+   },
+   "msg_id": 52
+  },
+  {
+   "t_ms": 1252,
+   "kind": "deliver",
+   "frm": "c1",
+   "to": "n3",
+   "msg": {
+    "type": "search",
+    "query_id": 5,
+    "shard": "S3",
+    "vector": [
+     0.720812,
+     0.948,
+     0.010341,
+     0.434171,
+     0.423804
+    ],
+    "k": 5,
+    "from": "c1"
+   },
+   "msg_id": 51,
+   "delay_ms": 52
+  },
+  {
+   "t_ms": 1252,
+   "kind": "send",
+   "frm": "n3",
+   "to": "c1",
+   "msg": {
+    "type": "results",
+    "query_id": 5,
+    "shard": "S3",
+    "hits": [
+     [
+      "3ziPHAggrmXP6Dx9Dk7wVM",
+      0.11729539932154202
+     ],
+     [
+      "4m9HfhURlzkhM8kK4SqTqM",
+      0.18626595969473325
+     ],
+     [
+      "6A6vFhLjY5lWQIExaL6Btk",
+      0.2023960045381331
+     ],
+     [
+      "0L3XCv9i9IHs8cJEVhsJ3J",
+      0.20496026460267852
+     ],
+     [
+      "1N8MFkbeTDjVmUaVnYVKFg",
+      0.209286334107127
+     ]
+    ],
+    "from": "n3"
+   },
+   "msg_id": 53
+  },
+  {
+   "t_ms": 1265,
+   "kind": "deliver",
+   "frm": "c1",
+   "to": "n1",
+   "msg": {
+    "type": "search",
+    "query_id": 5,
+    "shard": "S1",
+    "vector": [
+     0.720812,
+     0.948,
+     0.010341,
+     0.434171,
+     0.423804
+    ],
+    "k": 5,
+    "from": "c1"
+   },
+   "msg_id": 49,
+   "delay_ms": 65
+  },
+  {
+   "t_ms": 1265,
+   "kind": "send",
+   "frm": "n1",
+   "to": "c1",
+   "msg": {
+    "type": "results",
+    "query_id": 5,
+    "shard": "S1",
+    "hits": [
+     [
+      "4TCMm1N1zoNmRYaLbYwB2k",
+      0.1474656770879244
+     ],
+     [
+      "09wPwzAhF5LSl1kK0qYsTU",
+      0.14816971905554788
+     ],
+     [
+      "7CpbhqKUedOIrcvc94p60Y",
+      0.17035683936373094
+     ],
+     [
+      "6LXhrNQTvuCNNWCca2AjDr",
+      0.1867565062133044
+     ],
+     [
+      "5RmtuRIe8FJg9FRegwCqzW",
+      0.1969661655488069
+     ]
+    ],
+    "from": "n1"
+   },
+   "msg_id": 54
+  },
+  {
+   "t_ms": 1288,
+   "kind": "deliver",
+   "frm": "n2",
+   "to": "c1",
+   "msg": {
+    "type": "results",
+    "query_id": 5,
+    "shard": "S2",
+    "hits": [
+     [
+      "0W41SRfxknKwHBc2oaYcAQ",
+      0.15567801820102922
+     ],
+     [
+      "08EcEPky2kYjSiNJ3tC1bP",
+      0.15967492990134677
+     ],
+     [
+      "68UW3plyDDNg1dkNIZRezJ",
+      0.177085355345946
+     ],
+     [
+      "4Haz8DCrtorRcaHKR1R8yo",
+      0.18105336424656682
+     ],
+     [
+      "1Thv8uCYzyOFC7PME9J936",
+      0.1828680403077585
+     ]
+    ],
+    "from": "n2"
+   },
+   "msg_id": 52,
+   "delay_ms": 44
+  },
+  {
+   "t_ms": 1309,
+   "kind": "deliver",
+   "frm": "n1",
+   "to": "c1",
+   "msg": {
+    "type": "results",
+    "query_id": 5,
+    "shard": "S1",
+    "hits": [
+     [
+      "4TCMm1N1zoNmRYaLbYwB2k",
+      0.1474656770879244
+     ],
+     [
+      "09wPwzAhF5LSl1kK0qYsTU",
+      0.14816971905554788
+     ],
+     [
+      "7CpbhqKUedOIrcvc94p60Y",
+      0.17035683936373094
+     ],
+     [
+      "6LXhrNQTvuCNNWCca2AjDr",
+      0.1867565062133044
+     ],
+     [
+      "5RmtuRIe8FJg9FRegwCqzW",
+      0.1969661655488069
+     ]
+    ],
+    "from": "n1"
+   },
+   "msg_id": 54,
+   "delay_ms": 44
+  },
+  {
+   "t_ms": 1325,
+   "kind": "deliver",
+   "frm": "n3",
+   "to": "c1",
+   "msg": {
+    "type": "results",
+    "query_id": 5,
+    "shard": "S3",
+    "hits": [
+     [
+      "3ziPHAggrmXP6Dx9Dk7wVM",
+      0.11729539932154202
+     ],
+     [
+      "4m9HfhURlzkhM8kK4SqTqM",
+      0.18626595969473325
+     ],
+     [
+      "6A6vFhLjY5lWQIExaL6Btk",
+      0.2023960045381331
+     ],
+     [
+      "0L3XCv9i9IHs8cJEVhsJ3J",
+      0.20496026460267852
+     ],
+     [
+      "1N8MFkbeTDjVmUaVnYVKFg",
+      0.209286334107127
+     ]
+    ],
+    "from": "n3"
+   },
+   "msg_id": 53,
+   "delay_ms": 73
+  },
+  {
+   "t_ms": 1500,
+   "kind": "send",
+   "frm": "c1",
+   "to": "n1",
+   "msg": {
+    "type": "ping",
+    "coord_epoch": 1,
+    "from": "c1"
+   },
+   "msg_id": 55
+  },
+  {
+   "t_ms": 1500,
+   "kind": "send",
+   "frm": "c1",
+   "to": "n2",
+   "msg": {
+    "type": "ping",
+    "coord_epoch": 1,
+    "from": "c1"
+   },
+   "msg_id": 56
+  },
+  {
+   "t_ms": 1500,
+   "kind": "send",
+   "frm": "c1",
+   "to": "n3",
+   "msg": {
+    "type": "ping",
+    "coord_epoch": 1,
+    "from": "c1"
+   },
+   "msg_id": 57
+  },
+  {
+   "t_ms": 1500,
+   "kind": "send",
+   "frm": "c2",
+   "to": "c1",
+   "msg": {
+    "type": "ping",
+    "coord_epoch": 1,
+    "from": "c2"
+   },
+   "msg_id": 58
+  },
+  {
+   "t_ms": 1500,
+   "kind": "client",
+   "node": "c1",
+   "text": "search: Mr Loverman"
+  },
+  {
+   "t_ms": 1500,
+   "kind": "send",
+   "frm": "c1",
+   "to": "n1",
+   "msg": {
+    "type": "search",
+    "query_id": 6,
+    "shard": "S1",
+    "vector": [
+     0.648731,
+     0.526,
+     0.245984,
+     0.490452,
+     0.534297
+    ],
+    "k": 5,
+    "from": "c1"
+   },
+   "msg_id": 59
+  },
+  {
+   "t_ms": 1500,
+   "kind": "send",
+   "frm": "c1",
+   "to": "n2",
+   "msg": {
+    "type": "search",
+    "query_id": 6,
+    "shard": "S2",
+    "vector": [
+     0.648731,
+     0.526,
+     0.245984,
+     0.490452,
+     0.534297
+    ],
+    "k": 5,
+    "from": "c1"
+   },
+   "msg_id": 60
+  },
+  {
+   "t_ms": 1500,
+   "kind": "send",
+   "frm": "c1",
+   "to": "n3",
+   "msg": {
+    "type": "search",
+    "query_id": 6,
+    "shard": "S3",
+    "vector": [
+     0.648731,
+     0.526,
+     0.245984,
+     0.490452,
+     0.534297
+    ],
+    "k": 5,
+    "from": "c1"
+   },
+   "msg_id": 61
+  },
+  {
+   "t_ms": 1531,
+   "kind": "deliver",
+   "frm": "c2",
+   "to": "c1",
+   "msg": {
+    "type": "ping",
+    "coord_epoch": 1,
+    "from": "c2"
+   },
+   "msg_id": 58,
+   "delay_ms": 31
+  },
+  {
+   "t_ms": 1531,
+   "kind": "send",
+   "frm": "c1",
+   "to": "c2",
+   "msg": {
+    "type": "pong",
+    "role": "active",
+    "coord_epoch": 1,
+    "from": "c1"
+   },
+   "msg_id": 62
+  },
+  {
+   "t_ms": 1548,
+   "kind": "deliver",
+   "frm": "c1",
+   "to": "n3",
+   "msg": {
+    "type": "ping",
+    "coord_epoch": 1,
+    "from": "c1"
+   },
+   "msg_id": 57,
+   "delay_ms": 48
+  },
+  {
+   "t_ms": 1548,
+   "kind": "send",
+   "frm": "n3",
+   "to": "c1",
+   "msg": {
+    "type": "pong",
+    "shards": {
+     "S1": {
+      "role": "replica",
+      "epoch": 1,
+      "last_seq": 0
+     },
+     "S3": {
+      "role": "primary",
+      "epoch": 1,
+      "last_seq": 0
+     }
+    },
+    "from": "n3"
+   },
+   "msg_id": 63
+  },
+  {
+   "t_ms": 1556,
+   "kind": "deliver",
+   "frm": "c1",
+   "to": "n1",
+   "msg": {
+    "type": "search",
+    "query_id": 6,
+    "shard": "S1",
+    "vector": [
+     0.648731,
+     0.526,
+     0.245984,
+     0.490452,
+     0.534297
+    ],
+    "k": 5,
+    "from": "c1"
+   },
+   "msg_id": 59,
+   "delay_ms": 56
+  },
+  {
+   "t_ms": 1556,
+   "kind": "send",
+   "frm": "n1",
+   "to": "c1",
+   "msg": {
+    "type": "results",
+    "query_id": 6,
+    "shard": "S1",
+    "hits": [
+     [
+      "4mEqYN7XWHsxutgApicsG4",
+      0.0919369256283893
+     ],
+     [
+      "0Yi8lfqXkblPopcXNUZlha",
+      0.1191827081627197
+     ],
+     [
+      "63cvMijMjlzaFq6P8HVl8U",
+      0.12967260576929882
+     ],
+     [
+      "6mwyxXRojEFweYO7r655kL",
+      0.1541274240523081
+     ],
+     [
+      "2hxkbjPVAtDs2PCjvF56di",
+      0.15599077715685625
+     ]
+    ],
+    "from": "n1"
+   },
+   "msg_id": 64
+  },
+  {
+   "t_ms": 1559,
+   "kind": "deliver",
+   "frm": "c1",
+   "to": "n2",
+   "msg": {
+    "type": "ping",
+    "coord_epoch": 1,
+    "from": "c1"
+   },
+   "msg_id": 56,
+   "delay_ms": 59
+  },
+  {
+   "t_ms": 1559,
+   "kind": "send",
+   "frm": "n2",
+   "to": "c1",
+   "msg": {
+    "type": "pong",
+    "shards": {
+     "S2": {
+      "role": "primary",
+      "epoch": 1,
+      "last_seq": 0
+     },
+     "S3": {
+      "role": "replica",
+      "epoch": 1,
+      "last_seq": 0
+     }
+    },
+    "from": "n2"
+   },
+   "msg_id": 65
+  },
+  {
+   "t_ms": 1565,
+   "kind": "deliver",
+   "frm": "c1",
+   "to": "n2",
+   "msg": {
+    "type": "search",
+    "query_id": 6,
+    "shard": "S2",
+    "vector": [
+     0.648731,
+     0.526,
+     0.245984,
+     0.490452,
+     0.534297
+    ],
+    "k": 5,
+    "from": "c1"
+   },
+   "msg_id": 60,
+   "delay_ms": 65
+  },
+  {
+   "t_ms": 1565,
+   "kind": "send",
+   "frm": "n2",
+   "to": "c1",
+   "msg": {
+    "type": "results",
+    "query_id": 6,
+    "shard": "S2",
+    "hits": [
+     [
+      "3RiMKJZdZT3TSCXIXFk5LS",
+      0.1273717002712926
+     ],
+     [
+      "1YahyCiQ9cdvBify98PK9v",
+      0.1445705561654931
+     ],
+     [
+      "7ClEMzpSQixYIBEFdyJtX4",
+      0.15424044847574844
+     ],
+     [
+      "4Uxcm6gWvxoqUdgnxKw41H",
+      0.16257277718609597
+     ],
+     [
+      "4rOQnlCSZJn7arqbEAHZoP",
+      0.18739291371607414
+     ]
+    ],
+    "from": "n2"
+   },
+   "msg_id": 66
+  },
+  {
+   "t_ms": 1567,
+   "kind": "deliver",
+   "frm": "c1",
+   "to": "c2",
+   "msg": {
+    "type": "pong",
+    "role": "active",
+    "coord_epoch": 1,
+    "from": "c1"
+   },
+   "msg_id": 62,
+   "delay_ms": 36
+  },
+  {
+   "t_ms": 1571,
+   "kind": "deliver",
+   "frm": "c1",
+   "to": "n3",
+   "msg": {
+    "type": "search",
+    "query_id": 6,
+    "shard": "S3",
+    "vector": [
+     0.648731,
+     0.526,
+     0.245984,
+     0.490452,
+     0.534297
+    ],
+    "k": 5,
+    "from": "c1"
+   },
+   "msg_id": 61,
+   "delay_ms": 71
+  },
+  {
+   "t_ms": 1571,
+   "kind": "send",
+   "frm": "n3",
+   "to": "c1",
+   "msg": {
+    "type": "results",
+    "query_id": 6,
+    "shard": "S3",
+    "hits": [
+     [
+      "3hcwsag9pLPp3JUzKeQMk1",
+      0.14406841158630151
+     ],
+     [
+      "23IJ5wLRhEZ9DOuia5mPiZ",
+      0.1644404125785386
+     ],
+     [
+      "2Q0vnDYHgq4M9Ax3pahjPz",
+      0.17269735878119274
+     ],
+     [
+      "68IM1CzYx1ss90EstdELgK",
+      0.19737592624228514
+     ],
+     [
+      "4WwJ8Wb10DQMlmpYEMSUHK",
+      0.21880856506544707
+     ]
+    ],
+    "from": "n3"
+   },
+   "msg_id": 67
+  },
+  {
+   "t_ms": 1578,
+   "kind": "deliver",
+   "frm": "c1",
+   "to": "n1",
+   "msg": {
+    "type": "ping",
+    "coord_epoch": 1,
+    "from": "c1"
+   },
+   "msg_id": 55,
+   "delay_ms": 78
+  },
+  {
+   "t_ms": 1578,
+   "kind": "send",
+   "frm": "n1",
+   "to": "c1",
+   "msg": {
+    "type": "pong",
+    "shards": {
+     "S1": {
+      "role": "primary",
+      "epoch": 1,
+      "last_seq": 0
+     },
+     "S2": {
+      "role": "replica",
+      "epoch": 1,
+      "last_seq": 0
+     }
+    },
+    "from": "n1"
+   },
+   "msg_id": 68
+  },
+  {
+   "t_ms": 1589,
+   "kind": "deliver",
+   "frm": "n3",
+   "to": "c1",
+   "msg": {
+    "type": "pong",
+    "shards": {
+     "S1": {
+      "role": "replica",
+      "epoch": 1,
+      "last_seq": 0
+     },
+     "S3": {
+      "role": "primary",
+      "epoch": 1,
+      "last_seq": 0
+     }
+    },
+    "from": "n3"
+   },
+   "msg_id": 63,
+   "delay_ms": 41
+  },
+  {
+   "t_ms": 1608,
+   "kind": "deliver",
+   "frm": "n3",
+   "to": "c1",
+   "msg": {
+    "type": "results",
+    "query_id": 6,
+    "shard": "S3",
+    "hits": [
+     [
+      "3hcwsag9pLPp3JUzKeQMk1",
+      0.14406841158630151
+     ],
+     [
+      "23IJ5wLRhEZ9DOuia5mPiZ",
+      0.1644404125785386
+     ],
+     [
+      "2Q0vnDYHgq4M9Ax3pahjPz",
+      0.17269735878119274
+     ],
+     [
+      "68IM1CzYx1ss90EstdELgK",
+      0.19737592624228514
+     ],
+     [
+      "4WwJ8Wb10DQMlmpYEMSUHK",
+      0.21880856506544707
+     ]
+    ],
+    "from": "n3"
+   },
+   "msg_id": 67,
+   "delay_ms": 37
+  },
+  {
+   "t_ms": 1613,
+   "kind": "deliver",
+   "frm": "n2",
+   "to": "c1",
+   "msg": {
+    "type": "results",
+    "query_id": 6,
+    "shard": "S2",
+    "hits": [
+     [
+      "3RiMKJZdZT3TSCXIXFk5LS",
+      0.1273717002712926
+     ],
+     [
+      "1YahyCiQ9cdvBify98PK9v",
+      0.1445705561654931
+     ],
+     [
+      "7ClEMzpSQixYIBEFdyJtX4",
+      0.15424044847574844
+     ],
+     [
+      "4Uxcm6gWvxoqUdgnxKw41H",
+      0.16257277718609597
+     ],
+     [
+      "4rOQnlCSZJn7arqbEAHZoP",
+      0.18739291371607414
+     ]
+    ],
+    "from": "n2"
+   },
+   "msg_id": 66,
+   "delay_ms": 48
+  },
+  {
+   "t_ms": 1626,
+   "kind": "deliver",
+   "frm": "n1",
+   "to": "c1",
+   "msg": {
+    "type": "results",
+    "query_id": 6,
+    "shard": "S1",
+    "hits": [
+     [
+      "4mEqYN7XWHsxutgApicsG4",
+      0.0919369256283893
+     ],
+     [
+      "0Yi8lfqXkblPopcXNUZlha",
+      0.1191827081627197
+     ],
+     [
+      "63cvMijMjlzaFq6P8HVl8U",
+      0.12967260576929882
+     ],
+     [
+      "6mwyxXRojEFweYO7r655kL",
+      0.1541274240523081
+     ],
+     [
+      "2hxkbjPVAtDs2PCjvF56di",
+      0.15599077715685625
+     ]
+    ],
+    "from": "n1"
+   },
+   "msg_id": 64,
+   "delay_ms": 70
+  },
+  {
+   "t_ms": 1635,
+   "kind": "deliver",
+   "frm": "n2",
+   "to": "c1",
+   "msg": {
+    "type": "pong",
+    "shards": {
+     "S2": {
+      "role": "primary",
+      "epoch": 1,
+      "last_seq": 0
+     },
+     "S3": {
+      "role": "replica",
+      "epoch": 1,
+      "last_seq": 0
+     }
+    },
+    "from": "n2"
+   },
+   "msg_id": 65,
+   "delay_ms": 76
+  },
+  {
+   "t_ms": 1655,
+   "kind": "deliver",
+   "frm": "n1",
+   "to": "c1",
+   "msg": {
+    "type": "pong",
+    "shards": {
+     "S1": {
+      "role": "primary",
+      "epoch": 1,
+      "last_seq": 0
+     },
+     "S2": {
+      "role": "replica",
+      "epoch": 1,
+      "last_seq": 0
+     }
+    },
+    "from": "n1"
+   },
+   "msg_id": 68,
+   "delay_ms": 77
+  },
+  {
+   "t_ms": 1800,
+   "kind": "client",
+   "node": "c1",
+   "text": "search: Last Ride of the Day"
+  },
+  {
+   "t_ms": 1800,
+   "kind": "send",
+   "frm": "c1",
+   "to": "n1",
+   "msg": {
+    "type": "search",
+    "query_id": 7,
+    "shard": "S1",
+    "vector": [
+     0.454822,
+     0.951,
+     0.00248,
+     0.58392,
+     0.665541
+    ],
+    "k": 5,
+    "from": "c1"
+   },
+   "msg_id": 69
+  },
+  {
+   "t_ms": 1800,
+   "kind": "send",
+   "frm": "c1",
+   "to": "n2",
+   "msg": {
+    "type": "search",
+    "query_id": 7,
+    "shard": "S2",
+    "vector": [
+     0.454822,
+     0.951,
+     0.00248,
+     0.58392,
+     0.665541
+    ],
+    "k": 5,
+    "from": "c1"
+   },
+   "msg_id": 70
+  },
+  {
+   "t_ms": 1800,
+   "kind": "send",
+   "frm": "c1",
+   "to": "n3",
+   "msg": {
+    "type": "search",
+    "query_id": 7,
+    "shard": "S3",
+    "vector": [
+     0.454822,
+     0.951,
+     0.00248,
+     0.58392,
+     0.665541
+    ],
+    "k": 5,
+    "from": "c1"
+   },
+   "msg_id": 71
+  },
+  {
+   "t_ms": 1851,
+   "kind": "deliver",
+   "frm": "c1",
+   "to": "n1",
+   "msg": {
+    "type": "search",
+    "query_id": 7,
+    "shard": "S1",
+    "vector": [
+     0.454822,
+     0.951,
+     0.00248,
+     0.58392,
+     0.665541
+    ],
+    "k": 5,
+    "from": "c1"
+   },
+   "msg_id": 69,
+   "delay_ms": 51
+  },
+  {
+   "t_ms": 1851,
+   "kind": "send",
+   "frm": "n1",
+   "to": "c1",
+   "msg": {
+    "type": "results",
+    "query_id": 7,
+    "shard": "S1",
+    "hits": [
+     [
+      "1zVuDtGYWtwg2Id64zrL2K",
+      0.0662573433666035
+     ],
+     [
+      "6kZtQ48c4301K3CMiToe2o",
+      0.06993240981833818
+     ],
+     [
+      "3SEWdwCLfOTBynamvaaFgB",
+      0.1011573210301657
+     ],
+     [
+      "5IhtaTempjlVlPmSgI0FQS",
+      0.10473160215999755
+     ],
+     [
+      "6q8MD6e6NHGJYgmm3MLfbF",
+      0.11569293117126904
+     ]
+    ],
+    "from": "n1"
+   },
+   "msg_id": 72
+  },
+  {
+   "t_ms": 1875,
+   "kind": "deliver",
+   "frm": "c1",
+   "to": "n3",
+   "msg": {
+    "type": "search",
+    "query_id": 7,
+    "shard": "S3",
+    "vector": [
+     0.454822,
+     0.951,
+     0.00248,
+     0.58392,
+     0.665541
+    ],
+    "k": 5,
+    "from": "c1"
+   },
+   "msg_id": 71,
+   "delay_ms": 75
+  },
+  {
+   "t_ms": 1875,
+   "kind": "send",
+   "frm": "n3",
+   "to": "c1",
+   "msg": {
+    "type": "results",
+    "query_id": 7,
+    "shard": "S3",
+    "hits": [
+     [
+      "3cQGb2POE359G9WH81bF60",
+      0.11216438255079017
+     ],
+     [
+      "7plI8XMJN3vIlPpSQAeIuR",
+      0.13061764252198094
+     ],
+     [
+      "090LRdcD8Tzjmu0VTyvjqr",
+      0.13141733120483012
+     ],
+     [
+      "449z5UnyKYcMjkmgnItHgd",
+      0.15084159075666106
+     ],
+     [
+      "3A0t8Bg8kFoVuCZFiKhY9k",
+      0.1929081531247448
+     ]
+    ],
+    "from": "n3"
+   },
+   "msg_id": 73
+  },
+  {
+   "t_ms": 1876,
+   "kind": "deliver",
+   "frm": "c1",
+   "to": "n2",
+   "msg": {
+    "type": "search",
+    "query_id": 7,
+    "shard": "S2",
+    "vector": [
+     0.454822,
+     0.951,
+     0.00248,
+     0.58392,
+     0.665541
+    ],
+    "k": 5,
+    "from": "c1"
+   },
+   "msg_id": 70,
+   "delay_ms": 76
+  },
+  {
+   "t_ms": 1876,
+   "kind": "send",
+   "frm": "n2",
+   "to": "c1",
+   "msg": {
+    "type": "results",
+    "query_id": 7,
+    "shard": "S2",
+    "hits": [
+     [
+      "6sIbv1oWOuma2qV907MUbk",
+      0.02869584956051999
+     ],
+     [
+      "39EDrP6jZyBGyMZw48dGkG",
+      0.12129918675737282
+     ],
+     [
+      "0DKvcH4SCRdhVYTxStKx9h",
+      0.13783684714545671
+     ],
+     [
+      "7pETV41GUutaZ6KMHMAYIH",
+      0.16164287539201966
+     ],
+     [
+      "3BiD4pnu6vXAtL0exM084x",
+      0.1624340825596648
+     ]
+    ],
+    "from": "n2"
+   },
+   "msg_id": 74
+  },
+  {
+   "t_ms": 1913,
+   "kind": "deliver",
+   "frm": "n1",
+   "to": "c1",
+   "msg": {
+    "type": "results",
+    "query_id": 7,
+    "shard": "S1",
+    "hits": [
+     [
+      "1zVuDtGYWtwg2Id64zrL2K",
+      0.0662573433666035
+     ],
+     [
+      "6kZtQ48c4301K3CMiToe2o",
+      0.06993240981833818
+     ],
+     [
+      "3SEWdwCLfOTBynamvaaFgB",
+      0.1011573210301657
+     ],
+     [
+      "5IhtaTempjlVlPmSgI0FQS",
+      0.10473160215999755
+     ],
+     [
+      "6q8MD6e6NHGJYgmm3MLfbF",
+      0.11569293117126904
+     ]
+    ],
+    "from": "n1"
+   },
+   "msg_id": 72,
+   "delay_ms": 62
+  },
+  {
+   "t_ms": 1932,
+   "kind": "deliver",
+   "frm": "n3",
+   "to": "c1",
+   "msg": {
+    "type": "results",
+    "query_id": 7,
+    "shard": "S3",
+    "hits": [
+     [
+      "3cQGb2POE359G9WH81bF60",
+      0.11216438255079017
+     ],
+     [
+      "7plI8XMJN3vIlPpSQAeIuR",
+      0.13061764252198094
+     ],
+     [
+      "090LRdcD8Tzjmu0VTyvjqr",
+      0.13141733120483012
+     ],
+     [
+      "449z5UnyKYcMjkmgnItHgd",
+      0.15084159075666106
+     ],
+     [
+      "3A0t8Bg8kFoVuCZFiKhY9k",
+      0.1929081531247448
+     ]
+    ],
+    "from": "n3"
+   },
+   "msg_id": 73,
+   "delay_ms": 57
+  },
+  {
+   "t_ms": 1938,
+   "kind": "deliver",
+   "frm": "n2",
+   "to": "c1",
+   "msg": {
+    "type": "results",
+    "query_id": 7,
+    "shard": "S2",
+    "hits": [
+     [
+      "6sIbv1oWOuma2qV907MUbk",
+      0.02869584956051999
+     ],
+     [
+      "39EDrP6jZyBGyMZw48dGkG",
+      0.12129918675737282
+     ],
+     [
+      "0DKvcH4SCRdhVYTxStKx9h",
+      0.13783684714545671
+     ],
+     [
+      "7pETV41GUutaZ6KMHMAYIH",
+      0.16164287539201966
+     ],
+     [
+      "3BiD4pnu6vXAtL0exM084x",
+      0.1624340825596648
+     ]
+    ],
+    "from": "n2"
+   },
+   "msg_id": 74,
+   "delay_ms": 62
+  },
+  {
+   "t_ms": 2000,
+   "kind": "send",
+   "frm": "c1",
+   "to": "n1",
+   "msg": {
+    "type": "ping",
+    "coord_epoch": 1,
+    "from": "c1"
+   },
+   "msg_id": 75
+  },
+  {
+   "t_ms": 2000,
+   "kind": "send",
+   "frm": "c1",
+   "to": "n2",
+   "msg": {
+    "type": "ping",
+    "coord_epoch": 1,
+    "from": "c1"
+   },
+   "msg_id": 76
+  },
+  {
+   "t_ms": 2000,
+   "kind": "send",
+   "frm": "c1",
+   "to": "n3",
+   "msg": {
+    "type": "ping",
+    "coord_epoch": 1,
+    "from": "c1"
+   },
+   "msg_id": 77
+  },
+  {
+   "t_ms": 2000,
+   "kind": "send",
+   "frm": "c2",
+   "to": "c1",
+   "msg": {
+    "type": "ping",
+    "coord_epoch": 1,
+    "from": "c2"
+   },
+   "msg_id": 78
+  },
+  {
+   "t_ms": 2042,
+   "kind": "deliver",
+   "frm": "c1",
+   "to": "n2",
+   "msg": {
+    "type": "ping",
+    "coord_epoch": 1,
+    "from": "c1"
+   },
+   "msg_id": 76,
+   "delay_ms": 42
+  },
+  {
+   "t_ms": 2042,
+   "kind": "send",
+   "frm": "n2",
+   "to": "c1",
+   "msg": {
+    "type": "pong",
+    "shards": {
+     "S2": {
+      "role": "primary",
+      "epoch": 1,
+      "last_seq": 0
+     },
+     "S3": {
+      "role": "replica",
+      "epoch": 1,
+      "last_seq": 0
+     }
+    },
+    "from": "n2"
+   },
+   "msg_id": 79
+  },
+  {
+   "t_ms": 2048,
+   "kind": "deliver",
+   "frm": "c2",
+   "to": "c1",
+   "msg": {
+    "type": "ping",
+    "coord_epoch": 1,
+    "from": "c2"
+   },
+   "msg_id": 78,
+   "delay_ms": 48
+  },
+  {
+   "t_ms": 2048,
+   "kind": "send",
+   "frm": "c1",
+   "to": "c2",
+   "msg": {
+    "type": "pong",
+    "role": "active",
+    "coord_epoch": 1,
+    "from": "c1"
+   },
+   "msg_id": 80
+  },
+  {
+   "t_ms": 2049,
+   "kind": "deliver",
+   "frm": "c1",
+   "to": "n3",
+   "msg": {
+    "type": "ping",
+    "coord_epoch": 1,
+    "from": "c1"
+   },
+   "msg_id": 77,
+   "delay_ms": 49
+  },
+  {
+   "t_ms": 2049,
+   "kind": "send",
+   "frm": "n3",
+   "to": "c1",
+   "msg": {
+    "type": "pong",
+    "shards": {
+     "S1": {
+      "role": "replica",
+      "epoch": 1,
+      "last_seq": 0
+     },
+     "S3": {
+      "role": "primary",
+      "epoch": 1,
+      "last_seq": 0
+     }
+    },
+    "from": "n3"
+   },
+   "msg_id": 81
+  },
+  {
+   "t_ms": 2072,
+   "kind": "deliver",
+   "frm": "c1",
+   "to": "n1",
+   "msg": {
+    "type": "ping",
+    "coord_epoch": 1,
+    "from": "c1"
+   },
+   "msg_id": 75,
+   "delay_ms": 72
+  },
+  {
+   "t_ms": 2072,
+   "kind": "send",
+   "frm": "n1",
+   "to": "c1",
+   "msg": {
+    "type": "pong",
+    "shards": {
+     "S1": {
+      "role": "primary",
+      "epoch": 1,
+      "last_seq": 0
+     },
+     "S2": {
+      "role": "replica",
+      "epoch": 1,
+      "last_seq": 0
+     }
+    },
+    "from": "n1"
+   },
+   "msg_id": 82
+  },
+  {
+   "t_ms": 2100,
+   "kind": "client",
+   "node": "c1",
+   "text": "search: Desconstru\u00e7\u00e3o"
+  },
+  {
+   "t_ms": 2100,
+   "kind": "send",
+   "frm": "c1",
+   "to": "n1",
+   "msg": {
+    "type": "search",
+    "query_id": 8,
+    "shard": "S1",
+    "vector": [
+     0.662944,
+     0.238,
+     0.105422,
+     0.237186,
+     0.504187
+    ],
+    "k": 5,
+    "from": "c1"
+   },
+   "msg_id": 83
+  },
+  {
+   "t_ms": 2100,
+   "kind": "send",
+   "frm": "c1",
+   "to": "n2",
+   "msg": {
+    "type": "search",
+    "query_id": 8,
+    "shard": "S2",
+    "vector": [
+     0.662944,
+     0.238,
+     0.105422,
+     0.237186,
+     0.504187
+    ],
+    "k": 5,
+    "from": "c1"
+   },
+   "msg_id": 84
+  },
+  {
+   "t_ms": 2100,
+   "kind": "send",
+   "frm": "c1",
+   "to": "n3",
+   "msg": {
+    "type": "search",
+    "query_id": 8,
+    "shard": "S3",
+    "vector": [
+     0.662944,
+     0.238,
+     0.105422,
+     0.237186,
+     0.504187
+    ],
+    "k": 5,
+    "from": "c1"
+   },
+   "msg_id": 85
+  },
+  {
+   "t_ms": 2109,
+   "kind": "deliver",
+   "frm": "n2",
+   "to": "c1",
+   "msg": {
+    "type": "pong",
+    "shards": {
+     "S2": {
+      "role": "primary",
+      "epoch": 1,
+      "last_seq": 0
+     },
+     "S3": {
+      "role": "replica",
+      "epoch": 1,
+      "last_seq": 0
+     }
+    },
+    "from": "n2"
+   },
+   "msg_id": 79,
+   "delay_ms": 67
+  },
+  {
+   "t_ms": 2109,
+   "kind": "deliver",
+   "frm": "c1",
+   "to": "c2",
+   "msg": {
+    "type": "pong",
+    "role": "active",
+    "coord_epoch": 1,
+    "from": "c1"
+   },
+   "msg_id": 80,
+   "delay_ms": 61
+  },
+  {
+   "t_ms": 2111,
+   "kind": "deliver",
+   "frm": "n3",
+   "to": "c1",
+   "msg": {
+    "type": "pong",
+    "shards": {
+     "S1": {
+      "role": "replica",
+      "epoch": 1,
+      "last_seq": 0
+     },
+     "S3": {
+      "role": "primary",
+      "epoch": 1,
+      "last_seq": 0
+     }
+    },
+    "from": "n3"
+   },
+   "msg_id": 81,
+   "delay_ms": 62
+  },
+  {
+   "t_ms": 2127,
+   "kind": "deliver",
+   "frm": "n1",
+   "to": "c1",
+   "msg": {
+    "type": "pong",
+    "shards": {
+     "S1": {
+      "role": "primary",
+      "epoch": 1,
+      "last_seq": 0
+     },
+     "S2": {
+      "role": "replica",
+      "epoch": 1,
+      "last_seq": 0
+     }
+    },
+    "from": "n1"
+   },
+   "msg_id": 82,
+   "delay_ms": 55
+  },
+  {
+   "t_ms": 2132,
+   "kind": "deliver",
+   "frm": "c1",
+   "to": "n2",
+   "msg": {
+    "type": "search",
+    "query_id": 8,
+    "shard": "S2",
+    "vector": [
+     0.662944,
+     0.238,
+     0.105422,
+     0.237186,
+     0.504187
+    ],
+    "k": 5,
+    "from": "c1"
+   },
+   "msg_id": 84,
+   "delay_ms": 32
+  },
+  {
+   "t_ms": 2132,
+   "kind": "send",
+   "frm": "n2",
+   "to": "c1",
+   "msg": {
+    "type": "results",
+    "query_id": 8,
+    "shard": "S2",
+    "hits": [
+     [
+      "2qlv4y8WQN10vGEGoH2FHW",
+      0.18635922459057402
+     ],
+     [
+      "3jMLZmglAXlcw9c6gUpx3b",
+      0.21216915058980654
+     ],
+     [
+      "5j7FeEzvAhUG8XbhzQk3i0",
+      0.2548566176088037
+     ],
+     [
+      "5AqNUScERfTOTto1b5Mycg",
+      0.2881858727019768
+     ],
+     [
+      "0KzY8h4ReWfvp6QruM4hof",
+      0.300864496459785
+     ]
+    ],
+    "from": "n2"
+   },
+   "msg_id": 86
+  },
+  {
+   "t_ms": 2160,
+   "kind": "deliver",
+   "frm": "c1",
+   "to": "n3",
+   "msg": {
+    "type": "search",
+    "query_id": 8,
+    "shard": "S3",
+    "vector": [
+     0.662944,
+     0.238,
+     0.105422,
+     0.237186,
+     0.504187
+    ],
+    "k": 5,
+    "from": "c1"
+   },
+   "msg_id": 85,
+   "delay_ms": 60
+  },
+  {
+   "t_ms": 2160,
+   "kind": "send",
+   "frm": "n3",
+   "to": "c1",
+   "msg": {
+    "type": "results",
+    "query_id": 8,
+    "shard": "S3",
+    "hits": [
+     [
+      "6dUUIDkS5ELSG3c6jAAdSN",
+      0.1464343200004698
+     ],
+     [
+      "2BzDh1kitD9Zliv03YtKtL",
+      0.23842440010410007
+     ],
+     [
+      "45widsiUmyfH9XLK7seWTG",
+      0.29012149524811154
+     ],
+     [
+      "06Ff1LSvn5WUw2EHPMSzcg",
+      0.2943440437736086
+     ],
+     [
+      "4OGn0e78ezPoLBGgVMPNtH",
+      0.30458469912489033
+     ]
+    ],
+    "from": "n3"
+   },
+   "msg_id": 87
+  },
+  {
+   "t_ms": 2167,
+   "kind": "deliver",
+   "frm": "c1",
+   "to": "n1",
+   "msg": {
+    "type": "search",
+    "query_id": 8,
+    "shard": "S1",
+    "vector": [
+     0.662944,
+     0.238,
+     0.105422,
+     0.237186,
+     0.504187
+    ],
+    "k": 5,
+    "from": "c1"
+   },
+   "msg_id": 83,
+   "delay_ms": 67
+  },
+  {
+   "t_ms": 2167,
+   "kind": "send",
+   "frm": "n1",
+   "to": "c1",
+   "msg": {
+    "type": "results",
+    "query_id": 8,
+    "shard": "S1",
+    "hits": [
+     [
+      "6ISmTommsQb47avYPq79yZ",
+      0.11431779941898815
+     ],
+     [
+      "6C0wbB5MMFHgTPyWuZoLV4",
+      0.2615902836842378
+     ],
+     [
+      "32IGREEfY97uQ19npMKIlO",
+      0.2641342912043039
+     ],
+     [
+      "1fbjqiXopUoZiXt5JQnhLv",
+      0.2925403043650567
+     ],
+     [
+      "6qnSA1GSwRtgHCqaD1jQin",
+      0.32135700721627347
+     ]
+    ],
+    "from": "n1"
+   },
+   "msg_id": 88
+  },
+  {
+   "t_ms": 2177,
+   "kind": "deliver",
+   "frm": "n2",
+   "to": "c1",
+   "msg": {
+    "type": "results",
+    "query_id": 8,
+    "shard": "S2",
+    "hits": [
+     [
+      "2qlv4y8WQN10vGEGoH2FHW",
+      0.18635922459057402
+     ],
+     [
+      "3jMLZmglAXlcw9c6gUpx3b",
+      0.21216915058980654
+     ],
+     [
+      "5j7FeEzvAhUG8XbhzQk3i0",
+      0.2548566176088037
+     ],
+     [
+      "5AqNUScERfTOTto1b5Mycg",
+      0.2881858727019768
+     ],
+     [
+      "0KzY8h4ReWfvp6QruM4hof",
+      0.300864496459785
+     ]
+    ],
+    "from": "n2"
+   },
+   "msg_id": 86,
+   "delay_ms": 45
+  },
+  {
+   "t_ms": 2222,
+   "kind": "deliver",
+   "frm": "n1",
+   "to": "c1",
+   "msg": {
+    "type": "results",
+    "query_id": 8,
+    "shard": "S1",
+    "hits": [
+     [
+      "6ISmTommsQb47avYPq79yZ",
+      0.11431779941898815
+     ],
+     [
+      "6C0wbB5MMFHgTPyWuZoLV4",
+      0.2615902836842378
+     ],
+     [
+      "32IGREEfY97uQ19npMKIlO",
+      0.2641342912043039
+     ],
+     [
+      "1fbjqiXopUoZiXt5JQnhLv",
+      0.2925403043650567
+     ],
+     [
+      "6qnSA1GSwRtgHCqaD1jQin",
+      0.32135700721627347
+     ]
+    ],
+    "from": "n1"
+   },
+   "msg_id": 88,
+   "delay_ms": 55
+  },
+  {
+   "t_ms": 2237,
+   "kind": "deliver",
+   "frm": "n3",
+   "to": "c1",
+   "msg": {
+    "type": "results",
+    "query_id": 8,
+    "shard": "S3",
+    "hits": [
+     [
+      "6dUUIDkS5ELSG3c6jAAdSN",
+      0.1464343200004698
+     ],
+     [
+      "2BzDh1kitD9Zliv03YtKtL",
+      0.23842440010410007
+     ],
+     [
+      "45widsiUmyfH9XLK7seWTG",
+      0.29012149524811154
+     ],
+     [
+      "06Ff1LSvn5WUw2EHPMSzcg",
+      0.2943440437736086
+     ],
+     [
+      "4OGn0e78ezPoLBGgVMPNtH",
+      0.30458469912489033
+     ]
+    ],
+    "from": "n3"
+   },
+   "msg_id": 87,
+   "delay_ms": 77
+  },
+  {
+   "t_ms": 2400,
+   "kind": "client",
+   "node": "c1",
+   "text": "search: Spirituelle Erneuerung"
+  },
+  {
+   "t_ms": 2400,
+   "kind": "send",
+   "frm": "c1",
+   "to": "n1",
+   "msg": {
+    "type": "search",
+    "query_id": 9,
+    "shard": "S1",
+    "vector": [
+     0.159391,
+     0.226,
+     0.876506,
+     0.055276,
+     0.247313
+    ],
+    "k": 5,
+    "from": "c1"
+   },
+   "msg_id": 89
+  },
+  {
+   "t_ms": 2400,
+   "kind": "send",
+   "frm": "c1",
+   "to": "n2",
+   "msg": {
+    "type": "search",
+    "query_id": 9,
+    "shard": "S2",
+    "vector": [
+     0.159391,
+     0.226,
+     0.876506,
+     0.055276,
+     0.247313
+    ],
+    "k": 5,
+    "from": "c1"
+   },
+   "msg_id": 90
+  },
+  {
+   "t_ms": 2400,
+   "kind": "send",
+   "frm": "c1",
+   "to": "n3",
+   "msg": {
+    "type": "search",
+    "query_id": 9,
+    "shard": "S3",
+    "vector": [
+     0.159391,
+     0.226,
+     0.876506,
+     0.055276,
+     0.247313
+    ],
+    "k": 5,
+    "from": "c1"
+   },
+   "msg_id": 91
+  },
+  {
+   "t_ms": 2441,
+   "kind": "deliver",
+   "frm": "c1",
+   "to": "n3",
+   "msg": {
+    "type": "search",
+    "query_id": 9,
+    "shard": "S3",
+    "vector": [
+     0.159391,
+     0.226,
+     0.876506,
+     0.055276,
+     0.247313
+    ],
+    "k": 5,
+    "from": "c1"
+   },
+   "msg_id": 91,
+   "delay_ms": 41
+  },
+  {
+   "t_ms": 2441,
+   "kind": "send",
+   "frm": "n3",
+   "to": "c1",
+   "msg": {
+    "type": "results",
+    "query_id": 9,
+    "shard": "S3",
+    "hits": [
+     [
+      "3P0X3hU3NF6Hj5TL6z8OPR",
+      0.22887480155316353
+     ],
+     [
+      "2wmQki14Gwt1gZUQdrWI1W",
+      0.24125266391897104
+     ],
+     [
+      "6U3Gz3tlljM3F9nIk4bzWY",
+      0.24499238034273635
+     ],
+     [
+      "4ux7902I2z2k6CAmdRYXm7",
+      0.33073814477166075
+     ],
+     [
+      "5EnVWiDYhHRSVbcYw16Fo7",
+      0.37373684601334134
+     ]
+    ],
+    "from": "n3"
+   },
+   "msg_id": 92
+  },
+  {
+   "t_ms": 2456,
+   "kind": "deliver",
+   "frm": "c1",
+   "to": "n1",
+   "msg": {
+    "type": "search",
+    "query_id": 9,
+    "shard": "S1",
+    "vector": [
+     0.159391,
+     0.226,
+     0.876506,
+     0.055276,
+     0.247313
+    ],
+    "k": 5,
+    "from": "c1"
+   },
+   "msg_id": 89,
+   "delay_ms": 56
+  },
+  {
+   "t_ms": 2456,
+   "kind": "send",
+   "frm": "n1",
+   "to": "c1",
+   "msg": {
+    "type": "results",
+    "query_id": 9,
+    "shard": "S1",
+    "hits": [
+     [
+      "1ewrD3hYHITiHpwEuQBOSQ",
+      0.1103574903031054
+     ],
+     [
+      "7zY46aSULMG2pDG2fMlaI7",
+      0.11918113517247601
+     ],
+     [
+      "04JGyy8CHRDXyh5Cfso5sv",
+      0.1277134539976114
+     ],
+     [
+      "4qZ3qGSX3SdFMuAfKfaTrc",
+      0.17699735356778645
+     ],
+     [
+      "5Kbk6C4AiUFB15XxDMtG0e",
+      0.2201215460671672
+     ]
+    ],
+    "from": "n1"
+   },
+   "msg_id": 93
+  },
+  {
+   "t_ms": 2472,
+   "kind": "deliver",
+   "frm": "c1",
+   "to": "n2",
+   "msg": {
+    "type": "search",
+    "query_id": 9,
+    "shard": "S2",
+    "vector": [
+     0.159391,
+     0.226,
+     0.876506,
+     0.055276,
+     0.247313
+    ],
+    "k": 5,
+    "from": "c1"
+   },
+   "msg_id": 90,
+   "delay_ms": 72
+  },
+  {
+   "t_ms": 2472,
+   "kind": "send",
+   "frm": "n2",
+   "to": "c1",
+   "msg": {
+    "type": "results",
+    "query_id": 9,
+    "shard": "S2",
+    "hits": [
+     [
+      "2gMfOAs6YdVpZsunYWjpUM",
+      0.1862702484161118
+     ],
+     [
+      "0TCQVIvfxdmwEbswLAJPl4",
+      0.19191734825700363
+     ],
+     [
+      "3RbAhVb297X0g0dQVN03L1",
+      0.2565792878039847
+     ],
+     [
+      "1WEMtHLpmeV1jmCCYmeHHB",
+      0.2606654269710504
+     ],
+     [
+      "2kyEgPaAW8wdpvevPnkf0Z",
+      0.26991053042258284
+     ]
+    ],
+    "from": "n2"
+   },
+   "msg_id": 94
+  },
+  {
+   "t_ms": 2494,
+   "kind": "deliver",
+   "frm": "n3",
+   "to": "c1",
+   "msg": {
+    "type": "results",
+    "query_id": 9,
+    "shard": "S3",
+    "hits": [
+     [
+      "3P0X3hU3NF6Hj5TL6z8OPR",
+      0.22887480155316353
+     ],
+     [
+      "2wmQki14Gwt1gZUQdrWI1W",
+      0.24125266391897104
+     ],
+     [
+      "6U3Gz3tlljM3F9nIk4bzWY",
+      0.24499238034273635
+     ],
+     [
+      "4ux7902I2z2k6CAmdRYXm7",
+      0.33073814477166075
+     ],
+     [
+      "5EnVWiDYhHRSVbcYw16Fo7",
+      0.37373684601334134
+     ]
+    ],
+    "from": "n3"
+   },
+   "msg_id": 92,
+   "delay_ms": 53
+  },
+  {
+   "t_ms": 2500,
+   "kind": "send",
+   "frm": "c1",
+   "to": "n1",
+   "msg": {
+    "type": "ping",
+    "coord_epoch": 1,
+    "from": "c1"
+   },
+   "msg_id": 95
+  },
+  {
+   "t_ms": 2500,
+   "kind": "send",
+   "frm": "c1",
+   "to": "n2",
+   "msg": {
+    "type": "ping",
+    "coord_epoch": 1,
+    "from": "c1"
+   },
+   "msg_id": 96
+  },
+  {
+   "t_ms": 2500,
+   "kind": "send",
+   "frm": "c1",
+   "to": "n3",
+   "msg": {
+    "type": "ping",
+    "coord_epoch": 1,
+    "from": "c1"
+   },
+   "msg_id": 97
+  },
+  {
+   "t_ms": 2500,
+   "kind": "send",
+   "frm": "c2",
+   "to": "c1",
+   "msg": {
+    "type": "ping",
+    "coord_epoch": 1,
+    "from": "c2"
+   },
+   "msg_id": 98
+  },
+  {
+   "t_ms": 2521,
+   "kind": "deliver",
+   "frm": "n1",
+   "to": "c1",
+   "msg": {
+    "type": "results",
+    "query_id": 9,
+    "shard": "S1",
+    "hits": [
+     [
+      "1ewrD3hYHITiHpwEuQBOSQ",
+      0.1103574903031054
+     ],
+     [
+      "7zY46aSULMG2pDG2fMlaI7",
+      0.11918113517247601
+     ],
+     [
+      "04JGyy8CHRDXyh5Cfso5sv",
+      0.1277134539976114
+     ],
+     [
+      "4qZ3qGSX3SdFMuAfKfaTrc",
+      0.17699735356778645
+     ],
+     [
+      "5Kbk6C4AiUFB15XxDMtG0e",
+      0.2201215460671672
+     ]
+    ],
+    "from": "n1"
+   },
+   "msg_id": 93,
+   "delay_ms": 65
+  },
+  {
+   "t_ms": 2546,
+   "kind": "deliver",
+   "frm": "n2",
+   "to": "c1",
+   "msg": {
+    "type": "results",
+    "query_id": 9,
+    "shard": "S2",
+    "hits": [
+     [
+      "2gMfOAs6YdVpZsunYWjpUM",
+      0.1862702484161118
+     ],
+     [
+      "0TCQVIvfxdmwEbswLAJPl4",
+      0.19191734825700363
+     ],
+     [
+      "3RbAhVb297X0g0dQVN03L1",
+      0.2565792878039847
+     ],
+     [
+      "1WEMtHLpmeV1jmCCYmeHHB",
+      0.2606654269710504
+     ],
+     [
+      "2kyEgPaAW8wdpvevPnkf0Z",
+      0.26991053042258284
+     ]
+    ],
+    "from": "n2"
+   },
+   "msg_id": 94,
+   "delay_ms": 74
+  },
+  {
+   "t_ms": 2553,
+   "kind": "deliver",
+   "frm": "c2",
+   "to": "c1",
+   "msg": {
+    "type": "ping",
+    "coord_epoch": 1,
+    "from": "c2"
+   },
+   "msg_id": 98,
+   "delay_ms": 53
+  },
+  {
+   "t_ms": 2553,
+   "kind": "send",
+   "frm": "c1",
+   "to": "c2",
+   "msg": {
+    "type": "pong",
+    "role": "active",
+    "coord_epoch": 1,
+    "from": "c1"
+   },
+   "msg_id": 99
+  },
+  {
+   "t_ms": 2573,
+   "kind": "deliver",
+   "frm": "c1",
+   "to": "n2",
+   "msg": {
+    "type": "ping",
+    "coord_epoch": 1,
+    "from": "c1"
+   },
+   "msg_id": 96,
+   "delay_ms": 73
+  },
+  {
+   "t_ms": 2573,
+   "kind": "send",
+   "frm": "n2",
+   "to": "c1",
+   "msg": {
+    "type": "pong",
+    "shards": {
+     "S2": {
+      "role": "primary",
+      "epoch": 1,
+      "last_seq": 0
+     },
+     "S3": {
+      "role": "replica",
+      "epoch": 1,
+      "last_seq": 0
+     }
+    },
+    "from": "n2"
+   },
+   "msg_id": 100
+  },
+  {
+   "t_ms": 2577,
+   "kind": "deliver",
+   "frm": "c1",
+   "to": "n3",
+   "msg": {
+    "type": "ping",
+    "coord_epoch": 1,
+    "from": "c1"
+   },
+   "msg_id": 97,
+   "delay_ms": 77
+  },
+  {
+   "t_ms": 2577,
+   "kind": "send",
+   "frm": "n3",
+   "to": "c1",
+   "msg": {
+    "type": "pong",
+    "shards": {
+     "S1": {
+      "role": "replica",
+      "epoch": 1,
+      "last_seq": 0
+     },
+     "S3": {
+      "role": "primary",
+      "epoch": 1,
+      "last_seq": 0
+     }
+    },
+    "from": "n3"
+   },
+   "msg_id": 101
+  },
+  {
+   "t_ms": 2579,
+   "kind": "deliver",
+   "frm": "c1",
+   "to": "n1",
+   "msg": {
+    "type": "ping",
+    "coord_epoch": 1,
+    "from": "c1"
+   },
+   "msg_id": 95,
+   "delay_ms": 79
+  },
+  {
+   "t_ms": 2579,
+   "kind": "send",
+   "frm": "n1",
+   "to": "c1",
+   "msg": {
+    "type": "pong",
+    "shards": {
+     "S1": {
+      "role": "primary",
+      "epoch": 1,
+      "last_seq": 0
+     },
+     "S2": {
+      "role": "replica",
+      "epoch": 1,
+      "last_seq": 0
+     }
+    },
+    "from": "n1"
+   },
+   "msg_id": 102
+  },
+  {
+   "t_ms": 2588,
+   "kind": "deliver",
+   "frm": "c1",
+   "to": "c2",
+   "msg": {
+    "type": "pong",
+    "role": "active",
+    "coord_epoch": 1,
+    "from": "c1"
+   },
+   "msg_id": 99,
+   "delay_ms": 35
+  },
+  {
+   "t_ms": 2631,
+   "kind": "deliver",
+   "frm": "n2",
+   "to": "c1",
+   "msg": {
+    "type": "pong",
+    "shards": {
+     "S2": {
+      "role": "primary",
+      "epoch": 1,
+      "last_seq": 0
+     },
+     "S3": {
+      "role": "replica",
+      "epoch": 1,
+      "last_seq": 0
+     }
+    },
+    "from": "n2"
+   },
+   "msg_id": 100,
+   "delay_ms": 58
+  },
+  {
+   "t_ms": 2641,
+   "kind": "deliver",
+   "frm": "n1",
+   "to": "c1",
+   "msg": {
+    "type": "pong",
+    "shards": {
+     "S1": {
+      "role": "primary",
+      "epoch": 1,
+      "last_seq": 0
+     },
+     "S2": {
+      "role": "replica",
+      "epoch": 1,
+      "last_seq": 0
+     }
+    },
+    "from": "n1"
+   },
+   "msg_id": 102,
+   "delay_ms": 62
+  },
+  {
+   "t_ms": 2649,
+   "kind": "deliver",
+   "frm": "n3",
+   "to": "c1",
+   "msg": {
+    "type": "pong",
+    "shards": {
+     "S1": {
+      "role": "replica",
+      "epoch": 1,
+      "last_seq": 0
+     },
+     "S3": {
+      "role": "primary",
+      "epoch": 1,
+      "last_seq": 0
+     }
+    },
+    "from": "n3"
+   },
+   "msg_id": 101,
+   "delay_ms": 72
+  },
+  {
+   "t_ms": 2700,
+   "kind": "client",
+   "node": "c1",
+   "text": "search: Baila Para Mi"
+  },
+  {
+   "t_ms": 2700,
+   "kind": "send",
+   "frm": "c1",
+   "to": "n1",
+   "msg": {
+    "type": "search",
+    "query_id": 10,
+    "shard": "S1",
+    "vector": [
+     0.769543,
+     0.887,
+     0.086747,
+     0.973869,
+     0.627007
+    ],
+    "k": 5,
+    "from": "c1"
+   },
+   "msg_id": 103
+  },
+  {
+   "t_ms": 2700,
+   "kind": "send",
+   "frm": "c1",
+   "to": "n2",
+   "msg": {
+    "type": "search",
+    "query_id": 10,
+    "shard": "S2",
+    "vector": [
+     0.769543,
+     0.887,
+     0.086747,
+     0.973869,
+     0.627007
+    ],
+    "k": 5,
+    "from": "c1"
+   },
+   "msg_id": 104
+  },
+  {
+   "t_ms": 2700,
+   "kind": "send",
+   "frm": "c1",
+   "to": "n3",
+   "msg": {
+    "type": "search",
+    "query_id": 10,
+    "shard": "S3",
+    "vector": [
+     0.769543,
+     0.887,
+     0.086747,
+     0.973869,
+     0.627007
+    ],
+    "k": 5,
+    "from": "c1"
+   },
+   "msg_id": 105
+  },
+  {
+   "t_ms": 2736,
+   "kind": "deliver",
+   "frm": "c1",
+   "to": "n1",
+   "msg": {
+    "type": "search",
+    "query_id": 10,
+    "shard": "S1",
+    "vector": [
+     0.769543,
+     0.887,
+     0.086747,
+     0.973869,
+     0.627007
+    ],
+    "k": 5,
+    "from": "c1"
+   },
+   "msg_id": 103,
+   "delay_ms": 36
+  },
+  {
+   "t_ms": 2736,
+   "kind": "send",
+   "frm": "n1",
+   "to": "c1",
+   "msg": {
+    "type": "results",
+    "query_id": 10,
+    "shard": "S1",
+    "hits": [
+     [
+      "7963PdJLGFUHyc4a0qydqI",
+      0.0938292966402285
+     ],
+     [
+      "1fVZxmQ9PqxcbMqTUFIVHx",
+      0.15114650859348353
+     ],
+     [
+      "3AQbm1gIpyyqIV1MSyERkE",
+      0.17425649609125043
+     ],
+     [
+      "6o7RI92scC7x0d0exhdyvA",
+      0.18782787540192214
+     ],
+     [
+      "3sHEKLFX5F1cmQNDzlsvZp",
+      0.20467182043701077
+     ]
+    ],
+    "from": "n1"
+   },
+   "msg_id": 106
+  },
+  {
+   "t_ms": 2740,
+   "kind": "deliver",
+   "frm": "c1",
+   "to": "n3",
+   "msg": {
+    "type": "search",
+    "query_id": 10,
+    "shard": "S3",
+    "vector": [
+     0.769543,
+     0.887,
+     0.086747,
+     0.973869,
+     0.627007
+    ],
+    "k": 5,
+    "from": "c1"
+   },
+   "msg_id": 105,
+   "delay_ms": 40
+  },
+  {
+   "t_ms": 2740,
+   "kind": "send",
+   "frm": "n3",
+   "to": "c1",
+   "msg": {
+    "type": "results",
+    "query_id": 10,
+    "shard": "S3",
+    "hits": [
+     [
+      "0Sdf3I1NiG3LH7QedbQm2t",
+      0.13602256063977033
+     ],
+     [
+      "21AziTMaZwcLflGMAj85o5",
+      0.14297366842184614
+     ],
+     [
+      "5jR2lmFzDVVahRlBzuV4HP",
+      0.14317479393035631
+     ],
+     [
+      "59wVkfF56di2L5g3KMCLH1",
+      0.16541855520466864
+     ],
+     [
+      "5aQoLhwKz5Vxjh63P7XfYi",
+      0.1671895982530013
+     ]
+    ],
+    "from": "n3"
+   },
+   "msg_id": 107
+  },
+  {
+   "t_ms": 2779,
+   "kind": "deliver",
+   "frm": "c1",
+   "to": "n2",
+   "msg": {
+    "type": "search",
+    "query_id": 10,
+    "shard": "S2",
+    "vector": [
+     0.769543,
+     0.887,
+     0.086747,
+     0.973869,
+     0.627007
+    ],
+    "k": 5,
+    "from": "c1"
+   },
+   "msg_id": 104,
+   "delay_ms": 79
+  },
+  {
+   "t_ms": 2779,
+   "kind": "send",
+   "frm": "n2",
+   "to": "c1",
+   "msg": {
+    "type": "results",
+    "query_id": 10,
+    "shard": "S2",
+    "hits": [
+     [
+      "14o6crwwu4mZ9BN6RDOuMw",
+      0.1185671377153045
+     ],
+     [
+      "67ZZqOrQH4Bshguxw9GPkh",
+      0.14307326792591263
+     ],
+     [
+      "7EDhnC7KDEWhEf8usTF20d",
+      0.15039929756484896
+     ],
+     [
+      "3egSwvRPqL8BaaGkUaxqOc",
+      0.16129779271273362
+     ],
+     [
+      "5yf7KwimprrLD0k9ERKo3B",
+      0.17146700282561655
+     ]
+    ],
+    "from": "n2"
+   },
+   "msg_id": 108
+  },
+  {
+   "t_ms": 2795,
+   "kind": "deliver",
+   "frm": "n3",
+   "to": "c1",
+   "msg": {
+    "type": "results",
+    "query_id": 10,
+    "shard": "S3",
+    "hits": [
+     [
+      "0Sdf3I1NiG3LH7QedbQm2t",
+      0.13602256063977033
+     ],
+     [
+      "21AziTMaZwcLflGMAj85o5",
+      0.14297366842184614
+     ],
+     [
+      "5jR2lmFzDVVahRlBzuV4HP",
+      0.14317479393035631
+     ],
+     [
+      "59wVkfF56di2L5g3KMCLH1",
+      0.16541855520466864
+     ],
+     [
+      "5aQoLhwKz5Vxjh63P7XfYi",
+      0.1671895982530013
+     ]
+    ],
+    "from": "n3"
+   },
+   "msg_id": 107,
+   "delay_ms": 55
+  },
+  {
+   "t_ms": 2799,
+   "kind": "deliver",
+   "frm": "n1",
+   "to": "c1",
+   "msg": {
+    "type": "results",
+    "query_id": 10,
+    "shard": "S1",
+    "hits": [
+     [
+      "7963PdJLGFUHyc4a0qydqI",
+      0.0938292966402285
+     ],
+     [
+      "1fVZxmQ9PqxcbMqTUFIVHx",
+      0.15114650859348353
+     ],
+     [
+      "3AQbm1gIpyyqIV1MSyERkE",
+      0.17425649609125043
+     ],
+     [
+      "6o7RI92scC7x0d0exhdyvA",
+      0.18782787540192214
+     ],
+     [
+      "3sHEKLFX5F1cmQNDzlsvZp",
+      0.20467182043701077
+     ]
+    ],
+    "from": "n1"
+   },
+   "msg_id": 106,
+   "delay_ms": 63
+  },
+  {
+   "t_ms": 2832,
+   "kind": "deliver",
+   "frm": "n2",
+   "to": "c1",
+   "msg": {
+    "type": "results",
+    "query_id": 10,
+    "shard": "S2",
+    "hits": [
+     [
+      "14o6crwwu4mZ9BN6RDOuMw",
+      0.1185671377153045
+     ],
+     [
+      "67ZZqOrQH4Bshguxw9GPkh",
+      0.14307326792591263
+     ],
+     [
+      "7EDhnC7KDEWhEf8usTF20d",
+      0.15039929756484896
+     ],
+     [
+      "3egSwvRPqL8BaaGkUaxqOc",
+      0.16129779271273362
+     ],
+     [
+      "5yf7KwimprrLD0k9ERKo3B",
+      0.17146700282561655
+     ]
+    ],
+    "from": "n2"
+   },
+   "msg_id": 108,
+   "delay_ms": 53
+  },
+  {
+   "t_ms": 3000,
+   "kind": "send",
+   "frm": "c1",
+   "to": "n1",
+   "msg": {
+    "type": "ping",
+    "coord_epoch": 1,
+    "from": "c1"
+   },
+   "msg_id": 109
+  },
+  {
+   "t_ms": 3000,
+   "kind": "send",
+   "frm": "c1",
+   "to": "n2",
+   "msg": {
+    "type": "ping",
+    "coord_epoch": 1,
+    "from": "c1"
+   },
+   "msg_id": 110
+  },
+  {
+   "t_ms": 3000,
+   "kind": "send",
+   "frm": "c1",
+   "to": "n3",
+   "msg": {
+    "type": "ping",
+    "coord_epoch": 1,
+    "from": "c1"
+   },
+   "msg_id": 111
+  },
+  {
+   "t_ms": 3000,
+   "kind": "send",
+   "frm": "c2",
+   "to": "c1",
+   "msg": {
+    "type": "ping",
+    "coord_epoch": 1,
+    "from": "c2"
+   },
+   "msg_id": 112
+  },
+  {
+   "t_ms": 3000,
+   "kind": "client",
+   "node": "c1",
+   "text": "search: Av l\u00e4ngtan till dig"
+  },
+  {
+   "t_ms": 3000,
+   "kind": "send",
+   "frm": "c1",
+   "to": "n1",
+   "msg": {
+    "type": "search",
+    "query_id": 11,
+    "shard": "S1",
+    "vector": [
+     0.549239,
+     0.193,
+     0.824297,
+     0.535678,
+     0.482677
+    ],
+    "k": 5,
+    "from": "c1"
+   },
+   "msg_id": 113
+  },
+  {
+   "t_ms": 3000,
+   "kind": "send",
+   "frm": "c1",
+   "to": "n2",
+   "msg": {
+    "type": "search",
+    "query_id": 11,
+    "shard": "S2",
+    "vector": [
+     0.549239,
+     0.193,
+     0.824297,
+     0.535678,
+     0.482677
+    ],
+    "k": 5,
+    "from": "c1"
+   },
+   "msg_id": 114
+  },
+  {
+   "t_ms": 3000,
+   "kind": "send",
+   "frm": "c1",
+   "to": "n3",
+   "msg": {
+    "type": "search",
+    "query_id": 11,
+    "shard": "S3",
+    "vector": [
+     0.549239,
+     0.193,
+     0.824297,
+     0.535678,
+     0.482677
+    ],
+    "k": 5,
+    "from": "c1"
+   },
+   "msg_id": 115
+  },
+  {
+   "t_ms": 3031,
+   "kind": "deliver",
+   "frm": "c1",
+   "to": "n3",
+   "msg": {
+    "type": "ping",
+    "coord_epoch": 1,
+    "from": "c1"
+   },
+   "msg_id": 111,
+   "delay_ms": 31
+  },
+  {
+   "t_ms": 3031,
+   "kind": "send",
+   "frm": "n3",
+   "to": "c1",
+   "msg": {
+    "type": "pong",
+    "shards": {
+     "S1": {
+      "role": "replica",
+      "epoch": 1,
+      "last_seq": 0
+     },
+     "S3": {
+      "role": "primary",
+      "epoch": 1,
+      "last_seq": 0
+     }
+    },
+    "from": "n3"
+   },
+   "msg_id": 116
+  },
+  {
+   "t_ms": 3032,
+   "kind": "deliver",
+   "frm": "c1",
+   "to": "n1",
+   "msg": {
+    "type": "search",
+    "query_id": 11,
+    "shard": "S1",
+    "vector": [
+     0.549239,
+     0.193,
+     0.824297,
+     0.535678,
+     0.482677
+    ],
+    "k": 5,
+    "from": "c1"
+   },
+   "msg_id": 113,
+   "delay_ms": 32
+  },
+  {
+   "t_ms": 3032,
+   "kind": "send",
+   "frm": "n1",
+   "to": "c1",
+   "msg": {
+    "type": "results",
+    "query_id": 11,
+    "shard": "S1",
+    "hits": [
+     [
+      "0wuFmpRrUeadc71MuEYPgl",
+      0.09862748172289502
+     ],
+     [
+      "5s0M5MAHdkOBTxMBCBOHFr",
+      0.12952909387855685
+     ],
+     [
+      "4YWeZa7AfJArkijVVq8ayc",
+      0.14559927555451638
+     ],
+     [
+      "1GGPUkn7gZtsxoMdLqwHms",
+      0.19738722916389503
+     ],
+     [
+      "2U2goWDTnxAYwFJDSrRy4a",
+      0.2093771343461363
+     ]
+    ],
+    "from": "n1"
+   },
+   "msg_id": 117
+  },
+  {
+   "t_ms": 3049,
+   "kind": "deliver",
+   "frm": "c1",
+   "to": "n2",
+   "msg": {
+    "type": "search",
+    "query_id": 11,
+    "shard": "S2",
+    "vector": [
+     0.549239,
+     0.193,
+     0.824297,
+     0.535678,
+     0.482677
+    ],
+    "k": 5,
+    "from": "c1"
+   },
+   "msg_id": 114,
+   "delay_ms": 49
+  },
+  {
+   "t_ms": 3049,
+   "kind": "send",
+   "frm": "n2",
+   "to": "c1",
+   "msg": {
+    "type": "results",
+    "query_id": 11,
+    "shard": "S2",
+    "hits": [
+     [
+      "5BagMLXQRdSzbzzK5oRwzv",
+      0.07489232650278663
+     ],
+     [
+      "6VScORohpeHSfdLkPUZuZX",
+      0.13704269327476024
+     ],
+     [
+      "3qgUOxcOSf5Lf6MfUCkThu",
+      0.163844868027656
+     ],
+     [
+      "2FOHl882HZGCdnetbhiEFE",
+      0.1905126678071566
+     ],
+     [
+      "5fSCYh1lTUep7vxSJKKrmp",
+      0.21093217618466847
+     ]
+    ],
+    "from": "n2"
+   },
+   "msg_id": 118
+  },
+  {
+   "t_ms": 3060,
+   "kind": "deliver",
+   "frm": "c2",
+   "to": "c1",
+   "msg": {
+    "type": "ping",
+    "coord_epoch": 1,
+    "from": "c2"
+   },
+   "msg_id": 112,
+   "delay_ms": 60
+  },
+  {
+   "t_ms": 3060,
+   "kind": "send",
+   "frm": "c1",
+   "to": "c2",
+   "msg": {
+    "type": "pong",
+    "role": "active",
+    "coord_epoch": 1,
+    "from": "c1"
+   },
+   "msg_id": 119
+  },
+  {
+   "t_ms": 3061,
+   "kind": "deliver",
+   "frm": "c1",
+   "to": "n1",
+   "msg": {
+    "type": "ping",
+    "coord_epoch": 1,
+    "from": "c1"
+   },
+   "msg_id": 109,
+   "delay_ms": 61
+  },
+  {
+   "t_ms": 3061,
+   "kind": "send",
+   "frm": "n1",
+   "to": "c1",
+   "msg": {
+    "type": "pong",
+    "shards": {
+     "S1": {
+      "role": "primary",
+      "epoch": 1,
+      "last_seq": 0
+     },
+     "S2": {
+      "role": "replica",
+      "epoch": 1,
+      "last_seq": 0
+     }
+    },
+    "from": "n1"
+   },
+   "msg_id": 120
+  },
+  {
+   "t_ms": 3075,
+   "kind": "deliver",
+   "frm": "c1",
+   "to": "n3",
+   "msg": {
+    "type": "search",
+    "query_id": 11,
+    "shard": "S3",
+    "vector": [
+     0.549239,
+     0.193,
+     0.824297,
+     0.535678,
+     0.482677
+    ],
+    "k": 5,
+    "from": "c1"
+   },
+   "msg_id": 115,
+   "delay_ms": 75
+  },
+  {
+   "t_ms": 3075,
+   "kind": "send",
+   "frm": "n3",
+   "to": "c1",
+   "msg": {
+    "type": "results",
+    "query_id": 11,
+    "shard": "S3",
+    "hits": [
+     [
+      "20A2Xe76p9wxUFLbbzZjTM",
+      0.11905915947544739
+     ],
+     [
+      "2y9tVVMuq6c6o7NtIf88Jd",
+      0.17901984402573917
+     ],
+     [
+      "6md0jXzz5rg8WJxG80lcPG",
+      0.22777080784639633
+     ],
+     [
+      "4oyjyN00E3VDWcguBoZ85o",
+      0.23104485507580558
+     ],
+     [
+      "0CgtJy4Hj4t7hmLTHb9mTX",
+      0.2310889414251578
+     ]
+    ],
+    "from": "n3"
+   },
+   "msg_id": 121
+  },
+  {
+   "t_ms": 3076,
+   "kind": "deliver",
+   "frm": "c1",
+   "to": "n2",
+   "msg": {
+    "type": "ping",
+    "coord_epoch": 1,
+    "from": "c1"
+   },
+   "msg_id": 110,
+   "delay_ms": 76
+  },
+  {
+   "t_ms": 3076,
+   "kind": "send",
+   "frm": "n2",
+   "to": "c1",
+   "msg": {
+    "type": "pong",
+    "shards": {
+     "S2": {
+      "role": "primary",
+      "epoch": 1,
+      "last_seq": 0
+     },
+     "S3": {
+      "role": "replica",
+      "epoch": 1,
+      "last_seq": 0
+     }
+    },
+    "from": "n2"
+   },
+   "msg_id": 122
+  },
+  {
+   "t_ms": 3099,
+   "kind": "deliver",
+   "frm": "n1",
+   "to": "c1",
+   "msg": {
+    "type": "results",
+    "query_id": 11,
+    "shard": "S1",
+    "hits": [
+     [
+      "0wuFmpRrUeadc71MuEYPgl",
+      0.09862748172289502
+     ],
+     [
+      "5s0M5MAHdkOBTxMBCBOHFr",
+      0.12952909387855685
+     ],
+     [
+      "4YWeZa7AfJArkijVVq8ayc",
+      0.14559927555451638
+     ],
+     [
+      "1GGPUkn7gZtsxoMdLqwHms",
+      0.19738722916389503
+     ],
+     [
+      "2U2goWDTnxAYwFJDSrRy4a",
+      0.2093771343461363
+     ]
+    ],
+    "from": "n1"
+   },
+   "msg_id": 117,
+   "delay_ms": 67
+  },
+  {
+   "t_ms": 3100,
+   "kind": "deliver",
+   "frm": "n3",
+   "to": "c1",
+   "msg": {
+    "type": "pong",
+    "shards": {
+     "S1": {
+      "role": "replica",
+      "epoch": 1,
+      "last_seq": 0
+     },
+     "S3": {
+      "role": "primary",
+      "epoch": 1,
+      "last_seq": 0
+     }
+    },
+    "from": "n3"
+   },
+   "msg_id": 116,
+   "delay_ms": 69
+  },
+  {
+   "t_ms": 3115,
+   "kind": "deliver",
+   "frm": "c1",
+   "to": "c2",
+   "msg": {
+    "type": "pong",
+    "role": "active",
+    "coord_epoch": 1,
+    "from": "c1"
+   },
+   "msg_id": 119,
+   "delay_ms": 55
+  },
+  {
+   "t_ms": 3115,
+   "kind": "deliver",
+   "frm": "n3",
+   "to": "c1",
+   "msg": {
+    "type": "results",
+    "query_id": 11,
+    "shard": "S3",
+    "hits": [
+     [
+      "20A2Xe76p9wxUFLbbzZjTM",
+      0.11905915947544739
+     ],
+     [
+      "2y9tVVMuq6c6o7NtIf88Jd",
+      0.17901984402573917
+     ],
+     [
+      "6md0jXzz5rg8WJxG80lcPG",
+      0.22777080784639633
+     ],
+     [
+      "4oyjyN00E3VDWcguBoZ85o",
+      0.23104485507580558
+     ],
+     [
+      "0CgtJy4Hj4t7hmLTHb9mTX",
+      0.2310889414251578
+     ]
+    ],
+    "from": "n3"
+   },
+   "msg_id": 121,
+   "delay_ms": 40
+  },
+  {
+   "t_ms": 3116,
+   "kind": "deliver",
+   "frm": "n2",
+   "to": "c1",
+   "msg": {
+    "type": "results",
+    "query_id": 11,
+    "shard": "S2",
+    "hits": [
+     [
+      "5BagMLXQRdSzbzzK5oRwzv",
+      0.07489232650278663
+     ],
+     [
+      "6VScORohpeHSfdLkPUZuZX",
+      0.13704269327476024
+     ],
+     [
+      "3qgUOxcOSf5Lf6MfUCkThu",
+      0.163844868027656
+     ],
+     [
+      "2FOHl882HZGCdnetbhiEFE",
+      0.1905126678071566
+     ],
+     [
+      "5fSCYh1lTUep7vxSJKKrmp",
+      0.21093217618466847
+     ]
+    ],
+    "from": "n2"
+   },
+   "msg_id": 118,
+   "delay_ms": 67
+  },
+  {
+   "t_ms": 3116,
+   "kind": "deliver",
+   "frm": "n2",
+   "to": "c1",
+   "msg": {
+    "type": "pong",
+    "shards": {
+     "S2": {
+      "role": "primary",
+      "epoch": 1,
+      "last_seq": 0
+     },
+     "S3": {
+      "role": "replica",
+      "epoch": 1,
+      "last_seq": 0
+     }
+    },
+    "from": "n2"
+   },
+   "msg_id": 122,
+   "delay_ms": 40
+  },
+  {
+   "t_ms": 3132,
+   "kind": "deliver",
+   "frm": "n1",
+   "to": "c1",
+   "msg": {
+    "type": "pong",
+    "shards": {
+     "S1": {
+      "role": "primary",
+      "epoch": 1,
+      "last_seq": 0
+     },
+     "S2": {
+      "role": "replica",
+      "epoch": 1,
+      "last_seq": 0
+     }
+    },
+    "from": "n1"
+   },
+   "msg_id": 120,
+   "delay_ms": 71
+  },
+  {
+   "t_ms": 3300,
+   "kind": "client",
+   "node": "c1",
+   "text": "search: Midnight Blue Train (single / 2005)"
+  },
+  {
+   "t_ms": 3300,
+   "kind": "send",
+   "frm": "c1",
+   "to": "n1",
+   "msg": {
+    "type": "search",
+    "query_id": 12,
+    "shard": "S1",
+    "vector": [
+     0.486294,
+     0.57,
+     0.410643,
+     0.250251,
+     0.576126
+    ],
+    "k": 5,
+    "from": "c1"
+   },
+   "msg_id": 123
+  },
+  {
+   "t_ms": 3300,
+   "kind": "send",
+   "frm": "c1",
+   "to": "n2",
+   "msg": {
+    "type": "search",
+    "query_id": 12,
+    "shard": "S2",
+    "vector": [
+     0.486294,
+     0.57,
+     0.410643,
+     0.250251,
+     0.576126
+    ],
+    "k": 5,
+    "from": "c1"
+   },
+   "msg_id": 124
+  },
+  {
+   "t_ms": 3300,
+   "kind": "send",
+   "frm": "c1",
+   "to": "n3",
+   "msg": {
+    "type": "search",
+    "query_id": 12,
+    "shard": "S3",
+    "vector": [
+     0.486294,
+     0.57,
+     0.410643,
+     0.250251,
+     0.576126
+    ],
+    "k": 5,
+    "from": "c1"
+   },
+   "msg_id": 125
+  },
+  {
+   "t_ms": 3330,
+   "kind": "deliver",
+   "frm": "c1",
+   "to": "n3",
+   "msg": {
+    "type": "search",
+    "query_id": 12,
+    "shard": "S3",
+    "vector": [
+     0.486294,
+     0.57,
+     0.410643,
+     0.250251,
+     0.576126
+    ],
+    "k": 5,
+    "from": "c1"
+   },
+   "msg_id": 125,
+   "delay_ms": 30
+  },
+  {
+   "t_ms": 3330,
+   "kind": "send",
+   "frm": "n3",
+   "to": "c1",
+   "msg": {
+    "type": "results",
+    "query_id": 12,
+    "shard": "S3",
+    "hits": [
+     [
+      "0X7Rp8TOCxPGjqq5c9MD1r",
+      0.08013449297275178
+     ],
+     [
+      "6HbysdF4MEKMSH7hphe8XW",
+      0.1747091459912731
+     ],
+     [
+      "21TKHZHZb4FWeJJjPYFqPb",
+      0.18435704432974617
+     ],
+     [
+      "3qxNT7aipw9k0RSFxbzV8O",
+      0.1867898987820273
+     ],
+     [
+      "2xzrwtnHmDyezhpjl9IQia",
+      0.2247398825598163
+     ]
+    ],
+    "from": "n3"
+   },
+   "msg_id": 126
+  },
+  {
+   "t_ms": 3344,
+   "kind": "deliver",
+   "frm": "c1",
+   "to": "n2",
+   "msg": {
+    "type": "search",
+    "query_id": 12,
+    "shard": "S2",
+    "vector": [
+     0.486294,
+     0.57,
+     0.410643,
+     0.250251,
+     0.576126
+    ],
+    "k": 5,
+    "from": "c1"
+   },
+   "msg_id": 124,
+   "delay_ms": 44
+  },
+  {
+   "t_ms": 3344,
+   "kind": "send",
+   "frm": "n2",
+   "to": "c1",
+   "msg": {
+    "type": "results",
+    "query_id": 12,
+    "shard": "S2",
+    "hits": [
+     [
+      "32if1HxSotoQJtS81Dv5Ev",
+      0.13385194183126375
+     ],
+     [
+      "1ijcQhtl61JvOGho1kF0cm",
+      0.19655667782855918
+     ],
+     [
+      "4jhmJ6cJ80KrDkcZjMb4cQ",
+      0.2089822900534875
+     ],
+     [
+      "1O73ZKgl0THUImkHW6dfAL",
+      0.21870185211835771
+     ],
+     [
+      "5HAGOSvZSwes4XujkPWCd2",
+      0.22556889629113316
+     ]
+    ],
+    "from": "n2"
+   },
+   "msg_id": 127
+  },
+  {
+   "t_ms": 3362,
+   "kind": "deliver",
+   "frm": "c1",
+   "to": "n1",
+   "msg": {
+    "type": "search",
+    "query_id": 12,
+    "shard": "S1",
+    "vector": [
+     0.486294,
+     0.57,
+     0.410643,
+     0.250251,
+     0.576126
+    ],
+    "k": 5,
+    "from": "c1"
+   },
+   "msg_id": 123,
+   "delay_ms": 62
+  },
+  {
+   "t_ms": 3362,
+   "kind": "send",
+   "frm": "n1",
+   "to": "c1",
+   "msg": {
+    "type": "results",
+    "query_id": 12,
+    "shard": "S1",
+    "hits": [
+     [
+      "58GqU6yKrt3JqJMmNGT7ZZ",
+      0.13309797505597148
+     ],
+     [
+      "2mZEu8RtvC35q1Lwjg1zMd",
+      0.16741928223773986
+     ],
+     [
+      "2hxkbjPVAtDs2PCjvF56di",
+      0.21146002396197727
+     ],
+     [
+      "2cTaSKEc8OZdF6Tpg2QQsS",
+      0.22396784408035006
+     ],
+     [
+      "3nqqDo8CcCLke3ZoTgiOKf",
+      0.22714879603026739
+     ]
+    ],
+    "from": "n1"
+   },
+   "msg_id": 128
+  },
+  {
+   "t_ms": 3386,
+   "kind": "deliver",
+   "frm": "n2",
+   "to": "c1",
+   "msg": {
+    "type": "results",
+    "query_id": 12,
+    "shard": "S2",
+    "hits": [
+     [
+      "32if1HxSotoQJtS81Dv5Ev",
+      0.13385194183126375
+     ],
+     [
+      "1ijcQhtl61JvOGho1kF0cm",
+      0.19655667782855918
+     ],
+     [
+      "4jhmJ6cJ80KrDkcZjMb4cQ",
+      0.2089822900534875
+     ],
+     [
+      "1O73ZKgl0THUImkHW6dfAL",
+      0.21870185211835771
+     ],
+     [
+      "5HAGOSvZSwes4XujkPWCd2",
+      0.22556889629113316
+     ]
+    ],
+    "from": "n2"
+   },
+   "msg_id": 127,
+   "delay_ms": 42
+  },
+  {
+   "t_ms": 3409,
+   "kind": "deliver",
+   "frm": "n3",
+   "to": "c1",
+   "msg": {
+    "type": "results",
+    "query_id": 12,
+    "shard": "S3",
+    "hits": [
+     [
+      "0X7Rp8TOCxPGjqq5c9MD1r",
+      0.08013449297275178
+     ],
+     [
+      "6HbysdF4MEKMSH7hphe8XW",
+      0.1747091459912731
+     ],
+     [
+      "21TKHZHZb4FWeJJjPYFqPb",
+      0.18435704432974617
+     ],
+     [
+      "3qxNT7aipw9k0RSFxbzV8O",
+      0.1867898987820273
+     ],
+     [
+      "2xzrwtnHmDyezhpjl9IQia",
+      0.2247398825598163
+     ]
+    ],
+    "from": "n3"
+   },
+   "msg_id": 126,
+   "delay_ms": 79
+  },
+  {
+   "t_ms": 3426,
+   "kind": "deliver",
+   "frm": "n1",
+   "to": "c1",
+   "msg": {
+    "type": "results",
+    "query_id": 12,
+    "shard": "S1",
+    "hits": [
+     [
+      "58GqU6yKrt3JqJMmNGT7ZZ",
+      0.13309797505597148
+     ],
+     [
+      "2mZEu8RtvC35q1Lwjg1zMd",
+      0.16741928223773986
+     ],
+     [
+      "2hxkbjPVAtDs2PCjvF56di",
+      0.21146002396197727
+     ],
+     [
+      "2cTaSKEc8OZdF6Tpg2QQsS",
+      0.22396784408035006
+     ],
+     [
+      "3nqqDo8CcCLke3ZoTgiOKf",
+      0.22714879603026739
+     ]
+    ],
+    "from": "n1"
+   },
+   "msg_id": 128,
+   "delay_ms": 64
+  },
+  {
+   "t_ms": 3500,
+   "kind": "send",
+   "frm": "c1",
+   "to": "n1",
+   "msg": {
+    "type": "ping",
+    "coord_epoch": 1,
+    "from": "c1"
+   },
+   "msg_id": 129
+  },
+  {
+   "t_ms": 3500,
+   "kind": "send",
+   "frm": "c1",
+   "to": "n2",
+   "msg": {
+    "type": "ping",
+    "coord_epoch": 1,
+    "from": "c1"
+   },
+   "msg_id": 130
+  },
+  {
+   "t_ms": 3500,
+   "kind": "send",
+   "frm": "c1",
+   "to": "n3",
+   "msg": {
+    "type": "ping",
+    "coord_epoch": 1,
+    "from": "c1"
+   },
+   "msg_id": 131
+  },
+  {
+   "t_ms": 3500,
+   "kind": "send",
+   "frm": "c2",
+   "to": "c1",
+   "msg": {
+    "type": "ping",
+    "coord_epoch": 1,
+    "from": "c2"
+   },
+   "msg_id": 132
+  },
+  {
+   "t_ms": 3544,
+   "kind": "deliver",
+   "frm": "c1",
+   "to": "n2",
+   "msg": {
+    "type": "ping",
+    "coord_epoch": 1,
+    "from": "c1"
+   },
+   "msg_id": 130,
+   "delay_ms": 44
+  },
+  {
+   "t_ms": 3544,
+   "kind": "send",
+   "frm": "n2",
+   "to": "c1",
+   "msg": {
+    "type": "pong",
+    "shards": {
+     "S2": {
+      "role": "primary",
+      "epoch": 1,
+      "last_seq": 0
+     },
+     "S3": {
+      "role": "replica",
+      "epoch": 1,
+      "last_seq": 0
+     }
+    },
+    "from": "n2"
+   },
+   "msg_id": 133
+  },
+  {
+   "t_ms": 3555,
+   "kind": "deliver",
+   "frm": "c1",
+   "to": "n3",
+   "msg": {
+    "type": "ping",
+    "coord_epoch": 1,
+    "from": "c1"
+   },
+   "msg_id": 131,
+   "delay_ms": 55
+  },
+  {
+   "t_ms": 3555,
+   "kind": "send",
+   "frm": "n3",
+   "to": "c1",
+   "msg": {
+    "type": "pong",
+    "shards": {
+     "S1": {
+      "role": "replica",
+      "epoch": 1,
+      "last_seq": 0
+     },
+     "S3": {
+      "role": "primary",
+      "epoch": 1,
+      "last_seq": 0
+     }
+    },
+    "from": "n3"
+   },
+   "msg_id": 134
+  },
+  {
+   "t_ms": 3562,
+   "kind": "deliver",
+   "frm": "c2",
+   "to": "c1",
+   "msg": {
+    "type": "ping",
+    "coord_epoch": 1,
+    "from": "c2"
+   },
+   "msg_id": 132,
+   "delay_ms": 62
+  },
+  {
+   "t_ms": 3562,
+   "kind": "send",
+   "frm": "c1",
+   "to": "c2",
+   "msg": {
+    "type": "pong",
+    "role": "active",
+    "coord_epoch": 1,
+    "from": "c1"
+   },
+   "msg_id": 135
+  },
+  {
+   "t_ms": 3565,
+   "kind": "deliver",
+   "frm": "c1",
+   "to": "n1",
+   "msg": {
+    "type": "ping",
+    "coord_epoch": 1,
+    "from": "c1"
+   },
+   "msg_id": 129,
+   "delay_ms": 65
+  },
+  {
+   "t_ms": 3565,
+   "kind": "send",
+   "frm": "n1",
+   "to": "c1",
+   "msg": {
+    "type": "pong",
+    "shards": {
+     "S1": {
+      "role": "primary",
+      "epoch": 1,
+      "last_seq": 0
+     },
+     "S2": {
+      "role": "replica",
+      "epoch": 1,
+      "last_seq": 0
+     }
+    },
+    "from": "n1"
+   },
+   "msg_id": 136
+  },
+  {
+   "t_ms": 3596,
+   "kind": "deliver",
+   "frm": "n2",
+   "to": "c1",
+   "msg": {
+    "type": "pong",
+    "shards": {
+     "S2": {
+      "role": "primary",
+      "epoch": 1,
+      "last_seq": 0
+     },
+     "S3": {
+      "role": "replica",
+      "epoch": 1,
+      "last_seq": 0
+     }
+    },
+    "from": "n2"
+   },
+   "msg_id": 133,
+   "delay_ms": 52
+  },
+  {
+   "t_ms": 3600,
+   "kind": "client",
+   "node": "c1",
+   "text": "search: Slippery People - 2005 Remaster"
+  },
+  {
+   "t_ms": 3600,
+   "kind": "send",
+   "frm": "c1",
+   "to": "n1",
+   "msg": {
+    "type": "search",
+    "query_id": 13,
+    "shard": "S1",
+    "vector": [
+     0.903553,
+     0.63,
+     0.008795,
+     0.832161,
+     0.428168
+    ],
+    "k": 5,
+    "from": "c1"
+   },
+   "msg_id": 137
+  },
+  {
+   "t_ms": 3600,
+   "kind": "send",
+   "frm": "c1",
+   "to": "n2",
+   "msg": {
+    "type": "search",
+    "query_id": 13,
+    "shard": "S2",
+    "vector": [
+     0.903553,
+     0.63,
+     0.008795,
+     0.832161,
+     0.428168
+    ],
+    "k": 5,
+    "from": "c1"
+   },
+   "msg_id": 138
+  },
+  {
+   "t_ms": 3600,
+   "kind": "send",
+   "frm": "c1",
+   "to": "n3",
+   "msg": {
+    "type": "search",
+    "query_id": 13,
+    "shard": "S3",
+    "vector": [
+     0.903553,
+     0.63,
+     0.008795,
+     0.832161,
+     0.428168
+    ],
+    "k": 5,
+    "from": "c1"
+   },
+   "msg_id": 139
+  },
+  {
+   "t_ms": 3614,
+   "kind": "deliver",
+   "frm": "c1",
+   "to": "c2",
+   "msg": {
+    "type": "pong",
+    "role": "active",
+    "coord_epoch": 1,
+    "from": "c1"
+   },
+   "msg_id": 135,
+   "delay_ms": 52
+  },
+  {
+   "t_ms": 3621,
+   "kind": "deliver",
+   "frm": "n3",
+   "to": "c1",
+   "msg": {
+    "type": "pong",
+    "shards": {
+     "S1": {
+      "role": "replica",
+      "epoch": 1,
+      "last_seq": 0
+     },
+     "S3": {
+      "role": "primary",
+      "epoch": 1,
+      "last_seq": 0
+     }
+    },
+    "from": "n3"
+   },
+   "msg_id": 134,
+   "delay_ms": 66
+  },
+  {
+   "t_ms": 3624,
+   "kind": "deliver",
+   "frm": "n1",
+   "to": "c1",
+   "msg": {
+    "type": "pong",
+    "shards": {
+     "S1": {
+      "role": "primary",
+      "epoch": 1,
+      "last_seq": 0
+     },
+     "S2": {
+      "role": "replica",
+      "epoch": 1,
+      "last_seq": 0
+     }
+    },
+    "from": "n1"
+   },
+   "msg_id": 136,
+   "delay_ms": 59
+  },
+  {
+   "t_ms": 3647,
+   "kind": "deliver",
+   "frm": "c1",
+   "to": "n1",
+   "msg": {
+    "type": "search",
+    "query_id": 13,
+    "shard": "S1",
+    "vector": [
+     0.903553,
+     0.63,
+     0.008795,
+     0.832161,
+     0.428168
+    ],
+    "k": 5,
+    "from": "c1"
+   },
+   "msg_id": 137,
+   "delay_ms": 47
+  },
+  {
+   "t_ms": 3647,
+   "kind": "send",
+   "frm": "n1",
+   "to": "c1",
+   "msg": {
+    "type": "results",
+    "query_id": 13,
+    "shard": "S1",
+    "hits": [
+     [
+      "46isbLazuTWYLoIgQka2L5",
+      0.14664957833215886
+     ],
+     [
+      "4cexElUa8dC41ns1YW1pF0",
+      0.14773830326966664
+     ],
+     [
+      "1r6cqbmfVlAZYrrJMhBk7K",
+      0.18394546927554375
+     ],
+     [
+      "0XVF3UyzEoIoQsGNBlz9gz",
+      0.18746576841919704
+     ],
+     [
+      "1DA1HMWSAGuL9UWZlAWer6",
+      0.19649763785348673
+     ]
+    ],
+    "from": "n1"
+   },
+   "msg_id": 140
+  },
+  {
+   "t_ms": 3665,
+   "kind": "deliver",
+   "frm": "c1",
+   "to": "n3",
+   "msg": {
+    "type": "search",
+    "query_id": 13,
+    "shard": "S3",
+    "vector": [
+     0.903553,
+     0.63,
+     0.008795,
+     0.832161,
+     0.428168
+    ],
+    "k": 5,
+    "from": "c1"
+   },
+   "msg_id": 139,
+   "delay_ms": 65
+  },
+  {
+   "t_ms": 3665,
+   "kind": "send",
+   "frm": "n3",
+   "to": "c1",
+   "msg": {
+    "type": "results",
+    "query_id": 13,
+    "shard": "S3",
+    "hits": [
+     [
+      "6eN9ojhdC7vf72Fb8HBgP9",
+      0.14770010567023975
+     ],
+     [
+      "2UxHigf7Mmgkm03eJ5xe9b",
+      0.1609467554472597
+     ],
+     [
+      "1n2AYj4E5hgkgKBBw1BaO3",
+      0.17784419303142848
+     ],
+     [
+      "2CGhzWArXQZG86V1Ztv4Q2",
+      0.20800076594570513
+     ],
+     [
+      "6ZqWXWIh6yy2tfJwX0xnO3",
+      0.21512829703690778
+     ]
+    ],
+    "from": "n3"
+   },
+   "msg_id": 141
+  },
+  {
+   "t_ms": 3672,
+   "kind": "deliver",
+   "frm": "c1",
+   "to": "n2",
+   "msg": {
+    "type": "search",
+    "query_id": 13,
+    "shard": "S2",
+    "vector": [
+     0.903553,
+     0.63,
+     0.008795,
+     0.832161,
+     0.428168
+    ],
+    "k": 5,
+    "from": "c1"
+   },
+   "msg_id": 138,
+   "delay_ms": 72
+  },
+  {
+   "t_ms": 3672,
+   "kind": "send",
+   "frm": "n2",
+   "to": "c1",
+   "msg": {
+    "type": "results",
+    "query_id": 13,
+    "shard": "S2",
+    "hits": [
+     [
+      "0XPWOuLNzlgrV4H6JKd5kk",
+      0.03136039366780974
+     ],
+     [
+      "58r4JuwHhXLAkttkaUZfLw",
+      0.13111681640430414
+     ],
+     [
+      "6uz9eJxcD9HmyRgWmk9h9H",
+      0.1413730737304669
+     ],
+     [
+      "1qy1BWTJMXW4Q1oVbB4ybO",
+      0.14717060404170393
+     ],
+     [
+      "6rGz0FddK18McPSG6lNlip",
+      0.17399084319009442
+     ]
+    ],
+    "from": "n2"
+   },
+   "msg_id": 142
+  },
+  {
+   "t_ms": 3702,
+   "kind": "deliver",
+   "frm": "n2",
+   "to": "c1",
+   "msg": {
+    "type": "results",
+    "query_id": 13,
+    "shard": "S2",
+    "hits": [
+     [
+      "0XPWOuLNzlgrV4H6JKd5kk",
+      0.03136039366780974
+     ],
+     [
+      "58r4JuwHhXLAkttkaUZfLw",
+      0.13111681640430414
+     ],
+     [
+      "6uz9eJxcD9HmyRgWmk9h9H",
+      0.1413730737304669
+     ],
+     [
+      "1qy1BWTJMXW4Q1oVbB4ybO",
+      0.14717060404170393
+     ],
+     [
+      "6rGz0FddK18McPSG6lNlip",
+      0.17399084319009442
+     ]
+    ],
+    "from": "n2"
+   },
+   "msg_id": 142,
+   "delay_ms": 30
+  },
+  {
+   "t_ms": 3715,
+   "kind": "deliver",
+   "frm": "n1",
+   "to": "c1",
+   "msg": {
+    "type": "results",
+    "query_id": 13,
+    "shard": "S1",
+    "hits": [
+     [
+      "46isbLazuTWYLoIgQka2L5",
+      0.14664957833215886
+     ],
+     [
+      "4cexElUa8dC41ns1YW1pF0",
+      0.14773830326966664
+     ],
+     [
+      "1r6cqbmfVlAZYrrJMhBk7K",
+      0.18394546927554375
+     ],
+     [
+      "0XVF3UyzEoIoQsGNBlz9gz",
+      0.18746576841919704
+     ],
+     [
+      "1DA1HMWSAGuL9UWZlAWer6",
+      0.19649763785348673
+     ]
+    ],
+    "from": "n1"
+   },
+   "msg_id": 140,
+   "delay_ms": 68
+  },
+  {
+   "t_ms": 3741,
+   "kind": "deliver",
+   "frm": "n3",
+   "to": "c1",
+   "msg": {
+    "type": "results",
+    "query_id": 13,
+    "shard": "S3",
+    "hits": [
+     [
+      "6eN9ojhdC7vf72Fb8HBgP9",
+      0.14770010567023975
+     ],
+     [
+      "2UxHigf7Mmgkm03eJ5xe9b",
+      0.1609467554472597
+     ],
+     [
+      "1n2AYj4E5hgkgKBBw1BaO3",
+      0.17784419303142848
+     ],
+     [
+      "2CGhzWArXQZG86V1Ztv4Q2",
+      0.20800076594570513
+     ],
+     [
+      "6ZqWXWIh6yy2tfJwX0xnO3",
+      0.21512829703690778
+     ]
+    ],
+    "from": "n3"
+   },
+   "msg_id": 141,
+   "delay_ms": 76
+  },
+  {
+   "t_ms": 3900,
+   "kind": "client",
+   "node": "c1",
+   "text": "search: Jungle Drum"
+  },
+  {
+   "t_ms": 3900,
+   "kind": "send",
+   "frm": "c1",
+   "to": "n1",
+   "msg": {
+    "type": "search",
+    "query_id": 14,
+    "shard": "S1",
+    "vector": [
+     0.646701,
+     0.89,
+     0.131526,
+     0.862312,
+     0.486149
+    ],
+    "k": 5,
+    "from": "c1"
+   },
+   "msg_id": 143
+  },
+  {
+   "t_ms": 3900,
+   "kind": "send",
+   "frm": "c1",
+   "to": "n2",
+   "msg": {
+    "type": "search",
+    "query_id": 14,
+    "shard": "S2",
+    "vector": [
+     0.646701,
+     0.89,
+     0.131526,
+     0.862312,
+     0.486149
+    ],
+    "k": 5,
+    "from": "c1"
+   },
+   "msg_id": 144
+  },
+  {
+   "t_ms": 3900,
+   "kind": "send",
+   "frm": "c1",
+   "to": "n3",
+   "msg": {
+    "type": "search",
+    "query_id": 14,
+    "shard": "S3",
+    "vector": [
+     0.646701,
+     0.89,
+     0.131526,
+     0.862312,
+     0.486149
+    ],
+    "k": 5,
+    "from": "c1"
+   },
+   "msg_id": 145
+  },
+  {
+   "t_ms": 3954,
+   "kind": "deliver",
+   "frm": "c1",
+   "to": "n1",
+   "msg": {
+    "type": "search",
+    "query_id": 14,
+    "shard": "S1",
+    "vector": [
+     0.646701,
+     0.89,
+     0.131526,
+     0.862312,
+     0.486149
+    ],
+    "k": 5,
+    "from": "c1"
+   },
+   "msg_id": 143,
+   "delay_ms": 54
+  },
+  {
+   "t_ms": 3954,
+   "kind": "send",
+   "frm": "n1",
+   "to": "c1",
+   "msg": {
+    "type": "results",
+    "query_id": 14,
+    "shard": "S1",
+    "hits": [
+     [
+      "6o7RI92scC7x0d0exhdyvA",
+      0.1041543093971633
+     ],
+     [
+      "3Q2YTJihx6gPSyEgSzi44U",
+      0.11587505258251231
+     ],
+     [
+      "40KeMi4kkYpAlT1VmjrxDb",
+      0.1362779301721302
+     ],
+     [
+      "6gjWaNJ7hRldKF76o5ruFe",
+      0.14179847679717864
+     ],
+     [
+      "5z4AXu1gorKi6CU08B6uEk",
+      0.14851824514180062
+     ]
+    ],
+    "from": "n1"
+   },
+   "msg_id": 146
+  },
+  {
+   "t_ms": 3977,
+   "kind": "deliver",
+   "frm": "c1",
+   "to": "n3",
+   "msg": {
+    "type": "search",
+    "query_id": 14,
+    "shard": "S3",
+    "vector": [
+     0.646701,
+     0.89,
+     0.131526,
+     0.862312,
+     0.486149
+    ],
+    "k": 5,
+    "from": "c1"
+   },
+   "msg_id": 145,
+   "delay_ms": 77
+  },
+  {
+   "t_ms": 3977,
+   "kind": "send",
+   "frm": "n3",
+   "to": "c1",
+   "msg": {
+    "type": "results",
+    "query_id": 14,
+    "shard": "S3",
+    "hits": [
+     [
+      "5aQoLhwKz5Vxjh63P7XfYi",
+      0.11869542510981625
+     ],
+     [
+      "0q6UFfew9uxNgxqWM0Q7wd",
+      0.1259596730902395
+     ],
+     [
+      "3y82llo6mdfHpUw9hgSeqX",
+      0.1269236386060532
+     ],
+     [
+      "5OHNTGHfzm41FeJJdSUPSM",
+      0.14109799270365256
+     ],
+     [
+      "3u5GmyJP2MU3tEJgyiAG2T",
+      0.14256581422276518
+     ]
+    ],
+    "from": "n3"
+   },
+   "msg_id": 147
+  },
+  {
+   "t_ms": 3980,
+   "kind": "deliver",
+   "frm": "c1",
+   "to": "n2",
+   "msg": {
+    "type": "search",
+    "query_id": 14,
+    "shard": "S2",
+    "vector": [
+     0.646701,
+     0.89,
+     0.131526,
+     0.862312,
+     0.486149
+    ],
+    "k": 5,
+    "from": "c1"
+   },
+   "msg_id": 144,
+   "delay_ms": 80
+  },
+  {
+   "t_ms": 3980,
+   "kind": "send",
+   "frm": "n2",
+   "to": "c1",
+   "msg": {
+    "type": "results",
+    "query_id": 14,
+    "shard": "S2",
+    "hits": [
+     [
+      "1ARMzxkdm9zZVADKViuYS9",
+      0.10775225698796287
+     ],
+     [
+      "6wXdVXcWyAKbtnytIdgsYS",
+      0.11736741392737599
+     ],
+     [
+      "5sqPE9h98DkO5ms20NUiUg",
+      0.13669273231960802
+     ],
+     [
+      "67ZZqOrQH4Bshguxw9GPkh",
+      0.13808852692747509
+     ],
+     [
+      "3iPBvMNzfa9e4RkWa6biwC",
+      0.14228377600766715
+     ]
+    ],
+    "from": "n2"
+   },
+   "msg_id": 148
+  },
+  {
+   "t_ms": 4000,
+   "kind": "send",
+   "frm": "c1",
+   "to": "n1",
+   "msg": {
+    "type": "ping",
+    "coord_epoch": 1,
+    "from": "c1"
+   },
+   "msg_id": 149
+  },
+  {
+   "t_ms": 4000,
+   "kind": "send",
+   "frm": "c1",
+   "to": "n2",
+   "msg": {
+    "type": "ping",
+    "coord_epoch": 1,
+    "from": "c1"
+   },
+   "msg_id": 150
+  },
+  {
+   "t_ms": 4000,
+   "kind": "send",
+   "frm": "c1",
+   "to": "n3",
+   "msg": {
+    "type": "ping",
+    "coord_epoch": 1,
+    "from": "c1"
+   },
+   "msg_id": 151
+  },
+  {
+   "t_ms": 4000,
+   "kind": "send",
+   "frm": "c2",
+   "to": "c1",
+   "msg": {
+    "type": "ping",
+    "coord_epoch": 1,
+    "from": "c2"
+   },
+   "msg_id": 152
+  },
+  {
+   "t_ms": 4015,
+   "kind": "deliver",
+   "frm": "n3",
+   "to": "c1",
+   "msg": {
+    "type": "results",
+    "query_id": 14,
+    "shard": "S3",
+    "hits": [
+     [
+      "5aQoLhwKz5Vxjh63P7XfYi",
+      0.11869542510981625
+     ],
+     [
+      "0q6UFfew9uxNgxqWM0Q7wd",
+      0.1259596730902395
+     ],
+     [
+      "3y82llo6mdfHpUw9hgSeqX",
+      0.1269236386060532
+     ],
+     [
+      "5OHNTGHfzm41FeJJdSUPSM",
+      0.14109799270365256
+     ],
+     [
+      "3u5GmyJP2MU3tEJgyiAG2T",
+      0.14256581422276518
+     ]
+    ],
+    "from": "n3"
+   },
+   "msg_id": 147,
+   "delay_ms": 38
+  },
+  {
+   "t_ms": 4016,
+   "kind": "deliver",
+   "frm": "n1",
+   "to": "c1",
+   "msg": {
+    "type": "results",
+    "query_id": 14,
+    "shard": "S1",
+    "hits": [
+     [
+      "6o7RI92scC7x0d0exhdyvA",
+      0.1041543093971633
+     ],
+     [
+      "3Q2YTJihx6gPSyEgSzi44U",
+      0.11587505258251231
+     ],
+     [
+      "40KeMi4kkYpAlT1VmjrxDb",
+      0.1362779301721302
+     ],
+     [
+      "6gjWaNJ7hRldKF76o5ruFe",
+      0.14179847679717864
+     ],
+     [
+      "5z4AXu1gorKi6CU08B6uEk",
+      0.14851824514180062
+     ]
+    ],
+    "from": "n1"
+   },
+   "msg_id": 146,
+   "delay_ms": 62
+  },
+  {
+   "t_ms": 4043,
+   "kind": "deliver",
+   "frm": "n2",
+   "to": "c1",
+   "msg": {
+    "type": "results",
+    "query_id": 14,
+    "shard": "S2",
+    "hits": [
+     [
+      "1ARMzxkdm9zZVADKViuYS9",
+      0.10775225698796287
+     ],
+     [
+      "6wXdVXcWyAKbtnytIdgsYS",
+      0.11736741392737599
+     ],
+     [
+      "5sqPE9h98DkO5ms20NUiUg",
+      0.13669273231960802
+     ],
+     [
+      "67ZZqOrQH4Bshguxw9GPkh",
+      0.13808852692747509
+     ],
+     [
+      "3iPBvMNzfa9e4RkWa6biwC",
+      0.14228377600766715
+     ]
+    ],
+    "from": "n2"
+   },
+   "msg_id": 148,
+   "delay_ms": 63
+  },
+  {
+   "t_ms": 4043,
+   "kind": "deliver",
+   "frm": "c1",
+   "to": "n3",
+   "msg": {
+    "type": "ping",
+    "coord_epoch": 1,
+    "from": "c1"
+   },
+   "msg_id": 151,
+   "delay_ms": 43
+  },
+  {
+   "t_ms": 4043,
+   "kind": "send",
+   "frm": "n3",
+   "to": "c1",
+   "msg": {
+    "type": "pong",
+    "shards": {
+     "S1": {
+      "role": "replica",
+      "epoch": 1,
+      "last_seq": 0
+     },
+     "S3": {
+      "role": "primary",
+      "epoch": 1,
+      "last_seq": 0
+     }
+    },
+    "from": "n3"
+   },
+   "msg_id": 153
+  },
+  {
+   "t_ms": 4057,
+   "kind": "deliver",
+   "frm": "c2",
+   "to": "c1",
+   "msg": {
+    "type": "ping",
+    "coord_epoch": 1,
+    "from": "c2"
+   },
+   "msg_id": 152,
+   "delay_ms": 57
+  },
+  {
+   "t_ms": 4057,
+   "kind": "send",
+   "frm": "c1",
+   "to": "c2",
+   "msg": {
+    "type": "pong",
+    "role": "active",
+    "coord_epoch": 1,
+    "from": "c1"
+   },
+   "msg_id": 154
+  },
+  {
+   "t_ms": 4065,
+   "kind": "deliver",
+   "frm": "c1",
+   "to": "n2",
+   "msg": {
+    "type": "ping",
+    "coord_epoch": 1,
+    "from": "c1"
+   },
+   "msg_id": 150,
+   "delay_ms": 65
+  },
+  {
+   "t_ms": 4065,
+   "kind": "send",
+   "frm": "n2",
+   "to": "c1",
+   "msg": {
+    "type": "pong",
+    "shards": {
+     "S2": {
+      "role": "primary",
+      "epoch": 1,
+      "last_seq": 0
+     },
+     "S3": {
+      "role": "replica",
+      "epoch": 1,
+      "last_seq": 0
+     }
+    },
+    "from": "n2"
+   },
+   "msg_id": 155
+  },
+  {
+   "t_ms": 4076,
+   "kind": "deliver",
+   "frm": "n3",
+   "to": "c1",
+   "msg": {
+    "type": "pong",
+    "shards": {
+     "S1": {
+      "role": "replica",
+      "epoch": 1,
+      "last_seq": 0
+     },
+     "S3": {
+      "role": "primary",
+      "epoch": 1,
+      "last_seq": 0
+     }
+    },
+    "from": "n3"
+   },
+   "msg_id": 153,
+   "delay_ms": 33
+  },
+  {
+   "t_ms": 4079,
+   "kind": "deliver",
+   "frm": "c1",
+   "to": "n1",
+   "msg": {
+    "type": "ping",
+    "coord_epoch": 1,
+    "from": "c1"
+   },
+   "msg_id": 149,
+   "delay_ms": 79
+  },
+  {
+   "t_ms": 4079,
+   "kind": "send",
+   "frm": "n1",
+   "to": "c1",
+   "msg": {
+    "type": "pong",
+    "shards": {
+     "S1": {
+      "role": "primary",
+      "epoch": 1,
+      "last_seq": 0
+     },
+     "S2": {
+      "role": "replica",
+      "epoch": 1,
+      "last_seq": 0
+     }
+    },
+    "from": "n1"
+   },
+   "msg_id": 156
+  },
+  {
+   "t_ms": 4117,
+   "kind": "deliver",
+   "frm": "c1",
+   "to": "c2",
+   "msg": {
+    "type": "pong",
+    "role": "active",
+    "coord_epoch": 1,
+    "from": "c1"
+   },
+   "msg_id": 154,
+   "delay_ms": 60
+  },
+  {
+   "t_ms": 4118,
+   "kind": "deliver",
+   "frm": "n2",
+   "to": "c1",
+   "msg": {
+    "type": "pong",
+    "shards": {
+     "S2": {
+      "role": "primary",
+      "epoch": 1,
+      "last_seq": 0
+     },
+     "S3": {
+      "role": "replica",
+      "epoch": 1,
+      "last_seq": 0
+     }
+    },
+    "from": "n2"
+   },
+   "msg_id": 155,
+   "delay_ms": 53
+  },
+  {
+   "t_ms": 4145,
+   "kind": "deliver",
+   "frm": "n1",
+   "to": "c1",
+   "msg": {
+    "type": "pong",
+    "shards": {
+     "S1": {
+      "role": "primary",
+      "epoch": 1,
+      "last_seq": 0
+     },
+     "S2": {
+      "role": "replica",
+      "epoch": 1,
+      "last_seq": 0
+     }
+    },
+    "from": "n1"
+   },
+   "msg_id": 156,
+   "delay_ms": 66
+  },
+  {
+   "t_ms": 4200,
+   "kind": "client",
+   "node": "c1",
+   "text": "search: El aire de la calle"
+  },
+  {
+   "t_ms": 4200,
+   "kind": "send",
+   "frm": "c1",
+   "to": "n1",
+   "msg": {
+    "type": "search",
+    "query_id": 15,
+    "shard": "S1",
+    "vector": [
+     0.766497,
+     0.614,
+     0.528112,
+     0.891457,
+     0.410853
+    ],
+    "k": 5,
+    "from": "c1"
+   },
+   "msg_id": 157
+  },
+  {
+   "t_ms": 4200,
+   "kind": "send",
+   "frm": "c1",
+   "to": "n2",
+   "msg": {
+    "type": "search",
+    "query_id": 15,
+    "shard": "S2",
+    "vector": [
+     0.766497,
+     0.614,
+     0.528112,
+     0.891457,
+     0.410853
+    ],
+    "k": 5,
+    "from": "c1"
+   },
+   "msg_id": 158
+  },
+  {
+   "t_ms": 4200,
+   "kind": "send",
+   "frm": "c1",
+   "to": "n3",
+   "msg": {
+    "type": "search",
+    "query_id": 15,
+    "shard": "S3",
+    "vector": [
+     0.766497,
+     0.614,
+     0.528112,
+     0.891457,
+     0.410853
+    ],
+    "k": 5,
+    "from": "c1"
+   },
+   "msg_id": 159
+  },
+  {
+   "t_ms": 4242,
+   "kind": "deliver",
+   "frm": "c1",
+   "to": "n2",
+   "msg": {
+    "type": "search",
+    "query_id": 15,
+    "shard": "S2",
+    "vector": [
+     0.766497,
+     0.614,
+     0.528112,
+     0.891457,
+     0.410853
+    ],
+    "k": 5,
+    "from": "c1"
+   },
+   "msg_id": 158,
+   "delay_ms": 42
+  },
+  {
+   "t_ms": 4242,
+   "kind": "send",
+   "frm": "n2",
+   "to": "c1",
+   "msg": {
+    "type": "results",
+    "query_id": 15,
+    "shard": "S2",
+    "hits": [
+     [
+      "5JW9gM2wG8dE4fvLbkvHcy",
+      0.1757149999886179
+     ],
+     [
+      "5tELOEXo8pkuKb9EeSghXt",
+      0.1929240703437495
+     ],
+     [
+      "7b4TVBg0ia6mDUafJjeH0N",
+      0.20654825915267355
+     ],
+     [
+      "4F3GHDGt4yznPzdn9ScHYq",
+      0.26746249861616117
+     ],
+     [
+      "7JJmb5XwzOO8jgpou264Ml",
+      0.2979208932955189
+     ]
+    ],
+    "from": "n2"
+   },
+   "msg_id": 160
+  },
+  {
+   "t_ms": 4262,
+   "kind": "deliver",
+   "frm": "c1",
+   "to": "n3",
+   "msg": {
+    "type": "search",
+    "query_id": 15,
+    "shard": "S3",
+    "vector": [
+     0.766497,
+     0.614,
+     0.528112,
+     0.891457,
+     0.410853
+    ],
+    "k": 5,
+    "from": "c1"
+   },
+   "msg_id": 159,
+   "delay_ms": 62
+  },
+  {
+   "t_ms": 4262,
+   "kind": "send",
+   "frm": "n3",
+   "to": "c1",
+   "msg": {
+    "type": "results",
+    "query_id": 15,
+    "shard": "S3",
+    "hits": [
+     [
+      "055xoYPMw5bQYFxlbBZ123",
+      0.08511027402728766
+     ],
+     [
+      "7tnOSv6Q3GreYZQWarWIz4",
+      0.10928876537412252
+     ],
+     [
+      "7Kvr4zY7aNcHzhXHmLxVN1",
+      0.1125887612108775
+     ],
+     [
+      "1WXzAqsM3KICUiL0tspOkW",
+      0.17032185212414758
+     ],
+     [
+      "3CQ50kvvvUIWMIOlUrvTBm",
+      0.17260769071510107
+     ]
+    ],
+    "from": "n3"
+   },
+   "msg_id": 161
+  },
+  {
+   "t_ms": 4265,
+   "kind": "deliver",
+   "frm": "c1",
+   "to": "n1",
+   "msg": {
+    "type": "search",
+    "query_id": 15,
+    "shard": "S1",
+    "vector": [
+     0.766497,
+     0.614,
+     0.528112,
+     0.891457,
+     0.410853
+    ],
+    "k": 5,
+    "from": "c1"
+   },
+   "msg_id": 157,
+   "delay_ms": 65
+  },
+  {
+   "t_ms": 4265,
+   "kind": "send",
+   "frm": "n1",
+   "to": "c1",
+   "msg": {
+    "type": "results",
+    "query_id": 15,
+    "shard": "S1",
+    "hits": [
+     [
+      "0Dsj4OiiWw4WkgbAkQaMY1",
+      0.1351650995967524
+     ],
+     [
+      "5Dz8nrwQlPLE68WaTEIqY5",
+      0.16845261463984468
+     ],
+     [
+      "0Ne4nzvVi5FQXwiYCkjUqX",
+      0.20266290628282232
+     ],
+     [
+      "50IsRhksHs6Uic61RaGoed",
+      0.21530792132664325
+     ],
+     [
+      "4SrXpaZtMokUhhFkgzDMpK",
+      0.23700076052409616
+     ]
+    ],
+    "from": "n1"
+   },
+   "msg_id": 162
+  },
+  {
+   "t_ms": 4298,
+   "kind": "deliver",
+   "frm": "n2",
+   "to": "c1",
+   "msg": {
+    "type": "results",
+    "query_id": 15,
+    "shard": "S2",
+    "hits": [
+     [
+      "5JW9gM2wG8dE4fvLbkvHcy",
+      0.1757149999886179
+     ],
+     [
+      "5tELOEXo8pkuKb9EeSghXt",
+      0.1929240703437495
+     ],
+     [
+      "7b4TVBg0ia6mDUafJjeH0N",
+      0.20654825915267355
+     ],
+     [
+      "4F3GHDGt4yznPzdn9ScHYq",
+      0.26746249861616117
+     ],
+     [
+      "7JJmb5XwzOO8jgpou264Ml",
+      0.2979208932955189
+     ]
+    ],
+    "from": "n2"
+   },
+   "msg_id": 160,
+   "delay_ms": 56
+  },
+  {
+   "t_ms": 4317,
+   "kind": "deliver",
+   "frm": "n1",
+   "to": "c1",
+   "msg": {
+    "type": "results",
+    "query_id": 15,
+    "shard": "S1",
+    "hits": [
+     [
+      "0Dsj4OiiWw4WkgbAkQaMY1",
+      0.1351650995967524
+     ],
+     [
+      "5Dz8nrwQlPLE68WaTEIqY5",
+      0.16845261463984468
+     ],
+     [
+      "0Ne4nzvVi5FQXwiYCkjUqX",
+      0.20266290628282232
+     ],
+     [
+      "50IsRhksHs6Uic61RaGoed",
+      0.21530792132664325
+     ],
+     [
+      "4SrXpaZtMokUhhFkgzDMpK",
+      0.23700076052409616
+     ]
+    ],
+    "from": "n1"
+   },
+   "msg_id": 162,
+   "delay_ms": 52
+  },
+  {
+   "t_ms": 4323,
+   "kind": "deliver",
+   "frm": "n3",
+   "to": "c1",
+   "msg": {
+    "type": "results",
+    "query_id": 15,
+    "shard": "S3",
+    "hits": [
+     [
+      "055xoYPMw5bQYFxlbBZ123",
+      0.08511027402728766
+     ],
+     [
+      "7tnOSv6Q3GreYZQWarWIz4",
+      0.10928876537412252
+     ],
+     [
+      "7Kvr4zY7aNcHzhXHmLxVN1",
+      0.1125887612108775
+     ],
+     [
+      "1WXzAqsM3KICUiL0tspOkW",
+      0.17032185212414758
+     ],
+     [
+      "3CQ50kvvvUIWMIOlUrvTBm",
+      0.17260769071510107
+     ]
+    ],
+    "from": "n3"
+   },
+   "msg_id": 161,
+   "delay_ms": 61
+  },
+  {
+   "t_ms": 4500,
+   "kind": "send",
+   "frm": "c1",
+   "to": "n1",
+   "msg": {
+    "type": "ping",
+    "coord_epoch": 1,
+    "from": "c1"
+   },
+   "msg_id": 163
+  },
+  {
+   "t_ms": 4500,
+   "kind": "send",
+   "frm": "c1",
+   "to": "n2",
+   "msg": {
+    "type": "ping",
+    "coord_epoch": 1,
+    "from": "c1"
+   },
+   "msg_id": 164
+  },
+  {
+   "t_ms": 4500,
+   "kind": "send",
+   "frm": "c1",
+   "to": "n3",
+   "msg": {
+    "type": "ping",
+    "coord_epoch": 1,
+    "from": "c1"
+   },
+   "msg_id": 165
+  },
+  {
+   "t_ms": 4500,
+   "kind": "send",
+   "frm": "c2",
+   "to": "c1",
+   "msg": {
+    "type": "ping",
+    "coord_epoch": 1,
+    "from": "c2"
+   },
+   "msg_id": 166
+  },
+  {
+   "t_ms": 4500,
+   "kind": "client",
+   "node": "c1",
+   "text": "search: Noaptea Nimanui"
+  },
+  {
+   "t_ms": 4500,
+   "kind": "send",
+   "frm": "c1",
+   "to": "n1",
+   "msg": {
+    "type": "search",
+    "query_id": 16,
+    "shard": "S1",
+    "vector": [
+     0.273096,
+     0.913,
+     0.000232,
+     0.155779,
+     0.403107
+    ],
+    "k": 5,
+    "from": "c1"
+   },
+   "msg_id": 167
+  },
+  {
+   "t_ms": 4500,
+   "kind": "send",
+   "frm": "c1",
+   "to": "n2",
+   "msg": {
+    "type": "search",
+    "query_id": 16,
+    "shard": "S2",
+    "vector": [
+     0.273096,
+     0.913,
+     0.000232,
+     0.155779,
+     0.403107
+    ],
+    "k": 5,
+    "from": "c1"
+   },
+   "msg_id": 168
+  },
+  {
+   "t_ms": 4500,
+   "kind": "send",
+   "frm": "c1",
+   "to": "n3",
+   "msg": {
+    "type": "search",
+    "query_id": 16,
+    "shard": "S3",
+    "vector": [
+     0.273096,
+     0.913,
+     0.000232,
+     0.155779,
+     0.403107
+    ],
+    "k": 5,
+    "from": "c1"
+   },
+   "msg_id": 169
+  },
+  {
+   "t_ms": 4530,
+   "kind": "deliver",
+   "frm": "c1",
+   "to": "n3",
+   "msg": {
+    "type": "ping",
+    "coord_epoch": 1,
+    "from": "c1"
+   },
+   "msg_id": 165,
+   "delay_ms": 30
+  },
+  {
+   "t_ms": 4530,
+   "kind": "send",
+   "frm": "n3",
+   "to": "c1",
+   "msg": {
+    "type": "pong",
+    "shards": {
+     "S1": {
+      "role": "replica",
+      "epoch": 1,
+      "last_seq": 0
+     },
+     "S3": {
+      "role": "primary",
+      "epoch": 1,
+      "last_seq": 0
+     }
+    },
+    "from": "n3"
+   },
+   "msg_id": 170
+  },
+  {
+   "t_ms": 4552,
+   "kind": "deliver",
+   "frm": "c1",
+   "to": "n2",
+   "msg": {
+    "type": "ping",
+    "coord_epoch": 1,
+    "from": "c1"
+   },
+   "msg_id": 164,
+   "delay_ms": 52
+  },
+  {
+   "t_ms": 4552,
+   "kind": "send",
+   "frm": "n2",
+   "to": "c1",
+   "msg": {
+    "type": "pong",
+    "shards": {
+     "S2": {
+      "role": "primary",
+      "epoch": 1,
+      "last_seq": 0
+     },
+     "S3": {
+      "role": "replica",
+      "epoch": 1,
+      "last_seq": 0
+     }
+    },
+    "from": "n2"
+   },
+   "msg_id": 171
+  },
+  {
+   "t_ms": 4556,
+   "kind": "deliver",
+   "frm": "c1",
+   "to": "n1",
+   "msg": {
+    "type": "ping",
+    "coord_epoch": 1,
+    "from": "c1"
+   },
+   "msg_id": 163,
+   "delay_ms": 56
+  },
+  {
+   "t_ms": 4556,
+   "kind": "send",
+   "frm": "n1",
+   "to": "c1",
+   "msg": {
+    "type": "pong",
+    "shards": {
+     "S1": {
+      "role": "primary",
+      "epoch": 1,
+      "last_seq": 0
+     },
+     "S2": {
+      "role": "replica",
+      "epoch": 1,
+      "last_seq": 0
+     }
+    },
+    "from": "n1"
+   },
+   "msg_id": 172
+  },
+  {
+   "t_ms": 4564,
+   "kind": "deliver",
+   "frm": "c2",
+   "to": "c1",
+   "msg": {
+    "type": "ping",
+    "coord_epoch": 1,
+    "from": "c2"
+   },
+   "msg_id": 166,
+   "delay_ms": 64
+  },
+  {
+   "t_ms": 4564,
+   "kind": "send",
+   "frm": "c1",
+   "to": "c2",
+   "msg": {
+    "type": "pong",
+    "role": "active",
+    "coord_epoch": 1,
+    "from": "c1"
+   },
+   "msg_id": 173
+  },
+  {
+   "t_ms": 4564,
+   "kind": "deliver",
+   "frm": "c1",
+   "to": "n1",
+   "msg": {
+    "type": "search",
+    "query_id": 16,
+    "shard": "S1",
+    "vector": [
+     0.273096,
+     0.913,
+     0.000232,
+     0.155779,
+     0.403107
+    ],
+    "k": 5,
+    "from": "c1"
+   },
+   "msg_id": 167,
+   "delay_ms": 64
+  },
+  {
+   "t_ms": 4564,
+   "kind": "send",
+   "frm": "n1",
+   "to": "c1",
+   "msg": {
+    "type": "results",
+    "query_id": 16,
+    "shard": "S1",
+    "hits": [
+     [
+      "3bhjayogyBpFaOT91JQQLG",
+      0.09440471797002518
+     ],
+     [
+      "6pNVaFHQqN8enURB2dcVxr",
+      0.1064916395544739
+     ],
+     [
+      "0qZfhc3NDoeWKomjWX3DBU",
+      0.1093914787129235
+     ],
+     [
+      "4GRgeMNKXKSqmkKRqzoXB7",
+      0.13511048392704397
+     ],
+     [
+      "56iv5TqfvxVa4zLMs6SvmP",
+      0.1735294776428489
+     ]
+    ],
+    "from": "n1"
+   },
+   "msg_id": 174
+  },
+  {
+   "t_ms": 4569,
+   "kind": "deliver",
+   "frm": "c1",
+   "to": "n2",
+   "msg": {
+    "type": "search",
+    "query_id": 16,
+    "shard": "S2",
+    "vector": [
+     0.273096,
+     0.913,
+     0.000232,
+     0.155779,
+     0.403107
+    ],
+    "k": 5,
+    "from": "c1"
+   },
+   "msg_id": 168,
+   "delay_ms": 69
+  },
+  {
+   "t_ms": 4569,
+   "kind": "send",
+   "frm": "n2",
+   "to": "c1",
+   "msg": {
+    "type": "results",
+    "query_id": 16,
+    "shard": "S2",
+    "hits": [
+     [
+      "1I7svqfHDQ5mJLjgKaJlh5",
+      0.08123554853018475
+     ],
+     [
+      "0V9vSWEA68zl8AFxewA1Gm",
+      0.08833210594115819
+     ],
+     [
+      "1E0yt5XSdjE9NOu897RilW",
+      0.11455980911733396
+     ],
+     [
+      "5wWRdIjndDOh1j4OXAPpdD",
+      0.12108162402693483
+     ],
+     [
+      "2tZXHn7C9QibvCjbDSO0rT",
+      0.1337314734309018
+     ]
+    ],
+    "from": "n2"
+   },
+   "msg_id": 175
+  },
+  {
+   "t_ms": 4580,
+   "kind": "deliver",
+   "frm": "c1",
+   "to": "n3",
+   "msg": {
+    "type": "search",
+    "query_id": 16,
+    "shard": "S3",
+    "vector": [
+     0.273096,
+     0.913,
+     0.000232,
+     0.155779,
+     0.403107
+    ],
+    "k": 5,
+    "from": "c1"
+   },
+   "msg_id": 169,
+   "delay_ms": 80
+  },
+  {
+   "t_ms": 4580,
+   "kind": "send",
+   "frm": "n3",
+   "to": "c1",
+   "msg": {
+    "type": "results",
+    "query_id": 16,
+    "shard": "S3",
+    "hits": [
+     [
+      "5s944C3ziYbQKqpm7IYqFr",
+      0.14640528291356153
+     ],
+     [
+      "5qG4mrKUlmGce1FA4wGrr7",
+      0.1520856942549167
+     ],
+     [
+      "4HlVUapocBDBqkPtET2knz",
+      0.1846155511678255
+     ],
+     [
+      "4PLTg9CoKRCzXP1ViIK9HU",
+      0.19679373977085757
+     ],
+     [
+      "2ICxlnvhk4Kz8YjTAr22k0",
+      0.21355554900540516
+     ]
+    ],
+    "from": "n3"
+   },
+   "msg_id": 176
+  },
+  {
+   "t_ms": 4595,
+   "kind": "deliver",
+   "frm": "n1",
+   "to": "c1",
+   "msg": {
+    "type": "results",
+    "query_id": 16,
+    "shard": "S1",
+    "hits": [
+     [
+      "3bhjayogyBpFaOT91JQQLG",
+      0.09440471797002518
+     ],
+     [
+      "6pNVaFHQqN8enURB2dcVxr",
+      0.1064916395544739
+     ],
+     [
+      "0qZfhc3NDoeWKomjWX3DBU",
+      0.1093914787129235
+     ],
+     [
+      "4GRgeMNKXKSqmkKRqzoXB7",
+      0.13511048392704397
+     ],
+     [
+      "56iv5TqfvxVa4zLMs6SvmP",
+      0.1735294776428489
+     ]
+    ],
+    "from": "n1"
+   },
+   "msg_id": 174,
+   "delay_ms": 31
+  },
+  {
+   "t_ms": 4599,
+   "kind": "deliver",
+   "frm": "n3",
+   "to": "c1",
+   "msg": {
+    "type": "pong",
+    "shards": {
+     "S1": {
+      "role": "replica",
+      "epoch": 1,
+      "last_seq": 0
+     },
+     "S3": {
+      "role": "primary",
+      "epoch": 1,
+      "last_seq": 0
+     }
+    },
+    "from": "n3"
+   },
+   "msg_id": 170,
+   "delay_ms": 69
+  },
+  {
+   "t_ms": 4603,
+   "kind": "deliver",
+   "frm": "n2",
+   "to": "c1",
+   "msg": {
+    "type": "pong",
+    "shards": {
+     "S2": {
+      "role": "primary",
+      "epoch": 1,
+      "last_seq": 0
+     },
+     "S3": {
+      "role": "replica",
+      "epoch": 1,
+      "last_seq": 0
+     }
+    },
+    "from": "n2"
+   },
+   "msg_id": 171,
+   "delay_ms": 51
+  },
+  {
+   "t_ms": 4613,
+   "kind": "deliver",
+   "frm": "n2",
+   "to": "c1",
+   "msg": {
+    "type": "results",
+    "query_id": 16,
+    "shard": "S2",
+    "hits": [
+     [
+      "1I7svqfHDQ5mJLjgKaJlh5",
+      0.08123554853018475
+     ],
+     [
+      "0V9vSWEA68zl8AFxewA1Gm",
+      0.08833210594115819
+     ],
+     [
+      "1E0yt5XSdjE9NOu897RilW",
+      0.11455980911733396
+     ],
+     [
+      "5wWRdIjndDOh1j4OXAPpdD",
+      0.12108162402693483
+     ],
+     [
+      "2tZXHn7C9QibvCjbDSO0rT",
+      0.1337314734309018
+     ]
+    ],
+    "from": "n2"
+   },
+   "msg_id": 175,
+   "delay_ms": 44
+  },
+  {
+   "t_ms": 4615,
+   "kind": "deliver",
+   "frm": "n1",
+   "to": "c1",
+   "msg": {
+    "type": "pong",
+    "shards": {
+     "S1": {
+      "role": "primary",
+      "epoch": 1,
+      "last_seq": 0
+     },
+     "S2": {
+      "role": "replica",
+      "epoch": 1,
+      "last_seq": 0
+     }
+    },
+    "from": "n1"
+   },
+   "msg_id": 172,
+   "delay_ms": 59
+  },
+  {
+   "t_ms": 4632,
+   "kind": "deliver",
+   "frm": "c1",
+   "to": "c2",
+   "msg": {
+    "type": "pong",
+    "role": "active",
+    "coord_epoch": 1,
+    "from": "c1"
+   },
+   "msg_id": 173,
+   "delay_ms": 68
+  },
+  {
+   "t_ms": 4650,
+   "kind": "deliver",
+   "frm": "n3",
+   "to": "c1",
+   "msg": {
+    "type": "results",
+    "query_id": 16,
+    "shard": "S3",
+    "hits": [
+     [
+      "5s944C3ziYbQKqpm7IYqFr",
+      0.14640528291356153
+     ],
+     [
+      "5qG4mrKUlmGce1FA4wGrr7",
+      0.1520856942549167
+     ],
+     [
+      "4HlVUapocBDBqkPtET2knz",
+      0.1846155511678255
+     ],
+     [
+      "4PLTg9CoKRCzXP1ViIK9HU",
+      0.19679373977085757
+     ],
+     [
+      "2ICxlnvhk4Kz8YjTAr22k0",
+      0.21355554900540516
+     ]
+    ],
+    "from": "n3"
+   },
+   "msg_id": 176,
+   "delay_ms": 70
+  },
+  {
+   "t_ms": 4800,
+   "kind": "client",
+   "node": "c1",
+   "text": "search: Let Me Die"
+  },
+  {
+   "t_ms": 4800,
+   "kind": "send",
+   "frm": "c1",
+   "to": "n1",
+   "msg": {
+    "type": "search",
+    "query_id": 17,
+    "shard": "S1",
+    "vector": [
+     0.51066,
+     0.37,
+     0.771084,
+     0.102513,
+     0.324454
+    ],
+    "k": 5,
+    "from": "c1"
+   },
+   "msg_id": 177
+  },
+  {
+   "t_ms": 4800,
+   "kind": "send",
+   "frm": "c1",
+   "to": "n2",
+   "msg": {
+    "type": "search",
+    "query_id": 17,
+    "shard": "S2",
+    "vector": [
+     0.51066,
+     0.37,
+     0.771084,
+     0.102513,
+     0.324454
+    ],
+    "k": 5,
+    "from": "c1"
+   },
+   "msg_id": 178
+  },
+  {
+   "t_ms": 4800,
+   "kind": "send",
+   "frm": "c1",
+   "to": "n3",
+   "msg": {
+    "type": "search",
+    "query_id": 17,
+    "shard": "S3",
+    "vector": [
+     0.51066,
+     0.37,
+     0.771084,
+     0.102513,
+     0.324454
+    ],
+    "k": 5,
+    "from": "c1"
+   },
+   "msg_id": 179
+  },
+  {
+   "t_ms": 4841,
+   "kind": "deliver",
+   "frm": "c1",
+   "to": "n1",
+   "msg": {
+    "type": "search",
+    "query_id": 17,
+    "shard": "S1",
+    "vector": [
+     0.51066,
+     0.37,
+     0.771084,
+     0.102513,
+     0.324454
+    ],
+    "k": 5,
+    "from": "c1"
+   },
+   "msg_id": 177,
+   "delay_ms": 41
+  },
+  {
+   "t_ms": 4841,
+   "kind": "send",
+   "frm": "n1",
+   "to": "c1",
+   "msg": {
+    "type": "results",
+    "query_id": 17,
+    "shard": "S1",
+    "hits": [
+     [
+      "176s8JW6yBZn0Nn1e8jgHX",
+      0.20737773527310008
+     ],
+     [
+      "4WiUPMZxY0QVDQ9UVkjPix",
+      0.21167641992909833
+     ],
+     [
+      "4jb16FwQt75m6nogSOZwBu",
+      0.2320696604922754
+     ],
+     [
+      "3sHl6w5wL2D2XxQdAWiz5i",
+      0.23489295182699715
+     ],
+     [
+      "1ndhpiJgFIjK2TbQAEKrbM",
+      0.24737716903546292
+     ]
+    ],
+    "from": "n1"
+   },
+   "msg_id": 180
+  },
+  {
+   "t_ms": 4865,
+   "kind": "deliver",
+   "frm": "c1",
+   "to": "n2",
+   "msg": {
+    "type": "search",
+    "query_id": 17,
+    "shard": "S2",
+    "vector": [
+     0.51066,
+     0.37,
+     0.771084,
+     0.102513,
+     0.324454
+    ],
+    "k": 5,
+    "from": "c1"
+   },
+   "msg_id": 178,
+   "delay_ms": 65
+  },
+  {
+   "t_ms": 4865,
+   "kind": "send",
+   "frm": "n2",
+   "to": "c1",
+   "msg": {
+    "type": "results",
+    "query_id": 17,
+    "shard": "S2",
+    "hits": [
+     [
+      "3sjiHBkn28c9FDyasXJqZf",
+      0.1540212045434004
+     ],
+     [
+      "1tsRYe8D2uVAj0I17BCmQJ",
+      0.19045486534084655
+     ],
+     [
+      "519WGo9DQCtYP72a7Lmprj",
+      0.20758701231290938
+     ],
+     [
+      "2Cv9iOD22UTRwaDluwebKx",
+      0.2425383985660827
+     ],
+     [
+      "0v6v4ycE1TJpkhDNGJRVar",
+      0.25304828947258273
+     ]
+    ],
+    "from": "n2"
+   },
+   "msg_id": 181
+  },
+  {
+   "t_ms": 4867,
+   "kind": "deliver",
+   "frm": "c1",
+   "to": "n3",
+   "msg": {
+    "type": "search",
+    "query_id": 17,
+    "shard": "S3",
+    "vector": [
+     0.51066,
+     0.37,
+     0.771084,
+     0.102513,
+     0.324454
+    ],
+    "k": 5,
+    "from": "c1"
+   },
+   "msg_id": 179,
+   "delay_ms": 67
+  },
+  {
+   "t_ms": 4867,
+   "kind": "send",
+   "frm": "n3",
+   "to": "c1",
+   "msg": {
+    "type": "results",
+    "query_id": 17,
+    "shard": "S3",
+    "hits": [
+     [
+      "0ymfFsWTnT4JKViMPZ3rid",
+      0.09787488849035791
+     ],
+     [
+      "71EGDqRmdmC1Y4w5ZNM14B",
+      0.21642218639270788
+     ],
+     [
+      "1q32AhBbgDPdBr5VyCRHq6",
+      0.24528735725878734
+     ],
+     [
+      "6Z5ryvEQNRdk9YQ7GbI4Wh",
+      0.24528882004893737
+     ],
+     [
+      "1td6b58gC8XtZ87OTDtoWk",
+      0.26754048907408384
+     ]
+    ],
+    "from": "n3"
+   },
+   "msg_id": 182
+  },
+  {
+   "t_ms": 4882,
+   "kind": "deliver",
+   "frm": "n1",
+   "to": "c1",
+   "msg": {
+    "type": "results",
+    "query_id": 17,
+    "shard": "S1",
+    "hits": [
+     [
+      "176s8JW6yBZn0Nn1e8jgHX",
+      0.20737773527310008
+     ],
+     [
+      "4WiUPMZxY0QVDQ9UVkjPix",
+      0.21167641992909833
+     ],
+     [
+      "4jb16FwQt75m6nogSOZwBu",
+      0.2320696604922754
+     ],
+     [
+      "3sHl6w5wL2D2XxQdAWiz5i",
+      0.23489295182699715
+     ],
+     [
+      "1ndhpiJgFIjK2TbQAEKrbM",
+      0.24737716903546292
+     ]
+    ],
+    "from": "n1"
+   },
+   "msg_id": 180,
+   "delay_ms": 41
+  },
+  {
+   "t_ms": 4900,
+   "kind": "deliver",
+   "frm": "n2",
+   "to": "c1",
+   "msg": {
+    "type": "results",
+    "query_id": 17,
+    "shard": "S2",
+    "hits": [
+     [
+      "3sjiHBkn28c9FDyasXJqZf",
+      0.1540212045434004
+     ],
+     [
+      "1tsRYe8D2uVAj0I17BCmQJ",
+      0.19045486534084655
+     ],
+     [
+      "519WGo9DQCtYP72a7Lmprj",
+      0.20758701231290938
+     ],
+     [
+      "2Cv9iOD22UTRwaDluwebKx",
+      0.2425383985660827
+     ],
+     [
+      "0v6v4ycE1TJpkhDNGJRVar",
+      0.25304828947258273
+     ]
+    ],
+    "from": "n2"
+   },
+   "msg_id": 181,
+   "delay_ms": 35
+  },
+  {
+   "t_ms": 4932,
+   "kind": "deliver",
+   "frm": "n3",
+   "to": "c1",
+   "msg": {
+    "type": "results",
+    "query_id": 17,
+    "shard": "S3",
+    "hits": [
+     [
+      "0ymfFsWTnT4JKViMPZ3rid",
+      0.09787488849035791
+     ],
+     [
+      "71EGDqRmdmC1Y4w5ZNM14B",
+      0.21642218639270788
+     ],
+     [
+      "1q32AhBbgDPdBr5VyCRHq6",
+      0.24528735725878734
+     ],
+     [
+      "6Z5ryvEQNRdk9YQ7GbI4Wh",
+      0.24528882004893737
+     ],
+     [
+      "1td6b58gC8XtZ87OTDtoWk",
+      0.26754048907408384
+     ]
+    ],
+    "from": "n3"
+   },
+   "msg_id": 182,
+   "delay_ms": 65
+  },
+  {
+   "t_ms": 5000,
+   "kind": "send",
+   "frm": "c1",
+   "to": "n1",
+   "msg": {
+    "type": "ping",
+    "coord_epoch": 1,
+    "from": "c1"
+   },
+   "msg_id": 183
+  },
+  {
+   "t_ms": 5000,
+   "kind": "send",
+   "frm": "c1",
+   "to": "n2",
+   "msg": {
+    "type": "ping",
+    "coord_epoch": 1,
+    "from": "c1"
+   },
+   "msg_id": 184
+  },
+  {
+   "t_ms": 5000,
+   "kind": "send",
+   "frm": "c1",
+   "to": "n3",
+   "msg": {
+    "type": "ping",
+    "coord_epoch": 1,
+    "from": "c1"
+   },
+   "msg_id": 185
+  },
+  {
+   "t_ms": 5000,
+   "kind": "send",
+   "frm": "c2",
+   "to": "c1",
+   "msg": {
+    "type": "ping",
+    "coord_epoch": 1,
+    "from": "c2"
+   },
+   "msg_id": 186
+  },
+  {
+   "t_ms": 5032,
+   "kind": "deliver",
+   "frm": "c1",
+   "to": "n2",
+   "msg": {
+    "type": "ping",
+    "coord_epoch": 1,
+    "from": "c1"
+   },
+   "msg_id": 184,
+   "delay_ms": 32
+  },
+  {
+   "t_ms": 5032,
+   "kind": "send",
+   "frm": "n2",
+   "to": "c1",
+   "msg": {
+    "type": "pong",
+    "shards": {
+     "S2": {
+      "role": "primary",
+      "epoch": 1,
+      "last_seq": 0
+     },
+     "S3": {
+      "role": "replica",
+      "epoch": 1,
+      "last_seq": 0
+     }
+    },
+    "from": "n2"
+   },
+   "msg_id": 187
+  },
+  {
+   "t_ms": 5034,
+   "kind": "deliver",
+   "frm": "c2",
+   "to": "c1",
+   "msg": {
+    "type": "ping",
+    "coord_epoch": 1,
+    "from": "c2"
+   },
+   "msg_id": 186,
+   "delay_ms": 34
+  },
+  {
+   "t_ms": 5034,
+   "kind": "send",
+   "frm": "c1",
+   "to": "c2",
+   "msg": {
+    "type": "pong",
+    "role": "active",
+    "coord_epoch": 1,
+    "from": "c1"
+   },
+   "msg_id": 188
+  },
+  {
+   "t_ms": 5046,
+   "kind": "deliver",
+   "frm": "c1",
+   "to": "n1",
+   "msg": {
+    "type": "ping",
+    "coord_epoch": 1,
+    "from": "c1"
+   },
+   "msg_id": 183,
+   "delay_ms": 46
+  },
+  {
+   "t_ms": 5046,
+   "kind": "send",
+   "frm": "n1",
+   "to": "c1",
+   "msg": {
+    "type": "pong",
+    "shards": {
+     "S1": {
+      "role": "primary",
+      "epoch": 1,
+      "last_seq": 0
+     },
+     "S2": {
+      "role": "replica",
+      "epoch": 1,
+      "last_seq": 0
+     }
+    },
+    "from": "n1"
+   },
+   "msg_id": 189
+  },
+  {
+   "t_ms": 5065,
+   "kind": "deliver",
+   "frm": "c1",
+   "to": "c2",
+   "msg": {
+    "type": "pong",
+    "role": "active",
+    "coord_epoch": 1,
+    "from": "c1"
+   },
+   "msg_id": 188,
+   "delay_ms": 31
+  },
+  {
+   "t_ms": 5067,
+   "kind": "deliver",
+   "frm": "n2",
+   "to": "c1",
+   "msg": {
+    "type": "pong",
+    "shards": {
+     "S2": {
+      "role": "primary",
+      "epoch": 1,
+      "last_seq": 0
+     },
+     "S3": {
+      "role": "replica",
+      "epoch": 1,
+      "last_seq": 0
+     }
+    },
+    "from": "n2"
+   },
+   "msg_id": 187,
+   "delay_ms": 35
+  },
+  {
+   "t_ms": 5073,
+   "kind": "deliver",
+   "frm": "c1",
+   "to": "n3",
+   "msg": {
+    "type": "ping",
+    "coord_epoch": 1,
+    "from": "c1"
+   },
+   "msg_id": 185,
+   "delay_ms": 73
+  },
+  {
+   "t_ms": 5073,
+   "kind": "send",
+   "frm": "n3",
+   "to": "c1",
+   "msg": {
+    "type": "pong",
+    "shards": {
+     "S1": {
+      "role": "replica",
+      "epoch": 1,
+      "last_seq": 0
+     },
+     "S3": {
+      "role": "primary",
+      "epoch": 1,
+      "last_seq": 0
+     }
+    },
+    "from": "n3"
+   },
+   "msg_id": 190
+  },
+  {
+   "t_ms": 5100,
+   "kind": "client",
+   "node": "c1",
+   "text": "search: WALK IN THE PARK"
+  },
+  {
+   "t_ms": 5100,
+   "kind": "send",
+   "frm": "c1",
+   "to": "n1",
+   "msg": {
+    "type": "search",
+    "query_id": 18,
+    "shard": "S1",
+    "vector": [
+     0.970558,
+     0.519,
+     0.071486,
+     0.531658,
+     0.542618
+    ],
+    "k": 5,
+    "from": "c1"
+   },
+   "msg_id": 191
+  },
+  {
+   "t_ms": 5100,
+   "kind": "send",
+   "frm": "c1",
+   "to": "n2",
+   "msg": {
+    "type": "search",
+    "query_id": 18,
+    "shard": "S2",
+    "vector": [
+     0.970558,
+     0.519,
+     0.071486,
+     0.531658,
+     0.542618
+    ],
+    "k": 5,
+    "from": "c1"
+   },
+   "msg_id": 192
+  },
+  {
+   "t_ms": 5100,
+   "kind": "send",
+   "frm": "c1",
+   "to": "n3",
+   "msg": {
+    "type": "search",
+    "query_id": 18,
+    "shard": "S3",
+    "vector": [
+     0.970558,
+     0.519,
+     0.071486,
+     0.531658,
+     0.542618
+    ],
+    "k": 5,
+    "from": "c1"
+   },
+   "msg_id": 193
+  },
+  {
+   "t_ms": 5103,
+   "kind": "deliver",
+   "frm": "n3",
+   "to": "c1",
+   "msg": {
+    "type": "pong",
+    "shards": {
+     "S1": {
+      "role": "replica",
+      "epoch": 1,
+      "last_seq": 0
+     },
+     "S3": {
+      "role": "primary",
+      "epoch": 1,
+      "last_seq": 0
+     }
+    },
+    "from": "n3"
+   },
+   "msg_id": 190,
+   "delay_ms": 30
+  },
+  {
+   "t_ms": 5104,
+   "kind": "deliver",
+   "frm": "n1",
+   "to": "c1",
+   "msg": {
+    "type": "pong",
+    "shards": {
+     "S1": {
+      "role": "primary",
+      "epoch": 1,
+      "last_seq": 0
+     },
+     "S2": {
+      "role": "replica",
+      "epoch": 1,
+      "last_seq": 0
+     }
+    },
+    "from": "n1"
+   },
+   "msg_id": 189,
+   "delay_ms": 58
+  },
+  {
+   "t_ms": 5147,
+   "kind": "deliver",
+   "frm": "c1",
+   "to": "n3",
+   "msg": {
+    "type": "search",
+    "query_id": 18,
+    "shard": "S3",
+    "vector": [
+     0.970558,
+     0.519,
+     0.071486,
+     0.531658,
+     0.542618
+    ],
+    "k": 5,
+    "from": "c1"
+   },
+   "msg_id": 193,
+   "delay_ms": 47
+  },
+  {
+   "t_ms": 5147,
+   "kind": "send",
+   "frm": "n3",
+   "to": "c1",
+   "msg": {
+    "type": "results",
+    "query_id": 18,
+    "shard": "S3",
+    "hits": [
+     [
+      "4rTg32mR6ETu2Aw30LPibh",
+      0.18286020598533737
+     ],
+     [
+      "0wJMDTFRqqzYfBu1LbNBeY",
+      0.18983036615884197
+     ],
+     [
+      "2CGhzWArXQZG86V1Ztv4Q2",
+      0.2548975608572982
+     ],
+     [
+      "5RDFTdftUZQ0VCjviQaNm2",
+      0.2577178276448877
+     ],
+     [
+      "41oY4WCTj5kccfesTVFnvN",
+      0.272126089592674
+     ]
+    ],
+    "from": "n3"
+   },
+   "msg_id": 194
+  },
+  {
+   "t_ms": 5178,
+   "kind": "deliver",
+   "frm": "c1",
+   "to": "n1",
+   "msg": {
+    "type": "search",
+    "query_id": 18,
+    "shard": "S1",
+    "vector": [
+     0.970558,
+     0.519,
+     0.071486,
+     0.531658,
+     0.542618
+    ],
+    "k": 5,
+    "from": "c1"
+   },
+   "msg_id": 191,
+   "delay_ms": 78
+  },
+  {
+   "t_ms": 5178,
+   "kind": "send",
+   "frm": "n1",
+   "to": "c1",
+   "msg": {
+    "type": "results",
+    "query_id": 18,
+    "shard": "S1",
+    "hits": [
+     [
+      "2GqCEJpzmD81AJ2H0Hyz5T",
+      0.09616056319510613
+     ],
+     [
+      "0VljLybFVhAQbc5qBDHawU",
+      0.11903699662709906
+     ],
+     [
+      "6YL3u5DlRkS0q6aoljEhhk",
+      0.17550875388709253
+     ],
+     [
+      "0VpwHOIAAWoeOgM8KFoirT",
+      0.21547036771444936
+     ],
+     [
+      "0XVF3UyzEoIoQsGNBlz9gz",
+      0.226114534486397
+     ]
+    ],
+    "from": "n1"
+   },
+   "msg_id": 195
+  },
+  {
+   "t_ms": 5178,
+   "kind": "deliver",
+   "frm": "c1",
+   "to": "n2",
+   "msg": {
+    "type": "search",
+    "query_id": 18,
+    "shard": "S2",
+    "vector": [
+     0.970558,
+     0.519,
+     0.071486,
+     0.531658,
+     0.542618
+    ],
+    "k": 5,
+    "from": "c1"
+   },
+   "msg_id": 192,
+   "delay_ms": 78
+  },
+  {
+   "t_ms": 5178,
+   "kind": "send",
+   "frm": "n2",
+   "to": "c1",
+   "msg": {
+    "type": "results",
+    "query_id": 18,
+    "shard": "S2",
+    "hits": [
+     [
+      "4OuiDQdjh3I7aswGHyT0rC",
+      0.22185490445559233
+     ],
+     [
+      "5DxXgozhkPLgrbKFY91w0c",
+      0.23837026202318115
+     ],
+     [
+      "3w9rbjxB0vGRaEZH0G2qCo",
+      0.25851504732606967
+     ],
+     [
+      "6uz9eJxcD9HmyRgWmk9h9H",
+      0.26930542123581547
+     ],
+     [
+      "5swhl8mbCWW9UvSFpfSuBx",
+      0.27600966360256307
+     ]
+    ],
+    "from": "n2"
+   },
+   "msg_id": 196
+  },
+  {
+   "t_ms": 5192,
+   "kind": "deliver",
+   "frm": "n3",
+   "to": "c1",
+   "msg": {
+    "type": "results",
+    "query_id": 18,
+    "shard": "S3",
+    "hits": [
+     [
+      "4rTg32mR6ETu2Aw30LPibh",
+      0.18286020598533737
+     ],
+     [
+      "0wJMDTFRqqzYfBu1LbNBeY",
+      0.18983036615884197
+     ],
+     [
+      "2CGhzWArXQZG86V1Ztv4Q2",
+      0.2548975608572982
+     ],
+     [
+      "5RDFTdftUZQ0VCjviQaNm2",
+      0.2577178276448877
+     ],
+     [
+      "41oY4WCTj5kccfesTVFnvN",
+      0.272126089592674
+     ]
+    ],
+    "from": "n3"
+   },
+   "msg_id": 194,
+   "delay_ms": 45
+  },
+  {
+   "t_ms": 5215,
+   "kind": "deliver",
+   "frm": "n2",
+   "to": "c1",
+   "msg": {
+    "type": "results",
+    "query_id": 18,
+    "shard": "S2",
+    "hits": [
+     [
+      "4OuiDQdjh3I7aswGHyT0rC",
+      0.22185490445559233
+     ],
+     [
+      "5DxXgozhkPLgrbKFY91w0c",
+      0.23837026202318115
+     ],
+     [
+      "3w9rbjxB0vGRaEZH0G2qCo",
+      0.25851504732606967
+     ],
+     [
+      "6uz9eJxcD9HmyRgWmk9h9H",
+      0.26930542123581547
+     ],
+     [
+      "5swhl8mbCWW9UvSFpfSuBx",
+      0.27600966360256307
+     ]
+    ],
+    "from": "n2"
+   },
+   "msg_id": 196,
+   "delay_ms": 37
+  },
+  {
+   "t_ms": 5225,
+   "kind": "deliver",
+   "frm": "n1",
+   "to": "c1",
+   "msg": {
+    "type": "results",
+    "query_id": 18,
+    "shard": "S1",
+    "hits": [
+     [
+      "2GqCEJpzmD81AJ2H0Hyz5T",
+      0.09616056319510613
+     ],
+     [
+      "0VljLybFVhAQbc5qBDHawU",
+      0.11903699662709906
+     ],
+     [
+      "6YL3u5DlRkS0q6aoljEhhk",
+      0.17550875388709253
+     ],
+     [
+      "0VpwHOIAAWoeOgM8KFoirT",
+      0.21547036771444936
+     ],
+     [
+      "0XVF3UyzEoIoQsGNBlz9gz",
+      0.226114534486397
+     ]
+    ],
+    "from": "n1"
+   },
+   "msg_id": 195,
+   "delay_ms": 47
+  },
+  {
+   "t_ms": 5400,
+   "kind": "client",
+   "node": "c1",
+   "text": "search: Ulepimy dzi\u015b ba\u0142wana? - z filmu \"Kraina lodu\""
+  },
+  {
+   "t_ms": 5400,
+   "kind": "send",
+   "frm": "c1",
+   "to": "n1",
+   "msg": {
+    "type": "search",
+    "query_id": 19,
+    "shard": "S1",
+    "vector": [
+     0.320812,
+     0.118,
+     0.908635,
+     0.153769,
+     0.190363
+    ],
+    "k": 5,
+    "from": "c1"
+   },
+   "msg_id": 197
+  },
+  {
+   "t_ms": 5400,
+   "kind": "send",
+   "frm": "c1",
+   "to": "n2",
+   "msg": {
+    "type": "search",
+    "query_id": 19,
+    "shard": "S2",
+    "vector": [
+     0.320812,
+     0.118,
+     0.908635,
+     0.153769,
+     0.190363
+    ],
+    "k": 5,
+    "from": "c1"
+   },
+   "msg_id": 198
+  },
+  {
+   "t_ms": 5400,
+   "kind": "send",
+   "frm": "c1",
+   "to": "n3",
+   "msg": {
+    "type": "search",
+    "query_id": 19,
+    "shard": "S3",
+    "vector": [
+     0.320812,
+     0.118,
+     0.908635,
+     0.153769,
+     0.190363
+    ],
+    "k": 5,
+    "from": "c1"
+   },
+   "msg_id": 199
+  },
+  {
+   "t_ms": 5441,
+   "kind": "deliver",
+   "frm": "c1",
+   "to": "n2",
+   "msg": {
+    "type": "search",
+    "query_id": 19,
+    "shard": "S2",
+    "vector": [
+     0.320812,
+     0.118,
+     0.908635,
+     0.153769,
+     0.190363
+    ],
+    "k": 5,
+    "from": "c1"
+   },
+   "msg_id": 198,
+   "delay_ms": 41
+  },
+  {
+   "t_ms": 5441,
+   "kind": "send",
+   "frm": "n2",
+   "to": "c1",
+   "msg": {
+    "type": "results",
+    "query_id": 19,
+    "shard": "S2",
+    "hits": [
+     [
+      "1hiWYCNFjrBkunLBo528Z7",
+      0.14622760730450318
+     ],
+     [
+      "6UercFDayTyW9wICDOHukW",
+      0.1889734555195517
+     ],
+     [
+      "4umW3q5Cl7PHx7DMQvwYFa",
+      0.19806292836116507
+     ],
+     [
+      "2gMfOAs6YdVpZsunYWjpUM",
+      0.25255324871796836
+     ],
+     [
+      "0x4WfZkQ3rTlUgHm8ngBdb",
+      0.2695118561102647
+     ]
+    ],
+    "from": "n2"
+   },
+   "msg_id": 200
+  },
+  {
+   "t_ms": 5452,
+   "kind": "deliver",
+   "frm": "c1",
+   "to": "n3",
+   "msg": {
+    "type": "search",
+    "query_id": 19,
+    "shard": "S3",
+    "vector": [
+     0.320812,
+     0.118,
+     0.908635,
+     0.153769,
+     0.190363
+    ],
+    "k": 5,
+    "from": "c1"
+   },
+   "msg_id": 199,
+   "delay_ms": 52
+  },
+  {
+   "t_ms": 5452,
+   "kind": "send",
+   "frm": "n3",
+   "to": "c1",
+   "msg": {
+    "type": "results",
+    "query_id": 19,
+    "shard": "S3",
+    "hits": [
+     [
+      "2wmQki14Gwt1gZUQdrWI1W",
+      0.1639220360750805
+     ],
+     [
+      "6U3Gz3tlljM3F9nIk4bzWY",
+      0.18819469548581863
+     ],
+     [
+      "7pWAX5kJBULFTDNiH8oB42",
+      0.2274112471097241
+     ],
+     [
+      "3P0X3hU3NF6Hj5TL6z8OPR",
+      0.23934652624803227
+     ],
+     [
+      "5JG7sDluJPAh8zcW2JuxvS",
+      0.2955359407550967
+     ]
+    ],
+    "from": "n3"
+   },
+   "msg_id": 201
+  },
+  {
+   "t_ms": 5469,
+   "kind": "deliver",
+   "frm": "c1",
+   "to": "n1",
+   "msg": {
+    "type": "search",
+    "query_id": 19,
+    "shard": "S1",
+    "vector": [
+     0.320812,
+     0.118,
+     0.908635,
+     0.153769,
+     0.190363
+    ],
+    "k": 5,
+    "from": "c1"
+   },
+   "msg_id": 197,
+   "delay_ms": 69
+  },
+  {
+   "t_ms": 5469,
+   "kind": "send",
+   "frm": "n1",
+   "to": "c1",
+   "msg": {
+    "type": "results",
+    "query_id": 19,
+    "shard": "S1",
+    "hits": [
+     [
+      "4Vbwap6K56bB5sYnBBD6GY",
+      0.1619131352268864
+     ],
+     [
+      "28GCsymrcDUXXLC12nkhp3",
+      0.19180568697251915
+     ],
+     [
+      "7dsDIENmLdbXdjbkzCMxAT",
+      0.20173291533857335
+     ],
+     [
+      "3ue8Wc8I52nGNMwj6LPpjE",
+      0.20354898472603591
+     ],
+     [
+      "7zY46aSULMG2pDG2fMlaI7",
+      0.2351909417388348
+     ]
+    ],
+    "from": "n1"
+   },
+   "msg_id": 202
+  },
+  {
+   "t_ms": 5486,
+   "kind": "deliver",
+   "frm": "n3",
+   "to": "c1",
+   "msg": {
+    "type": "results",
+    "query_id": 19,
+    "shard": "S3",
+    "hits": [
+     [
+      "2wmQki14Gwt1gZUQdrWI1W",
+      0.1639220360750805
+     ],
+     [
+      "6U3Gz3tlljM3F9nIk4bzWY",
+      0.18819469548581863
+     ],
+     [
+      "7pWAX5kJBULFTDNiH8oB42",
+      0.2274112471097241
+     ],
+     [
+      "3P0X3hU3NF6Hj5TL6z8OPR",
+      0.23934652624803227
+     ],
+     [
+      "5JG7sDluJPAh8zcW2JuxvS",
+      0.2955359407550967
+     ]
+    ],
+    "from": "n3"
+   },
+   "msg_id": 201,
+   "delay_ms": 34
+  },
+  {
+   "t_ms": 5489,
+   "kind": "deliver",
+   "frm": "n2",
+   "to": "c1",
+   "msg": {
+    "type": "results",
+    "query_id": 19,
+    "shard": "S2",
+    "hits": [
+     [
+      "1hiWYCNFjrBkunLBo528Z7",
+      0.14622760730450318
+     ],
+     [
+      "6UercFDayTyW9wICDOHukW",
+      0.1889734555195517
+     ],
+     [
+      "4umW3q5Cl7PHx7DMQvwYFa",
+      0.19806292836116507
+     ],
+     [
+      "2gMfOAs6YdVpZsunYWjpUM",
+      0.25255324871796836
+     ],
+     [
+      "0x4WfZkQ3rTlUgHm8ngBdb",
+      0.2695118561102647
+     ]
+    ],
+    "from": "n2"
+   },
+   "msg_id": 200,
+   "delay_ms": 48
+  },
+  {
+   "t_ms": 5500,
+   "kind": "send",
+   "frm": "c1",
+   "to": "n1",
+   "msg": {
+    "type": "ping",
+    "coord_epoch": 1,
+    "from": "c1"
+   },
+   "msg_id": 203
+  },
+  {
+   "t_ms": 5500,
+   "kind": "send",
+   "frm": "c1",
+   "to": "n2",
+   "msg": {
+    "type": "ping",
+    "coord_epoch": 1,
+    "from": "c1"
+   },
+   "msg_id": 204
+  },
+  {
+   "t_ms": 5500,
+   "kind": "send",
+   "frm": "c1",
+   "to": "n3",
+   "msg": {
+    "type": "ping",
+    "coord_epoch": 1,
+    "from": "c1"
+   },
+   "msg_id": 205
+  },
+  {
+   "t_ms": 5500,
+   "kind": "send",
+   "frm": "c2",
+   "to": "c1",
+   "msg": {
+    "type": "ping",
+    "coord_epoch": 1,
+    "from": "c2"
+   },
+   "msg_id": 206
+  },
+  {
+   "t_ms": 5509,
+   "kind": "deliver",
+   "frm": "n1",
+   "to": "c1",
+   "msg": {
+    "type": "results",
+    "query_id": 19,
+    "shard": "S1",
+    "hits": [
+     [
+      "4Vbwap6K56bB5sYnBBD6GY",
+      0.1619131352268864
+     ],
+     [
+      "28GCsymrcDUXXLC12nkhp3",
+      0.19180568697251915
+     ],
+     [
+      "7dsDIENmLdbXdjbkzCMxAT",
+      0.20173291533857335
+     ],
+     [
+      "3ue8Wc8I52nGNMwj6LPpjE",
+      0.20354898472603591
+     ],
+     [
+      "7zY46aSULMG2pDG2fMlaI7",
+      0.2351909417388348
+     ]
+    ],
+    "from": "n1"
+   },
+   "msg_id": 202,
+   "delay_ms": 40
+  },
+  {
+   "t_ms": 5540,
+   "kind": "deliver",
+   "frm": "c1",
+   "to": "n1",
+   "msg": {
+    "type": "ping",
+    "coord_epoch": 1,
+    "from": "c1"
+   },
+   "msg_id": 203,
+   "delay_ms": 40
+  },
+  {
+   "t_ms": 5540,
+   "kind": "send",
+   "frm": "n1",
+   "to": "c1",
+   "msg": {
+    "type": "pong",
+    "shards": {
+     "S1": {
+      "role": "primary",
+      "epoch": 1,
+      "last_seq": 0
+     },
+     "S2": {
+      "role": "replica",
+      "epoch": 1,
+      "last_seq": 0
+     }
+    },
+    "from": "n1"
+   },
+   "msg_id": 207
+  },
+  {
+   "t_ms": 5540,
+   "kind": "deliver",
+   "frm": "c2",
+   "to": "c1",
+   "msg": {
+    "type": "ping",
+    "coord_epoch": 1,
+    "from": "c2"
+   },
+   "msg_id": 206,
+   "delay_ms": 40
+  },
+  {
+   "t_ms": 5540,
+   "kind": "send",
+   "frm": "c1",
+   "to": "c2",
+   "msg": {
+    "type": "pong",
+    "role": "active",
+    "coord_epoch": 1,
+    "from": "c1"
+   },
+   "msg_id": 208
+  },
+  {
+   "t_ms": 5546,
+   "kind": "deliver",
+   "frm": "c1",
+   "to": "n2",
+   "msg": {
+    "type": "ping",
+    "coord_epoch": 1,
+    "from": "c1"
+   },
+   "msg_id": 204,
+   "delay_ms": 46
+  },
+  {
+   "t_ms": 5546,
+   "kind": "send",
+   "frm": "n2",
+   "to": "c1",
+   "msg": {
+    "type": "pong",
+    "shards": {
+     "S2": {
+      "role": "primary",
+      "epoch": 1,
+      "last_seq": 0
+     },
+     "S3": {
+      "role": "replica",
+      "epoch": 1,
+      "last_seq": 0
+     }
+    },
+    "from": "n2"
+   },
+   "msg_id": 209
+  },
+  {
+   "t_ms": 5563,
+   "kind": "deliver",
+   "frm": "c1",
+   "to": "n3",
+   "msg": {
+    "type": "ping",
+    "coord_epoch": 1,
+    "from": "c1"
+   },
+   "msg_id": 205,
+   "delay_ms": 63
+  },
+  {
+   "t_ms": 5563,
+   "kind": "send",
+   "frm": "n3",
+   "to": "c1",
+   "msg": {
+    "type": "pong",
+    "shards": {
+     "S1": {
+      "role": "replica",
+      "epoch": 1,
+      "last_seq": 0
+     },
+     "S3": {
+      "role": "primary",
+      "epoch": 1,
+      "last_seq": 0
+     }
+    },
+    "from": "n3"
+   },
+   "msg_id": 210
+  },
+  {
+   "t_ms": 5587,
+   "kind": "deliver",
+   "frm": "c1",
+   "to": "c2",
+   "msg": {
+    "type": "pong",
+    "role": "active",
+    "coord_epoch": 1,
+    "from": "c1"
+   },
+   "msg_id": 208,
+   "delay_ms": 47
+  },
+  {
+   "t_ms": 5612,
+   "kind": "deliver",
+   "frm": "n1",
+   "to": "c1",
+   "msg": {
+    "type": "pong",
+    "shards": {
+     "S1": {
+      "role": "primary",
+      "epoch": 1,
+      "last_seq": 0
+     },
+     "S2": {
+      "role": "replica",
+      "epoch": 1,
+      "last_seq": 0
+     }
+    },
+    "from": "n1"
+   },
+   "msg_id": 207,
+   "delay_ms": 72
+  },
+  {
+   "t_ms": 5617,
+   "kind": "deliver",
+   "frm": "n2",
+   "to": "c1",
+   "msg": {
+    "type": "pong",
+    "shards": {
+     "S2": {
+      "role": "primary",
+      "epoch": 1,
+      "last_seq": 0
+     },
+     "S3": {
+      "role": "replica",
+      "epoch": 1,
+      "last_seq": 0
+     }
+    },
+    "from": "n2"
+   },
+   "msg_id": 209,
+   "delay_ms": 71
+  },
+  {
+   "t_ms": 5638,
+   "kind": "deliver",
+   "frm": "n3",
+   "to": "c1",
+   "msg": {
+    "type": "pong",
+    "shards": {
+     "S1": {
+      "role": "replica",
+      "epoch": 1,
+      "last_seq": 0
+     },
+     "S3": {
+      "role": "primary",
+      "epoch": 1,
+      "last_seq": 0
+     }
+    },
+    "from": "n3"
+   },
+   "msg_id": 210,
+   "delay_ms": 75
+  },
+  {
+   "t_ms": 5700,
+   "kind": "client",
+   "node": "c1",
+   "text": "search: Pearl of Carolina"
+  },
+  {
+   "t_ms": 5700,
+   "kind": "send",
+   "frm": "c1",
+   "to": "n1",
+   "msg": {
+    "type": "search",
+    "query_id": 20,
+    "shard": "S1",
+    "vector": [
+     0.513706,
+     0.798,
+     0.473896,
+     0.605025,
+     0.471698
+    ],
+    "k": 5,
+    "from": "c1"
+   },
+   "msg_id": 211
+  },
+  {
+   "t_ms": 5700,
+   "kind": "send",
+   "frm": "c1",
+   "to": "n2",
+   "msg": {
+    "type": "search",
+    "query_id": 20,
+    "shard": "S2",
+    "vector": [
+     0.513706,
+     0.798,
+     0.473896,
+     0.605025,
+     0.471698
+    ],
+    "k": 5,
+    "from": "c1"
+   },
+   "msg_id": 212
+  },
+  {
+   "t_ms": 5700,
+   "kind": "send",
+   "frm": "c1",
+   "to": "n3",
+   "msg": {
+    "type": "search",
+    "query_id": 20,
+    "shard": "S3",
+    "vector": [
+     0.513706,
+     0.798,
+     0.473896,
+     0.605025,
+     0.471698
+    ],
+    "k": 5,
+    "from": "c1"
+   },
+   "msg_id": 213
+  },
+  {
+   "t_ms": 5748,
+   "kind": "deliver",
+   "frm": "c1",
+   "to": "n1",
+   "msg": {
+    "type": "search",
+    "query_id": 20,
+    "shard": "S1",
+    "vector": [
+     0.513706,
+     0.798,
+     0.473896,
+     0.605025,
+     0.471698
+    ],
+    "k": 5,
+    "from": "c1"
+   },
+   "msg_id": 211,
+   "delay_ms": 48
+  },
+  {
+   "t_ms": 5748,
+   "kind": "send",
+   "frm": "n1",
+   "to": "c1",
+   "msg": {
+    "type": "results",
+    "query_id": 20,
+    "shard": "S1",
+    "hits": [
+     [
+      "5JCuRQPbg4yGKqPqR3y8GQ",
+      0.21189375619635417
+     ],
+     [
+      "0mh4VutnDyBn1sqcp05MZD",
+      0.23854570047477275
+     ],
+     [
+      "2g1NkntVbpgKlKcIa6O7K9",
+      0.26281629274457097
+     ],
+     [
+      "3yRybJJFvHXgYtHqam2MUJ",
+      0.2655554570668808
+     ],
+     [
+      "5bHzv7vwApROsBQFEqkZOP",
+      0.2661135560714636
+     ]
+    ],
+    "from": "n1"
+   },
+   "msg_id": 214
+  },
+  {
+   "t_ms": 5759,
+   "kind": "deliver",
+   "frm": "c1",
+   "to": "n2",
+   "msg": {
+    "type": "search",
+    "query_id": 20,
+    "shard": "S2",
+    "vector": [
+     0.513706,
+     0.798,
+     0.473896,
+     0.605025,
+     0.471698
+    ],
+    "k": 5,
+    "from": "c1"
+   },
+   "msg_id": 212,
+   "delay_ms": 59
+  },
+  {
+   "t_ms": 5759,
+   "kind": "send",
+   "frm": "n2",
+   "to": "c1",
+   "msg": {
+    "type": "results",
+    "query_id": 20,
+    "shard": "S2",
+    "hits": [
+     [
+      "20dBbZTllUAqglAipVZDnu",
+      0.16939430534702157
+     ],
+     [
+      "6KHJPfbBFbSTFYi5cbQ0rE",
+      0.20583786371073715
+     ],
+     [
+      "2Pm0vTiiS8Tfk8286K4KMy",
+      0.218572532251882
+     ],
+     [
+      "4BrvRsCZ1fY6NPJMtDKGFD",
+      0.2282963667144092
+     ],
+     [
+      "39VxarnBZV8POFPXvnAD2U",
+      0.233368633423603
+     ]
+    ],
+    "from": "n2"
+   },
+   "msg_id": 215
+  },
+  {
+   "t_ms": 5774,
+   "kind": "deliver",
+   "frm": "c1",
+   "to": "n3",
+   "msg": {
+    "type": "search",
+    "query_id": 20,
+    "shard": "S3",
+    "vector": [
+     0.513706,
+     0.798,
+     0.473896,
+     0.605025,
+     0.471698
+    ],
+    "k": 5,
+    "from": "c1"
+   },
+   "msg_id": 213,
+   "delay_ms": 74
+  },
+  {
+   "t_ms": 5774,
+   "kind": "send",
+   "frm": "n3",
+   "to": "c1",
+   "msg": {
+    "type": "results",
+    "query_id": 20,
+    "shard": "S3",
+    "hits": [
+     [
+      "5TTGoX70AFrTvuEtqHK37S",
+      0.17417632505883232
+     ],
+     [
+      "70uATunn1xElZ5qWjbQnGO",
+      0.18682327628804718
+     ],
+     [
+      "0NHg798nLYDeJ2SuMbhCCj",
+      0.18893680486871794
+     ],
+     [
+      "5FDdviWQzhw7NWH2TiDl9d",
+      0.21788079698082616
+     ],
+     [
+      "5Z4EgTCCoObfO1WfrvrQ9v",
+      0.2376778547677507
+     ]
+    ],
+    "from": "n3"
+   },
+   "msg_id": 216
+  },
+  {
+   "t_ms": 5798,
+   "kind": "deliver",
+   "frm": "n1",
+   "to": "c1",
+   "msg": {
+    "type": "results",
+    "query_id": 20,
+    "shard": "S1",
+    "hits": [
+     [
+      "5JCuRQPbg4yGKqPqR3y8GQ",
+      0.21189375619635417
+     ],
+     [
+      "0mh4VutnDyBn1sqcp05MZD",
+      0.23854570047477275
+     ],
+     [
+      "2g1NkntVbpgKlKcIa6O7K9",
+      0.26281629274457097
+     ],
+     [
+      "3yRybJJFvHXgYtHqam2MUJ",
+      0.2655554570668808
+     ],
+     [
+      "5bHzv7vwApROsBQFEqkZOP",
+      0.2661135560714636
+     ]
+    ],
+    "from": "n1"
+   },
+   "msg_id": 214,
+   "delay_ms": 50
+  },
+  {
+   "t_ms": 5820,
+   "kind": "deliver",
+   "frm": "n2",
+   "to": "c1",
+   "msg": {
+    "type": "results",
+    "query_id": 20,
+    "shard": "S2",
+    "hits": [
+     [
+      "20dBbZTllUAqglAipVZDnu",
+      0.16939430534702157
+     ],
+     [
+      "6KHJPfbBFbSTFYi5cbQ0rE",
+      0.20583786371073715
+     ],
+     [
+      "2Pm0vTiiS8Tfk8286K4KMy",
+      0.218572532251882
+     ],
+     [
+      "4BrvRsCZ1fY6NPJMtDKGFD",
+      0.2282963667144092
+     ],
+     [
+      "39VxarnBZV8POFPXvnAD2U",
+      0.233368633423603
+     ]
+    ],
+    "from": "n2"
+   },
+   "msg_id": 215,
+   "delay_ms": 61
+  },
+  {
+   "t_ms": 5834,
+   "kind": "deliver",
+   "frm": "n3",
+   "to": "c1",
+   "msg": {
+    "type": "results",
+    "query_id": 20,
+    "shard": "S3",
+    "hits": [
+     [
+      "5TTGoX70AFrTvuEtqHK37S",
+      0.17417632505883232
+     ],
+     [
+      "70uATunn1xElZ5qWjbQnGO",
+      0.18682327628804718
+     ],
+     [
+      "0NHg798nLYDeJ2SuMbhCCj",
+      0.18893680486871794
+     ],
+     [
+      "5FDdviWQzhw7NWH2TiDl9d",
+      0.21788079698082616
+     ],
+     [
+      "5Z4EgTCCoObfO1WfrvrQ9v",
+      0.2376778547677507
+     ]
+    ],
+    "from": "n3"
+   },
+   "msg_id": 216,
+   "delay_ms": 60
+  },
+  {
+   "t_ms": 6000,
+   "kind": "send",
+   "frm": "c1",
+   "to": "n1",
+   "msg": {
+    "type": "ping",
+    "coord_epoch": 1,
+    "from": "c1"
+   },
+   "msg_id": 217
+  },
+  {
+   "t_ms": 6000,
+   "kind": "send",
+   "frm": "c1",
+   "to": "n2",
+   "msg": {
+    "type": "ping",
+    "coord_epoch": 1,
+    "from": "c1"
+   },
+   "msg_id": 218
+  },
+  {
+   "t_ms": 6000,
+   "kind": "send",
+   "frm": "c1",
+   "to": "n3",
+   "msg": {
+    "type": "ping",
+    "coord_epoch": 1,
+    "from": "c1"
+   },
+   "msg_id": 219
+  },
+  {
+   "t_ms": 6000,
+   "kind": "send",
+   "frm": "c2",
+   "to": "c1",
+   "msg": {
+    "type": "ping",
+    "coord_epoch": 1,
+    "from": "c2"
+   },
+   "msg_id": 220
+  },
+  {
+   "t_ms": 6031,
+   "kind": "deliver",
+   "frm": "c1",
+   "to": "n2",
+   "msg": {
+    "type": "ping",
+    "coord_epoch": 1,
+    "from": "c1"
+   },
+   "msg_id": 218,
+   "delay_ms": 31
+  },
+  {
+   "t_ms": 6031,
+   "kind": "send",
+   "frm": "n2",
+   "to": "c1",
+   "msg": {
+    "type": "pong",
+    "shards": {
+     "S2": {
+      "role": "primary",
+      "epoch": 1,
+      "last_seq": 0
+     },
+     "S3": {
+      "role": "replica",
+      "epoch": 1,
+      "last_seq": 0
+     }
+    },
+    "from": "n2"
+   },
+   "msg_id": 221
+  },
+  {
+   "t_ms": 6037,
+   "kind": "deliver",
+   "frm": "c1",
+   "to": "n1",
+   "msg": {
+    "type": "ping",
+    "coord_epoch": 1,
+    "from": "c1"
+   },
+   "msg_id": 217,
+   "delay_ms": 37
+  },
+  {
+   "t_ms": 6037,
+   "kind": "send",
+   "frm": "n1",
+   "to": "c1",
+   "msg": {
+    "type": "pong",
+    "shards": {
+     "S1": {
+      "role": "primary",
+      "epoch": 1,
+      "last_seq": 0
+     },
+     "S2": {
+      "role": "replica",
+      "epoch": 1,
+      "last_seq": 0
+     }
+    },
+    "from": "n1"
+   },
+   "msg_id": 222
+  },
+  {
+   "t_ms": 6049,
+   "kind": "deliver",
+   "frm": "c1",
+   "to": "n3",
+   "msg": {
+    "type": "ping",
+    "coord_epoch": 1,
+    "from": "c1"
+   },
+   "msg_id": 219,
+   "delay_ms": 49
+  },
+  {
+   "t_ms": 6049,
+   "kind": "send",
+   "frm": "n3",
+   "to": "c1",
+   "msg": {
+    "type": "pong",
+    "shards": {
+     "S1": {
+      "role": "replica",
+      "epoch": 1,
+      "last_seq": 0
+     },
+     "S3": {
+      "role": "primary",
+      "epoch": 1,
+      "last_seq": 0
+     }
+    },
+    "from": "n3"
+   },
+   "msg_id": 223
+  },
+  {
+   "t_ms": 6054,
+   "kind": "deliver",
+   "frm": "c2",
+   "to": "c1",
+   "msg": {
+    "type": "ping",
+    "coord_epoch": 1,
+    "from": "c2"
+   },
+   "msg_id": 220,
+   "delay_ms": 54
+  },
+  {
+   "t_ms": 6054,
+   "kind": "send",
+   "frm": "c1",
+   "to": "c2",
+   "msg": {
+    "type": "pong",
+    "role": "active",
+    "coord_epoch": 1,
+    "from": "c1"
+   },
+   "msg_id": 224
+  },
+  {
+   "t_ms": 6082,
+   "kind": "deliver",
+   "frm": "n2",
+   "to": "c1",
+   "msg": {
+    "type": "pong",
+    "shards": {
+     "S2": {
+      "role": "primary",
+      "epoch": 1,
+      "last_seq": 0
+     },
+     "S3": {
+      "role": "replica",
+      "epoch": 1,
+      "last_seq": 0
+     }
+    },
+    "from": "n2"
+   },
+   "msg_id": 221,
+   "delay_ms": 51
+  },
+  {
+   "t_ms": 6093,
+   "kind": "deliver",
+   "frm": "n1",
+   "to": "c1",
+   "msg": {
+    "type": "pong",
+    "shards": {
+     "S1": {
+      "role": "primary",
+      "epoch": 1,
+      "last_seq": 0
+     },
+     "S2": {
+      "role": "replica",
+      "epoch": 1,
+      "last_seq": 0
+     }
+    },
+    "from": "n1"
+   },
+   "msg_id": 222,
+   "delay_ms": 56
+  },
+  {
+   "t_ms": 6096,
+   "kind": "deliver",
+   "frm": "c1",
+   "to": "c2",
+   "msg": {
+    "type": "pong",
+    "role": "active",
+    "coord_epoch": 1,
+    "from": "c1"
+   },
+   "msg_id": 224,
+   "delay_ms": 42
+  },
+  {
+   "t_ms": 6129,
+   "kind": "deliver",
+   "frm": "n3",
+   "to": "c1",
+   "msg": {
+    "type": "pong",
+    "shards": {
+     "S1": {
+      "role": "replica",
+      "epoch": 1,
+      "last_seq": 0
+     },
+     "S3": {
+      "role": "primary",
+      "epoch": 1,
+      "last_seq": 0
+     }
+    },
+    "from": "n3"
+   },
+   "msg_id": 223,
+   "delay_ms": 80
+  },
+  {
+   "t_ms": 6500,
+   "kind": "send",
+   "frm": "c1",
+   "to": "n1",
+   "msg": {
+    "type": "ping",
+    "coord_epoch": 1,
+    "from": "c1"
+   },
+   "msg_id": 225
+  },
+  {
+   "t_ms": 6500,
+   "kind": "send",
+   "frm": "c1",
+   "to": "n2",
+   "msg": {
+    "type": "ping",
+    "coord_epoch": 1,
+    "from": "c1"
+   },
+   "msg_id": 226
+  },
+  {
+   "t_ms": 6500,
+   "kind": "send",
+   "frm": "c1",
+   "to": "n3",
+   "msg": {
+    "type": "ping",
+    "coord_epoch": 1,
+    "from": "c1"
+   },
+   "msg_id": 227
+  },
+  {
+   "t_ms": 6500,
+   "kind": "send",
+   "frm": "c2",
+   "to": "c1",
+   "msg": {
+    "type": "ping",
+    "coord_epoch": 1,
+    "from": "c2"
+   },
+   "msg_id": 228
+  },
+  {
+   "t_ms": 6536,
+   "kind": "deliver",
+   "frm": "c1",
+   "to": "n2",
+   "msg": {
+    "type": "ping",
+    "coord_epoch": 1,
+    "from": "c1"
+   },
+   "msg_id": 226,
+   "delay_ms": 36
+  },
+  {
+   "t_ms": 6536,
+   "kind": "send",
+   "frm": "n2",
+   "to": "c1",
+   "msg": {
+    "type": "pong",
+    "shards": {
+     "S2": {
+      "role": "primary",
+      "epoch": 1,
+      "last_seq": 0
+     },
+     "S3": {
+      "role": "replica",
+      "epoch": 1,
+      "last_seq": 0
+     }
+    },
+    "from": "n2"
+   },
+   "msg_id": 229
+  },
+  {
+   "t_ms": 6546,
+   "kind": "deliver",
+   "frm": "c1",
+   "to": "n1",
+   "msg": {
+    "type": "ping",
+    "coord_epoch": 1,
+    "from": "c1"
+   },
+   "msg_id": 225,
+   "delay_ms": 46
+  },
+  {
+   "t_ms": 6546,
+   "kind": "send",
+   "frm": "n1",
+   "to": "c1",
+   "msg": {
+    "type": "pong",
+    "shards": {
+     "S1": {
+      "role": "primary",
+      "epoch": 1,
+      "last_seq": 0
+     },
+     "S2": {
+      "role": "replica",
+      "epoch": 1,
+      "last_seq": 0
+     }
+    },
+    "from": "n1"
+   },
+   "msg_id": 230
+  },
+  {
+   "t_ms": 6546,
+   "kind": "deliver",
+   "frm": "c1",
+   "to": "n3",
+   "msg": {
+    "type": "ping",
+    "coord_epoch": 1,
+    "from": "c1"
+   },
+   "msg_id": 227,
+   "delay_ms": 46
+  },
+  {
+   "t_ms": 6546,
+   "kind": "send",
+   "frm": "n3",
+   "to": "c1",
+   "msg": {
+    "type": "pong",
+    "shards": {
+     "S1": {
+      "role": "replica",
+      "epoch": 1,
+      "last_seq": 0
+     },
+     "S3": {
+      "role": "primary",
+      "epoch": 1,
+      "last_seq": 0
+     }
+    },
+    "from": "n3"
+   },
+   "msg_id": 231
+  },
+  {
+   "t_ms": 6576,
+   "kind": "deliver",
+   "frm": "c2",
+   "to": "c1",
+   "msg": {
+    "type": "ping",
+    "coord_epoch": 1,
+    "from": "c2"
+   },
+   "msg_id": 228,
+   "delay_ms": 76
+  },
+  {
+   "t_ms": 6576,
+   "kind": "send",
+   "frm": "c1",
+   "to": "c2",
+   "msg": {
+    "type": "pong",
+    "role": "active",
+    "coord_epoch": 1,
+    "from": "c1"
+   },
+   "msg_id": 232
+  },
+  {
+   "t_ms": 6589,
+   "kind": "deliver",
+   "frm": "n1",
+   "to": "c1",
+   "msg": {
+    "type": "pong",
+    "shards": {
+     "S1": {
+      "role": "primary",
+      "epoch": 1,
+      "last_seq": 0
+     },
+     "S2": {
+      "role": "replica",
+      "epoch": 1,
+      "last_seq": 0
+     }
+    },
+    "from": "n1"
+   },
+   "msg_id": 230,
+   "delay_ms": 43
+  },
+  {
+   "t_ms": 6598,
+   "kind": "deliver",
+   "frm": "n2",
+   "to": "c1",
+   "msg": {
+    "type": "pong",
+    "shards": {
+     "S2": {
+      "role": "primary",
+      "epoch": 1,
+      "last_seq": 0
+     },
+     "S3": {
+      "role": "replica",
+      "epoch": 1,
+      "last_seq": 0
+     }
+    },
+    "from": "n2"
+   },
+   "msg_id": 229,
+   "delay_ms": 62
+  },
+  {
+   "t_ms": 6614,
+   "kind": "deliver",
+   "frm": "n3",
+   "to": "c1",
+   "msg": {
+    "type": "pong",
+    "shards": {
+     "S1": {
+      "role": "replica",
+      "epoch": 1,
+      "last_seq": 0
+     },
+     "S3": {
+      "role": "primary",
+      "epoch": 1,
+      "last_seq": 0
+     }
+    },
+    "from": "n3"
+   },
+   "msg_id": 231,
+   "delay_ms": 68
+  },
+  {
+   "t_ms": 6633,
+   "kind": "deliver",
+   "frm": "c1",
+   "to": "c2",
+   "msg": {
+    "type": "pong",
+    "role": "active",
+    "coord_epoch": 1,
+    "from": "c1"
+   },
+   "msg_id": 232,
+   "delay_ms": 57
+  },
+  {
+   "t_ms": 7000,
+   "kind": "send",
+   "frm": "c1",
+   "to": "n1",
+   "msg": {
+    "type": "ping",
+    "coord_epoch": 1,
+    "from": "c1"
+   },
+   "msg_id": 233
+  },
+  {
+   "t_ms": 7000,
+   "kind": "send",
+   "frm": "c1",
+   "to": "n2",
+   "msg": {
+    "type": "ping",
+    "coord_epoch": 1,
+    "from": "c1"
+   },
+   "msg_id": 234
+  },
+  {
+   "t_ms": 7000,
+   "kind": "send",
+   "frm": "c1",
+   "to": "n3",
+   "msg": {
+    "type": "ping",
+    "coord_epoch": 1,
+    "from": "c1"
+   },
+   "msg_id": 235
+  },
+  {
+   "t_ms": 7000,
+   "kind": "send",
+   "frm": "c2",
+   "to": "c1",
+   "msg": {
+    "type": "ping",
+    "coord_epoch": 1,
+    "from": "c2"
+   },
+   "msg_id": 236
+  },
+  {
+   "t_ms": 7031,
+   "kind": "deliver",
+   "frm": "c1",
+   "to": "n1",
+   "msg": {
+    "type": "ping",
+    "coord_epoch": 1,
+    "from": "c1"
+   },
+   "msg_id": 233,
+   "delay_ms": 31
+  },
+  {
+   "t_ms": 7031,
+   "kind": "send",
+   "frm": "n1",
+   "to": "c1",
+   "msg": {
+    "type": "pong",
+    "shards": {
+     "S1": {
+      "role": "primary",
+      "epoch": 1,
+      "last_seq": 0
+     },
+     "S2": {
+      "role": "replica",
+      "epoch": 1,
+      "last_seq": 0
+     }
+    },
+    "from": "n1"
+   },
+   "msg_id": 237
+  },
+  {
+   "t_ms": 7031,
+   "kind": "deliver",
+   "frm": "c1",
+   "to": "n3",
+   "msg": {
+    "type": "ping",
+    "coord_epoch": 1,
+    "from": "c1"
+   },
+   "msg_id": 235,
+   "delay_ms": 31
+  },
+  {
+   "t_ms": 7031,
+   "kind": "send",
+   "frm": "n3",
+   "to": "c1",
+   "msg": {
+    "type": "pong",
+    "shards": {
+     "S1": {
+      "role": "replica",
+      "epoch": 1,
+      "last_seq": 0
+     },
+     "S3": {
+      "role": "primary",
+      "epoch": 1,
+      "last_seq": 0
+     }
+    },
+    "from": "n3"
+   },
+   "msg_id": 238
+  },
+  {
+   "t_ms": 7044,
+   "kind": "deliver",
+   "frm": "c1",
+   "to": "n2",
+   "msg": {
+    "type": "ping",
+    "coord_epoch": 1,
+    "from": "c1"
+   },
+   "msg_id": 234,
+   "delay_ms": 44
+  },
+  {
+   "t_ms": 7044,
+   "kind": "send",
+   "frm": "n2",
+   "to": "c1",
+   "msg": {
+    "type": "pong",
+    "shards": {
+     "S2": {
+      "role": "primary",
+      "epoch": 1,
+      "last_seq": 0
+     },
+     "S3": {
+      "role": "replica",
+      "epoch": 1,
+      "last_seq": 0
+     }
+    },
+    "from": "n2"
+   },
+   "msg_id": 239
+  },
+  {
+   "t_ms": 7055,
+   "kind": "deliver",
+   "frm": "c2",
+   "to": "c1",
+   "msg": {
+    "type": "ping",
+    "coord_epoch": 1,
+    "from": "c2"
+   },
+   "msg_id": 236,
+   "delay_ms": 55
+  },
+  {
+   "t_ms": 7055,
+   "kind": "send",
+   "frm": "c1",
+   "to": "c2",
+   "msg": {
+    "type": "pong",
+    "role": "active",
+    "coord_epoch": 1,
+    "from": "c1"
+   },
+   "msg_id": 240
+  },
+  {
+   "t_ms": 7063,
+   "kind": "deliver",
+   "frm": "n3",
+   "to": "c1",
+   "msg": {
+    "type": "pong",
+    "shards": {
+     "S1": {
+      "role": "replica",
+      "epoch": 1,
+      "last_seq": 0
+     },
+     "S3": {
+      "role": "primary",
+      "epoch": 1,
+      "last_seq": 0
+     }
+    },
+    "from": "n3"
+   },
+   "msg_id": 238,
+   "delay_ms": 32
+  },
+  {
+   "t_ms": 7070,
+   "kind": "deliver",
+   "frm": "n1",
+   "to": "c1",
+   "msg": {
+    "type": "pong",
+    "shards": {
+     "S1": {
+      "role": "primary",
+      "epoch": 1,
+      "last_seq": 0
+     },
+     "S2": {
+      "role": "replica",
+      "epoch": 1,
+      "last_seq": 0
+     }
+    },
+    "from": "n1"
+   },
+   "msg_id": 237,
+   "delay_ms": 39
+  },
+  {
+   "t_ms": 7095,
+   "kind": "deliver",
+   "frm": "c1",
+   "to": "c2",
+   "msg": {
+    "type": "pong",
+    "role": "active",
+    "coord_epoch": 1,
+    "from": "c1"
+   },
+   "msg_id": 240,
+   "delay_ms": 40
+  },
+  {
+   "t_ms": 7120,
+   "kind": "deliver",
+   "frm": "n2",
+   "to": "c1",
+   "msg": {
+    "type": "pong",
+    "shards": {
+     "S2": {
+      "role": "primary",
+      "epoch": 1,
+      "last_seq": 0
+     },
+     "S3": {
+      "role": "replica",
+      "epoch": 1,
+      "last_seq": 0
+     }
+    },
+    "from": "n2"
+   },
+   "msg_id": 239,
+   "delay_ms": 76
+  },
+  {
+   "t_ms": 7500,
+   "kind": "send",
+   "frm": "c1",
+   "to": "n1",
+   "msg": {
+    "type": "ping",
+    "coord_epoch": 1,
+    "from": "c1"
+   },
+   "msg_id": 241
+  },
+  {
+   "t_ms": 7500,
+   "kind": "send",
+   "frm": "c1",
+   "to": "n2",
+   "msg": {
+    "type": "ping",
+    "coord_epoch": 1,
+    "from": "c1"
+   },
+   "msg_id": 242
+  },
+  {
+   "t_ms": 7500,
+   "kind": "send",
+   "frm": "c1",
+   "to": "n3",
+   "msg": {
+    "type": "ping",
+    "coord_epoch": 1,
+    "from": "c1"
+   },
+   "msg_id": 243
+  },
+  {
+   "t_ms": 7500,
+   "kind": "send",
+   "frm": "c2",
+   "to": "c1",
+   "msg": {
+    "type": "ping",
+    "coord_epoch": 1,
+    "from": "c2"
+   },
+   "msg_id": 244
+  },
+  {
+   "t_ms": 7558,
+   "kind": "deliver",
+   "frm": "c1",
+   "to": "n1",
+   "msg": {
+    "type": "ping",
+    "coord_epoch": 1,
+    "from": "c1"
+   },
+   "msg_id": 241,
+   "delay_ms": 58
+  },
+  {
+   "t_ms": 7558,
+   "kind": "send",
+   "frm": "n1",
+   "to": "c1",
+   "msg": {
+    "type": "pong",
+    "shards": {
+     "S1": {
+      "role": "primary",
+      "epoch": 1,
+      "last_seq": 0
+     },
+     "S2": {
+      "role": "replica",
+      "epoch": 1,
+      "last_seq": 0
+     }
+    },
+    "from": "n1"
+   },
+   "msg_id": 245
+  },
+  {
+   "t_ms": 7562,
+   "kind": "deliver",
+   "frm": "c1",
+   "to": "n3",
+   "msg": {
+    "type": "ping",
+    "coord_epoch": 1,
+    "from": "c1"
+   },
+   "msg_id": 243,
+   "delay_ms": 62
+  },
+  {
+   "t_ms": 7562,
+   "kind": "send",
+   "frm": "n3",
+   "to": "c1",
+   "msg": {
+    "type": "pong",
+    "shards": {
+     "S1": {
+      "role": "replica",
+      "epoch": 1,
+      "last_seq": 0
+     },
+     "S3": {
+      "role": "primary",
+      "epoch": 1,
+      "last_seq": 0
+     }
+    },
+    "from": "n3"
+   },
+   "msg_id": 246
+  },
+  {
+   "t_ms": 7573,
+   "kind": "deliver",
+   "frm": "c2",
+   "to": "c1",
+   "msg": {
+    "type": "ping",
+    "coord_epoch": 1,
+    "from": "c2"
+   },
+   "msg_id": 244,
+   "delay_ms": 73
+  },
+  {
+   "t_ms": 7573,
+   "kind": "send",
+   "frm": "c1",
+   "to": "c2",
+   "msg": {
+    "type": "pong",
+    "role": "active",
+    "coord_epoch": 1,
+    "from": "c1"
+   },
+   "msg_id": 247
+  },
+  {
+   "t_ms": 7575,
+   "kind": "deliver",
+   "frm": "c1",
+   "to": "n2",
+   "msg": {
+    "type": "ping",
+    "coord_epoch": 1,
+    "from": "c1"
+   },
+   "msg_id": 242,
+   "delay_ms": 75
+  },
+  {
+   "t_ms": 7575,
+   "kind": "send",
+   "frm": "n2",
+   "to": "c1",
+   "msg": {
+    "type": "pong",
+    "shards": {
+     "S2": {
+      "role": "primary",
+      "epoch": 1,
+      "last_seq": 0
+     },
+     "S3": {
+      "role": "replica",
+      "epoch": 1,
+      "last_seq": 0
+     }
+    },
+    "from": "n2"
+   },
+   "msg_id": 248
+  },
+  {
+   "t_ms": 7615,
+   "kind": "deliver",
+   "frm": "n1",
+   "to": "c1",
+   "msg": {
+    "type": "pong",
+    "shards": {
+     "S1": {
+      "role": "primary",
+      "epoch": 1,
+      "last_seq": 0
+     },
+     "S2": {
+      "role": "replica",
+      "epoch": 1,
+      "last_seq": 0
+     }
+    },
+    "from": "n1"
+   },
+   "msg_id": 245,
+   "delay_ms": 57
+  },
+  {
+   "t_ms": 7617,
+   "kind": "deliver",
+   "frm": "c1",
+   "to": "c2",
+   "msg": {
+    "type": "pong",
+    "role": "active",
+    "coord_epoch": 1,
+    "from": "c1"
+   },
+   "msg_id": 247,
+   "delay_ms": 44
+  },
+  {
+   "t_ms": 7626,
+   "kind": "deliver",
+   "frm": "n3",
+   "to": "c1",
+   "msg": {
+    "type": "pong",
+    "shards": {
+     "S1": {
+      "role": "replica",
+      "epoch": 1,
+      "last_seq": 0
+     },
+     "S3": {
+      "role": "primary",
+      "epoch": 1,
+      "last_seq": 0
+     }
+    },
+    "from": "n3"
+   },
+   "msg_id": 246,
+   "delay_ms": 64
+  },
+  {
+   "t_ms": 7645,
+   "kind": "deliver",
+   "frm": "n2",
+   "to": "c1",
+   "msg": {
+    "type": "pong",
+    "shards": {
+     "S2": {
+      "role": "primary",
+      "epoch": 1,
+      "last_seq": 0
+     },
+     "S3": {
+      "role": "replica",
+      "epoch": 1,
+      "last_seq": 0
+     }
+    },
+    "from": "n2"
+   },
+   "msg_id": 248,
+   "delay_ms": 70
+  },
+  {
+   "t_ms": 8000,
+   "kind": "send",
+   "frm": "c1",
+   "to": "n1",
+   "msg": {
+    "type": "ping",
+    "coord_epoch": 1,
+    "from": "c1"
+   },
+   "msg_id": 249
+  },
+  {
+   "t_ms": 8000,
+   "kind": "send",
+   "frm": "c1",
+   "to": "n2",
+   "msg": {
+    "type": "ping",
+    "coord_epoch": 1,
+    "from": "c1"
+   },
+   "msg_id": 250
+  },
+  {
+   "t_ms": 8000,
+   "kind": "send",
+   "frm": "c1",
+   "to": "n3",
+   "msg": {
+    "type": "ping",
+    "coord_epoch": 1,
+    "from": "c1"
+   },
+   "msg_id": 251
+  },
+  {
+   "t_ms": 8000,
+   "kind": "send",
+   "frm": "c2",
+   "to": "c1",
+   "msg": {
+    "type": "ping",
+    "coord_epoch": 1,
+    "from": "c2"
+   },
+   "msg_id": 252
+  }
+ ]
+}

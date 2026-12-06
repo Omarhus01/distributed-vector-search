@@ -1,0 +1,1157 @@
+scenario: failover_primary
+simulated time: 8000 ms
+nodes: n1, n2, n3, c1, c2
+messages: 447 sent, 392 delivered, 51 dropped
+sent by type: put 97, replicate 76, write_result 71, ping 68, replicate_ack 62, pong 58, catch_up 6, catch_up_reply 6, follow 2, promote 1
+dropped because: partition({n1}) 51
+client requests: upload 100
+
+what happened (crashes, faults, status changes, promotions):
+    1000 ms  n1  crashed
+    2000 ms  c1  n1: alive -> suspected
+    3000 ms  c1  n1: suspected -> dead
+    3000 ms  c1  S1: promote n3, epoch 2
+    3064 ms  n3  S1: promoted to primary, epoch 2
+    4000 ms  n1  recovered
+    4109 ms  c1  n1: dead -> alive
+    4174 ms  n1  S1: demoted to replica of n3
+
+every event, in time order:
+@      0 ms  n1          state    S1=primary e1, 352 songs, seq 0 S2=replica e1, 319 songs, seq 0
+@      0 ms  n2          state    S2=primary e1, 319 songs, seq 0 S3=replica e1, 329 songs, seq 0
+@      0 ms  n3          state    S1=replica e1, 352 songs, seq 0 S3=primary e1, 329 songs, seq 0
+@      0 ms  c1          state    role=active e1 down=none primaries=S1:n1 e1 S2:n2 e1 S3:n3 e1
+@      0 ms  c2          state    role=standby e1 down=none primaries=S1:n1 e1 S2:n2 e1 S3:n3 e1
+@      0 ms  c1 -> n1    send     #1 ping coord_epoch=1
+@      0 ms  c1 -> n2    send     #2 ping coord_epoch=1
+@      0 ms  c1 -> n3    send     #3 ping coord_epoch=1
+@      0 ms  c2 -> c1    send     #4 ping coord_epoch=1
+@     34 ms  c2 -> c1    deliver  #4 ping coord_epoch=1  (+34 ms)
+@     34 ms  c1 -> c2    send     #5 pong role=active coord_epoch=1
+@     38 ms  c1 -> n1    deliver  #1 ping coord_epoch=1  (+38 ms)
+@     38 ms  n1 -> c1    send     #6 pong shards={'S1': {'role': 'primary', 'epoch': 1, 'last_seq': 0}, 'S2': {'role': 'replica', 'epoch': 1, 'last_seq': 0}}
+@     66 ms  c1 -> n2    deliver  #2 ping coord_epoch=1  (+66 ms)
+@     66 ms  n2 -> c1    send     #7 pong shards={'S2': {'role': 'primary', 'epoch': 1, 'last_seq': 0}, 'S3': {'role': 'replica', 'epoch': 1, 'last_seq': 0}}
+@     75 ms  n1 -> c1    deliver  #6 pong shards={'S1': {'role': 'primary', 'epoch': 1, 'last_seq': 0}, 'S2': {'role': 'replica', 'epoch': 1, 'last_seq': 0}}  (+37 ms)
+@     78 ms  c1 -> n3    deliver  #3 ping coord_epoch=1  (+78 ms)
+@     78 ms  n3 -> c1    send     #8 pong shards={'S1': {'role': 'replica', 'epoch': 1, 'last_seq': 0}, 'S3': {'role': 'primary', 'epoch': 1, 'last_seq': 0}}
+@     80 ms  c1 -> c2    deliver  #5 pong role=active coord_epoch=1  (+46 ms)
+@    127 ms  n2 -> c1    deliver  #7 pong shards={'S2': {'role': 'primary', 'epoch': 1, 'last_seq': 0}, 'S3': {'role': 'replica', 'epoch': 1, 'last_seq': 0}}  (+61 ms)
+@    156 ms  n3 -> c1    deliver  #8 pong shards={'S1': {'role': 'replica', 'epoch': 1, 'last_seq': 0}, 'S3': {'role': 'primary', 'epoch': 1, 'last_seq': 0}}  (+78 ms)
+@    200 ms  c1          client   upload: Crocodile Teeth
+@    200 ms  c1 -> n1    send     #9 put song={'id': '3qi98GCs3sbvbAJugWmdQY', 'name': 'Crocodile Teeth', 'artist': 'Skillibeng', 'genre': 'dancehall', 'vector': [0.603046, 0.644, 0.141566, 0.222111, 0.440071]} write_id=1 shard=S1 wait_for=['n1', 'n3'] epoch=1 coord_epoch=1
+@    220 ms  c1          client   upload: Drown
+@    220 ms  c1 -> n3    send     #10 put song={'id': '3eMYc6FK9XvyauIaxcJtRS', 'name': 'Drown', 'artist': 'The Smashing Pumpkins', 'genre': 'grunge', 'vector': [0.438579, 0.415, 0.008524, 0.18995, 0.591687]} write_id=2 shard=S3 wait_for=['n3', 'n2'] epoch=1 coord_epoch=1
+@    240 ms  c1          client   upload: Ekhon Onek Raat
+@    240 ms  c1 -> n1    send     #11 put song={'id': '2FfgDLrH2ryEpQlHQsftlY', 'name': 'Ekhon Onek Raat', 'artist': 'Anupam Roy', 'genre': 'indian', 'vector': [0.738071, 0.564, 0.709839, 0.619095, 0.3986]} write_id=3 shard=S1 wait_for=['n1', 'n3'] epoch=1 coord_epoch=1
+@    258 ms  c1 -> n1    deliver  #9 put song={'id': '3qi98GCs3sbvbAJugWmdQY', 'name': 'Crocodile Teeth', 'artist': 'Skillibeng', 'genre': 'dancehall', 'vector': [0.603046, 0.644, 0.141566, 0.222111, 0.440071]} write_id=1 shard=S1 wait_for=['n1', 'n3'] epoch=1 coord_epoch=1  (+58 ms)
+@    258 ms  n1 -> n3    send     #12 replicate shard=S1 epoch=1 entry={'seq': 1, 'op': 'put', 'song_id': '3qi98GCs3sbvbAJugWmdQY', 'vector': [0.603046, 0.644, 0.141566, 0.222111, 0.440071]}
+@    258 ms  n1          state    S1=primary e1, 353 songs, seq 1 S2=replica e1, 319 songs, seq 0
+@    260 ms  c1          client   upload: Mare Mare
+@    260 ms  c1 -> n3    send     #13 put song={'id': '2ruSkslWgiaYiGhxyqFYwS', 'name': 'Mare Mare', 'artist': 'Anders Glenmark', 'genre': 'swedish', 'vector': [0.677157, 0.72, 0.062048, 0.921608, 0.681997]} write_id=4 shard=S3 wait_for=['n3', 'n2'] epoch=1 coord_epoch=1
+@    280 ms  c1          client   upload: White Christmas
+@    280 ms  c1 -> n2    send     #14 put song={'id': '4xAMacCHE7J3Mv875tIYWa', 'name': 'White Christmas', 'artist': 'OneRepublic', 'genre': 'piano', 'vector': [0.445685, 0.448, 0.15261, 0.163819, 0.444521]} write_id=5 shard=S2 wait_for=['n2', 'n1'] epoch=1 coord_epoch=1
+@    280 ms  c1 -> n3    deliver  #10 put song={'id': '3eMYc6FK9XvyauIaxcJtRS', 'name': 'Drown', 'artist': 'The Smashing Pumpkins', 'genre': 'grunge', 'vector': [0.438579, 0.415, 0.008524, 0.18995, 0.591687]} write_id=2 shard=S3 wait_for=['n3', 'n2'] epoch=1 coord_epoch=1  (+60 ms)
+@    280 ms  n3 -> n2    send     #15 replicate shard=S3 epoch=1 entry={'seq': 1, 'op': 'put', 'song_id': '3eMYc6FK9XvyauIaxcJtRS', 'vector': [0.438579, 0.415, 0.008524, 0.18995, 0.591687]}
+@    280 ms  n3          state    S1=replica e1, 352 songs, seq 0 S3=primary e1, 330 songs, seq 1
+@    300 ms  c1          client   upload: Do-Re-Mi
+@    300 ms  c1 -> n3    send     #16 put song={'id': '6aNMGfwdGyELNGCuqs5ldU', 'name': 'Do-Re-Mi', 'artist': 'Julie Andrews;Nicholas Hammond;Debbie Turner;Duane Chase;Heather Menzies;Angela Cartwright;Kym Karath;Charmian Carr', 'genre': 'show-tunes', 'vector': [0.519797, 0.216, 0.84739, 0.505528, 0.524436]} write_id=6 shard=S3 wait_for=['n3', 'n2'] epoch=1 coord_epoch=1
+@    311 ms  c1 -> n1    deliver  #11 put song={'id': '2FfgDLrH2ryEpQlHQsftlY', 'name': 'Ekhon Onek Raat', 'artist': 'Anupam Roy', 'genre': 'indian', 'vector': [0.738071, 0.564, 0.709839, 0.619095, 0.3986]} write_id=3 shard=S1 wait_for=['n1', 'n3'] epoch=1 coord_epoch=1  (+71 ms)
+@    311 ms  n1 -> n3    send     #17 replicate shard=S1 epoch=1 entry={'seq': 2, 'op': 'put', 'song_id': '2FfgDLrH2ryEpQlHQsftlY', 'vector': [0.738071, 0.564, 0.709839, 0.619095, 0.3986]}
+@    311 ms  n1          state    S1=primary e1, 354 songs, seq 2 S2=replica e1, 319 songs, seq 0
+@    312 ms  n1 -> n3    deliver  #12 replicate shard=S1 epoch=1 entry={'seq': 1, 'op': 'put', 'song_id': '3qi98GCs3sbvbAJugWmdQY', 'vector': [0.603046, 0.644, 0.141566, 0.222111, 0.440071]}  (+54 ms)
+@    312 ms  n3 -> n1    send     #18 replicate_ack shard=S1 seq=1
+@    312 ms  n3          state    S1=replica e1, 353 songs, seq 1 S3=primary e1, 330 songs, seq 1
+@    316 ms  n3 -> n2    deliver  #15 replicate shard=S3 epoch=1 entry={'seq': 1, 'op': 'put', 'song_id': '3eMYc6FK9XvyauIaxcJtRS', 'vector': [0.438579, 0.415, 0.008524, 0.18995, 0.591687]}  (+36 ms)
+@    316 ms  n2 -> n3    send     #19 replicate_ack shard=S3 seq=1
+@    316 ms  n2          state    S2=primary e1, 319 songs, seq 0 S3=replica e1, 330 songs, seq 1
+@    320 ms  c1          client   upload: Big Bad Bass
+@    320 ms  c1 -> n1    send     #20 put song={'id': '6Xd5rIOykBDSwkBFhNbLN6', 'name': 'Big Bad Bass', 'artist': 'Mark With a K', 'genre': 'hardstyle', 'vector': [0.672081, 0.927, 0.010341, 0.299497, 0.608279]} write_id=7 shard=S1 wait_for=['n1', 'n3'] epoch=1 coord_epoch=1
+@    323 ms  c1 -> n2    deliver  #14 put song={'id': '4xAMacCHE7J3Mv875tIYWa', 'name': 'White Christmas', 'artist': 'OneRepublic', 'genre': 'piano', 'vector': [0.445685, 0.448, 0.15261, 0.163819, 0.444521]} write_id=5 shard=S2 wait_for=['n2', 'n1'] epoch=1 coord_epoch=1  (+43 ms)
+@    323 ms  n2 -> n1    send     #21 replicate shard=S2 epoch=1 entry={'seq': 1, 'op': 'put', 'song_id': '4xAMacCHE7J3Mv875tIYWa', 'vector': [0.445685, 0.448, 0.15261, 0.163819, 0.444521]}
+@    323 ms  n2          state    S2=primary e1, 320 songs, seq 1 S3=replica e1, 330 songs, seq 1
+@    340 ms  c1          client   upload: 2econd Skin
+@    340 ms  c1 -> n2    send     #22 put song={'id': '3BxRINh4h2LAMTYJili3zD', 'name': '2econd Skin', 'artist': 'Moonspell', 'genre': 'black-metal', 'vector': [0.443655, 0.951, 2.3e-05, 0.274372, 0.431586]} write_id=8 shard=S2 wait_for=['n2', 'n1'] epoch=1 coord_epoch=1
+@    340 ms  c1 -> n3    deliver  #13 put song={'id': '2ruSkslWgiaYiGhxyqFYwS', 'name': 'Mare Mare', 'artist': 'Anders Glenmark', 'genre': 'swedish', 'vector': [0.677157, 0.72, 0.062048, 0.921608, 0.681997]} write_id=4 shard=S3 wait_for=['n3', 'n2'] epoch=1 coord_epoch=1  (+80 ms)
+@    340 ms  n3 -> n2    send     #23 replicate shard=S3 epoch=1 entry={'seq': 2, 'op': 'put', 'song_id': '2ruSkslWgiaYiGhxyqFYwS', 'vector': [0.677157, 0.72, 0.062048, 0.921608, 0.681997]}
+@    340 ms  n3          state    S1=replica e1, 353 songs, seq 1 S3=primary e1, 331 songs, seq 2
+@    342 ms  n1 -> n3    deliver  #17 replicate shard=S1 epoch=1 entry={'seq': 2, 'op': 'put', 'song_id': '2FfgDLrH2ryEpQlHQsftlY', 'vector': [0.738071, 0.564, 0.709839, 0.619095, 0.3986]}  (+31 ms)
+@    342 ms  n3 -> n1    send     #24 replicate_ack shard=S1 seq=2
+@    342 ms  n3          state    S1=replica e1, 354 songs, seq 2 S3=primary e1, 331 songs, seq 2
+@    360 ms  c1          client   upload: Hymn Of Syndicate (Official Syndicate Anthem)
+@    360 ms  c1 -> n2    send     #25 put song={'id': '4yLwIQJCTe4pMoBV6soLal', 'name': 'Hymn Of Syndicate (Official Syndicate Anthem)', 'artist': 'Outblast;Korsakoff', 'genre': 'happy', 'vector': [0.436548, 0.877, 0.085542, 0.160804, 0.686213]} write_id=9 shard=S2 wait_for=['n2', 'n1'] epoch=1 coord_epoch=1
+@    361 ms  c1 -> n3    deliver  #16 put song={'id': '6aNMGfwdGyELNGCuqs5ldU', 'name': 'Do-Re-Mi', 'artist': 'Julie Andrews;Nicholas Hammond;Debbie Turner;Duane Chase;Heather Menzies;Angela Cartwright;Kym Karath;Charmian Carr', 'genre': 'show-tunes', 'vector': [0.519797, 0.216, 0.84739, 0.505528, 0.524436]} write_id=6 shard=S3 wait_for=['n3', 'n2'] epoch=1 coord_epoch=1  (+61 ms)
+@    361 ms  n3 -> n2    send     #26 replicate shard=S3 epoch=1 entry={'seq': 3, 'op': 'put', 'song_id': '6aNMGfwdGyELNGCuqs5ldU', 'vector': [0.519797, 0.216, 0.84739, 0.505528, 0.524436]}
+@    361 ms  n3          state    S1=replica e1, 354 songs, seq 2 S3=primary e1, 332 songs, seq 3
+@    366 ms  n3 -> n1    deliver  #18 replicate_ack shard=S1 seq=1  (+54 ms)
+@    366 ms  n1 -> c1    send     #27 write_result write_id=1 shard=S1 status=ok
+@    370 ms  n3 -> n2    deliver  #23 replicate shard=S3 epoch=1 entry={'seq': 2, 'op': 'put', 'song_id': '2ruSkslWgiaYiGhxyqFYwS', 'vector': [0.677157, 0.72, 0.062048, 0.921608, 0.681997]}  (+30 ms)
+@    370 ms  n2 -> n3    send     #28 replicate_ack shard=S3 seq=2
+@    370 ms  n2          state    S2=primary e1, 320 songs, seq 1 S3=replica e1, 331 songs, seq 2
+@    373 ms  n2 -> n3    deliver  #19 replicate_ack shard=S3 seq=1  (+57 ms)
+@    373 ms  n3 -> c1    send     #29 write_result write_id=2 shard=S3 status=ok
+@    380 ms  c1          client   upload: TATI
+@    380 ms  c1 -> n2    send     #30 put song={'id': '78MLMKaMyZvRUKUyVhyRi0', 'name': 'TATI', 'artist': '6ix9ine;DJ SpinKing', 'genre': 'emo', 'vector': [0.790863, 0.767, 0.002149, 0.525628, 0.377944]} write_id=10 shard=S2 wait_for=['n2', 'n1'] epoch=1 coord_epoch=1
+@    388 ms  c1 -> n1    deliver  #20 put song={'id': '6Xd5rIOykBDSwkBFhNbLN6', 'name': 'Big Bad Bass', 'artist': 'Mark With a K', 'genre': 'hardstyle', 'vector': [0.672081, 0.927, 0.010341, 0.299497, 0.608279]} write_id=7 shard=S1 wait_for=['n1', 'n3'] epoch=1 coord_epoch=1  (+68 ms)
+@    388 ms  n1 -> n3    send     #31 replicate shard=S1 epoch=1 entry={'seq': 3, 'op': 'put', 'song_id': '6Xd5rIOykBDSwkBFhNbLN6', 'vector': [0.672081, 0.927, 0.010341, 0.299497, 0.608279]}
+@    388 ms  n1          state    S1=primary e1, 355 songs, seq 3 S2=replica e1, 319 songs, seq 0
+@    400 ms  c1          client   upload: Epicentre
+@    400 ms  c1 -> n1    send     #32 put song={'id': '4OvyV484U9sTbeHN9Ki1Gq', 'name': 'Epicentre', 'artist': 'VNV Nation', 'genre': 'industrial', 'vector': [0.721827, 0.727, 0.053514, 0.617085, 0.513617]} write_id=11 shard=S1 wait_for=['n1', 'n3'] epoch=1 coord_epoch=1
+@    401 ms  n2 -> n1    deliver  #21 replicate shard=S2 epoch=1 entry={'seq': 1, 'op': 'put', 'song_id': '4xAMacCHE7J3Mv875tIYWa', 'vector': [0.445685, 0.448, 0.15261, 0.163819, 0.444521]}  (+78 ms)
+@    401 ms  n1 -> n2    send     #33 replicate_ack shard=S2 seq=1
+@    401 ms  n1          state    S1=primary e1, 355 songs, seq 3 S2=replica e1, 320 songs, seq 1
+@    408 ms  n3 -> n2    deliver  #26 replicate shard=S3 epoch=1 entry={'seq': 3, 'op': 'put', 'song_id': '6aNMGfwdGyELNGCuqs5ldU', 'vector': [0.519797, 0.216, 0.84739, 0.505528, 0.524436]}  (+47 ms)
+@    408 ms  n2 -> n3    send     #34 replicate_ack shard=S3 seq=3
+@    408 ms  n2          state    S2=primary e1, 320 songs, seq 1 S3=replica e1, 332 songs, seq 3
+@    414 ms  n2 -> n3    deliver  #28 replicate_ack shard=S3 seq=2  (+44 ms)
+@    414 ms  n3 -> c1    send     #35 write_result write_id=4 shard=S3 status=ok
+@    416 ms  n3 -> n1    deliver  #24 replicate_ack shard=S1 seq=2  (+74 ms)
+@    416 ms  n1 -> c1    send     #36 write_result write_id=3 shard=S1 status=ok
+@    416 ms  c1 -> n2    deliver  #30 put song={'id': '78MLMKaMyZvRUKUyVhyRi0', 'name': 'TATI', 'artist': '6ix9ine;DJ SpinKing', 'genre': 'emo', 'vector': [0.790863, 0.767, 0.002149, 0.525628, 0.377944]} write_id=10 shard=S2 wait_for=['n2', 'n1'] epoch=1 coord_epoch=1  (+36 ms)
+@    416 ms  n2 -> n1    send     #37 replicate shard=S2 epoch=1 entry={'seq': 2, 'op': 'put', 'song_id': '78MLMKaMyZvRUKUyVhyRi0', 'vector': [0.790863, 0.767, 0.002149, 0.525628, 0.377944]}
+@    416 ms  n2          state    S2=primary e1, 321 songs, seq 2 S3=replica e1, 332 songs, seq 3
+@    418 ms  c1 -> n2    deliver  #25 put song={'id': '4yLwIQJCTe4pMoBV6soLal', 'name': 'Hymn Of Syndicate (Official Syndicate Anthem)', 'artist': 'Outblast;Korsakoff', 'genre': 'happy', 'vector': [0.436548, 0.877, 0.085542, 0.160804, 0.686213]} write_id=9 shard=S2 wait_for=['n2', 'n1'] epoch=1 coord_epoch=1  (+58 ms)
+@    418 ms  n2 -> n1    send     #38 replicate shard=S2 epoch=1 entry={'seq': 3, 'op': 'put', 'song_id': '4yLwIQJCTe4pMoBV6soLal', 'vector': [0.436548, 0.877, 0.085542, 0.160804, 0.686213]}
+@    418 ms  n2          state    S2=primary e1, 322 songs, seq 3 S3=replica e1, 332 songs, seq 3
+@    419 ms  c1 -> n2    deliver  #22 put song={'id': '3BxRINh4h2LAMTYJili3zD', 'name': '2econd Skin', 'artist': 'Moonspell', 'genre': 'black-metal', 'vector': [0.443655, 0.951, 2.3e-05, 0.274372, 0.431586]} write_id=8 shard=S2 wait_for=['n2', 'n1'] epoch=1 coord_epoch=1  (+79 ms)
+@    419 ms  n2 -> n1    send     #39 replicate shard=S2 epoch=1 entry={'seq': 4, 'op': 'put', 'song_id': '3BxRINh4h2LAMTYJili3zD', 'vector': [0.443655, 0.951, 2.3e-05, 0.274372, 0.431586]}
+@    419 ms  n2          state    S2=primary e1, 323 songs, seq 4 S3=replica e1, 332 songs, seq 3
+@    420 ms  c1          client   upload: Déjate Querer
+@    420 ms  c1 -> n1    send     #40 put song={'id': '0PF7SVd93G602xdi8SVyEz', 'name': 'Déjate Querer', 'artist': 'Lalo Ebratt;Sebastian Yatra;Yera;Trapical Minds', 'genre': 'latin', 'vector': [0.766497, 0.792, 0.028112, 0.846231, 0.435609]} write_id=12 shard=S1 wait_for=['n1', 'n3'] epoch=1 coord_epoch=1
+@    431 ms  c1 -> n1    deliver  #32 put song={'id': '4OvyV484U9sTbeHN9Ki1Gq', 'name': 'Epicentre', 'artist': 'VNV Nation', 'genre': 'industrial', 'vector': [0.721827, 0.727, 0.053514, 0.617085, 0.513617]} write_id=11 shard=S1 wait_for=['n1', 'n3'] epoch=1 coord_epoch=1  (+31 ms)
+@    431 ms  n1 -> n3    send     #41 replicate shard=S1 epoch=1 entry={'seq': 4, 'op': 'put', 'song_id': '4OvyV484U9sTbeHN9Ki1Gq', 'vector': [0.721827, 0.727, 0.053514, 0.617085, 0.513617]}
+@    431 ms  n1          state    S1=primary e1, 356 songs, seq 4 S2=replica e1, 320 songs, seq 1
+@    432 ms  n1 -> n2    deliver  #33 replicate_ack shard=S2 seq=1  (+31 ms)
+@    432 ms  n2 -> c1    send     #42 write_result write_id=5 shard=S2 status=ok
+@    438 ms  n1 -> n3    deliver  #31 replicate shard=S1 epoch=1 entry={'seq': 3, 'op': 'put', 'song_id': '6Xd5rIOykBDSwkBFhNbLN6', 'vector': [0.672081, 0.927, 0.010341, 0.299497, 0.608279]}  (+50 ms)
+@    438 ms  n3 -> n1    send     #43 replicate_ack shard=S1 seq=3
+@    438 ms  n3          state    S1=replica e1, 355 songs, seq 3 S3=primary e1, 332 songs, seq 3
+@    439 ms  n2 -> n3    deliver  #34 replicate_ack shard=S3 seq=3  (+31 ms)
+@    439 ms  n3 -> c1    send     #44 write_result write_id=6 shard=S3 status=ok
+@    440 ms  c1          client   upload: 仮契約のシンデレラ (中吉 ver.)
+@    440 ms  c1 -> n1    send     #45 put song={'id': '3tHSbUX7tg5uSjjl5PcmKp', 'name': '仮契約のシンデレラ (中吉 ver.)', 'artist': 'Shiritsu Ebisu Chugaku', 'genre': 'j-idol', 'vector': [0.527919, 0.96, 0.020181, 0.667337, 0.698712]} write_id=13 shard=S1 wait_for=['n1', 'n3'] epoch=1 coord_epoch=1
+@    440 ms  n3 -> c1    deliver  #29 write_result write_id=2 shard=S3 status=ok  (+67 ms)
+@    442 ms  n1 -> c1    deliver  #27 write_result write_id=1 shard=S1 status=ok  (+76 ms)
+@    446 ms  n2 -> n1    deliver  #37 replicate shard=S2 epoch=1 entry={'seq': 2, 'op': 'put', 'song_id': '78MLMKaMyZvRUKUyVhyRi0', 'vector': [0.790863, 0.767, 0.002149, 0.525628, 0.377944]}  (+30 ms)
+@    446 ms  n1 -> n2    send     #46 replicate_ack shard=S2 seq=2
+@    446 ms  n1          state    S1=primary e1, 356 songs, seq 4 S2=replica e1, 321 songs, seq 2
+@    460 ms  c1          client   upload: Is He Worthy?
+@    460 ms  c1 -> n2    send     #47 put song={'id': '4E43YlwUlpYDJIxcMjt0S7', 'name': 'Is He Worthy?', 'artist': 'Chris Tomlin', 'genre': 'world-music', 'vector': [0.362437, 0.552, 0.153614, 0.21809, 0.599128]} write_id=14 shard=S2 wait_for=['n2', 'n1'] epoch=1 coord_epoch=1
+@    463 ms  c1 -> n1    deliver  #40 put song={'id': '0PF7SVd93G602xdi8SVyEz', 'name': 'Déjate Querer', 'artist': 'Lalo Ebratt;Sebastian Yatra;Yera;Trapical Minds', 'genre': 'latin', 'vector': [0.766497, 0.792, 0.028112, 0.846231, 0.435609]} write_id=12 shard=S1 wait_for=['n1', 'n3'] epoch=1 coord_epoch=1  (+43 ms)
+@    463 ms  n1 -> n3    send     #48 replicate shard=S1 epoch=1 entry={'seq': 5, 'op': 'put', 'song_id': '0PF7SVd93G602xdi8SVyEz', 'vector': [0.766497, 0.792, 0.028112, 0.846231, 0.435609]}
+@    463 ms  n1          state    S1=primary e1, 357 songs, seq 5 S2=replica e1, 321 songs, seq 2
+@    469 ms  n3 -> n1    deliver  #43 replicate_ack shard=S1 seq=3  (+31 ms)
+@    469 ms  n1 -> c1    send     #49 write_result write_id=7 shard=S1 status=ok
+@    472 ms  n2 -> n1    deliver  #38 replicate shard=S2 epoch=1 entry={'seq': 3, 'op': 'put', 'song_id': '4yLwIQJCTe4pMoBV6soLal', 'vector': [0.436548, 0.877, 0.085542, 0.160804, 0.686213]}  (+54 ms)
+@    472 ms  n1 -> n2    send     #50 replicate_ack shard=S2 seq=3
+@    472 ms  n1          state    S1=primary e1, 357 songs, seq 5 S2=replica e1, 322 songs, seq 3
+@    480 ms  c1          client   upload: Heartbeat
+@    480 ms  c1 -> n3    send     #51 put song={'id': '68Q6c22JNyLUlZYX4dE2tn', 'name': 'Heartbeat', 'artist': 'Claptone;Nathan Nicholson', 'genre': 'deep-house', 'vector': [0.82335, 0.647, 0.01747, 0.711558, 0.493113]} write_id=15 shard=S3 wait_for=['n3', 'n2'] epoch=1 coord_epoch=1
+@    480 ms  n1 -> c1    deliver  #36 write_result write_id=3 shard=S1 status=ok  (+64 ms)
+@    484 ms  c1 -> n1    deliver  #45 put song={'id': '3tHSbUX7tg5uSjjl5PcmKp', 'name': '仮契約のシンデレラ (中吉 ver.)', 'artist': 'Shiritsu Ebisu Chugaku', 'genre': 'j-idol', 'vector': [0.527919, 0.96, 0.020181, 0.667337, 0.698712]} write_id=13 shard=S1 wait_for=['n1', 'n3'] epoch=1 coord_epoch=1  (+44 ms)
+@    484 ms  n1 -> n3    send     #52 replicate shard=S1 epoch=1 entry={'seq': 6, 'op': 'put', 'song_id': '3tHSbUX7tg5uSjjl5PcmKp', 'vector': [0.527919, 0.96, 0.020181, 0.667337, 0.698712]}
+@    484 ms  n1          state    S1=primary e1, 358 songs, seq 6 S2=replica e1, 322 songs, seq 3
+@    485 ms  n3 -> c1    deliver  #35 write_result write_id=4 shard=S3 status=ok  (+71 ms)
+@    488 ms  n1 -> n3    deliver  #41 replicate shard=S1 epoch=1 entry={'seq': 4, 'op': 'put', 'song_id': '4OvyV484U9sTbeHN9Ki1Gq', 'vector': [0.721827, 0.727, 0.053514, 0.617085, 0.513617]}  (+57 ms)
+@    488 ms  n3 -> n1    send     #53 replicate_ack shard=S1 seq=4
+@    488 ms  n3          state    S1=replica e1, 356 songs, seq 4 S3=primary e1, 332 songs, seq 3
+@    492 ms  n2 -> n1    deliver  #39 replicate shard=S2 epoch=1 entry={'seq': 4, 'op': 'put', 'song_id': '3BxRINh4h2LAMTYJili3zD', 'vector': [0.443655, 0.951, 2.3e-05, 0.274372, 0.431586]}  (+73 ms)
+@    492 ms  n1 -> n2    send     #54 replicate_ack shard=S2 seq=4
+@    492 ms  n1          state    S1=primary e1, 358 songs, seq 6 S2=replica e1, 323 songs, seq 4
+@    500 ms  c1 -> n1    send     #55 ping coord_epoch=1
+@    500 ms  c1 -> n2    send     #56 ping coord_epoch=1
+@    500 ms  c1 -> n3    send     #57 ping coord_epoch=1
+@    500 ms  c2 -> c1    send     #58 ping coord_epoch=1
+@    500 ms  c1          client   upload: Something Wonderful
+@    500 ms  c1 -> n2    send     #59 put song={'id': '2cbFotGJZ5FoT50oItc6BB', 'name': 'Something Wonderful', 'artist': 'Revolting Cocks', 'genre': 'industrial', 'vector': [0.662944, 0.804, 3.4e-05, 0.635176, 0.608229]} write_id=16 shard=S2 wait_for=['n2', 'n1'] epoch=1 coord_epoch=1
+@    502 ms  n3 -> c1    deliver  #44 write_result write_id=6 shard=S3 status=ok  (+63 ms)
+@    508 ms  n2 -> c1    deliver  #42 write_result write_id=5 shard=S2 status=ok  (+76 ms)
+@    516 ms  n1 -> n2    deliver  #50 replicate_ack shard=S2 seq=3  (+44 ms)
+@    516 ms  n2 -> c1    send     #60 write_result write_id=10 shard=S2 status=ok
+@    516 ms  n2 -> c1    send     #61 write_result write_id=9 shard=S2 status=ok
+@    518 ms  c1 -> n2    deliver  #47 put song={'id': '4E43YlwUlpYDJIxcMjt0S7', 'name': 'Is He Worthy?', 'artist': 'Chris Tomlin', 'genre': 'world-music', 'vector': [0.362437, 0.552, 0.153614, 0.21809, 0.599128]} write_id=14 shard=S2 wait_for=['n2', 'n1'] epoch=1 coord_epoch=1  (+58 ms)
+@    518 ms  n2 -> n1    send     #62 replicate shard=S2 epoch=1 entry={'seq': 5, 'op': 'put', 'song_id': '4E43YlwUlpYDJIxcMjt0S7', 'vector': [0.362437, 0.552, 0.153614, 0.21809, 0.599128]}
+@    518 ms  n2          state    S2=primary e1, 324 songs, seq 5 S3=replica e1, 332 songs, seq 3
+@    520 ms  c1          client   upload: Chýbanie
+@    520 ms  c1 -> n2    send     #63 put song={'id': '4AQujgKKlS7R02rw3R3JYy', 'name': 'Chýbanie', 'artist': 'Desmod', 'genre': 'punk', 'vector': [0.570558, 0.514, 0.065462, 0.21608, 0.312748]} write_id=17 shard=S2 wait_for=['n2', 'n1'] epoch=1 coord_epoch=1
+@    524 ms  n1 -> n2    deliver  #46 replicate_ack shard=S2 seq=2  (+78 ms)
+@    524 ms  n1 -> n3    deliver  #48 replicate shard=S1 epoch=1 entry={'seq': 5, 'op': 'put', 'song_id': '0PF7SVd93G602xdi8SVyEz', 'vector': [0.766497, 0.792, 0.028112, 0.846231, 0.435609]}  (+61 ms)
+@    524 ms  n3 -> n1    send     #64 replicate_ack shard=S1 seq=5
+@    524 ms  n3          state    S1=replica e1, 357 songs, seq 5 S3=primary e1, 332 songs, seq 3
+@    528 ms  n1 -> n3    deliver  #52 replicate shard=S1 epoch=1 entry={'seq': 6, 'op': 'put', 'song_id': '3tHSbUX7tg5uSjjl5PcmKp', 'vector': [0.527919, 0.96, 0.020181, 0.667337, 0.698712]}  (+44 ms)
+@    528 ms  n3 -> n1    send     #65 replicate_ack shard=S1 seq=6
+@    528 ms  n3          state    S1=replica e1, 358 songs, seq 6 S3=primary e1, 332 songs, seq 3
+@    531 ms  c2 -> c1    deliver  #58 ping coord_epoch=1  (+31 ms)
+@    531 ms  c1 -> c2    send     #66 pong role=active coord_epoch=1
+@    532 ms  c1 -> n3    deliver  #51 put song={'id': '68Q6c22JNyLUlZYX4dE2tn', 'name': 'Heartbeat', 'artist': 'Claptone;Nathan Nicholson', 'genre': 'deep-house', 'vector': [0.82335, 0.647, 0.01747, 0.711558, 0.493113]} write_id=15 shard=S3 wait_for=['n3', 'n2'] epoch=1 coord_epoch=1  (+52 ms)
+@    532 ms  n3 -> n2    send     #67 replicate shard=S3 epoch=1 entry={'seq': 4, 'op': 'put', 'song_id': '68Q6c22JNyLUlZYX4dE2tn', 'vector': [0.82335, 0.647, 0.01747, 0.711558, 0.493113]}
+@    532 ms  n3          state    S1=replica e1, 358 songs, seq 6 S3=primary e1, 333 songs, seq 4
+@    534 ms  n1 -> c1    deliver  #49 write_result write_id=7 shard=S1 status=ok  (+65 ms)
+@    536 ms  n1 -> n2    deliver  #54 replicate_ack shard=S2 seq=4  (+44 ms)
+@    536 ms  n2 -> c1    send     #68 write_result write_id=8 shard=S2 status=ok
+@    540 ms  c1          client   upload: ALONE, PART 3
+@    540 ms  c1 -> n3    send     #69 put song={'id': '2oe6dDthgthqUkfL3czpEd', 'name': 'ALONE, PART 3', 'artist': 'XXXTENTACION', 'genre': 'emo', 'vector': [0.619289, 0.258, 0.886546, 0.164824, 0.522164]} write_id=18 shard=S3 wait_for=['n3', 'n2'] epoch=1 coord_epoch=1
+@    548 ms  c1 -> n3    deliver  #57 ping coord_epoch=1  (+48 ms)
+@    548 ms  n3 -> c1    send     #70 pong shards={'S1': {'role': 'replica', 'epoch': 1, 'last_seq': 6}, 'S3': {'role': 'primary', 'epoch': 1, 'last_seq': 4}}
+@    554 ms  n2 -> n1    deliver  #62 replicate shard=S2 epoch=1 entry={'seq': 5, 'op': 'put', 'song_id': '4E43YlwUlpYDJIxcMjt0S7', 'vector': [0.362437, 0.552, 0.153614, 0.21809, 0.599128]}  (+36 ms)
+@    554 ms  n1 -> n2    send     #71 replicate_ack shard=S2 seq=5
+@    554 ms  n1          state    S1=primary e1, 358 songs, seq 6 S2=replica e1, 324 songs, seq 5
+@    556 ms  c1 -> n2    deliver  #59 put song={'id': '2cbFotGJZ5FoT50oItc6BB', 'name': 'Something Wonderful', 'artist': 'Revolting Cocks', 'genre': 'industrial', 'vector': [0.662944, 0.804, 3.4e-05, 0.635176, 0.608229]} write_id=16 shard=S2 wait_for=['n2', 'n1'] epoch=1 coord_epoch=1  (+56 ms)
+@    556 ms  n2 -> n1    send     #72 replicate shard=S2 epoch=1 entry={'seq': 6, 'op': 'put', 'song_id': '2cbFotGJZ5FoT50oItc6BB', 'vector': [0.662944, 0.804, 3.4e-05, 0.635176, 0.608229]}
+@    556 ms  n2          state    S2=primary e1, 325 songs, seq 6 S3=replica e1, 332 songs, seq 3
+@    559 ms  c1 -> n2    deliver  #56 ping coord_epoch=1  (+59 ms)
+@    559 ms  n2 -> c1    send     #73 pong shards={'S2': {'role': 'primary', 'epoch': 1, 'last_seq': 6}, 'S3': {'role': 'replica', 'epoch': 1, 'last_seq': 3}}
+@    560 ms  c1          client   upload: Iris
+@    560 ms  c1 -> n2    send     #74 put song={'id': '3Ebx5xEUEoB6iod7vSak8R', 'name': 'Iris', 'artist': 'Bailey Jehl', 'genre': 'acoustic', 'vector': [0.614213, 0.316, 0.87249, 0.345729, 0.550819]} write_id=19 shard=S2 wait_for=['n2', 'n1'] epoch=1 coord_epoch=1
+@    561 ms  n3 -> n1    deliver  #53 replicate_ack shard=S1 seq=4  (+73 ms)
+@    561 ms  n1 -> c1    send     #75 write_result write_id=11 shard=S1 status=ok
+@    561 ms  c1 -> n2    deliver  #63 put song={'id': '4AQujgKKlS7R02rw3R3JYy', 'name': 'Chýbanie', 'artist': 'Desmod', 'genre': 'punk', 'vector': [0.570558, 0.514, 0.065462, 0.21608, 0.312748]} write_id=17 shard=S2 wait_for=['n2', 'n1'] epoch=1 coord_epoch=1  (+41 ms)
+@    561 ms  n2 -> n1    send     #76 replicate shard=S2 epoch=1 entry={'seq': 7, 'op': 'put', 'song_id': '4AQujgKKlS7R02rw3R3JYy', 'vector': [0.570558, 0.514, 0.065462, 0.21608, 0.312748]}
+@    561 ms  n2          state    S2=primary e1, 326 songs, seq 7 S3=replica e1, 332 songs, seq 3
+@    569 ms  n3 -> n2    deliver  #67 replicate shard=S3 epoch=1 entry={'seq': 4, 'op': 'put', 'song_id': '68Q6c22JNyLUlZYX4dE2tn', 'vector': [0.82335, 0.647, 0.01747, 0.711558, 0.493113]}  (+37 ms)
+@    569 ms  n2 -> n3    send     #77 replicate_ack shard=S3 seq=4
+@    569 ms  n2          state    S2=primary e1, 326 songs, seq 7 S3=replica e1, 333 songs, seq 4
+@    578 ms  c1 -> n1    deliver  #55 ping coord_epoch=1  (+78 ms)
+@    578 ms  n1 -> c1    send     #78 pong shards={'S1': {'role': 'primary', 'epoch': 1, 'last_seq': 6}, 'S2': {'role': 'replica', 'epoch': 1, 'last_seq': 5}}
+@    579 ms  c1 -> c2    deliver  #66 pong role=active coord_epoch=1  (+48 ms)
+@    580 ms  c1          client   upload: Fish Catch
+@    580 ms  c1 -> n2    send     #79 put song={'id': '7ASYsUj4MYg5WP42xIvrkg', 'name': 'Fish Catch', 'artist': 'Ivan Rebroff;Balalaika-Ensemble Troika', 'genre': 'romance', 'vector': [0.371574, 0.612, 0.7249, 0.904523, 0.403822]} write_id=20 shard=S2 wait_for=['n2', 'n1'] epoch=1 coord_epoch=1
+@    581 ms  n2 -> c1    deliver  #60 write_result write_id=10 shard=S2 status=ok  (+65 ms)
+@    587 ms  n2 -> c1    deliver  #61 write_result write_id=9 shard=S2 status=ok  (+71 ms)
+@    591 ms  c1 -> n3    deliver  #69 put song={'id': '2oe6dDthgthqUkfL3czpEd', 'name': 'ALONE, PART 3', 'artist': 'XXXTENTACION', 'genre': 'emo', 'vector': [0.619289, 0.258, 0.886546, 0.164824, 0.522164]} write_id=18 shard=S3 wait_for=['n3', 'n2'] epoch=1 coord_epoch=1  (+51 ms)
+@    591 ms  n3 -> n2    send     #80 replicate shard=S3 epoch=1 entry={'seq': 5, 'op': 'put', 'song_id': '2oe6dDthgthqUkfL3czpEd', 'vector': [0.619289, 0.258, 0.886546, 0.164824, 0.522164]}
+@    591 ms  n3          state    S1=replica e1, 358 songs, seq 6 S3=primary e1, 334 songs, seq 5
+@    594 ms  n3 -> n1    deliver  #64 replicate_ack shard=S1 seq=5  (+70 ms)
+@    594 ms  n1 -> c1    send     #81 write_result write_id=12 shard=S1 status=ok
+@    600 ms  c1          client   upload: Friday (feat. Mufasa & Hypeman) - Dopamine Re-Edit
+@    600 ms  c1 -> n2    send     #82 put song={'id': '4cG7HUWYHBV6R6tHn1gxrl', 'name': 'Friday (feat. Mufasa & Hypeman) - Dopamine Re-Edit', 'artist': 'Riton;Nightcrawlers;Mufasa & Hypeman;Dopamine', 'genre': 'edm', 'vector': [0.836548, 0.862, 0.007631, 0.805025, 0.505317]} write_id=21 shard=S2 wait_for=['n2', 'n1'] epoch=1 coord_epoch=1
+@    603 ms  n2 -> n1    deliver  #76 replicate shard=S2 epoch=1 entry={'seq': 7, 'op': 'put', 'song_id': '4AQujgKKlS7R02rw3R3JYy', 'vector': [0.570558, 0.514, 0.065462, 0.21608, 0.312748]}  (+42 ms)
+@    603 ms  n1 -> n2    send     #83 catch_up shard=S2 epoch=1 last_seq=5
+@    603 ms  n1 -> n2    send     #84 replicate_ack shard=S2 seq=5
+@    604 ms  n3 -> n1    deliver  #65 replicate_ack shard=S1 seq=6  (+76 ms)
+@    604 ms  n1 -> c1    send     #85 write_result write_id=13 shard=S1 status=ok
+@    613 ms  n2 -> c1    deliver  #68 write_result write_id=8 shard=S2 status=ok  (+77 ms)
+@    616 ms  n2 -> c1    deliver  #73 pong shards={'S2': {'role': 'primary', 'epoch': 1, 'last_seq': 6}, 'S3': {'role': 'replica', 'epoch': 1, 'last_seq': 3}}  (+57 ms)
+@    618 ms  n2 -> n1    deliver  #72 replicate shard=S2 epoch=1 entry={'seq': 6, 'op': 'put', 'song_id': '2cbFotGJZ5FoT50oItc6BB', 'vector': [0.662944, 0.804, 3.4e-05, 0.635176, 0.608229]}  (+62 ms)
+@    618 ms  n1 -> n2    send     #86 replicate_ack shard=S2 seq=7
+@    618 ms  n1          state    S1=primary e1, 358 songs, seq 6 S2=replica e1, 326 songs, seq 7
+@    618 ms  n2 -> n3    deliver  #77 replicate_ack shard=S3 seq=4  (+49 ms)
+@    618 ms  n3 -> c1    send     #87 write_result write_id=15 shard=S3 status=ok
+@    620 ms  c1          client   upload: Estrela Da Paz - Ao Vivo
+@    620 ms  c1 -> n1    send     #88 put song={'id': '47uFA64u70EIIAda7rdItD', 'name': 'Estrela Da Paz - Ao Vivo', 'artist': 'Péricles;Xande De Pilares', 'genre': 'pagode', 'vector': [0.655838, 0.811, 0.671687, 0.933668, 0.467827]} write_id=22 shard=S1 wait_for=['n1', 'n3'] epoch=1 coord_epoch=1
+@    622 ms  c1 -> n2    deliver  #74 put song={'id': '3Ebx5xEUEoB6iod7vSak8R', 'name': 'Iris', 'artist': 'Bailey Jehl', 'genre': 'acoustic', 'vector': [0.614213, 0.316, 0.87249, 0.345729, 0.550819]} write_id=19 shard=S2 wait_for=['n2', 'n1'] epoch=1 coord_epoch=1  (+62 ms)
+@    622 ms  n2 -> n1    send     #89 replicate shard=S2 epoch=1 entry={'seq': 8, 'op': 'put', 'song_id': '3Ebx5xEUEoB6iod7vSak8R', 'vector': [0.614213, 0.316, 0.87249, 0.345729, 0.550819]}
+@    622 ms  n2          state    S2=primary e1, 327 songs, seq 8 S3=replica e1, 333 songs, seq 4
+@    624 ms  n3 -> c1    deliver  #70 pong shards={'S1': {'role': 'replica', 'epoch': 1, 'last_seq': 6}, 'S3': {'role': 'primary', 'epoch': 1, 'last_seq': 4}}  (+76 ms)
+@    626 ms  n1 -> c1    deliver  #78 pong shards={'S1': {'role': 'primary', 'epoch': 1, 'last_seq': 6}, 'S2': {'role': 'replica', 'epoch': 1, 'last_seq': 5}}  (+48 ms)
+@    629 ms  n1 -> n2    deliver  #71 replicate_ack shard=S2 seq=5  (+75 ms)
+@    629 ms  n2 -> c1    send     #90 write_result write_id=14 shard=S2 status=ok
+@    633 ms  n1 -> c1    deliver  #75 write_result write_id=11 shard=S1 status=ok  (+72 ms)
+@    635 ms  n1 -> n2    deliver  #84 replicate_ack shard=S2 seq=5  (+32 ms)
+@    640 ms  c1          client   upload: Yö päivää keinuttaa
+@    640 ms  c1 -> n3    send     #91 put song={'id': '0P4PBrTrYiS1Bn6oYXIskf', 'name': 'Yö päivää keinuttaa', 'artist': 'Kotiteollisuus', 'genre': 'heavy-metal', 'vector': [0.401015, 0.843, 8e-06, 0.203015, 0.373708]} write_id=23 shard=S3 wait_for=['n3', 'n2'] epoch=1 coord_epoch=1
+@    647 ms  c1 -> n2    deliver  #79 put song={'id': '7ASYsUj4MYg5WP42xIvrkg', 'name': 'Fish Catch', 'artist': 'Ivan Rebroff;Balalaika-Ensemble Troika', 'genre': 'romance', 'vector': [0.371574, 0.612, 0.7249, 0.904523, 0.403822]} write_id=20 shard=S2 wait_for=['n2', 'n1'] epoch=1 coord_epoch=1  (+67 ms)
+@    647 ms  n2 -> n1    send     #92 replicate shard=S2 epoch=1 entry={'seq': 9, 'op': 'put', 'song_id': '7ASYsUj4MYg5WP42xIvrkg', 'vector': [0.371574, 0.612, 0.7249, 0.904523, 0.403822]}
+@    647 ms  n2          state    S2=primary e1, 328 songs, seq 9 S3=replica e1, 333 songs, seq 4
+@    652 ms  n3 -> n2    deliver  #80 replicate shard=S3 epoch=1 entry={'seq': 5, 'op': 'put', 'song_id': '2oe6dDthgthqUkfL3czpEd', 'vector': [0.619289, 0.258, 0.886546, 0.164824, 0.522164]}  (+61 ms)
+@    652 ms  n2 -> n3    send     #93 replicate_ack shard=S3 seq=5
+@    652 ms  n2          state    S2=primary e1, 328 songs, seq 9 S3=replica e1, 334 songs, seq 5
+@    655 ms  c1 -> n2    deliver  #82 put song={'id': '4cG7HUWYHBV6R6tHn1gxrl', 'name': 'Friday (feat. Mufasa & Hypeman) - Dopamine Re-Edit', 'artist': 'Riton;Nightcrawlers;Mufasa & Hypeman;Dopamine', 'genre': 'edm', 'vector': [0.836548, 0.862, 0.007631, 0.805025, 0.505317]} write_id=21 shard=S2 wait_for=['n2', 'n1'] epoch=1 coord_epoch=1  (+55 ms)
+@    655 ms  n2 -> n1    send     #94 replicate shard=S2 epoch=1 entry={'seq': 10, 'op': 'put', 'song_id': '4cG7HUWYHBV6R6tHn1gxrl', 'vector': [0.836548, 0.862, 0.007631, 0.805025, 0.505317]}
+@    655 ms  n2          state    S2=primary e1, 329 songs, seq 10 S3=replica e1, 334 songs, seq 5
+@    656 ms  n1 -> c1    deliver  #81 write_result write_id=12 shard=S1 status=ok  (+62 ms)
+@    660 ms  c1          client   upload: Muthuchippi
+@    660 ms  c1 -> n2    send     #95 put song={'id': '3j56pKoPJO2Jhr4SFN1M1S', 'name': 'Muthuchippi', 'artist': 'Sachin Warrier;Ramya Nambessan', 'genre': 'malay', 'vector': [0.793909, 0.405, 0.461847, 0.658291, 0.472499]} write_id=24 shard=S2 wait_for=['n2', 'n1'] epoch=1 coord_epoch=1
+@    663 ms  n1 -> n2    deliver  #86 replicate_ack shard=S2 seq=7  (+45 ms)
+@    663 ms  n2 -> c1    send     #96 write_result write_id=16 shard=S2 status=ok
+@    663 ms  n2 -> c1    send     #97 write_result write_id=17 shard=S2 status=ok
+@    664 ms  n1 -> c1    deliver  #85 write_result write_id=13 shard=S1 status=ok  (+60 ms)
+@    670 ms  n1 -> n2    deliver  #83 catch_up shard=S2 epoch=1 last_seq=5  (+67 ms)
+@    670 ms  n2 -> n1    send     #98 catch_up_reply shard=S2 epoch=1 entries=[{'seq': 6, 'op': 'put', 'song_id': '2cbFotGJZ5FoT50oItc6BB', 'vector': [0.662944, 0.804, 3.4e-05, 0.635176, 0.608229]}, {'seq': 7, 'op': 'put', 'song_id': '4AQujgKKlS7R02rw3R3JYy', 'vector': [0.570558, 0.514, 0.065462, 0.21608, 0.312748]}, {'seq': 8, 'op': 'put', 'song_id': '3Ebx5xEUEoB6iod7vSak8R', 'vector': [0.614213, 0.316, 0.87249, 0.345729, 0.550819]}, {'seq': 9, 'op': 'put', 'song_id': '7ASYsUj4MYg5WP42xIvrkg', 'vector': [0.371574, 0.612, 0.7249, 0.904523, 0.403822]}, {'seq': 10, 'op': 'put', 'song_id': '4cG7HUWYHBV6R6tHn1gxrl', 'vector': [0.836548, 0.862, 0.007631, 0.805025, 0.505317]}] full=False
+@    675 ms  c1 -> n1    deliver  #88 put song={'id': '47uFA64u70EIIAda7rdItD', 'name': 'Estrela Da Paz - Ao Vivo', 'artist': 'Péricles;Xande De Pilares', 'genre': 'pagode', 'vector': [0.655838, 0.811, 0.671687, 0.933668, 0.467827]} write_id=22 shard=S1 wait_for=['n1', 'n3'] epoch=1 coord_epoch=1  (+55 ms)
+@    675 ms  n1 -> n3    send     #99 replicate shard=S1 epoch=1 entry={'seq': 7, 'op': 'put', 'song_id': '47uFA64u70EIIAda7rdItD', 'vector': [0.655838, 0.811, 0.671687, 0.933668, 0.467827]}
+@    675 ms  n1          state    S1=primary e1, 359 songs, seq 7 S2=replica e1, 326 songs, seq 7
+@    678 ms  n2 -> n1    deliver  #89 replicate shard=S2 epoch=1 entry={'seq': 8, 'op': 'put', 'song_id': '3Ebx5xEUEoB6iod7vSak8R', 'vector': [0.614213, 0.316, 0.87249, 0.345729, 0.550819]}  (+56 ms)
+@    678 ms  n1 -> n2    send     #100 replicate_ack shard=S2 seq=8
+@    678 ms  n1          state    S1=primary e1, 359 songs, seq 7 S2=replica e1, 327 songs, seq 8
+@    680 ms  c1          client   upload: Youngstown
+@    680 ms  c1 -> n2    send     #101 put song={'id': '3lbJXoFLpQkQ9XipJ8cRME', 'name': 'Youngstown', 'artist': 'Blue Moon Rising', 'genre': 'bluegrass', 'vector': [0.478173, 0.482, 0.817269, 0.484422, 0.608003]} write_id=25 shard=S2 wait_for=['n2', 'n1'] epoch=1 coord_epoch=1
+@    681 ms  c1 -> n3    deliver  #91 put song={'id': '0P4PBrTrYiS1Bn6oYXIskf', 'name': 'Yö päivää keinuttaa', 'artist': 'Kotiteollisuus', 'genre': 'heavy-metal', 'vector': [0.401015, 0.843, 8e-06, 0.203015, 0.373708]} write_id=23 shard=S3 wait_for=['n3', 'n2'] epoch=1 coord_epoch=1  (+41 ms)
+@    681 ms  n3 -> n2    send     #102 replicate shard=S3 epoch=1 entry={'seq': 6, 'op': 'put', 'song_id': '0P4PBrTrYiS1Bn6oYXIskf', 'vector': [0.401015, 0.843, 8e-06, 0.203015, 0.373708]}
+@    681 ms  n3          state    S1=replica e1, 358 songs, seq 6 S3=primary e1, 335 songs, seq 6
+@    695 ms  n3 -> c1    deliver  #87 write_result write_id=15 shard=S3 status=ok  (+77 ms)
+@    700 ms  c1          client   upload: さよなら秘密基地
+@    700 ms  c1 -> n3    send     #103 put song={'id': '0BEkmbZtuVZj8LWgw56d0S', 'name': 'さよなら秘密基地', 'artist': 'Shiritsu Ebisu Chugaku', 'genre': 'j-idol', 'vector': [0.586802, 0.787, 0.045482, 0.41005, 0.654747]} write_id=26 shard=S3 wait_for=['n3', 'n2'] epoch=1 coord_epoch=1
+@    700 ms  n2 -> n1    deliver  #92 replicate shard=S2 epoch=1 entry={'seq': 9, 'op': 'put', 'song_id': '7ASYsUj4MYg5WP42xIvrkg', 'vector': [0.371574, 0.612, 0.7249, 0.904523, 0.403822]}  (+53 ms)
+@    700 ms  n1 -> n2    send     #104 replicate_ack shard=S2 seq=9
+@    700 ms  n1          state    S1=primary e1, 359 songs, seq 7 S2=replica e1, 328 songs, seq 9
+@    701 ms  n2 -> c1    deliver  #90 write_result write_id=14 shard=S2 status=ok  (+72 ms)
+@    710 ms  n1 -> n3    deliver  #99 replicate shard=S1 epoch=1 entry={'seq': 7, 'op': 'put', 'song_id': '47uFA64u70EIIAda7rdItD', 'vector': [0.655838, 0.811, 0.671687, 0.933668, 0.467827]}  (+35 ms)
+@    710 ms  n3 -> n1    send     #105 replicate_ack shard=S1 seq=7
+@    710 ms  n3          state    S1=replica e1, 359 songs, seq 7 S3=primary e1, 335 songs, seq 6
+@    717 ms  n2 -> n3    deliver  #93 replicate_ack shard=S3 seq=5  (+65 ms)
+@    717 ms  n3 -> c1    send     #106 write_result write_id=18 shard=S3 status=ok
+@    720 ms  c1          client   upload: Om Jai Jagdish Hare
+@    720 ms  c1 -> n2    send     #107 put song={'id': '4rvn5djkLdm5AT6b58pVS5', 'name': 'Om Jai Jagdish Hare', 'artist': 'Anuradha Paudwal', 'genre': 'k-pop', 'vector': [0.539086, 0.837, 0.769076, 0.779899, 0.39576]} write_id=27 shard=S2 wait_for=['n2', 'n1'] epoch=1 coord_epoch=1
+@    723 ms  n2 -> n1    deliver  #98 catch_up_reply shard=S2 epoch=1 entries=[{'seq': 6, 'op': 'put', 'song_id': '2cbFotGJZ5FoT50oItc6BB', 'vector': [0.662944, 0.804, 3.4e-05, 0.635176, 0.608229]}, {'seq': 7, 'op': 'put', 'song_id': '4AQujgKKlS7R02rw3R3JYy', 'vector': [0.570558, 0.514, 0.065462, 0.21608, 0.312748]}, {'seq': 8, 'op': 'put', 'song_id': '3Ebx5xEUEoB6iod7vSak8R', 'vector': [0.614213, 0.316, 0.87249, 0.345729, 0.550819]}, {'seq': 9, 'op': 'put', 'song_id': '7ASYsUj4MYg5WP42xIvrkg', 'vector': [0.371574, 0.612, 0.7249, 0.904523, 0.403822]}, {'seq': 10, 'op': 'put', 'song_id': '4cG7HUWYHBV6R6tHn1gxrl', 'vector': [0.836548, 0.862, 0.007631, 0.805025, 0.505317]}] full=False  (+53 ms)
+@    723 ms  n1 -> n2    send     #108 replicate_ack shard=S2 seq=10
+@    723 ms  n1          state    S1=primary e1, 359 songs, seq 7 S2=replica e1, 329 songs, seq 10
+@    729 ms  n2 -> n1    deliver  #94 replicate shard=S2 epoch=1 entry={'seq': 10, 'op': 'put', 'song_id': '4cG7HUWYHBV6R6tHn1gxrl', 'vector': [0.836548, 0.862, 0.007631, 0.805025, 0.505317]}  (+74 ms)
+@    729 ms  n1 -> n2    send     #109 replicate_ack shard=S2 seq=10
+@    736 ms  n2 -> c1    deliver  #96 write_result write_id=16 shard=S2 status=ok  (+73 ms)
+@    736 ms  n1 -> n2    deliver  #100 replicate_ack shard=S2 seq=8  (+58 ms)
+@    736 ms  n2 -> c1    send     #110 write_result write_id=19 shard=S2 status=ok
+@    736 ms  c1 -> n3    deliver  #103 put song={'id': '0BEkmbZtuVZj8LWgw56d0S', 'name': 'さよなら秘密基地', 'artist': 'Shiritsu Ebisu Chugaku', 'genre': 'j-idol', 'vector': [0.586802, 0.787, 0.045482, 0.41005, 0.654747]} write_id=26 shard=S3 wait_for=['n3', 'n2'] epoch=1 coord_epoch=1  (+36 ms)
+@    736 ms  n3 -> n2    send     #111 replicate shard=S3 epoch=1 entry={'seq': 7, 'op': 'put', 'song_id': '0BEkmbZtuVZj8LWgw56d0S', 'vector': [0.586802, 0.787, 0.045482, 0.41005, 0.654747]}
+@    736 ms  n3          state    S1=replica e1, 359 songs, seq 7 S3=primary e1, 336 songs, seq 7
+@    739 ms  c1 -> n2    deliver  #95 put song={'id': '3j56pKoPJO2Jhr4SFN1M1S', 'name': 'Muthuchippi', 'artist': 'Sachin Warrier;Ramya Nambessan', 'genre': 'malay', 'vector': [0.793909, 0.405, 0.461847, 0.658291, 0.472499]} write_id=24 shard=S2 wait_for=['n2', 'n1'] epoch=1 coord_epoch=1  (+79 ms)
+@    739 ms  n2 -> n1    send     #112 replicate shard=S2 epoch=1 entry={'seq': 11, 'op': 'put', 'song_id': '3j56pKoPJO2Jhr4SFN1M1S', 'vector': [0.793909, 0.405, 0.461847, 0.658291, 0.472499]}
+@    739 ms  n2          state    S2=primary e1, 330 songs, seq 11 S3=replica e1, 334 songs, seq 5
+@    740 ms  c1          client   upload: Ketchup vs Mustard
+@    740 ms  c1 -> n2    send     #113 put song={'id': '0AQnCv1a4nk0lhutSLS7f7', 'name': 'Ketchup vs Mustard', 'artist': 'Onyx Kids', 'genre': 'kids', 'vector': [0.928934, 0.536, 0.01003, 0.649246, 0.575378]} write_id=28 shard=S2 wait_for=['n2', 'n1'] epoch=1 coord_epoch=1
+@    740 ms  n2 -> c1    deliver  #97 write_result write_id=17 shard=S2 status=ok  (+77 ms)
+@    743 ms  n3 -> n2    deliver  #102 replicate shard=S3 epoch=1 entry={'seq': 6, 'op': 'put', 'song_id': '0P4PBrTrYiS1Bn6oYXIskf', 'vector': [0.401015, 0.843, 8e-06, 0.203015, 0.373708]}  (+62 ms)
+@    743 ms  n2 -> n3    send     #114 replicate_ack shard=S3 seq=6
+@    743 ms  n2          state    S2=primary e1, 330 songs, seq 11 S3=replica e1, 335 songs, seq 6
+@    750 ms  n3 -> n1    deliver  #105 replicate_ack shard=S1 seq=7  (+40 ms)
+@    750 ms  n1 -> c1    send     #115 write_result write_id=22 shard=S1 status=ok
+@    752 ms  c1 -> n2    deliver  #101 put song={'id': '3lbJXoFLpQkQ9XipJ8cRME', 'name': 'Youngstown', 'artist': 'Blue Moon Rising', 'genre': 'bluegrass', 'vector': [0.478173, 0.482, 0.817269, 0.484422, 0.608003]} write_id=25 shard=S2 wait_for=['n2', 'n1'] epoch=1 coord_epoch=1  (+72 ms)
+@    752 ms  n2 -> n1    send     #116 replicate shard=S2 epoch=1 entry={'seq': 12, 'op': 'put', 'song_id': '3lbJXoFLpQkQ9XipJ8cRME', 'vector': [0.478173, 0.482, 0.817269, 0.484422, 0.608003]}
+@    752 ms  n2          state    S2=primary e1, 331 songs, seq 12 S3=replica e1, 335 songs, seq 6
+@    760 ms  c1          client   upload: Amsterdam
+@    760 ms  c1 -> n1    send     #117 put song={'id': '5NDUmScXpBPg6NQS50bVTR', 'name': 'Amsterdam', 'artist': 'Eno', 'genre': 'german', 'vector': [0.819289, 0.495, 0.276104, 0.603015, 0.422875]} write_id=29 shard=S1 wait_for=['n1', 'n3'] epoch=1 coord_epoch=1
+@    767 ms  n3 -> n2    deliver  #111 replicate shard=S3 epoch=1 entry={'seq': 7, 'op': 'put', 'song_id': '0BEkmbZtuVZj8LWgw56d0S', 'vector': [0.586802, 0.787, 0.045482, 0.41005, 0.654747]}  (+31 ms)
+@    767 ms  n2 -> n3    send     #118 replicate_ack shard=S3 seq=7
+@    767 ms  n2          state    S2=primary e1, 331 songs, seq 12 S3=replica e1, 336 songs, seq 7
+@    772 ms  c1 -> n2    deliver  #113 put song={'id': '0AQnCv1a4nk0lhutSLS7f7', 'name': 'Ketchup vs Mustard', 'artist': 'Onyx Kids', 'genre': 'kids', 'vector': [0.928934, 0.536, 0.01003, 0.649246, 0.575378]} write_id=28 shard=S2 wait_for=['n2', 'n1'] epoch=1 coord_epoch=1  (+32 ms)
+@    772 ms  n2 -> n1    send     #119 replicate shard=S2 epoch=1 entry={'seq': 13, 'op': 'put', 'song_id': '0AQnCv1a4nk0lhutSLS7f7', 'vector': [0.928934, 0.536, 0.01003, 0.649246, 0.575378]}
+@    772 ms  n2          state    S2=primary e1, 332 songs, seq 13 S3=replica e1, 336 songs, seq 7
+@    775 ms  c1 -> n2    deliver  #107 put song={'id': '4rvn5djkLdm5AT6b58pVS5', 'name': 'Om Jai Jagdish Hare', 'artist': 'Anuradha Paudwal', 'genre': 'k-pop', 'vector': [0.539086, 0.837, 0.769076, 0.779899, 0.39576]} write_id=27 shard=S2 wait_for=['n2', 'n1'] epoch=1 coord_epoch=1  (+55 ms)
+@    775 ms  n2 -> n1    send     #120 replicate shard=S2 epoch=1 entry={'seq': 14, 'op': 'put', 'song_id': '4rvn5djkLdm5AT6b58pVS5', 'vector': [0.539086, 0.837, 0.769076, 0.779899, 0.39576]}
+@    775 ms  n2          state    S2=primary e1, 333 songs, seq 14 S3=replica e1, 336 songs, seq 7
+@    776 ms  n1 -> n2    deliver  #108 replicate_ack shard=S2 seq=10  (+53 ms)
+@    776 ms  n2 -> c1    send     #121 write_result write_id=20 shard=S2 status=ok
+@    776 ms  n2 -> c1    send     #122 write_result write_id=21 shard=S2 status=ok
+@    779 ms  n1 -> n2    deliver  #104 replicate_ack shard=S2 seq=9  (+79 ms)
+@    780 ms  c1          client   upload: Punish My Love VIP
+@    780 ms  c1 -> n1    send     #123 put song={'id': '7wOWGkw4WdV2uSnr5hvy6E', 'name': 'Punish My Love VIP', 'artist': 'Delta Heavy', 'genre': 'drum-and-bass', 'vector': [0.698477, 0.962, 0.000368, 0.451256, 0.525927]} write_id=30 shard=S1 wait_for=['n1', 'n3'] epoch=1 coord_epoch=1
+@    780 ms  n3 -> c1    deliver  #106 write_result write_id=18 shard=S3 status=ok  (+63 ms)
+@    790 ms  n1 -> n2    deliver  #109 replicate_ack shard=S2 seq=10  (+61 ms)
+@    792 ms  n2 -> n3    deliver  #114 replicate_ack shard=S3 seq=6  (+49 ms)
+@    792 ms  n3 -> c1    send     #124 write_result write_id=23 shard=S3 status=ok
+@    799 ms  n2 -> n1    deliver  #112 replicate shard=S2 epoch=1 entry={'seq': 11, 'op': 'put', 'song_id': '3j56pKoPJO2Jhr4SFN1M1S', 'vector': [0.793909, 0.405, 0.461847, 0.658291, 0.472499]}  (+60 ms)
+@    799 ms  n1 -> n2    send     #125 replicate_ack shard=S2 seq=11
+@    799 ms  n1          state    S1=primary e1, 359 songs, seq 7 S2=replica e1, 330 songs, seq 11
+@    800 ms  c1          client   upload: Salaam-E-Ishq
+@    800 ms  c1 -> n2    send     #126 put song={'id': '3oIWJujQwLjGBG8kZGnJkg', 'name': 'Salaam-E-Ishq', 'artist': 'Sonu Nigam;Shreya Ghoshal;Kunal Ganjawala;Sadhana Sargam;Shankar Mahadevan', 'genre': 'pop-film', 'vector': [0.77665, 0.796, 0.036345, 0.763819, 0.423356]} write_id=31 shard=S2 wait_for=['n2', 'n1'] epoch=1 coord_epoch=1
+@    812 ms  n2 -> c1    deliver  #110 write_result write_id=19 shard=S2 status=ok  (+76 ms)
+@    816 ms  n2 -> c1    deliver  #121 write_result write_id=20 shard=S2 status=ok  (+40 ms)
+@    816 ms  n2 -> c1    deliver  #122 write_result write_id=21 shard=S2 status=ok  (+40 ms)
+@    820 ms  c1          client   upload: Blues Dance Raid
+@    820 ms  c1 -> n3    send     #127 put song={'id': '5SamB3c4eezfqLNmGb5KMx', 'name': 'Blues Dance Raid', 'artist': 'Steel Pulse', 'genre': 'dub', 'vector': [0.804061, 0.542, 0.001657, 0.863317, 0.677654]} write_id=32 shard=S3 wait_for=['n3', 'n2'] epoch=1 coord_epoch=1
+@    821 ms  n2 -> n1    deliver  #116 replicate shard=S2 epoch=1 entry={'seq': 12, 'op': 'put', 'song_id': '3lbJXoFLpQkQ9XipJ8cRME', 'vector': [0.478173, 0.482, 0.817269, 0.484422, 0.608003]}  (+69 ms)
+@    821 ms  n1 -> n2    send     #128 replicate_ack shard=S2 seq=12
+@    821 ms  n1          state    S1=primary e1, 359 songs, seq 7 S2=replica e1, 331 songs, seq 12
+@    825 ms  n1 -> c1    deliver  #115 write_result write_id=22 shard=S1 status=ok  (+75 ms)
+@    827 ms  c1 -> n1    deliver  #117 put song={'id': '5NDUmScXpBPg6NQS50bVTR', 'name': 'Amsterdam', 'artist': 'Eno', 'genre': 'german', 'vector': [0.819289, 0.495, 0.276104, 0.603015, 0.422875]} write_id=29 shard=S1 wait_for=['n1', 'n3'] epoch=1 coord_epoch=1  (+67 ms)
+@    827 ms  n1 -> n3    send     #129 replicate shard=S1 epoch=1 entry={'seq': 8, 'op': 'put', 'song_id': '5NDUmScXpBPg6NQS50bVTR', 'vector': [0.819289, 0.495, 0.276104, 0.603015, 0.422875]}
+@    827 ms  n1          state    S1=primary e1, 360 songs, seq 8 S2=replica e1, 331 songs, seq 12
+@    827 ms  n2 -> n1    deliver  #119 replicate shard=S2 epoch=1 entry={'seq': 13, 'op': 'put', 'song_id': '0AQnCv1a4nk0lhutSLS7f7', 'vector': [0.928934, 0.536, 0.01003, 0.649246, 0.575378]}  (+55 ms)
+@    827 ms  n1 -> n2    send     #130 replicate_ack shard=S2 seq=13
+@    827 ms  n1          state    S1=primary e1, 360 songs, seq 8 S2=replica e1, 332 songs, seq 13
+@    829 ms  n1 -> n2    deliver  #125 replicate_ack shard=S2 seq=11  (+30 ms)
+@    829 ms  n2 -> c1    send     #131 write_result write_id=24 shard=S2 status=ok
+@    834 ms  n2 -> n3    deliver  #118 replicate_ack shard=S3 seq=7  (+67 ms)
+@    834 ms  n3 -> c1    send     #132 write_result write_id=26 shard=S3 status=ok
+@    836 ms  n3 -> c1    deliver  #124 write_result write_id=23 shard=S3 status=ok  (+44 ms)
+@    840 ms  c1          client   upload: Nains de jardins
+@    840 ms  c1 -> n1    send     #133 put song={'id': '5NnqBhxSQGgEkvT6sRt2zF', 'name': 'Nains de jardins', 'artist': 'Merzhin', 'genre': 'french', 'vector': [0.634518, 0.977, 0.026406, 0.80402, 0.558684]} write_id=33 shard=S1 wait_for=['n1', 'n3'] epoch=1 coord_epoch=1
+@    842 ms  c1 -> n1    deliver  #123 put song={'id': '7wOWGkw4WdV2uSnr5hvy6E', 'name': 'Punish My Love VIP', 'artist': 'Delta Heavy', 'genre': 'drum-and-bass', 'vector': [0.698477, 0.962, 0.000368, 0.451256, 0.525927]} write_id=30 shard=S1 wait_for=['n1', 'n3'] epoch=1 coord_epoch=1  (+62 ms)
+@    842 ms  n1 -> n3    send     #134 replicate shard=S1 epoch=1 entry={'seq': 9, 'op': 'put', 'song_id': '7wOWGkw4WdV2uSnr5hvy6E', 'vector': [0.698477, 0.962, 0.000368, 0.451256, 0.525927]}
+@    842 ms  n1          state    S1=primary e1, 361 songs, seq 9 S2=replica e1, 332 songs, seq 13
+@    846 ms  n2 -> n1    deliver  #120 replicate shard=S2 epoch=1 entry={'seq': 14, 'op': 'put', 'song_id': '4rvn5djkLdm5AT6b58pVS5', 'vector': [0.539086, 0.837, 0.769076, 0.779899, 0.39576]}  (+71 ms)
+@    846 ms  n1 -> n2    send     #135 replicate_ack shard=S2 seq=14
+@    846 ms  n1          state    S1=primary e1, 361 songs, seq 9 S2=replica e1, 333 songs, seq 14
+@    860 ms  c1          client   upload: Llegará tu final
+@    860 ms  c1 -> n1    send     #136 put song={'id': '4l1APBZCbhhaAmSBZ23neL', 'name': 'Llegará tu final', 'artist': "Los Freddy's", 'genre': 'rock-n-roll', 'vector': [0.674112, 0.385, 0.335341, 0.721608, 0.407056]} write_id=34 shard=S1 wait_for=['n1', 'n3'] epoch=1 coord_epoch=1
+@    862 ms  c1 -> n3    deliver  #127 put song={'id': '5SamB3c4eezfqLNmGb5KMx', 'name': 'Blues Dance Raid', 'artist': 'Steel Pulse', 'genre': 'dub', 'vector': [0.804061, 0.542, 0.001657, 0.863317, 0.677654]} write_id=32 shard=S3 wait_for=['n3', 'n2'] epoch=1 coord_epoch=1  (+42 ms)
+@    862 ms  n3 -> n2    send     #137 replicate shard=S3 epoch=1 entry={'seq': 8, 'op': 'put', 'song_id': '5SamB3c4eezfqLNmGb5KMx', 'vector': [0.804061, 0.542, 0.001657, 0.863317, 0.677654]}
+@    862 ms  n3          state    S1=replica e1, 359 songs, seq 7 S3=primary e1, 337 songs, seq 8
+@    871 ms  n1 -> n2    deliver  #130 replicate_ack shard=S2 seq=13  (+44 ms)
+@    871 ms  n2 -> c1    send     #138 write_result write_id=25 shard=S2 status=ok
+@    871 ms  n2 -> c1    send     #139 write_result write_id=28 shard=S2 status=ok
+@    879 ms  c1 -> n2    deliver  #126 put song={'id': '3oIWJujQwLjGBG8kZGnJkg', 'name': 'Salaam-E-Ishq', 'artist': 'Sonu Nigam;Shreya Ghoshal;Kunal Ganjawala;Sadhana Sargam;Shankar Mahadevan', 'genre': 'pop-film', 'vector': [0.77665, 0.796, 0.036345, 0.763819, 0.423356]} write_id=31 shard=S2 wait_for=['n2', 'n1'] epoch=1 coord_epoch=1  (+79 ms)
+@    879 ms  n2 -> n1    send     #140 replicate shard=S2 epoch=1 entry={'seq': 15, 'op': 'put', 'song_id': '3oIWJujQwLjGBG8kZGnJkg', 'vector': [0.77665, 0.796, 0.036345, 0.763819, 0.423356]}
+@    879 ms  n2          state    S2=primary e1, 334 songs, seq 15 S3=replica e1, 336 songs, seq 7
+@    880 ms  c1          client   upload: Cuartito Azul - Remasterizado
+@    880 ms  c1 -> n1    send     #141 put song={'id': '3ddHcqV0TBPAdBiIqqa3YL', 'name': 'Cuartito Azul - Remasterizado', 'artist': 'Ignacio Corsini', 'genre': 'tango', 'vector': [0.477157, 0.109, 0.995984, 0.463317, 0.218472]} write_id=35 shard=S1 wait_for=['n1', 'n3'] epoch=1 coord_epoch=1
+@    884 ms  n2 -> c1    deliver  #131 write_result write_id=24 shard=S2 status=ok  (+55 ms)
+@    885 ms  n1 -> n2    deliver  #128 replicate_ack shard=S2 seq=12  (+64 ms)
+@    892 ms  n1 -> n3    deliver  #129 replicate shard=S1 epoch=1 entry={'seq': 8, 'op': 'put', 'song_id': '5NDUmScXpBPg6NQS50bVTR', 'vector': [0.819289, 0.495, 0.276104, 0.603015, 0.422875]}  (+65 ms)
+@    892 ms  n3 -> n1    send     #142 replicate_ack shard=S1 seq=8
+@    892 ms  n3          state    S1=replica e1, 360 songs, seq 8 S3=primary e1, 337 songs, seq 8
+@    892 ms  c1 -> n1    deliver  #133 put song={'id': '5NnqBhxSQGgEkvT6sRt2zF', 'name': 'Nains de jardins', 'artist': 'Merzhin', 'genre': 'french', 'vector': [0.634518, 0.977, 0.026406, 0.80402, 0.558684]} write_id=33 shard=S1 wait_for=['n1', 'n3'] epoch=1 coord_epoch=1  (+52 ms)
+@    892 ms  n1 -> n3    send     #143 replicate shard=S1 epoch=1 entry={'seq': 10, 'op': 'put', 'song_id': '5NnqBhxSQGgEkvT6sRt2zF', 'vector': [0.634518, 0.977, 0.026406, 0.80402, 0.558684]}
+@    892 ms  n1          state    S1=primary e1, 362 songs, seq 10 S2=replica e1, 333 songs, seq 14
+@    896 ms  n3 -> c1    deliver  #132 write_result write_id=26 shard=S3 status=ok  (+62 ms)
+@    898 ms  n1 -> n2    deliver  #135 replicate_ack shard=S2 seq=14  (+52 ms)
+@    898 ms  n2 -> c1    send     #144 write_result write_id=27 shard=S2 status=ok
+@    900 ms  c1          client   upload: Freesol
+@    900 ms  c1 -> n3    send     #145 put song={'id': '5GmhrrcziQz36B3R4AyJYE', 'name': 'Freesol', 'artist': 'Seven Lions;Skyler Stonestreet', 'genre': 'dub', 'vector': [0.449746, 0.727, 0.099096, 0.426131, 0.307459]} write_id=36 shard=S3 wait_for=['n3', 'n2'] epoch=1 coord_epoch=1
+@    908 ms  n1 -> n3    deliver  #134 replicate shard=S1 epoch=1 entry={'seq': 9, 'op': 'put', 'song_id': '7wOWGkw4WdV2uSnr5hvy6E', 'vector': [0.698477, 0.962, 0.000368, 0.451256, 0.525927]}  (+66 ms)
+@    908 ms  n3 -> n1    send     #146 replicate_ack shard=S1 seq=9
+@    908 ms  n3          state    S1=replica e1, 361 songs, seq 9 S3=primary e1, 337 songs, seq 8
+@    909 ms  n3 -> n2    deliver  #137 replicate shard=S3 epoch=1 entry={'seq': 8, 'op': 'put', 'song_id': '5SamB3c4eezfqLNmGb5KMx', 'vector': [0.804061, 0.542, 0.001657, 0.863317, 0.677654]}  (+47 ms)
+@    909 ms  n2 -> n3    send     #147 replicate_ack shard=S3 seq=8
+@    909 ms  n2          state    S2=primary e1, 334 songs, seq 15 S3=replica e1, 337 songs, seq 8
+@    919 ms  c1 -> n1    deliver  #136 put song={'id': '4l1APBZCbhhaAmSBZ23neL', 'name': 'Llegará tu final', 'artist': "Los Freddy's", 'genre': 'rock-n-roll', 'vector': [0.674112, 0.385, 0.335341, 0.721608, 0.407056]} write_id=34 shard=S1 wait_for=['n1', 'n3'] epoch=1 coord_epoch=1  (+59 ms)
+@    919 ms  n1 -> n3    send     #148 replicate shard=S1 epoch=1 entry={'seq': 11, 'op': 'put', 'song_id': '4l1APBZCbhhaAmSBZ23neL', 'vector': [0.674112, 0.385, 0.335341, 0.721608, 0.407056]}
+@    919 ms  n1          state    S1=primary e1, 363 songs, seq 11 S2=replica e1, 333 songs, seq 14
+@    920 ms  c1          client   upload: Boobies6942069
+@    920 ms  c1 -> n3    send     #149 put song={'id': '6NqXKTLj0wwvaqoFhBsgCq', 'name': 'Boobies6942069', 'artist': 'Blake Rules', 'genre': 'kids', 'vector': [0.626396, 0.51, 0.778112, 0.923618, 0.325555]} write_id=37 shard=S3 wait_for=['n3', 'n2'] epoch=1 coord_epoch=1
+@    922 ms  n3 -> n1    deliver  #142 replicate_ack shard=S1 seq=8  (+30 ms)
+@    922 ms  n1 -> c1    send     #150 write_result write_id=29 shard=S1 status=ok
+@    936 ms  n2 -> c1    deliver  #139 write_result write_id=28 shard=S2 status=ok  (+65 ms)
+@    940 ms  c1          client   upload: Hi'ilawe
+@    940 ms  c1 -> n1    send     #151 put song={'id': '1ctzNIXPvcj8hfoW4fHy8Q', 'name': "Hi'ilawe", 'artist': 'Cindy Combs', 'genre': 'guitar', 'vector': [0.369543, 0.307, 0.912651, 0.677387, 0.554583]} write_id=38 shard=S1 wait_for=['n1', 'n3'] epoch=1 coord_epoch=1
+@    943 ms  n2 -> c1    deliver  #138 write_result write_id=25 shard=S2 status=ok  (+72 ms)
+@    946 ms  n1 -> n3    deliver  #143 replicate shard=S1 epoch=1 entry={'seq': 10, 'op': 'put', 'song_id': '5NnqBhxSQGgEkvT6sRt2zF', 'vector': [0.634518, 0.977, 0.026406, 0.80402, 0.558684]}  (+54 ms)
+@    946 ms  n3 -> n1    send     #152 replicate_ack shard=S1 seq=10
+@    946 ms  n3          state    S1=replica e1, 362 songs, seq 10 S3=primary e1, 337 songs, seq 8
+@    947 ms  n2 -> n1    deliver  #140 replicate shard=S2 epoch=1 entry={'seq': 15, 'op': 'put', 'song_id': '3oIWJujQwLjGBG8kZGnJkg', 'vector': [0.77665, 0.796, 0.036345, 0.763819, 0.423356]}  (+68 ms)
+@    947 ms  n1 -> n2    send     #153 replicate_ack shard=S2 seq=15
+@    947 ms  n1          state    S1=primary e1, 363 songs, seq 11 S2=replica e1, 334 songs, seq 15
+@    947 ms  n2 -> n3    deliver  #147 replicate_ack shard=S3 seq=8  (+38 ms)
+@    947 ms  n3 -> c1    send     #154 write_result write_id=32 shard=S3 status=ok
+@    956 ms  c1 -> n1    deliver  #141 put song={'id': '3ddHcqV0TBPAdBiIqqa3YL', 'name': 'Cuartito Azul - Remasterizado', 'artist': 'Ignacio Corsini', 'genre': 'tango', 'vector': [0.477157, 0.109, 0.995984, 0.463317, 0.218472]} write_id=35 shard=S1 wait_for=['n1', 'n3'] epoch=1 coord_epoch=1  (+76 ms)
+@    956 ms  n1 -> n3    send     #155 replicate shard=S1 epoch=1 entry={'seq': 12, 'op': 'put', 'song_id': '3ddHcqV0TBPAdBiIqqa3YL', 'vector': [0.477157, 0.109, 0.995984, 0.463317, 0.218472]}
+@    956 ms  n1          state    S1=primary e1, 364 songs, seq 12 S2=replica e1, 334 songs, seq 15
+@    960 ms  c1          client   upload: Notion
+@    960 ms  c1 -> n1    send     #156 put song={'id': '4DtRUY8w4s2LQFz1ObFMOK', 'name': 'Notion', 'artist': 'The Rare Occasions', 'genre': 'indie', 'vector': [0.313706, 0.883, 0.06757, 0.313568, 0.655326]} write_id=39 shard=S1 wait_for=['n1', 'n3'] epoch=1 coord_epoch=1
+@    970 ms  n3 -> n1    deliver  #146 replicate_ack shard=S1 seq=9  (+62 ms)
+@    970 ms  n1 -> c1    send     #157 write_result write_id=30 shard=S1 status=ok
+@    977 ms  c1 -> n3    deliver  #145 put song={'id': '5GmhrrcziQz36B3R4AyJYE', 'name': 'Freesol', 'artist': 'Seven Lions;Skyler Stonestreet', 'genre': 'dub', 'vector': [0.449746, 0.727, 0.099096, 0.426131, 0.307459]} write_id=36 shard=S3 wait_for=['n3', 'n2'] epoch=1 coord_epoch=1  (+77 ms)
+@    977 ms  n3 -> n2    send     #158 replicate shard=S3 epoch=1 entry={'seq': 9, 'op': 'put', 'song_id': '5GmhrrcziQz36B3R4AyJYE', 'vector': [0.449746, 0.727, 0.099096, 0.426131, 0.307459]}
+@    977 ms  n3          state    S1=replica e1, 362 songs, seq 10 S3=primary e1, 338 songs, seq 9
+@    978 ms  n2 -> c1    deliver  #144 write_result write_id=27 shard=S2 status=ok  (+80 ms)
+@    980 ms  c1          client   upload: Ein Weihnachtslied, das dir gehört
+@    980 ms  c1 -> n1    send     #159 put song={'id': '7yYm7J1kvfMcn9GRwnBjmx', 'name': 'Ein Weihnachtslied, das dir gehört', 'artist': 'Nockis', 'genre': 'disco', 'vector': [0.564467, 0.649, 0.540161, 0.579899, 0.439779]} write_id=40 shard=S1 wait_for=['n1', 'n3'] epoch=1 coord_epoch=1
+@    980 ms  n1 -> n2    deliver  #153 replicate_ack shard=S2 seq=15  (+33 ms)
+@    980 ms  n2 -> c1    send     #160 write_result write_id=31 shard=S2 status=ok
+@    982 ms  n1 -> n3    deliver  #148 replicate shard=S1 epoch=1 entry={'seq': 11, 'op': 'put', 'song_id': '4l1APBZCbhhaAmSBZ23neL', 'vector': [0.674112, 0.385, 0.335341, 0.721608, 0.407056]}  (+63 ms)
+@    982 ms  n3 -> n1    send     #161 replicate_ack shard=S1 seq=11
+@    982 ms  n3          state    S1=replica e1, 363 songs, seq 11 S3=primary e1, 338 songs, seq 9
+@    983 ms  c1 -> n1    deliver  #151 put song={'id': '1ctzNIXPvcj8hfoW4fHy8Q', 'name': "Hi'ilawe", 'artist': 'Cindy Combs', 'genre': 'guitar', 'vector': [0.369543, 0.307, 0.912651, 0.677387, 0.554583]} write_id=38 shard=S1 wait_for=['n1', 'n3'] epoch=1 coord_epoch=1  (+43 ms)
+@    983 ms  n1 -> n3    send     #162 replicate shard=S1 epoch=1 entry={'seq': 13, 'op': 'put', 'song_id': '1ctzNIXPvcj8hfoW4fHy8Q', 'vector': [0.369543, 0.307, 0.912651, 0.677387, 0.554583]}
+@    983 ms  n1          state    S1=primary e1, 365 songs, seq 13 S2=replica e1, 334 songs, seq 15
+@    987 ms  n1 -> c1    deliver  #150 write_result write_id=29 shard=S1 status=ok  (+65 ms)
+@    999 ms  c1 -> n3    deliver  #149 put song={'id': '6NqXKTLj0wwvaqoFhBsgCq', 'name': 'Boobies6942069', 'artist': 'Blake Rules', 'genre': 'kids', 'vector': [0.626396, 0.51, 0.778112, 0.923618, 0.325555]} write_id=37 shard=S3 wait_for=['n3', 'n2'] epoch=1 coord_epoch=1  (+79 ms)
+@    999 ms  n3 -> n2    send     #163 replicate shard=S3 epoch=1 entry={'seq': 10, 'op': 'put', 'song_id': '6NqXKTLj0wwvaqoFhBsgCq', 'vector': [0.626396, 0.51, 0.778112, 0.923618, 0.325555]}
+@    999 ms  n3          state    S1=replica e1, 363 songs, seq 11 S3=primary e1, 339 songs, seq 10
+@   1000 ms  c1          client   upload: Infinite Beauty
+@   1000 ms  c1 -> n1    send     #164 put song={'id': '3NHMcWKPWJrBgbrHFtOoXK', 'name': 'Infinite Beauty', 'artist': 'Darko US', 'genre': 'death-metal', 'vector': [0.451777, 0.927, 0.001275, 0.078995, 0.382119]} write_id=41 shard=S1 wait_for=['n1', 'n3'] epoch=1 coord_epoch=1
+@   1000 ms  n1          note     crashed
+@   1000 ms  c1 -> n1    send     #165 ping coord_epoch=1
+@   1000 ms  c1 -> n1    drop     #165 ping coord_epoch=1  dropped by partition({n1})
+@   1000 ms  c1 -> n2    send     #166 ping coord_epoch=1
+@   1000 ms  c1 -> n3    send     #167 ping coord_epoch=1
+@   1000 ms  c2 -> c1    send     #168 ping coord_epoch=1
+@   1003 ms  n3 -> n1    deliver  #152 replicate_ack shard=S1 seq=10  (+57 ms)
+@   1003 ms  n1 -> c1    send     #169 write_result write_id=33 shard=S1 status=ok
+@   1003 ms  n1 -> c1    drop     #169 write_result write_id=33 shard=S1 status=ok  dropped by partition({n1})
+@   1007 ms  n3 -> c1    deliver  #154 write_result write_id=32 shard=S3 status=ok  (+60 ms)
+@   1009 ms  n1 -> n3    deliver  #155 replicate shard=S1 epoch=1 entry={'seq': 12, 'op': 'put', 'song_id': '3ddHcqV0TBPAdBiIqqa3YL', 'vector': [0.477157, 0.109, 0.995984, 0.463317, 0.218472]}  (+53 ms)
+@   1009 ms  n3 -> n1    send     #170 replicate_ack shard=S1 seq=12
+@   1009 ms  n3 -> n1    drop     #170 replicate_ack shard=S1 seq=12  dropped by partition({n1})
+@   1009 ms  n3          state    S1=replica e1, 364 songs, seq 12 S3=primary e1, 339 songs, seq 10
+@   1019 ms  n3 -> n2    deliver  #158 replicate shard=S3 epoch=1 entry={'seq': 9, 'op': 'put', 'song_id': '5GmhrrcziQz36B3R4AyJYE', 'vector': [0.449746, 0.727, 0.099096, 0.426131, 0.307459]}  (+42 ms)
+@   1019 ms  n2 -> n3    send     #171 replicate_ack shard=S3 seq=9
+@   1019 ms  n2          state    S2=primary e1, 334 songs, seq 15 S3=replica e1, 338 songs, seq 9
+@   1020 ms  c1          client   upload: 180 Gram
+@   1020 ms  c1 -> n2    send     #172 put song={'id': '3mpF3RIt6EfMnQPuFqcTwI', 'name': '180 Gram', 'artist': 'Dusty Decks', 'genre': 'study', 'vector': [0.624365, 0.344, 0.913655, 0.179899, 0.275286]} write_id=42 shard=S2 wait_for=['n2', 'n1'] epoch=1 coord_epoch=1
+@   1026 ms  c1 -> n1    deliver  #156 put song={'id': '4DtRUY8w4s2LQFz1ObFMOK', 'name': 'Notion', 'artist': 'The Rare Occasions', 'genre': 'indie', 'vector': [0.313706, 0.883, 0.06757, 0.313568, 0.655326]} write_id=39 shard=S1 wait_for=['n1', 'n3'] epoch=1 coord_epoch=1  (+66 ms)
+@   1026 ms  n1 -> n3    send     #173 replicate shard=S1 epoch=1 entry={'seq': 14, 'op': 'put', 'song_id': '4DtRUY8w4s2LQFz1ObFMOK', 'vector': [0.313706, 0.883, 0.06757, 0.313568, 0.655326]}
+@   1026 ms  n1 -> n3    drop     #173 replicate shard=S1 epoch=1 entry={'seq': 14, 'op': 'put', 'song_id': '4DtRUY8w4s2LQFz1ObFMOK', 'vector': [0.313706, 0.883, 0.06757, 0.313568, 0.655326]}  dropped by partition({n1})
+@   1026 ms  n1          state    S1=primary e1, 366 songs, seq 14 S2=replica e1, 334 songs, seq 15
+@   1035 ms  n1 -> c1    deliver  #157 write_result write_id=30 shard=S1 status=ok  (+65 ms)
+@   1035 ms  n1 -> n3    deliver  #162 replicate shard=S1 epoch=1 entry={'seq': 13, 'op': 'put', 'song_id': '1ctzNIXPvcj8hfoW4fHy8Q', 'vector': [0.369543, 0.307, 0.912651, 0.677387, 0.554583]}  (+52 ms)
+@   1035 ms  n3 -> n1    send     #174 replicate_ack shard=S1 seq=13
+@   1035 ms  n3 -> n1    drop     #174 replicate_ack shard=S1 seq=13  dropped by partition({n1})
+@   1035 ms  n3          state    S1=replica e1, 365 songs, seq 13 S3=primary e1, 339 songs, seq 10
+@   1036 ms  n2 -> c1    deliver  #160 write_result write_id=31 shard=S2 status=ok  (+56 ms)
+@   1040 ms  c1          client   upload: Für die Ewigkeit
+@   1040 ms  c1 -> n3    send     #175 put song={'id': '53fKnF8od08TnCuDGYPQ9v', 'name': 'Für die Ewigkeit', 'artist': 'Mickie Krause', 'genre': 'party', 'vector': [0.595939, 0.967, 0.001948, 0.865327, 0.62464]} write_id=43 shard=S3 wait_for=['n3', 'n2'] epoch=1 coord_epoch=1
+@   1042 ms  c1 -> n1    deliver  #159 put song={'id': '7yYm7J1kvfMcn9GRwnBjmx', 'name': 'Ein Weihnachtslied, das dir gehört', 'artist': 'Nockis', 'genre': 'disco', 'vector': [0.564467, 0.649, 0.540161, 0.579899, 0.439779]} write_id=40 shard=S1 wait_for=['n1', 'n3'] epoch=1 coord_epoch=1  (+62 ms)
+@   1042 ms  n1 -> n3    send     #176 replicate shard=S1 epoch=1 entry={'seq': 15, 'op': 'put', 'song_id': '7yYm7J1kvfMcn9GRwnBjmx', 'vector': [0.564467, 0.649, 0.540161, 0.579899, 0.439779]}
+@   1042 ms  n1 -> n3    drop     #176 replicate shard=S1 epoch=1 entry={'seq': 15, 'op': 'put', 'song_id': '7yYm7J1kvfMcn9GRwnBjmx', 'vector': [0.564467, 0.649, 0.540161, 0.579899, 0.439779]}  dropped by partition({n1})
+@   1042 ms  n1          state    S1=primary e1, 367 songs, seq 15 S2=replica e1, 334 songs, seq 15
+@   1043 ms  n3 -> n1    deliver  #161 replicate_ack shard=S1 seq=11  (+61 ms)
+@   1043 ms  n1 -> c1    send     #177 write_result write_id=34 shard=S1 status=ok
+@   1043 ms  n1 -> c1    drop     #177 write_result write_id=34 shard=S1 status=ok  dropped by partition({n1})
+@   1052 ms  c1 -> n1    deliver  #164 put song={'id': '3NHMcWKPWJrBgbrHFtOoXK', 'name': 'Infinite Beauty', 'artist': 'Darko US', 'genre': 'death-metal', 'vector': [0.451777, 0.927, 0.001275, 0.078995, 0.382119]} write_id=41 shard=S1 wait_for=['n1', 'n3'] epoch=1 coord_epoch=1  (+52 ms)
+@   1052 ms  n1 -> n3    send     #178 replicate shard=S1 epoch=1 entry={'seq': 16, 'op': 'put', 'song_id': '3NHMcWKPWJrBgbrHFtOoXK', 'vector': [0.451777, 0.927, 0.001275, 0.078995, 0.382119]}
+@   1052 ms  n1 -> n3    drop     #178 replicate shard=S1 epoch=1 entry={'seq': 16, 'op': 'put', 'song_id': '3NHMcWKPWJrBgbrHFtOoXK', 'vector': [0.451777, 0.927, 0.001275, 0.078995, 0.382119]}  dropped by partition({n1})
+@   1052 ms  n1          state    S1=primary e1, 368 songs, seq 16 S2=replica e1, 334 songs, seq 15
+@   1055 ms  n3 -> n2    deliver  #163 replicate shard=S3 epoch=1 entry={'seq': 10, 'op': 'put', 'song_id': '6NqXKTLj0wwvaqoFhBsgCq', 'vector': [0.626396, 0.51, 0.778112, 0.923618, 0.325555]}  (+56 ms)
+@   1055 ms  n2 -> n3    send     #179 replicate_ack shard=S3 seq=10
+@   1055 ms  n2          state    S2=primary e1, 334 songs, seq 15 S3=replica e1, 339 songs, seq 10
+@   1060 ms  c1          client   upload: Dangerous
+@   1060 ms  c1 -> n1    send     #180 put song={'id': '777d6GAlkF9F1foHyg8v77', 'name': 'Dangerous', 'artist': 'Royal Deluxe', 'genre': 'blues', 'vector': [0.528934, 0.484, 0.027309, 0.761809, 0.327174]} write_id=44 shard=S1 wait_for=['n1', 'n3'] epoch=1 coord_epoch=1
+@   1060 ms  c1 -> n1    drop     #180 put song={'id': '777d6GAlkF9F1foHyg8v77', 'name': 'Dangerous', 'artist': 'Royal Deluxe', 'genre': 'blues', 'vector': [0.528934, 0.484, 0.027309, 0.761809, 0.327174]} write_id=44 shard=S1 wait_for=['n1', 'n3'] epoch=1 coord_epoch=1  dropped by partition({n1})
+@   1064 ms  c1 -> n2    deliver  #166 ping coord_epoch=1  (+64 ms)
+@   1064 ms  n2 -> c1    send     #181 pong shards={'S2': {'role': 'primary', 'epoch': 1, 'last_seq': 15}, 'S3': {'role': 'replica', 'epoch': 1, 'last_seq': 10}}
+@   1064 ms  c1 -> n3    deliver  #167 ping coord_epoch=1  (+64 ms)
+@   1064 ms  n3 -> c1    send     #182 pong shards={'S1': {'role': 'replica', 'epoch': 1, 'last_seq': 13}, 'S3': {'role': 'primary', 'epoch': 1, 'last_seq': 10}}
+@   1069 ms  c2 -> c1    deliver  #168 ping coord_epoch=1  (+69 ms)
+@   1069 ms  c1 -> c2    send     #183 pong role=active coord_epoch=1
+@   1070 ms  n2 -> n3    deliver  #171 replicate_ack shard=S3 seq=9  (+51 ms)
+@   1070 ms  n3 -> c1    send     #184 write_result write_id=36 shard=S3 status=ok
+@   1079 ms  c1 -> n2    deliver  #172 put song={'id': '3mpF3RIt6EfMnQPuFqcTwI', 'name': '180 Gram', 'artist': 'Dusty Decks', 'genre': 'study', 'vector': [0.624365, 0.344, 0.913655, 0.179899, 0.275286]} write_id=42 shard=S2 wait_for=['n2', 'n1'] epoch=1 coord_epoch=1  (+59 ms)
+@   1079 ms  n2 -> n1    send     #185 replicate shard=S2 epoch=1 entry={'seq': 16, 'op': 'put', 'song_id': '3mpF3RIt6EfMnQPuFqcTwI', 'vector': [0.624365, 0.344, 0.913655, 0.179899, 0.275286]}
+@   1079 ms  n2 -> n1    drop     #185 replicate shard=S2 epoch=1 entry={'seq': 16, 'op': 'put', 'song_id': '3mpF3RIt6EfMnQPuFqcTwI', 'vector': [0.624365, 0.344, 0.913655, 0.179899, 0.275286]}  dropped by partition({n1})
+@   1079 ms  n2          state    S2=primary e1, 335 songs, seq 16 S3=replica e1, 339 songs, seq 10
+@   1080 ms  c1          client   upload: Your Mind
+@   1080 ms  c1 -> n3    send     #186 put song={'id': '1WsHKAuN9vDthcmimdqqaY', 'name': 'Your Mind', 'artist': 'Adam Beyer;Bart Skils', 'genre': 'minimal-techno', 'vector': [0.762437, 0.721, 0.000253, 0.038995, 0.517808]} write_id=45 shard=S3 wait_for=['n3', 'n2'] epoch=1 coord_epoch=1
+@   1084 ms  c1 -> n3    deliver  #175 put song={'id': '53fKnF8od08TnCuDGYPQ9v', 'name': 'Für die Ewigkeit', 'artist': 'Mickie Krause', 'genre': 'party', 'vector': [0.595939, 0.967, 0.001948, 0.865327, 0.62464]} write_id=43 shard=S3 wait_for=['n3', 'n2'] epoch=1 coord_epoch=1  (+44 ms)
+@   1084 ms  n3 -> n2    send     #187 replicate shard=S3 epoch=1 entry={'seq': 11, 'op': 'put', 'song_id': '53fKnF8od08TnCuDGYPQ9v', 'vector': [0.595939, 0.967, 0.001948, 0.865327, 0.62464]}
+@   1084 ms  n3          state    S1=replica e1, 365 songs, seq 13 S3=primary e1, 340 songs, seq 11
+@   1099 ms  n2 -> c1    deliver  #181 pong shards={'S2': {'role': 'primary', 'epoch': 1, 'last_seq': 15}, 'S3': {'role': 'replica', 'epoch': 1, 'last_seq': 10}}  (+35 ms)
+@   1100 ms  c1          client   upload: Best of Friends
+@   1100 ms  c1 -> n2    send     #188 put song={'id': '3zaQRBaW4ebS0zZtBWaDmg', 'name': 'Best of Friends', 'artist': 'Jon Sarta', 'genre': 'disney', 'vector': [0.573604, 0.108, 0.986948, 0.159799, 0.722359]} write_id=46 shard=S2 wait_for=['n2', 'n1'] epoch=1 coord_epoch=1
+@   1102 ms  n3 -> c1    deliver  #184 write_result write_id=36 shard=S3 status=ok  (+32 ms)
+@   1114 ms  c1 -> n3    deliver  #186 put song={'id': '1WsHKAuN9vDthcmimdqqaY', 'name': 'Your Mind', 'artist': 'Adam Beyer;Bart Skils', 'genre': 'minimal-techno', 'vector': [0.762437, 0.721, 0.000253, 0.038995, 0.517808]} write_id=45 shard=S3 wait_for=['n3', 'n2'] epoch=1 coord_epoch=1  (+34 ms)
+@   1114 ms  n3 -> n2    send     #189 replicate shard=S3 epoch=1 entry={'seq': 12, 'op': 'put', 'song_id': '1WsHKAuN9vDthcmimdqqaY', 'vector': [0.762437, 0.721, 0.000253, 0.038995, 0.517808]}
+@   1114 ms  n3          state    S1=replica e1, 365 songs, seq 13 S3=primary e1, 341 songs, seq 12
+@   1115 ms  c1 -> c2    deliver  #183 pong role=active coord_epoch=1  (+46 ms)
+@   1119 ms  n3 -> n2    deliver  #187 replicate shard=S3 epoch=1 entry={'seq': 11, 'op': 'put', 'song_id': '53fKnF8od08TnCuDGYPQ9v', 'vector': [0.595939, 0.967, 0.001948, 0.865327, 0.62464]}  (+35 ms)
+@   1119 ms  n2 -> n3    send     #190 replicate_ack shard=S3 seq=11
+@   1119 ms  n2          state    S2=primary e1, 335 songs, seq 16 S3=replica e1, 340 songs, seq 11
+@   1120 ms  c1          client   upload: Pressure - Alesso Remix
+@   1120 ms  c1 -> n3    send     #191 put song={'id': '582JLMTy2WCHPgKFJ4xCq7', 'name': 'Pressure - Alesso Remix', 'artist': 'Nadia Ali;Starkillers;Alex Kenji;Alesso', 'genre': 'trance', 'vector': [0.649746, 0.792, 0.00054, 0.384925, 0.525948]} write_id=47 shard=S3 wait_for=['n3', 'n2'] epoch=1 coord_epoch=1
+@   1122 ms  n2 -> n3    deliver  #179 replicate_ack shard=S3 seq=10  (+67 ms)
+@   1122 ms  n3 -> c1    send     #192 write_result write_id=37 shard=S3 status=ok
+@   1129 ms  n3 -> c1    deliver  #182 pong shards={'S1': {'role': 'replica', 'epoch': 1, 'last_seq': 13}, 'S3': {'role': 'primary', 'epoch': 1, 'last_seq': 10}}  (+65 ms)
+@   1131 ms  c1 -> n2    deliver  #188 put song={'id': '3zaQRBaW4ebS0zZtBWaDmg', 'name': 'Best of Friends', 'artist': 'Jon Sarta', 'genre': 'disney', 'vector': [0.573604, 0.108, 0.986948, 0.159799, 0.722359]} write_id=46 shard=S2 wait_for=['n2', 'n1'] epoch=1 coord_epoch=1  (+31 ms)
+@   1131 ms  n2 -> n1    send     #193 replicate shard=S2 epoch=1 entry={'seq': 17, 'op': 'put', 'song_id': '3zaQRBaW4ebS0zZtBWaDmg', 'vector': [0.573604, 0.108, 0.986948, 0.159799, 0.722359]}
+@   1131 ms  n2 -> n1    drop     #193 replicate shard=S2 epoch=1 entry={'seq': 17, 'op': 'put', 'song_id': '3zaQRBaW4ebS0zZtBWaDmg', 'vector': [0.573604, 0.108, 0.986948, 0.159799, 0.722359]}  dropped by partition({n1})
+@   1131 ms  n2          state    S2=primary e1, 336 songs, seq 17 S3=replica e1, 340 songs, seq 11
+@   1140 ms  c1          client   upload: Me Tira Pra Dançar - Ao Vivo
+@   1140 ms  c1 -> n1    send     #194 put song={'id': '4v42walHHdnuqi9RONgLbw', 'name': 'Me Tira Pra Dançar - Ao Vivo', 'artist': 'TIAGO IORC;Jorge Drexler', 'genre': 'r-n-b', 'vector': [0.658883, 0.586, 0.25, 0.824121, 0.357708]} write_id=48 shard=S1 wait_for=['n1', 'n3'] epoch=1 coord_epoch=1
+@   1140 ms  c1 -> n1    drop     #194 put song={'id': '4v42walHHdnuqi9RONgLbw', 'name': 'Me Tira Pra Dançar - Ao Vivo', 'artist': 'TIAGO IORC;Jorge Drexler', 'genre': 'r-n-b', 'vector': [0.658883, 0.586, 0.25, 0.824121, 0.357708]} write_id=48 shard=S1 wait_for=['n1', 'n3'] epoch=1 coord_epoch=1  dropped by partition({n1})
+@   1149 ms  n2 -> n3    deliver  #190 replicate_ack shard=S3 seq=11  (+30 ms)
+@   1149 ms  n3 -> c1    send     #195 write_result write_id=43 shard=S3 status=ok
+@   1160 ms  c1          client   upload: D.S.C.P
+@   1160 ms  c1 -> n1    send     #196 put song={'id': '7qFW8kp1WUn3nvWYDjhqI6', 'name': 'D.S.C.P', 'artist': '100 Blaze', 'genre': 'french', 'vector': [0.782741, 0.456, 0.12249, 0.61005, 0.608377]} write_id=49 shard=S1 wait_for=['n1', 'n3'] epoch=1 coord_epoch=1
+@   1160 ms  c1 -> n1    drop     #196 put song={'id': '7qFW8kp1WUn3nvWYDjhqI6', 'name': 'D.S.C.P', 'artist': '100 Blaze', 'genre': 'french', 'vector': [0.782741, 0.456, 0.12249, 0.61005, 0.608377]} write_id=49 shard=S1 wait_for=['n1', 'n3'] epoch=1 coord_epoch=1  dropped by partition({n1})
+@   1172 ms  n3 -> n2    deliver  #189 replicate shard=S3 epoch=1 entry={'seq': 12, 'op': 'put', 'song_id': '1WsHKAuN9vDthcmimdqqaY', 'vector': [0.762437, 0.721, 0.000253, 0.038995, 0.517808]}  (+58 ms)
+@   1172 ms  n2 -> n3    send     #197 replicate_ack shard=S3 seq=12
+@   1172 ms  n2          state    S2=primary e1, 336 songs, seq 17 S3=replica e1, 341 songs, seq 12
+@   1180 ms  c1          client   upload: 夢伴
+@   1180 ms  c1 -> n3    send     #198 put song={'id': '1TU0mvRvhjKV3CVo18Ffol', 'name': '夢伴', 'artist': 'Shirley Kwan', 'genre': 'cantopop', 'vector': [0.722843, 0.728, 0.797189, 0.566834, 0.525981]} write_id=50 shard=S3 wait_for=['n3', 'n2'] epoch=1 coord_epoch=1
+@   1196 ms  n3 -> c1    deliver  #195 write_result write_id=43 shard=S3 status=ok  (+47 ms)
+@   1198 ms  c1 -> n3    deliver  #191 put song={'id': '582JLMTy2WCHPgKFJ4xCq7', 'name': 'Pressure - Alesso Remix', 'artist': 'Nadia Ali;Starkillers;Alex Kenji;Alesso', 'genre': 'trance', 'vector': [0.649746, 0.792, 0.00054, 0.384925, 0.525948]} write_id=47 shard=S3 wait_for=['n3', 'n2'] epoch=1 coord_epoch=1  (+78 ms)
+@   1198 ms  n3 -> n2    send     #199 replicate shard=S3 epoch=1 entry={'seq': 13, 'op': 'put', 'song_id': '582JLMTy2WCHPgKFJ4xCq7', 'vector': [0.649746, 0.792, 0.00054, 0.384925, 0.525948]}
+@   1198 ms  n3          state    S1=replica e1, 365 songs, seq 13 S3=primary e1, 342 songs, seq 13
+@   1200 ms  c1          client   upload: Chamaca
+@   1200 ms  c1 -> n1    send     #200 put song={'id': '7jeRSPactmZ4MdwsbgszdG', 'name': 'Chamaca', 'artist': 'Los Tres Caballeros', 'genre': 'guitar', 'vector': [0.811168, 0.353, 0.934739, 0.716583, 0.359803]} write_id=51 shard=S1 wait_for=['n1', 'n3'] epoch=1 coord_epoch=1
+@   1200 ms  c1 -> n1    drop     #200 put song={'id': '7jeRSPactmZ4MdwsbgszdG', 'name': 'Chamaca', 'artist': 'Los Tres Caballeros', 'genre': 'guitar', 'vector': [0.811168, 0.353, 0.934739, 0.716583, 0.359803]} write_id=51 shard=S1 wait_for=['n1', 'n3'] epoch=1 coord_epoch=1  dropped by partition({n1})
+@   1200 ms  n3 -> c1    deliver  #192 write_result write_id=37 shard=S3 status=ok  (+78 ms)
+@   1220 ms  c1          client   upload: ベルベットの詩
+@   1220 ms  c1 -> n2    send     #201 put song={'id': '2N4lCwOeFRX7qrbMPRcZ7d', 'name': 'ベルベットの詩', 'artist': 'back number', 'genre': 'j-pop', 'vector': [0.502538, 0.71, 0.009508, 0.61206, 0.607938]} write_id=52 shard=S2 wait_for=['n2', 'n1'] epoch=1 coord_epoch=1
+@   1221 ms  c1 -> n3    deliver  #198 put song={'id': '1TU0mvRvhjKV3CVo18Ffol', 'name': '夢伴', 'artist': 'Shirley Kwan', 'genre': 'cantopop', 'vector': [0.722843, 0.728, 0.797189, 0.566834, 0.525981]} write_id=50 shard=S3 wait_for=['n3', 'n2'] epoch=1 coord_epoch=1  (+41 ms)
+@   1221 ms  n3 -> n2    send     #202 replicate shard=S3 epoch=1 entry={'seq': 14, 'op': 'put', 'song_id': '1TU0mvRvhjKV3CVo18Ffol', 'vector': [0.722843, 0.728, 0.797189, 0.566834, 0.525981]}
+@   1221 ms  n3          state    S1=replica e1, 365 songs, seq 13 S3=primary e1, 343 songs, seq 14
+@   1240 ms  c1          client   upload: Big Thunder With Rain
+@   1240 ms  c1 -> n2    send     #203 put song={'id': '27ZE9wQ9apnPqfbfT7YjBq', 'name': 'Big Thunder With Rain', 'artist': 'Silent Knights', 'genre': 'sleep', 'vector': [0.147208, 0.997, 0.100402, 0.019397, 0.338626]} write_id=53 shard=S2 wait_for=['n2', 'n1'] epoch=1 coord_epoch=1
+@   1241 ms  n2 -> n3    deliver  #197 replicate_ack shard=S3 seq=12  (+69 ms)
+@   1241 ms  n3 -> c1    send     #204 write_result write_id=45 shard=S3 status=ok
+@   1250 ms  n3 -> n2    deliver  #199 replicate shard=S3 epoch=1 entry={'seq': 13, 'op': 'put', 'song_id': '582JLMTy2WCHPgKFJ4xCq7', 'vector': [0.649746, 0.792, 0.00054, 0.384925, 0.525948]}  (+52 ms)
+@   1250 ms  n2 -> n3    send     #205 replicate_ack shard=S3 seq=13
+@   1250 ms  n2          state    S2=primary e1, 336 songs, seq 17 S3=replica e1, 342 songs, seq 13
+@   1254 ms  c1 -> n2    deliver  #201 put song={'id': '2N4lCwOeFRX7qrbMPRcZ7d', 'name': 'ベルベットの詩', 'artist': 'back number', 'genre': 'j-pop', 'vector': [0.502538, 0.71, 0.009508, 0.61206, 0.607938]} write_id=52 shard=S2 wait_for=['n2', 'n1'] epoch=1 coord_epoch=1  (+34 ms)
+@   1254 ms  n2 -> n1    send     #206 replicate shard=S2 epoch=1 entry={'seq': 18, 'op': 'put', 'song_id': '2N4lCwOeFRX7qrbMPRcZ7d', 'vector': [0.502538, 0.71, 0.009508, 0.61206, 0.607938]}
+@   1254 ms  n2 -> n1    drop     #206 replicate shard=S2 epoch=1 entry={'seq': 18, 'op': 'put', 'song_id': '2N4lCwOeFRX7qrbMPRcZ7d', 'vector': [0.502538, 0.71, 0.009508, 0.61206, 0.607938]}  dropped by partition({n1})
+@   1254 ms  n2          state    S2=primary e1, 337 songs, seq 18 S3=replica e1, 342 songs, seq 13
+@   1260 ms  c1          client   upload: The Cleaner - From Toy Story Midway Mania!
+@   1260 ms  c1 -> n2    send     #207 put song={'id': '3R24hJQ88Zo6gWYNHFqDdn', 'name': 'The Cleaner - From Toy Story Midway Mania!', 'artist': 'Randy Newman', 'genre': 'disney', 'vector': [0.433503, 0.471, 0.649598, 0.929648, 0.754976]} write_id=54 shard=S2 wait_for=['n2', 'n1'] epoch=1 coord_epoch=1
+@   1261 ms  n3 -> n2    deliver  #202 replicate shard=S3 epoch=1 entry={'seq': 14, 'op': 'put', 'song_id': '1TU0mvRvhjKV3CVo18Ffol', 'vector': [0.722843, 0.728, 0.797189, 0.566834, 0.525981]}  (+40 ms)
+@   1261 ms  n2 -> n3    send     #208 replicate_ack shard=S3 seq=14
+@   1261 ms  n2          state    S2=primary e1, 337 songs, seq 18 S3=replica e1, 343 songs, seq 14
+@   1280 ms  c1          client   upload: I Don't Like To Sleep Alone
+@   1280 ms  c1 -> n2    send     #209 put song={'id': '7MoPVyB6vUWwzGoo2EMGD4', 'name': "I Don't Like To Sleep Alone", 'artist': 'Paul Anka;Odia Coates', 'genre': 'r-n-b', 'vector': [0.478173, 0.557, 0.414659, 0.261307, 0.522509]} write_id=55 shard=S2 wait_for=['n2', 'n1'] epoch=1 coord_epoch=1
+@   1280 ms  c1 -> n2    deliver  #203 put song={'id': '27ZE9wQ9apnPqfbfT7YjBq', 'name': 'Big Thunder With Rain', 'artist': 'Silent Knights', 'genre': 'sleep', 'vector': [0.147208, 0.997, 0.100402, 0.019397, 0.338626]} write_id=53 shard=S2 wait_for=['n2', 'n1'] epoch=1 coord_epoch=1  (+40 ms)
+@   1280 ms  n2 -> n1    send     #210 replicate shard=S2 epoch=1 entry={'seq': 19, 'op': 'put', 'song_id': '27ZE9wQ9apnPqfbfT7YjBq', 'vector': [0.147208, 0.997, 0.100402, 0.019397, 0.338626]}
+@   1280 ms  n2 -> n1    drop     #210 replicate shard=S2 epoch=1 entry={'seq': 19, 'op': 'put', 'song_id': '27ZE9wQ9apnPqfbfT7YjBq', 'vector': [0.147208, 0.997, 0.100402, 0.019397, 0.338626]}  dropped by partition({n1})
+@   1280 ms  n2          state    S2=primary e1, 338 songs, seq 19 S3=replica e1, 343 songs, seq 14
+@   1287 ms  n3 -> c1    deliver  #204 write_result write_id=45 shard=S3 status=ok  (+46 ms)
+@   1300 ms  c1          client   upload: Goya No Machiawase
+@   1300 ms  c1 -> n3    send     #211 put song={'id': '5s0AxcVJJD2YYPstMb61ro', 'name': 'Goya No Machiawase', 'artist': 'Hello Sleepwalkers', 'genre': 'anime', 'vector': [0.412183, 0.959, 0.000895, 0.573869, 0.387378]} write_id=56 shard=S3 wait_for=['n3', 'n2'] epoch=1 coord_epoch=1
+@   1308 ms  n2 -> n3    deliver  #208 replicate_ack shard=S3 seq=14  (+47 ms)
+@   1308 ms  n3 -> c1    send     #212 write_result write_id=47 shard=S3 status=ok
+@   1308 ms  n3 -> c1    send     #213 write_result write_id=50 shard=S3 status=ok
+@   1313 ms  n2 -> n3    deliver  #205 replicate_ack shard=S3 seq=13  (+63 ms)
+@   1320 ms  c1          client   upload: Uma Estrela
+@   1320 ms  c1 -> n3    send     #214 put song={'id': '7AgfismnOelCQaBAyRy5Pl', 'name': 'Uma Estrela', 'artist': 'Desejo De Menina', 'genre': 'forro', 'vector': [0.425381, 0.607, 0.649598, 0.424121, 0.647877]} write_id=57 shard=S3 wait_for=['n3', 'n2'] epoch=1 coord_epoch=1
+@   1332 ms  c1 -> n2    deliver  #207 put song={'id': '3R24hJQ88Zo6gWYNHFqDdn', 'name': 'The Cleaner - From Toy Story Midway Mania!', 'artist': 'Randy Newman', 'genre': 'disney', 'vector': [0.433503, 0.471, 0.649598, 0.929648, 0.754976]} write_id=54 shard=S2 wait_for=['n2', 'n1'] epoch=1 coord_epoch=1  (+72 ms)
+@   1332 ms  n2 -> n1    send     #215 replicate shard=S2 epoch=1 entry={'seq': 20, 'op': 'put', 'song_id': '3R24hJQ88Zo6gWYNHFqDdn', 'vector': [0.433503, 0.471, 0.649598, 0.929648, 0.754976]}
+@   1332 ms  n2 -> n1    drop     #215 replicate shard=S2 epoch=1 entry={'seq': 20, 'op': 'put', 'song_id': '3R24hJQ88Zo6gWYNHFqDdn', 'vector': [0.433503, 0.471, 0.649598, 0.929648, 0.754976]}  dropped by partition({n1})
+@   1332 ms  n2          state    S2=primary e1, 339 songs, seq 20 S3=replica e1, 343 songs, seq 14
+@   1340 ms  c1          client   upload: Fruit Loops
+@   1340 ms  c1 -> n1    send     #216 put song={'id': '1OBQNbhJ8jysbZFnL4FnRB', 'name': 'Fruit Loops', 'artist': 'Crate Diggers', 'genre': 'study', 'vector': [0.680203, 0.425, 0.376506, 0.506533, 0.343832]} write_id=58 shard=S1 wait_for=['n1', 'n3'] epoch=1 coord_epoch=1
+@   1340 ms  c1 -> n1    drop     #216 put song={'id': '1OBQNbhJ8jysbZFnL4FnRB', 'name': 'Fruit Loops', 'artist': 'Crate Diggers', 'genre': 'study', 'vector': [0.680203, 0.425, 0.376506, 0.506533, 0.343832]} write_id=58 shard=S1 wait_for=['n1', 'n3'] epoch=1 coord_epoch=1  dropped by partition({n1})
+@   1348 ms  c1 -> n3    deliver  #211 put song={'id': '5s0AxcVJJD2YYPstMb61ro', 'name': 'Goya No Machiawase', 'artist': 'Hello Sleepwalkers', 'genre': 'anime', 'vector': [0.412183, 0.959, 0.000895, 0.573869, 0.387378]} write_id=56 shard=S3 wait_for=['n3', 'n2'] epoch=1 coord_epoch=1  (+48 ms)
+@   1348 ms  n3 -> n2    send     #217 replicate shard=S3 epoch=1 entry={'seq': 15, 'op': 'put', 'song_id': '5s0AxcVJJD2YYPstMb61ro', 'vector': [0.412183, 0.959, 0.000895, 0.573869, 0.387378]}
+@   1348 ms  n3          state    S1=replica e1, 365 songs, seq 13 S3=primary e1, 344 songs, seq 15
+@   1351 ms  c1 -> n2    deliver  #209 put song={'id': '7MoPVyB6vUWwzGoo2EMGD4', 'name': "I Don't Like To Sleep Alone", 'artist': 'Paul Anka;Odia Coates', 'genre': 'r-n-b', 'vector': [0.478173, 0.557, 0.414659, 0.261307, 0.522509]} write_id=55 shard=S2 wait_for=['n2', 'n1'] epoch=1 coord_epoch=1  (+71 ms)
+@   1351 ms  n2 -> n1    send     #218 replicate shard=S2 epoch=1 entry={'seq': 21, 'op': 'put', 'song_id': '7MoPVyB6vUWwzGoo2EMGD4', 'vector': [0.478173, 0.557, 0.414659, 0.261307, 0.522509]}
+@   1351 ms  n2 -> n1    drop     #218 replicate shard=S2 epoch=1 entry={'seq': 21, 'op': 'put', 'song_id': '7MoPVyB6vUWwzGoo2EMGD4', 'vector': [0.478173, 0.557, 0.414659, 0.261307, 0.522509]}  dropped by partition({n1})
+@   1351 ms  n2          state    S2=primary e1, 340 songs, seq 21 S3=replica e1, 343 songs, seq 14
+@   1360 ms  c1          client   upload: Ácido - En Vivo
+@   1360 ms  c1 -> n2    send     #219 put song={'id': '7FTU46fy8Aqje9Emmx1P7M', 'name': 'Ácido - En Vivo', 'artist': 'Carajo', 'genre': 'heavy-metal', 'vector': [0.368528, 0.983, 7.1e-05, 0.41206, 0.508127]} write_id=59 shard=S2 wait_for=['n2', 'n1'] epoch=1 coord_epoch=1
+@   1367 ms  n3 -> c1    deliver  #212 write_result write_id=47 shard=S3 status=ok  (+59 ms)
+@   1370 ms  c1 -> n3    deliver  #214 put song={'id': '7AgfismnOelCQaBAyRy5Pl', 'name': 'Uma Estrela', 'artist': 'Desejo De Menina', 'genre': 'forro', 'vector': [0.425381, 0.607, 0.649598, 0.424121, 0.647877]} write_id=57 shard=S3 wait_for=['n3', 'n2'] epoch=1 coord_epoch=1  (+50 ms)
+@   1370 ms  n3 -> n2    send     #220 replicate shard=S3 epoch=1 entry={'seq': 16, 'op': 'put', 'song_id': '7AgfismnOelCQaBAyRy5Pl', 'vector': [0.425381, 0.607, 0.649598, 0.424121, 0.647877]}
+@   1370 ms  n3          state    S1=replica e1, 365 songs, seq 13 S3=primary e1, 345 songs, seq 16
+@   1380 ms  c1          client   upload: The Robots - 2009 Remaster
+@   1380 ms  c1 -> n2    send     #221 put song={'id': '5eqZWYQ5tbIehx00NeKXz7', 'name': 'The Robots - 2009 Remaster', 'artist': 'Kraftwerk', 'genre': 'techno', 'vector': [0.818274, 0.765, 0.023695, 0.354774, 0.472622]} write_id=60 shard=S2 wait_for=['n2', 'n1'] epoch=1 coord_epoch=1
+@   1382 ms  n3 -> c1    deliver  #213 write_result write_id=50 shard=S3 status=ok  (+74 ms)
+@   1385 ms  n3 -> n2    deliver  #217 replicate shard=S3 epoch=1 entry={'seq': 15, 'op': 'put', 'song_id': '5s0AxcVJJD2YYPstMb61ro', 'vector': [0.412183, 0.959, 0.000895, 0.573869, 0.387378]}  (+37 ms)
+@   1385 ms  n2 -> n3    send     #222 replicate_ack shard=S3 seq=15
+@   1385 ms  n2          state    S2=primary e1, 340 songs, seq 21 S3=replica e1, 344 songs, seq 15
+@   1400 ms  c1          client   upload: Thaïs / Acte Deux: Meditation
+@   1400 ms  c1 -> n3    send     #223 put song={'id': '1wuULYQgIl0JfgP2bAW7B8', 'name': 'Thaïs / Acte Deux: Meditation', 'artist': 'Jules Massenet;Michel Schwalbé;Berliner Philharmoniker;Herbert von Karajan', 'genre': 'french', 'vector': [0.163452, 0.0825, 0.798193, 0.037286, 0.54475]} write_id=61 shard=S3 wait_for=['n3', 'n2'] epoch=1 coord_epoch=1
+@   1409 ms  c1 -> n2    deliver  #219 put song={'id': '7FTU46fy8Aqje9Emmx1P7M', 'name': 'Ácido - En Vivo', 'artist': 'Carajo', 'genre': 'heavy-metal', 'vector': [0.368528, 0.983, 7.1e-05, 0.41206, 0.508127]} write_id=59 shard=S2 wait_for=['n2', 'n1'] epoch=1 coord_epoch=1  (+49 ms)
+@   1409 ms  n2 -> n1    send     #224 replicate shard=S2 epoch=1 entry={'seq': 22, 'op': 'put', 'song_id': '7FTU46fy8Aqje9Emmx1P7M', 'vector': [0.368528, 0.983, 7.1e-05, 0.41206, 0.508127]}
+@   1409 ms  n2 -> n1    drop     #224 replicate shard=S2 epoch=1 entry={'seq': 22, 'op': 'put', 'song_id': '7FTU46fy8Aqje9Emmx1P7M', 'vector': [0.368528, 0.983, 7.1e-05, 0.41206, 0.508127]}  dropped by partition({n1})
+@   1409 ms  n2          state    S2=primary e1, 341 songs, seq 22 S3=replica e1, 344 songs, seq 15
+@   1420 ms  c1          client   upload: Only You
+@   1420 ms  c1 -> n1    send     #225 put song={'id': '2qKkC9cODRjIlsdyEkSJLQ', 'name': 'Only You', 'artist': 'Portishead', 'genre': 'trip-hop', 'vector': [0.589848, 0.316, 0.335341, 0.108543, 0.494506]} write_id=62 shard=S1 wait_for=['n1', 'n3'] epoch=1 coord_epoch=1
+@   1420 ms  c1 -> n1    drop     #225 put song={'id': '2qKkC9cODRjIlsdyEkSJLQ', 'name': 'Only You', 'artist': 'Portishead', 'genre': 'trip-hop', 'vector': [0.589848, 0.316, 0.335341, 0.108543, 0.494506]} write_id=62 shard=S1 wait_for=['n1', 'n3'] epoch=1 coord_epoch=1  dropped by partition({n1})
+@   1424 ms  n3 -> n2    deliver  #220 replicate shard=S3 epoch=1 entry={'seq': 16, 'op': 'put', 'song_id': '7AgfismnOelCQaBAyRy5Pl', 'vector': [0.425381, 0.607, 0.649598, 0.424121, 0.647877]}  (+54 ms)
+@   1424 ms  n2 -> n3    send     #226 replicate_ack shard=S3 seq=16
+@   1424 ms  n2          state    S2=primary e1, 341 songs, seq 22 S3=replica e1, 345 songs, seq 16
+@   1431 ms  c1 -> n2    deliver  #221 put song={'id': '5eqZWYQ5tbIehx00NeKXz7', 'name': 'The Robots - 2009 Remaster', 'artist': 'Kraftwerk', 'genre': 'techno', 'vector': [0.818274, 0.765, 0.023695, 0.354774, 0.472622]} write_id=60 shard=S2 wait_for=['n2', 'n1'] epoch=1 coord_epoch=1  (+51 ms)
+@   1431 ms  n2 -> n1    send     #227 replicate shard=S2 epoch=1 entry={'seq': 23, 'op': 'put', 'song_id': '5eqZWYQ5tbIehx00NeKXz7', 'vector': [0.818274, 0.765, 0.023695, 0.354774, 0.472622]}
+@   1431 ms  n2 -> n1    drop     #227 replicate shard=S2 epoch=1 entry={'seq': 23, 'op': 'put', 'song_id': '5eqZWYQ5tbIehx00NeKXz7', 'vector': [0.818274, 0.765, 0.023695, 0.354774, 0.472622]}  dropped by partition({n1})
+@   1431 ms  n2          state    S2=primary e1, 342 songs, seq 23 S3=replica e1, 345 songs, seq 16
+@   1440 ms  c1          client   upload: Mostra
+@   1440 ms  c1 -> n3    send     #228 put song={'id': '0YbVj1WuvwWwhS6cQZHH53', 'name': 'Mostra', 'artist': 'Henry Freitas', 'genre': 'forro', 'vector': [0.551269, 0.933, 0.558233, 0.765829, 0.657483]} write_id=63 shard=S3 wait_for=['n3', 'n2'] epoch=1 coord_epoch=1
+@   1441 ms  n2 -> n3    deliver  #222 replicate_ack shard=S3 seq=15  (+56 ms)
+@   1441 ms  n3 -> c1    send     #229 write_result write_id=56 shard=S3 status=ok
+@   1460 ms  c1          client   upload: Temple of Light
+@   1460 ms  c1 -> n3    send     #230 put song={'id': '19KiI0QSV1PmzWmPYgpVf2', 'name': 'Temple of Light', 'artist': 'Negator', 'genre': 'black-metal', 'vector': [0.42335, 0.927, 1.6e-05, 0.107538, 0.521654]} write_id=64 shard=S3 wait_for=['n3', 'n2'] epoch=1 coord_epoch=1
+@   1460 ms  n2 -> n3    deliver  #226 replicate_ack shard=S3 seq=16  (+36 ms)
+@   1460 ms  n3 -> c1    send     #231 write_result write_id=57 shard=S3 status=ok
+@   1480 ms  c1          client   upload: Ven Devórame Otra Vez
+@   1480 ms  c1 -> n3    send     #232 put song={'id': '7IMmfaOsJemYqmGqUfLOHc', 'name': 'Ven Devórame Otra Vez', 'artist': 'Lalo Rodriguez', 'genre': 'salsa', 'vector': [0.714721, 0.719, 0.635542, 0.965829, 0.346864]} write_id=65 shard=S3 wait_for=['n3', 'n2'] epoch=1 coord_epoch=1
+@   1480 ms  c1 -> n3    deliver  #223 put song={'id': '1wuULYQgIl0JfgP2bAW7B8', 'name': 'Thaïs / Acte Deux: Meditation', 'artist': 'Jules Massenet;Michel Schwalbé;Berliner Philharmoniker;Herbert von Karajan', 'genre': 'french', 'vector': [0.163452, 0.0825, 0.798193, 0.037286, 0.54475]} write_id=61 shard=S3 wait_for=['n3', 'n2'] epoch=1 coord_epoch=1  (+80 ms)
+@   1480 ms  n3 -> n2    send     #233 replicate shard=S3 epoch=1 entry={'seq': 17, 'op': 'put', 'song_id': '1wuULYQgIl0JfgP2bAW7B8', 'vector': [0.163452, 0.0825, 0.798193, 0.037286, 0.54475]}
+@   1480 ms  n3          state    S1=replica e1, 365 songs, seq 13 S3=primary e1, 346 songs, seq 17
+@   1500 ms  c1          client   upload: Joko & Klaas
+@   1500 ms  c1 -> n1    send     #234 put song={'id': '1NusKS8mt2l04BYk4DMhub', 'name': 'Joko & Klaas', 'artist': 'Das Lumpenpack', 'genre': 'ska', 'vector': [0.736041, 0.72, 0.295181, 0.619095, 0.558355]} write_id=66 shard=S1 wait_for=['n1', 'n3'] epoch=1 coord_epoch=1
+@   1500 ms  c1 -> n1    drop     #234 put song={'id': '1NusKS8mt2l04BYk4DMhub', 'name': 'Joko & Klaas', 'artist': 'Das Lumpenpack', 'genre': 'ska', 'vector': [0.736041, 0.72, 0.295181, 0.619095, 0.558355]} write_id=66 shard=S1 wait_for=['n1', 'n3'] epoch=1 coord_epoch=1  dropped by partition({n1})
+@   1500 ms  c1 -> n1    send     #235 ping coord_epoch=1
+@   1500 ms  c1 -> n1    drop     #235 ping coord_epoch=1  dropped by partition({n1})
+@   1500 ms  c1 -> n2    send     #236 ping coord_epoch=1
+@   1500 ms  c1 -> n3    send     #237 ping coord_epoch=1
+@   1500 ms  c2 -> c1    send     #238 ping coord_epoch=1
+@   1503 ms  n3 -> c1    deliver  #229 write_result write_id=56 shard=S3 status=ok  (+62 ms)
+@   1503 ms  c1 -> n3    deliver  #230 put song={'id': '19KiI0QSV1PmzWmPYgpVf2', 'name': 'Temple of Light', 'artist': 'Negator', 'genre': 'black-metal', 'vector': [0.42335, 0.927, 1.6e-05, 0.107538, 0.521654]} write_id=64 shard=S3 wait_for=['n3', 'n2'] epoch=1 coord_epoch=1  (+43 ms)
+@   1503 ms  n3 -> n2    send     #239 replicate shard=S3 epoch=1 entry={'seq': 18, 'op': 'put', 'song_id': '19KiI0QSV1PmzWmPYgpVf2', 'vector': [0.42335, 0.927, 1.6e-05, 0.107538, 0.521654]}
+@   1503 ms  n3          state    S1=replica e1, 365 songs, seq 13 S3=primary e1, 347 songs, seq 18
+@   1511 ms  n3 -> n2    deliver  #233 replicate shard=S3 epoch=1 entry={'seq': 17, 'op': 'put', 'song_id': '1wuULYQgIl0JfgP2bAW7B8', 'vector': [0.163452, 0.0825, 0.798193, 0.037286, 0.54475]}  (+31 ms)
+@   1511 ms  n2 -> n3    send     #240 replicate_ack shard=S3 seq=17
+@   1511 ms  n2          state    S2=primary e1, 342 songs, seq 23 S3=replica e1, 346 songs, seq 17
+@   1516 ms  c1 -> n3    deliver  #228 put song={'id': '0YbVj1WuvwWwhS6cQZHH53', 'name': 'Mostra', 'artist': 'Henry Freitas', 'genre': 'forro', 'vector': [0.551269, 0.933, 0.558233, 0.765829, 0.657483]} write_id=63 shard=S3 wait_for=['n3', 'n2'] epoch=1 coord_epoch=1  (+76 ms)
+@   1516 ms  n3 -> n2    send     #241 replicate shard=S3 epoch=1 entry={'seq': 19, 'op': 'put', 'song_id': '0YbVj1WuvwWwhS6cQZHH53', 'vector': [0.551269, 0.933, 0.558233, 0.765829, 0.657483]}
+@   1516 ms  n3          state    S1=replica e1, 365 songs, seq 13 S3=primary e1, 348 songs, seq 19
+@   1520 ms  c1          client   upload: Aakasam Maaruthalli
+@   1520 ms  c1 -> n1    send     #242 put song={'id': '6LLNU2a29JY8OiwAecBuph', 'name': 'Aakasam Maaruthalli', 'artist': 'Yuvan Shankar Raja;Senthil Dass', 'genre': 'k-pop', 'vector': [0.702538, 0.431, 0.337349, 0.41809, 0.410692]} write_id=67 shard=S1 wait_for=['n1', 'n3'] epoch=1 coord_epoch=1
+@   1520 ms  c1 -> n1    drop     #242 put song={'id': '6LLNU2a29JY8OiwAecBuph', 'name': 'Aakasam Maaruthalli', 'artist': 'Yuvan Shankar Raja;Senthil Dass', 'genre': 'k-pop', 'vector': [0.702538, 0.431, 0.337349, 0.41809, 0.410692]} write_id=67 shard=S1 wait_for=['n1', 'n3'] epoch=1 coord_epoch=1  dropped by partition({n1})
+@   1528 ms  n3 -> c1    deliver  #231 write_result write_id=57 shard=S3 status=ok  (+68 ms)
+@   1532 ms  c2 -> c1    deliver  #238 ping coord_epoch=1  (+32 ms)
+@   1532 ms  c1 -> c2    send     #243 pong role=active coord_epoch=1
+@   1537 ms  c1 -> n3    deliver  #232 put song={'id': '7IMmfaOsJemYqmGqUfLOHc', 'name': 'Ven Devórame Otra Vez', 'artist': 'Lalo Rodriguez', 'genre': 'salsa', 'vector': [0.714721, 0.719, 0.635542, 0.965829, 0.346864]} write_id=65 shard=S3 wait_for=['n3', 'n2'] epoch=1 coord_epoch=1  (+57 ms)
+@   1537 ms  n3 -> n2    send     #244 replicate shard=S3 epoch=1 entry={'seq': 20, 'op': 'put', 'song_id': '7IMmfaOsJemYqmGqUfLOHc', 'vector': [0.714721, 0.719, 0.635542, 0.965829, 0.346864]}
+@   1537 ms  n3          state    S1=replica e1, 365 songs, seq 13 S3=primary e1, 349 songs, seq 20
+@   1539 ms  c1 -> n3    deliver  #237 ping coord_epoch=1  (+39 ms)
+@   1539 ms  n3 -> c1    send     #245 pong shards={'S1': {'role': 'replica', 'epoch': 1, 'last_seq': 13}, 'S3': {'role': 'primary', 'epoch': 1, 'last_seq': 20}}
+@   1540 ms  c1          client   upload: Bumbum Dela Mexe (feat. Mc Neto)
+@   1540 ms  c1 -> n1    send     #246 put song={'id': '6ygQkrkKbm656Zk4jfZDAM', 'name': 'Bumbum Dela Mexe (feat. Mc Neto)', 'artist': 'JS o Mão de Ouro;Avine Vinny;Mc DLL;Mc Neto', 'genre': 'funk', 'vector': [0.737056, 0.772, 0.201807, 0.966834, 0.657808]} write_id=68 shard=S1 wait_for=['n1', 'n3'] epoch=1 coord_epoch=1
+@   1540 ms  c1 -> n1    drop     #246 put song={'id': '6ygQkrkKbm656Zk4jfZDAM', 'name': 'Bumbum Dela Mexe (feat. Mc Neto)', 'artist': 'JS o Mão de Ouro;Avine Vinny;Mc DLL;Mc Neto', 'genre': 'funk', 'vector': [0.737056, 0.772, 0.201807, 0.966834, 0.657808]} write_id=68 shard=S1 wait_for=['n1', 'n3'] epoch=1 coord_epoch=1  dropped by partition({n1})
+@   1551 ms  n2 -> n3    deliver  #240 replicate_ack shard=S3 seq=17  (+40 ms)
+@   1551 ms  n3 -> c1    send     #247 write_result write_id=61 shard=S3 status=ok
+@   1555 ms  c1 -> n2    deliver  #236 ping coord_epoch=1  (+55 ms)
+@   1555 ms  n2 -> c1    send     #248 pong shards={'S2': {'role': 'primary', 'epoch': 1, 'last_seq': 23}, 'S3': {'role': 'replica', 'epoch': 1, 'last_seq': 17}}
+@   1560 ms  c1          client   upload: Daryaa
+@   1560 ms  c1 -> n2    send     #249 put song={'id': '5voGwQrvBz8ZlhU05NZvw4', 'name': 'Daryaa', 'artist': 'Ammy Virk;Shahid Mallya', 'genre': 'pop', 'vector': [0.575635, 0.526, 0.153614, 0.232161, 0.378018]} write_id=69 shard=S2 wait_for=['n2', 'n1'] epoch=1 coord_epoch=1
+@   1574 ms  n3 -> n2    deliver  #241 replicate shard=S3 epoch=1 entry={'seq': 19, 'op': 'put', 'song_id': '0YbVj1WuvwWwhS6cQZHH53', 'vector': [0.551269, 0.933, 0.558233, 0.765829, 0.657483]}  (+58 ms)
+@   1574 ms  n2 -> n3    send     #250 catch_up shard=S3 epoch=1 last_seq=17
+@   1574 ms  n2 -> n3    send     #251 replicate_ack shard=S3 seq=17
+@   1579 ms  n3 -> n2    deliver  #239 replicate shard=S3 epoch=1 entry={'seq': 18, 'op': 'put', 'song_id': '19KiI0QSV1PmzWmPYgpVf2', 'vector': [0.42335, 0.927, 1.6e-05, 0.107538, 0.521654]}  (+76 ms)
+@   1579 ms  n2 -> n3    send     #252 replicate_ack shard=S3 seq=19
+@   1579 ms  n2          state    S2=primary e1, 342 songs, seq 23 S3=replica e1, 348 songs, seq 19
+@   1580 ms  c1          client   upload: Come Softly To Me
+@   1580 ms  c1 -> n1    send     #253 put song={'id': '603N4XGJUTbK760GLCvIIs', 'name': 'Come Softly To Me', 'artist': 'The Fleetwoods', 'genre': 'rock-n-roll', 'vector': [0.610152, 0.095, 0.933735, 0.675377, 0.505296]} write_id=70 shard=S1 wait_for=['n1', 'n3'] epoch=1 coord_epoch=1
+@   1580 ms  c1 -> n1    drop     #253 put song={'id': '603N4XGJUTbK760GLCvIIs', 'name': 'Come Softly To Me', 'artist': 'The Fleetwoods', 'genre': 'rock-n-roll', 'vector': [0.610152, 0.095, 0.933735, 0.675377, 0.505296]} write_id=70 shard=S1 wait_for=['n1', 'n3'] epoch=1 coord_epoch=1  dropped by partition({n1})
+@   1594 ms  c1 -> c2    deliver  #243 pong role=active coord_epoch=1  (+62 ms)
+@   1595 ms  n3 -> c1    deliver  #247 write_result write_id=61 shard=S3 status=ok  (+44 ms)
+@   1596 ms  n3 -> c1    deliver  #245 pong shards={'S1': {'role': 'replica', 'epoch': 1, 'last_seq': 13}, 'S3': {'role': 'primary', 'epoch': 1, 'last_seq': 20}}  (+57 ms)
+@   1600 ms  c1          client   upload: Herzblut
+@   1600 ms  c1 -> n1    send     #254 put song={'id': '2HXLb6ZEaqKrxuZpVJekYR', 'name': 'Herzblut', 'artist': 'Doro', 'genre': 'heavy-metal', 'vector': [0.298477, 0.453, 0.053012, 0.122613, 0.549521]} write_id=71 shard=S1 wait_for=['n1', 'n3'] epoch=1 coord_epoch=1
+@   1600 ms  c1 -> n1    drop     #254 put song={'id': '2HXLb6ZEaqKrxuZpVJekYR', 'name': 'Herzblut', 'artist': 'Doro', 'genre': 'heavy-metal', 'vector': [0.298477, 0.453, 0.053012, 0.122613, 0.549521]} write_id=71 shard=S1 wait_for=['n1', 'n3'] epoch=1 coord_epoch=1  dropped by partition({n1})
+@   1610 ms  n3 -> n2    deliver  #244 replicate shard=S3 epoch=1 entry={'seq': 20, 'op': 'put', 'song_id': '7IMmfaOsJemYqmGqUfLOHc', 'vector': [0.714721, 0.719, 0.635542, 0.965829, 0.346864]}  (+73 ms)
+@   1610 ms  n2 -> n3    send     #255 replicate_ack shard=S3 seq=20
+@   1610 ms  n2          state    S2=primary e1, 342 songs, seq 23 S3=replica e1, 349 songs, seq 20
+@   1620 ms  c1          client   upload: Defect
+@   1620 ms  c1 -> n3    send     #256 put song={'id': '6wXp2FcJh7Q75Uw3aWRCzj', 'name': 'Defect', 'artist': 'Strangled;Pintglass', 'genre': 'death-metal', 'vector': [0.272081, 0.923, 0.000496, 0.117588, 0.405651]} write_id=72 shard=S3 wait_for=['n3', 'n2'] epoch=1 coord_epoch=1
+@   1623 ms  n2 -> n3    deliver  #252 replicate_ack shard=S3 seq=19  (+44 ms)
+@   1623 ms  n3 -> c1    send     #257 write_result write_id=64 shard=S3 status=ok
+@   1623 ms  n3 -> c1    send     #258 write_result write_id=63 shard=S3 status=ok
+@   1625 ms  n2 -> c1    deliver  #248 pong shards={'S2': {'role': 'primary', 'epoch': 1, 'last_seq': 23}, 'S3': {'role': 'replica', 'epoch': 1, 'last_seq': 17}}  (+70 ms)
+@   1632 ms  n2 -> n3    deliver  #251 replicate_ack shard=S3 seq=17  (+58 ms)
+@   1634 ms  c1 -> n2    deliver  #249 put song={'id': '5voGwQrvBz8ZlhU05NZvw4', 'name': 'Daryaa', 'artist': 'Ammy Virk;Shahid Mallya', 'genre': 'pop', 'vector': [0.575635, 0.526, 0.153614, 0.232161, 0.378018]} write_id=69 shard=S2 wait_for=['n2', 'n1'] epoch=1 coord_epoch=1  (+74 ms)
+@   1634 ms  n2 -> n1    send     #259 replicate shard=S2 epoch=1 entry={'seq': 24, 'op': 'put', 'song_id': '5voGwQrvBz8ZlhU05NZvw4', 'vector': [0.575635, 0.526, 0.153614, 0.232161, 0.378018]}
+@   1634 ms  n2 -> n1    drop     #259 replicate shard=S2 epoch=1 entry={'seq': 24, 'op': 'put', 'song_id': '5voGwQrvBz8ZlhU05NZvw4', 'vector': [0.575635, 0.526, 0.153614, 0.232161, 0.378018]}  dropped by partition({n1})
+@   1634 ms  n2          state    S2=primary e1, 343 songs, seq 24 S3=replica e1, 349 songs, seq 20
+@   1637 ms  n2 -> n3    deliver  #250 catch_up shard=S3 epoch=1 last_seq=17  (+63 ms)
+@   1637 ms  n3 -> n2    send     #260 catch_up_reply shard=S3 epoch=1 entries=[{'seq': 18, 'op': 'put', 'song_id': '19KiI0QSV1PmzWmPYgpVf2', 'vector': [0.42335, 0.927, 1.6e-05, 0.107538, 0.521654]}, {'seq': 19, 'op': 'put', 'song_id': '0YbVj1WuvwWwhS6cQZHH53', 'vector': [0.551269, 0.933, 0.558233, 0.765829, 0.657483]}, {'seq': 20, 'op': 'put', 'song_id': '7IMmfaOsJemYqmGqUfLOHc', 'vector': [0.714721, 0.719, 0.635542, 0.965829, 0.346864]}] full=False
+@   1640 ms  c1          client   upload: Zakochane Oczy
+@   1640 ms  c1 -> n3    send     #261 put song={'id': '7frCrDossv6MCH1ZdUWEhm', 'name': 'Zakochane Oczy', 'artist': 'Boys', 'genre': 'disco', 'vector': [0.791878, 0.95, 0.03012, 0.840201, 0.575255]} write_id=73 shard=S3 wait_for=['n3', 'n2'] epoch=1 coord_epoch=1
+@   1641 ms  n2 -> n3    deliver  #255 replicate_ack shard=S3 seq=20  (+31 ms)
+@   1641 ms  n3 -> c1    send     #262 write_result write_id=65 shard=S3 status=ok
+@   1660 ms  c1          client   upload: Sweettalk my Heart
+@   1660 ms  c1 -> n3    send     #263 put song={'id': '4Cgedth1L3nBdVLU5Z42m1', 'name': 'Sweettalk my Heart', 'artist': 'Tove Lo', 'genre': 'synth-pop', 'vector': [0.80203, 0.684, 0.082831, 0.237186, 0.456026]} write_id=74 shard=S3 wait_for=['n3', 'n2'] epoch=1 coord_epoch=1
+@   1675 ms  c1 -> n3    deliver  #256 put song={'id': '6wXp2FcJh7Q75Uw3aWRCzj', 'name': 'Defect', 'artist': 'Strangled;Pintglass', 'genre': 'death-metal', 'vector': [0.272081, 0.923, 0.000496, 0.117588, 0.405651]} write_id=72 shard=S3 wait_for=['n3', 'n2'] epoch=1 coord_epoch=1  (+55 ms)
+@   1675 ms  n3 -> n2    send     #264 replicate shard=S3 epoch=1 entry={'seq': 21, 'op': 'put', 'song_id': '6wXp2FcJh7Q75Uw3aWRCzj', 'vector': [0.272081, 0.923, 0.000496, 0.117588, 0.405651]}
+@   1675 ms  n3          state    S1=replica e1, 365 songs, seq 13 S3=primary e1, 350 songs, seq 21
+@   1680 ms  c1          client   upload: The Christmas Song (Chestnuts Roasting On An Open Fire)
+@   1680 ms  c1 -> n2    send     #265 put song={'id': '0bXeqAJeMZ8U0WTYj0ieNI', 'name': 'The Christmas Song (Chestnuts Roasting On An Open Fire)', 'artist': 'Nat King Cole;John Legend', 'genre': 'jazz', 'vector': [0.229442, 0.382, 0.848394, 0.165829, 0.336699]} write_id=75 shard=S2 wait_for=['n2', 'n1'] epoch=1 coord_epoch=1
+@   1689 ms  n3 -> c1    deliver  #258 write_result write_id=63 shard=S3 status=ok  (+66 ms)
+@   1693 ms  c1 -> n3    deliver  #263 put song={'id': '4Cgedth1L3nBdVLU5Z42m1', 'name': 'Sweettalk my Heart', 'artist': 'Tove Lo', 'genre': 'synth-pop', 'vector': [0.80203, 0.684, 0.082831, 0.237186, 0.456026]} write_id=74 shard=S3 wait_for=['n3', 'n2'] epoch=1 coord_epoch=1  (+33 ms)
+@   1693 ms  n3 -> n2    send     #266 replicate shard=S3 epoch=1 entry={'seq': 22, 'op': 'put', 'song_id': '4Cgedth1L3nBdVLU5Z42m1', 'vector': [0.80203, 0.684, 0.082831, 0.237186, 0.456026]}
+@   1693 ms  n3          state    S1=replica e1, 365 songs, seq 13 S3=primary e1, 351 songs, seq 22
+@   1696 ms  n3 -> c1    deliver  #257 write_result write_id=64 shard=S3 status=ok  (+73 ms)
+@   1698 ms  n3 -> c1    deliver  #262 write_result write_id=65 shard=S3 status=ok  (+57 ms)
+@   1700 ms  c1          client   upload: Bewegtes weißes Rauschen vom Ozean
+@   1700 ms  c1 -> n2    send     #267 put song={'id': '0t3oBzyCujukURmeDes4Zv', 'name': 'Bewegtes weißes Rauschen vom Ozean', 'artist': 'Weißes Rauschen HD', 'genre': 'sleep', 'vector': [0.076954, 0.485, 0.771084, 1e-05, 0.343022]} write_id=76 shard=S2 wait_for=['n2', 'n1'] epoch=1 coord_epoch=1
+@   1709 ms  n3 -> n2    deliver  #260 catch_up_reply shard=S3 epoch=1 entries=[{'seq': 18, 'op': 'put', 'song_id': '19KiI0QSV1PmzWmPYgpVf2', 'vector': [0.42335, 0.927, 1.6e-05, 0.107538, 0.521654]}, {'seq': 19, 'op': 'put', 'song_id': '0YbVj1WuvwWwhS6cQZHH53', 'vector': [0.551269, 0.933, 0.558233, 0.765829, 0.657483]}, {'seq': 20, 'op': 'put', 'song_id': '7IMmfaOsJemYqmGqUfLOHc', 'vector': [0.714721, 0.719, 0.635542, 0.965829, 0.346864]}] full=False  (+72 ms)
+@   1709 ms  n2 -> n3    send     #268 replicate_ack shard=S3 seq=20
+@   1710 ms  c1 -> n3    deliver  #261 put song={'id': '7frCrDossv6MCH1ZdUWEhm', 'name': 'Zakochane Oczy', 'artist': 'Boys', 'genre': 'disco', 'vector': [0.791878, 0.95, 0.03012, 0.840201, 0.575255]} write_id=73 shard=S3 wait_for=['n3', 'n2'] epoch=1 coord_epoch=1  (+70 ms)
+@   1710 ms  n3 -> n2    send     #269 replicate shard=S3 epoch=1 entry={'seq': 23, 'op': 'put', 'song_id': '7frCrDossv6MCH1ZdUWEhm', 'vector': [0.791878, 0.95, 0.03012, 0.840201, 0.575255]}
+@   1710 ms  n3          state    S1=replica e1, 365 songs, seq 13 S3=primary e1, 352 songs, seq 23
+@   1720 ms  c1          client   upload: What You Got
+@   1720 ms  c1 -> n1    send     #270 put song={'id': '0kltHDULdtIKai2IcVHfu4', 'name': 'What You Got', 'artist': 'Frontliner;Sik-Wit-It', 'genre': 'hardstyle', 'vector': [0.460914, 0.952, 0.04488, 0.234171, 0.69856]} write_id=77 shard=S1 wait_for=['n1', 'n3'] epoch=1 coord_epoch=1
+@   1720 ms  c1 -> n1    drop     #270 put song={'id': '0kltHDULdtIKai2IcVHfu4', 'name': 'What You Got', 'artist': 'Frontliner;Sik-Wit-It', 'genre': 'hardstyle', 'vector': [0.460914, 0.952, 0.04488, 0.234171, 0.69856]} write_id=77 shard=S1 wait_for=['n1', 'n3'] epoch=1 coord_epoch=1  dropped by partition({n1})
+@   1729 ms  c1 -> n2    deliver  #265 put song={'id': '0bXeqAJeMZ8U0WTYj0ieNI', 'name': 'The Christmas Song (Chestnuts Roasting On An Open Fire)', 'artist': 'Nat King Cole;John Legend', 'genre': 'jazz', 'vector': [0.229442, 0.382, 0.848394, 0.165829, 0.336699]} write_id=75 shard=S2 wait_for=['n2', 'n1'] epoch=1 coord_epoch=1  (+49 ms)
+@   1729 ms  n2 -> n1    send     #271 replicate shard=S2 epoch=1 entry={'seq': 25, 'op': 'put', 'song_id': '0bXeqAJeMZ8U0WTYj0ieNI', 'vector': [0.229442, 0.382, 0.848394, 0.165829, 0.336699]}
+@   1729 ms  n2 -> n1    drop     #271 replicate shard=S2 epoch=1 entry={'seq': 25, 'op': 'put', 'song_id': '0bXeqAJeMZ8U0WTYj0ieNI', 'vector': [0.229442, 0.382, 0.848394, 0.165829, 0.336699]}  dropped by partition({n1})
+@   1729 ms  n2          state    S2=primary e1, 344 songs, seq 25 S3=replica e1, 349 songs, seq 20
+@   1731 ms  n3 -> n2    deliver  #266 replicate shard=S3 epoch=1 entry={'seq': 22, 'op': 'put', 'song_id': '4Cgedth1L3nBdVLU5Z42m1', 'vector': [0.80203, 0.684, 0.082831, 0.237186, 0.456026]}  (+38 ms)
+@   1731 ms  n2 -> n3    send     #272 catch_up shard=S3 epoch=1 last_seq=20
+@   1731 ms  n2 -> n3    send     #273 replicate_ack shard=S3 seq=20
+@   1740 ms  c1          client   upload: Wayne County Hill Cop's - Omar S Mix
+@   1740 ms  c1 -> n2    send     #274 put song={'id': '0vOgafMoTwYqrecmVOTUCi', 'name': "Wayne County Hill Cop's - Omar S Mix", 'artist': 'Omar S;Ob Ignitt', 'genre': 'detroit-techno', 'vector': [0.753299, 0.975, 0.000141, 0.672362, 0.497226]} write_id=78 shard=S2 wait_for=['n2', 'n1'] epoch=1 coord_epoch=1
+@   1742 ms  n2 -> n3    deliver  #268 replicate_ack shard=S3 seq=20  (+33 ms)
+@   1743 ms  c1 -> n2    deliver  #267 put song={'id': '0t3oBzyCujukURmeDes4Zv', 'name': 'Bewegtes weißes Rauschen vom Ozean', 'artist': 'Weißes Rauschen HD', 'genre': 'sleep', 'vector': [0.076954, 0.485, 0.771084, 1e-05, 0.343022]} write_id=76 shard=S2 wait_for=['n2', 'n1'] epoch=1 coord_epoch=1  (+43 ms)
+@   1743 ms  n2 -> n1    send     #275 replicate shard=S2 epoch=1 entry={'seq': 26, 'op': 'put', 'song_id': '0t3oBzyCujukURmeDes4Zv', 'vector': [0.076954, 0.485, 0.771084, 1e-05, 0.343022]}
+@   1743 ms  n2 -> n1    drop     #275 replicate shard=S2 epoch=1 entry={'seq': 26, 'op': 'put', 'song_id': '0t3oBzyCujukURmeDes4Zv', 'vector': [0.076954, 0.485, 0.771084, 1e-05, 0.343022]}  dropped by partition({n1})
+@   1743 ms  n2          state    S2=primary e1, 345 songs, seq 26 S3=replica e1, 349 songs, seq 20
+@   1752 ms  n3 -> n2    deliver  #264 replicate shard=S3 epoch=1 entry={'seq': 21, 'op': 'put', 'song_id': '6wXp2FcJh7Q75Uw3aWRCzj', 'vector': [0.272081, 0.923, 0.000496, 0.117588, 0.405651]}  (+77 ms)
+@   1752 ms  n2 -> n3    send     #276 replicate_ack shard=S3 seq=22
+@   1752 ms  n2          state    S2=primary e1, 345 songs, seq 26 S3=replica e1, 351 songs, seq 22
+@   1759 ms  n3 -> n2    deliver  #269 replicate shard=S3 epoch=1 entry={'seq': 23, 'op': 'put', 'song_id': '7frCrDossv6MCH1ZdUWEhm', 'vector': [0.791878, 0.95, 0.03012, 0.840201, 0.575255]}  (+49 ms)
+@   1759 ms  n2 -> n3    send     #277 replicate_ack shard=S3 seq=23
+@   1759 ms  n2          state    S2=primary e1, 345 songs, seq 26 S3=replica e1, 352 songs, seq 23
+@   1760 ms  c1          client   upload: Blue Boi
+@   1760 ms  c1 -> n1    send     #278 put song={'id': '4SKBaun9EERfPsuLYqF1Fm', 'name': 'Blue Boi', 'artist': 'LAKEY INSPIRED', 'genre': 'chill', 'vector': [0.819289, 0.229, 0.741968, 0.349749, 0.575115]} write_id=79 shard=S1 wait_for=['n1', 'n3'] epoch=1 coord_epoch=1
+@   1760 ms  c1 -> n1    drop     #278 put song={'id': '4SKBaun9EERfPsuLYqF1Fm', 'name': 'Blue Boi', 'artist': 'LAKEY INSPIRED', 'genre': 'chill', 'vector': [0.819289, 0.229, 0.741968, 0.349749, 0.575115]} write_id=79 shard=S1 wait_for=['n1', 'n3'] epoch=1 coord_epoch=1  dropped by partition({n1})
+@   1780 ms  c1          client   upload: Naturalmente
+@   1780 ms  c1 -> n1    send     #279 put song={'id': '3K3rDGY3giQzCIprR4v3BW', 'name': 'Naturalmente', 'artist': 'Vitória Souza;Sued Silva', 'genre': 'gospel', 'vector': [0.636548, 0.527, 0.407631, 0.435176, 0.484423]} write_id=80 shard=S1 wait_for=['n1', 'n3'] epoch=1 coord_epoch=1
+@   1780 ms  c1 -> n1    drop     #279 put song={'id': '3K3rDGY3giQzCIprR4v3BW', 'name': 'Naturalmente', 'artist': 'Vitória Souza;Sued Silva', 'genre': 'gospel', 'vector': [0.636548, 0.527, 0.407631, 0.435176, 0.484423]} write_id=80 shard=S1 wait_for=['n1', 'n3'] epoch=1 coord_epoch=1  dropped by partition({n1})
+@   1780 ms  n2 -> n3    deliver  #272 catch_up shard=S3 epoch=1 last_seq=20  (+49 ms)
+@   1780 ms  n3 -> n2    send     #280 catch_up_reply shard=S3 epoch=1 entries=[{'seq': 21, 'op': 'put', 'song_id': '6wXp2FcJh7Q75Uw3aWRCzj', 'vector': [0.272081, 0.923, 0.000496, 0.117588, 0.405651]}, {'seq': 22, 'op': 'put', 'song_id': '4Cgedth1L3nBdVLU5Z42m1', 'vector': [0.80203, 0.684, 0.082831, 0.237186, 0.456026]}, {'seq': 23, 'op': 'put', 'song_id': '7frCrDossv6MCH1ZdUWEhm', 'vector': [0.791878, 0.95, 0.03012, 0.840201, 0.575255]}] full=False
+@   1780 ms  n2 -> n3    deliver  #273 replicate_ack shard=S3 seq=20  (+49 ms)
+@   1800 ms  c1          client   upload: Hurts So Good - Slow + Reverb
+@   1800 ms  c1 -> n2    send     #281 put song={'id': '4CWP7Zw5iq6Pwy69xlhpvl', 'name': 'Hurts So Good - Slow + Reverb', 'artist': 'Astrid S', 'genre': 'house', 'vector': [0.620305, 0.533, 0.056426, 0.289447, 0.390538]} write_id=81 shard=S2 wait_for=['n2', 'n1'] epoch=1 coord_epoch=1
+@   1808 ms  n2 -> n3    deliver  #276 replicate_ack shard=S3 seq=22  (+56 ms)
+@   1808 ms  n3 -> c1    send     #282 write_result write_id=72 shard=S3 status=ok
+@   1808 ms  n3 -> c1    send     #283 write_result write_id=74 shard=S3 status=ok
+@   1810 ms  n3 -> n2    deliver  #280 catch_up_reply shard=S3 epoch=1 entries=[{'seq': 21, 'op': 'put', 'song_id': '6wXp2FcJh7Q75Uw3aWRCzj', 'vector': [0.272081, 0.923, 0.000496, 0.117588, 0.405651]}, {'seq': 22, 'op': 'put', 'song_id': '4Cgedth1L3nBdVLU5Z42m1', 'vector': [0.80203, 0.684, 0.082831, 0.237186, 0.456026]}, {'seq': 23, 'op': 'put', 'song_id': '7frCrDossv6MCH1ZdUWEhm', 'vector': [0.791878, 0.95, 0.03012, 0.840201, 0.575255]}] full=False  (+30 ms)
+@   1810 ms  n2 -> n3    send     #284 replicate_ack shard=S3 seq=23
+@   1817 ms  c1 -> n2    deliver  #274 put song={'id': '0vOgafMoTwYqrecmVOTUCi', 'name': "Wayne County Hill Cop's - Omar S Mix", 'artist': 'Omar S;Ob Ignitt', 'genre': 'detroit-techno', 'vector': [0.753299, 0.975, 0.000141, 0.672362, 0.497226]} write_id=78 shard=S2 wait_for=['n2', 'n1'] epoch=1 coord_epoch=1  (+77 ms)
+@   1817 ms  n2 -> n1    send     #285 replicate shard=S2 epoch=1 entry={'seq': 27, 'op': 'put', 'song_id': '0vOgafMoTwYqrecmVOTUCi', 'vector': [0.753299, 0.975, 0.000141, 0.672362, 0.497226]}
+@   1817 ms  n2 -> n1    drop     #285 replicate shard=S2 epoch=1 entry={'seq': 27, 'op': 'put', 'song_id': '0vOgafMoTwYqrecmVOTUCi', 'vector': [0.753299, 0.975, 0.000141, 0.672362, 0.497226]}  dropped by partition({n1})
+@   1817 ms  n2          state    S2=primary e1, 346 songs, seq 27 S3=replica e1, 352 songs, seq 23
+@   1820 ms  c1          client   upload: Schedule
+@   1820 ms  c1 -> n1    send     #286 put song={'id': '5eGsHi6RcL33gb9k89UYaB', 'name': 'Schedule', 'artist': 'Tegi Pannu;Manni Sandhu', 'genre': 'hip-hop', 'vector': [0.838579, 0.581, 0.52008, 0.790955, 0.379805]} write_id=82 shard=S1 wait_for=['n1', 'n3'] epoch=1 coord_epoch=1
+@   1820 ms  c1 -> n1    drop     #286 put song={'id': '5eGsHi6RcL33gb9k89UYaB', 'name': 'Schedule', 'artist': 'Tegi Pannu;Manni Sandhu', 'genre': 'hip-hop', 'vector': [0.838579, 0.581, 0.52008, 0.790955, 0.379805]} write_id=82 shard=S1 wait_for=['n1', 'n3'] epoch=1 coord_epoch=1  dropped by partition({n1})
+@   1825 ms  n2 -> n3    deliver  #277 replicate_ack shard=S3 seq=23  (+66 ms)
+@   1825 ms  n3 -> c1    send     #287 write_result write_id=73 shard=S3 status=ok
+@   1840 ms  c1          client   upload: Dit Is Mijn Leven - Edit
+@   1840 ms  c1 -> n1    send     #288 put song={'id': '6I8FUsqR02Wh3SNhlOEc6y', 'name': 'Dit Is Mijn Leven - Edit', 'artist': 'Neophyte;Drokz', 'genre': 'happy', 'vector': [0.551269, 0.999, 0.086847, 0.046834, 0.410853]} write_id=83 shard=S1 wait_for=['n1', 'n3'] epoch=1 coord_epoch=1
+@   1840 ms  c1 -> n1    drop     #288 put song={'id': '6I8FUsqR02Wh3SNhlOEc6y', 'name': 'Dit Is Mijn Leven - Edit', 'artist': 'Neophyte;Drokz', 'genre': 'happy', 'vector': [0.551269, 0.999, 0.086847, 0.046834, 0.410853]} write_id=83 shard=S1 wait_for=['n1', 'n3'] epoch=1 coord_epoch=1  dropped by partition({n1})
+@   1840 ms  n3 -> c1    deliver  #282 write_result write_id=72 shard=S3 status=ok  (+32 ms)
+@   1853 ms  n2 -> n3    deliver  #284 replicate_ack shard=S3 seq=23  (+43 ms)
+@   1860 ms  c1          client   upload: Ilahi (Reprise)
+@   1860 ms  c1 -> n1    send     #289 put song={'id': '5wdkKS3kWXBU9bklLVsAFs', 'name': 'Ilahi (Reprise)', 'artist': 'Pritam;Mohit Chauhan', 'genre': 'indian', 'vector': [0.57665, 0.921, 0.278112, 0.650251, 0.541981]} write_id=84 shard=S1 wait_for=['n1', 'n3'] epoch=1 coord_epoch=1
+@   1860 ms  c1 -> n1    drop     #289 put song={'id': '5wdkKS3kWXBU9bklLVsAFs', 'name': 'Ilahi (Reprise)', 'artist': 'Pritam;Mohit Chauhan', 'genre': 'indian', 'vector': [0.57665, 0.921, 0.278112, 0.650251, 0.541981]} write_id=84 shard=S1 wait_for=['n1', 'n3'] epoch=1 coord_epoch=1  dropped by partition({n1})
+@   1865 ms  c1 -> n2    deliver  #281 put song={'id': '4CWP7Zw5iq6Pwy69xlhpvl', 'name': 'Hurts So Good - Slow + Reverb', 'artist': 'Astrid S', 'genre': 'house', 'vector': [0.620305, 0.533, 0.056426, 0.289447, 0.390538]} write_id=81 shard=S2 wait_for=['n2', 'n1'] epoch=1 coord_epoch=1  (+65 ms)
+@   1865 ms  n2 -> n1    send     #290 replicate shard=S2 epoch=1 entry={'seq': 28, 'op': 'put', 'song_id': '4CWP7Zw5iq6Pwy69xlhpvl', 'vector': [0.620305, 0.533, 0.056426, 0.289447, 0.390538]}
+@   1865 ms  n2 -> n1    drop     #290 replicate shard=S2 epoch=1 entry={'seq': 28, 'op': 'put', 'song_id': '4CWP7Zw5iq6Pwy69xlhpvl', 'vector': [0.620305, 0.533, 0.056426, 0.289447, 0.390538]}  dropped by partition({n1})
+@   1865 ms  n2          state    S2=primary e1, 347 songs, seq 28 S3=replica e1, 352 songs, seq 23
+@   1865 ms  n3 -> c1    deliver  #287 write_result write_id=73 shard=S3 status=ok  (+40 ms)
+@   1875 ms  n3 -> c1    deliver  #283 write_result write_id=74 shard=S3 status=ok  (+67 ms)
+@   1880 ms  c1          client   upload: Silent Skies
+@   1880 ms  c1 -> n2    send     #291 put song={'id': '5DGSkCuKfU95P87QI3s6bu', 'name': 'Silent Skies', 'artist': 'Seven Lions;Karra', 'genre': 'dubstep', 'vector': [0.440609, 0.788, 0.004367, 0.307538, 0.574799]} write_id=85 shard=S2 wait_for=['n2', 'n1'] epoch=1 coord_epoch=1
+@   1900 ms  c1          client   upload: Palms Of Victory
+@   1900 ms  c1 -> n1    send     #292 put song={'id': '5Vzq5NlVAseTtN60KnN4X3', 'name': 'Palms Of Victory', 'artist': 'Ralph Stanley', 'genre': 'bluegrass', 'vector': [0.427411, 0.474, 0.676707, 0.676382, 0.429778]} write_id=86 shard=S1 wait_for=['n1', 'n3'] epoch=1 coord_epoch=1
+@   1900 ms  c1 -> n1    drop     #292 put song={'id': '5Vzq5NlVAseTtN60KnN4X3', 'name': 'Palms Of Victory', 'artist': 'Ralph Stanley', 'genre': 'bluegrass', 'vector': [0.427411, 0.474, 0.676707, 0.676382, 0.429778]} write_id=86 shard=S1 wait_for=['n1', 'n3'] epoch=1 coord_epoch=1  dropped by partition({n1})
+@   1920 ms  c1          client   upload: Bury My Troubles
+@   1920 ms  c1 -> n2    send     #293 put song={'id': '0mLzs7HA6ERXy1RZuivjBO', 'name': 'Bury My Troubles', 'artist': 'Imelda May', 'genre': 'rockabilly', 'vector': [0.809137, 0.562, 0.335341, 0.843216, 0.460304]} write_id=87 shard=S2 wait_for=['n2', 'n1'] epoch=1 coord_epoch=1
+@   1940 ms  c1          client   upload: Sheryl I Love You - TP's Something Here Mix
+@   1940 ms  c1 -> n1    send     #294 put song={'id': '492wMRnTmFeTRAlAiW1tRn', 'name': "Sheryl I Love You - TP's Something Here Mix", 'artist': 'Terrence Parker', 'genre': 'detroit-techno', 'vector': [0.864975, 0.658, 0.000331, 0.939698, 0.534236]} write_id=88 shard=S1 wait_for=['n1', 'n3'] epoch=1 coord_epoch=1
+@   1940 ms  c1 -> n1    drop     #294 put song={'id': '492wMRnTmFeTRAlAiW1tRn', 'name': "Sheryl I Love You - TP's Something Here Mix", 'artist': 'Terrence Parker', 'genre': 'detroit-techno', 'vector': [0.864975, 0.658, 0.000331, 0.939698, 0.534236]} write_id=88 shard=S1 wait_for=['n1', 'n3'] epoch=1 coord_epoch=1  dropped by partition({n1})
+@   1942 ms  c1 -> n2    deliver  #291 put song={'id': '5DGSkCuKfU95P87QI3s6bu', 'name': 'Silent Skies', 'artist': 'Seven Lions;Karra', 'genre': 'dubstep', 'vector': [0.440609, 0.788, 0.004367, 0.307538, 0.574799]} write_id=85 shard=S2 wait_for=['n2', 'n1'] epoch=1 coord_epoch=1  (+62 ms)
+@   1942 ms  n2 -> n1    send     #295 replicate shard=S2 epoch=1 entry={'seq': 29, 'op': 'put', 'song_id': '5DGSkCuKfU95P87QI3s6bu', 'vector': [0.440609, 0.788, 0.004367, 0.307538, 0.574799]}
+@   1942 ms  n2 -> n1    drop     #295 replicate shard=S2 epoch=1 entry={'seq': 29, 'op': 'put', 'song_id': '5DGSkCuKfU95P87QI3s6bu', 'vector': [0.440609, 0.788, 0.004367, 0.307538, 0.574799]}  dropped by partition({n1})
+@   1942 ms  n2          state    S2=primary e1, 348 songs, seq 29 S3=replica e1, 352 songs, seq 23
+@   1960 ms  c1          client   upload: Ungodly Hour
+@   1960 ms  c1 -> n2    send     #296 put song={'id': '6V2SKZhymLim16ri8A7K6h', 'name': 'Ungodly Hour', 'artist': 'The Fray', 'genre': 'piano', 'vector': [0.571574, 0.274, 0.483936, 0.18392, 0.336637]} write_id=89 shard=S2 wait_for=['n2', 'n1'] epoch=1 coord_epoch=1
+@   1974 ms  c1 -> n2    deliver  #293 put song={'id': '0mLzs7HA6ERXy1RZuivjBO', 'name': 'Bury My Troubles', 'artist': 'Imelda May', 'genre': 'rockabilly', 'vector': [0.809137, 0.562, 0.335341, 0.843216, 0.460304]} write_id=87 shard=S2 wait_for=['n2', 'n1'] epoch=1 coord_epoch=1  (+54 ms)
+@   1974 ms  n2 -> n1    send     #297 replicate shard=S2 epoch=1 entry={'seq': 30, 'op': 'put', 'song_id': '0mLzs7HA6ERXy1RZuivjBO', 'vector': [0.809137, 0.562, 0.335341, 0.843216, 0.460304]}
+@   1974 ms  n2 -> n1    drop     #297 replicate shard=S2 epoch=1 entry={'seq': 30, 'op': 'put', 'song_id': '0mLzs7HA6ERXy1RZuivjBO', 'vector': [0.809137, 0.562, 0.335341, 0.843216, 0.460304]}  dropped by partition({n1})
+@   1974 ms  n2          state    S2=primary e1, 349 songs, seq 30 S3=replica e1, 352 songs, seq 23
+@   1980 ms  c1          client   upload: Drifting Away
+@   1980 ms  c1 -> n1    send     #298 put song={'id': '1RV3TcbizOzPaNXBEwIsVS', 'name': 'Drifting Away', 'artist': 'Audien;Joe Jury', 'genre': 'progressive-house', 'vector': [0.556345, 0.622, 0.210843, 0.174874, 0.525377]} write_id=90 shard=S1 wait_for=['n1', 'n3'] epoch=1 coord_epoch=1
+@   1980 ms  c1 -> n1    drop     #298 put song={'id': '1RV3TcbizOzPaNXBEwIsVS', 'name': 'Drifting Away', 'artist': 'Audien;Joe Jury', 'genre': 'progressive-house', 'vector': [0.556345, 0.622, 0.210843, 0.174874, 0.525377]} write_id=90 shard=S1 wait_for=['n1', 'n3'] epoch=1 coord_epoch=1  dropped by partition({n1})
+@   1996 ms  c1 -> n2    deliver  #296 put song={'id': '6V2SKZhymLim16ri8A7K6h', 'name': 'Ungodly Hour', 'artist': 'The Fray', 'genre': 'piano', 'vector': [0.571574, 0.274, 0.483936, 0.18392, 0.336637]} write_id=89 shard=S2 wait_for=['n2', 'n1'] epoch=1 coord_epoch=1  (+36 ms)
+@   1996 ms  n2 -> n1    send     #299 replicate shard=S2 epoch=1 entry={'seq': 31, 'op': 'put', 'song_id': '6V2SKZhymLim16ri8A7K6h', 'vector': [0.571574, 0.274, 0.483936, 0.18392, 0.336637]}
+@   1996 ms  n2 -> n1    drop     #299 replicate shard=S2 epoch=1 entry={'seq': 31, 'op': 'put', 'song_id': '6V2SKZhymLim16ri8A7K6h', 'vector': [0.571574, 0.274, 0.483936, 0.18392, 0.336637]}  dropped by partition({n1})
+@   1996 ms  n2          state    S2=primary e1, 350 songs, seq 31 S3=replica e1, 352 songs, seq 23
+@   2000 ms  c1          client   upload: Dubi Dam Dam
+@   2000 ms  c1 -> n1    send     #300 put song={'id': '07DUduE5T1kAlkIU7Hjv3Z', 'name': 'Dubi Dam Dam', 'artist': 'Pazoo;NoooN;Hello Ellie', 'genre': 'party', 'vector': [0.718782, 0.928, 0.003313, 0.907538, 0.575341]} write_id=91 shard=S1 wait_for=['n1', 'n3'] epoch=1 coord_epoch=1
+@   2000 ms  c1 -> n1    drop     #300 put song={'id': '07DUduE5T1kAlkIU7Hjv3Z', 'name': 'Dubi Dam Dam', 'artist': 'Pazoo;NoooN;Hello Ellie', 'genre': 'party', 'vector': [0.718782, 0.928, 0.003313, 0.907538, 0.575341]} write_id=91 shard=S1 wait_for=['n1', 'n3'] epoch=1 coord_epoch=1  dropped by partition({n1})
+@   2000 ms  c1 -> n1    send     #301 ping coord_epoch=1
+@   2000 ms  c1 -> n1    drop     #301 ping coord_epoch=1  dropped by partition({n1})
+@   2000 ms  c1 -> n2    send     #302 ping coord_epoch=1
+@   2000 ms  c1 -> n3    send     #303 ping coord_epoch=1
+@   2000 ms  c1          note     n1: alive -> suspected
+@   2000 ms  c2 -> c1    send     #304 ping coord_epoch=1
+@   2020 ms  c1          client   upload: Crazy for You
+@   2036 ms  c2 -> c1    deliver  #304 ping coord_epoch=1  (+36 ms)
+@   2036 ms  c1 -> c2    send     #305 pong role=active coord_epoch=1
+@   2036 ms  c1          state    role=active e1 down=n1 suspected primaries=S1:n1 e1 S2:n2 e1 S3:n3 e1
+@   2040 ms  c1          client   upload: Pour la vie - Instrumental
+@   2040 ms  c1 -> n3    send     #306 put song={'id': '31ozGHhggcfQ0bHJLArvG7', 'name': 'Pour la vie - Instrumental', 'artist': 'Lin-Manuel Miranda', 'genre': 'show-tunes', 'vector': [0.499492, 0.38, 0.461847, 0.257286, 0.472273]} write_id=93 shard=S3 wait_for=['n3', 'n2'] epoch=1 coord_epoch=1
+@   2042 ms  c1 -> n2    deliver  #302 ping coord_epoch=1  (+42 ms)
+@   2042 ms  n2 -> c1    send     #307 pong shards={'S2': {'role': 'primary', 'epoch': 1, 'last_seq': 31}, 'S3': {'role': 'replica', 'epoch': 1, 'last_seq': 23}}
+@   2060 ms  c1          client   upload: when things were awkward
+@   2061 ms  c1 -> n3    deliver  #303 ping coord_epoch=1  (+61 ms)
+@   2061 ms  n3 -> c1    send     #308 pong shards={'S1': {'role': 'replica', 'epoch': 1, 'last_seq': 13}, 'S3': {'role': 'primary', 'epoch': 1, 'last_seq': 23}}
+@   2080 ms  c1          client   upload: キミを忘れないよ
+@   2080 ms  c1 -> n3    send     #309 put song={'id': '7wPG9nhX746x5qlnzjxl6J', 'name': 'キミを忘れないよ', 'artist': 'Sakurako Ohara', 'genre': 'j-idol', 'vector': [0.450761, 0.674, 0.081928, 0.339698, 0.599366]} write_id=95 shard=S3 wait_for=['n3', 'n2'] epoch=1 coord_epoch=1
+@   2090 ms  n2 -> c1    deliver  #307 pong shards={'S2': {'role': 'primary', 'epoch': 1, 'last_seq': 31}, 'S3': {'role': 'replica', 'epoch': 1, 'last_seq': 23}}  (+48 ms)
+@   2094 ms  c1 -> n3    deliver  #306 put song={'id': '31ozGHhggcfQ0bHJLArvG7', 'name': 'Pour la vie - Instrumental', 'artist': 'Lin-Manuel Miranda', 'genre': 'show-tunes', 'vector': [0.499492, 0.38, 0.461847, 0.257286, 0.472273]} write_id=93 shard=S3 wait_for=['n3', 'n2'] epoch=1 coord_epoch=1  (+54 ms)
+@   2094 ms  n3 -> n2    send     #310 replicate shard=S3 epoch=1 entry={'seq': 24, 'op': 'put', 'song_id': '31ozGHhggcfQ0bHJLArvG7', 'vector': [0.499492, 0.38, 0.461847, 0.257286, 0.472273]}
+@   2094 ms  n3          state    S1=replica e1, 365 songs, seq 13 S3=primary e1, 353 songs, seq 24
+@   2100 ms  c1          client   upload: Mandrake
+@   2100 ms  c1 -> n3    send     #311 put song={'id': '7eL0pC73XR5EF940YEk79k', 'name': 'Mandrake', 'artist': 'Kyan', 'genre': 'funk', 'vector': [0.897462, 0.77, 0.121486, 0.750754, 0.356364]} write_id=96 shard=S3 wait_for=['n3', 'n2'] epoch=1 coord_epoch=1
+@   2108 ms  c1 -> c2    deliver  #305 pong role=active coord_epoch=1  (+72 ms)
+@   2120 ms  c1          client   upload: Sadystyczny Masowy Mord
+@   2123 ms  n3 -> c1    deliver  #308 pong shards={'S1': {'role': 'replica', 'epoch': 1, 'last_seq': 13}, 'S3': {'role': 'primary', 'epoch': 1, 'last_seq': 23}}  (+62 ms)
+@   2125 ms  n3 -> n2    deliver  #310 replicate shard=S3 epoch=1 entry={'seq': 24, 'op': 'put', 'song_id': '31ozGHhggcfQ0bHJLArvG7', 'vector': [0.499492, 0.38, 0.461847, 0.257286, 0.472273]}  (+31 ms)
+@   2125 ms  n2 -> n3    send     #312 replicate_ack shard=S3 seq=24
+@   2125 ms  n2          state    S2=primary e1, 350 songs, seq 31 S3=replica e1, 353 songs, seq 24
+@   2140 ms  c1          client   upload: Mind
+@   2140 ms  c1 -> n3    send     #313 put song={'id': '7DvR34weBiIehUpND2sN6O', 'name': 'Mind', 'artist': 'From Alfie', 'genre': 'sleep', 'vector': [0.172589, 0.000603, 0.988956, 0.120603, 0.483815]} write_id=98 shard=S3 wait_for=['n3', 'n2'] epoch=1 coord_epoch=1
+@   2141 ms  c1 -> n3    deliver  #309 put song={'id': '7wPG9nhX746x5qlnzjxl6J', 'name': 'キミを忘れないよ', 'artist': 'Sakurako Ohara', 'genre': 'j-idol', 'vector': [0.450761, 0.674, 0.081928, 0.339698, 0.599366]} write_id=95 shard=S3 wait_for=['n3', 'n2'] epoch=1 coord_epoch=1  (+61 ms)
+@   2141 ms  n3 -> n2    send     #314 replicate shard=S3 epoch=1 entry={'seq': 25, 'op': 'put', 'song_id': '7wPG9nhX746x5qlnzjxl6J', 'vector': [0.450761, 0.674, 0.081928, 0.339698, 0.599366]}
+@   2141 ms  n3          state    S1=replica e1, 365 songs, seq 13 S3=primary e1, 354 songs, seq 25
+@   2150 ms  c1 -> n3    deliver  #311 put song={'id': '7eL0pC73XR5EF940YEk79k', 'name': 'Mandrake', 'artist': 'Kyan', 'genre': 'funk', 'vector': [0.897462, 0.77, 0.121486, 0.750754, 0.356364]} write_id=96 shard=S3 wait_for=['n3', 'n2'] epoch=1 coord_epoch=1  (+50 ms)
+@   2150 ms  n3 -> n2    send     #315 replicate shard=S3 epoch=1 entry={'seq': 26, 'op': 'put', 'song_id': '7eL0pC73XR5EF940YEk79k', 'vector': [0.897462, 0.77, 0.121486, 0.750754, 0.356364]}
+@   2150 ms  n3          state    S1=replica e1, 365 songs, seq 13 S3=primary e1, 355 songs, seq 26
+@   2160 ms  c1          client   upload: 讓世界暫停一分鐘
+@   2160 ms  c1 -> n3    send     #316 put song={'id': '0lx5rQiUNmW8fVWLgI8HlE', 'name': '讓世界暫停一分鐘', 'artist': 'G.E.M.', 'genre': 'mandopop', 'vector': [0.336041, 0.269, 0.860442, 0.076382, 0.611973]} write_id=99 shard=S3 wait_for=['n3', 'n2'] epoch=1 coord_epoch=1
+@   2180 ms  c1          client   upload: Never Leave Me
+@   2180 ms  c1 -> n2    send     #317 put song={'id': '3vkQehpUmpIPXNeuQeFeDC', 'name': 'Never Leave Me', 'artist': 'Sarah Téibo', 'genre': 'afrobeat', 'vector': [0.73401, 0.558, 0.345382, 0.549749, 0.42726]} write_id=100 shard=S2 wait_for=['n2'] epoch=1 coord_epoch=1
+@   2181 ms  n3 -> n2    deliver  #315 replicate shard=S3 epoch=1 entry={'seq': 26, 'op': 'put', 'song_id': '7eL0pC73XR5EF940YEk79k', 'vector': [0.897462, 0.77, 0.121486, 0.750754, 0.356364]}  (+31 ms)
+@   2181 ms  n2 -> n3    send     #318 catch_up shard=S3 epoch=1 last_seq=24
+@   2181 ms  n2 -> n3    send     #319 replicate_ack shard=S3 seq=24
+@   2189 ms  n3 -> n2    deliver  #314 replicate shard=S3 epoch=1 entry={'seq': 25, 'op': 'put', 'song_id': '7wPG9nhX746x5qlnzjxl6J', 'vector': [0.450761, 0.674, 0.081928, 0.339698, 0.599366]}  (+48 ms)
+@   2189 ms  n2 -> n3    send     #320 replicate_ack shard=S3 seq=26
+@   2189 ms  n2          state    S2=primary e1, 350 songs, seq 31 S3=replica e1, 355 songs, seq 26
+@   2194 ms  n2 -> n3    deliver  #312 replicate_ack shard=S3 seq=24  (+69 ms)
+@   2194 ms  n3 -> c1    send     #321 write_result write_id=93 shard=S3 status=ok
+@   2195 ms  c1 -> n3    deliver  #313 put song={'id': '7DvR34weBiIehUpND2sN6O', 'name': 'Mind', 'artist': 'From Alfie', 'genre': 'sleep', 'vector': [0.172589, 0.000603, 0.988956, 0.120603, 0.483815]} write_id=98 shard=S3 wait_for=['n3', 'n2'] epoch=1 coord_epoch=1  (+55 ms)
+@   2195 ms  n3 -> n2    send     #322 replicate shard=S3 epoch=1 entry={'seq': 27, 'op': 'put', 'song_id': '7DvR34weBiIehUpND2sN6O', 'vector': [0.172589, 0.000603, 0.988956, 0.120603, 0.483815]}
+@   2195 ms  n3          state    S1=replica e1, 365 songs, seq 13 S3=primary e1, 356 songs, seq 27
+@   2200 ms  c1 -> n3    deliver  #316 put song={'id': '0lx5rQiUNmW8fVWLgI8HlE', 'name': '讓世界暫停一分鐘', 'artist': 'G.E.M.', 'genre': 'mandopop', 'vector': [0.336041, 0.269, 0.860442, 0.076382, 0.611973]} write_id=99 shard=S3 wait_for=['n3', 'n2'] epoch=1 coord_epoch=1  (+40 ms)
+@   2200 ms  n3 -> n2    send     #323 replicate shard=S3 epoch=1 entry={'seq': 28, 'op': 'put', 'song_id': '0lx5rQiUNmW8fVWLgI8HlE', 'vector': [0.336041, 0.269, 0.860442, 0.076382, 0.611973]}
+@   2200 ms  n3          state    S1=replica e1, 365 songs, seq 13 S3=primary e1, 357 songs, seq 28
+@   2222 ms  c1 -> n2    deliver  #317 put song={'id': '3vkQehpUmpIPXNeuQeFeDC', 'name': 'Never Leave Me', 'artist': 'Sarah Téibo', 'genre': 'afrobeat', 'vector': [0.73401, 0.558, 0.345382, 0.549749, 0.42726]} write_id=100 shard=S2 wait_for=['n2'] epoch=1 coord_epoch=1  (+42 ms)
+@   2222 ms  n2 -> n1    send     #324 replicate shard=S2 epoch=1 entry={'seq': 32, 'op': 'put', 'song_id': '3vkQehpUmpIPXNeuQeFeDC', 'vector': [0.73401, 0.558, 0.345382, 0.549749, 0.42726]}
+@   2222 ms  n2 -> n1    drop     #324 replicate shard=S2 epoch=1 entry={'seq': 32, 'op': 'put', 'song_id': '3vkQehpUmpIPXNeuQeFeDC', 'vector': [0.73401, 0.558, 0.345382, 0.549749, 0.42726]}  dropped by partition({n1})
+@   2222 ms  n2 -> c1    send     #325 write_result write_id=100 shard=S2 status=ok
+@   2222 ms  n2          state    S2=primary e1, 351 songs, seq 32 S3=replica e1, 355 songs, seq 26
+@   2231 ms  n2 -> n3    deliver  #318 catch_up shard=S3 epoch=1 last_seq=24  (+50 ms)
+@   2231 ms  n3 -> n2    send     #326 catch_up_reply shard=S3 epoch=1 entries=[{'seq': 25, 'op': 'put', 'song_id': '7wPG9nhX746x5qlnzjxl6J', 'vector': [0.450761, 0.674, 0.081928, 0.339698, 0.599366]}, {'seq': 26, 'op': 'put', 'song_id': '7eL0pC73XR5EF940YEk79k', 'vector': [0.897462, 0.77, 0.121486, 0.750754, 0.356364]}, {'seq': 27, 'op': 'put', 'song_id': '7DvR34weBiIehUpND2sN6O', 'vector': [0.172589, 0.000603, 0.988956, 0.120603, 0.483815]}, {'seq': 28, 'op': 'put', 'song_id': '0lx5rQiUNmW8fVWLgI8HlE', 'vector': [0.336041, 0.269, 0.860442, 0.076382, 0.611973]}] full=False
+@   2232 ms  n3 -> c1    deliver  #321 write_result write_id=93 shard=S3 status=ok  (+38 ms)
+@   2246 ms  n3 -> n2    deliver  #322 replicate shard=S3 epoch=1 entry={'seq': 27, 'op': 'put', 'song_id': '7DvR34weBiIehUpND2sN6O', 'vector': [0.172589, 0.000603, 0.988956, 0.120603, 0.483815]}  (+51 ms)
+@   2246 ms  n2 -> n3    send     #327 replicate_ack shard=S3 seq=27
+@   2246 ms  n2          state    S2=primary e1, 351 songs, seq 32 S3=replica e1, 356 songs, seq 27
+@   2247 ms  n2 -> n3    deliver  #319 replicate_ack shard=S3 seq=24  (+66 ms)
+@   2257 ms  n3 -> n2    deliver  #323 replicate shard=S3 epoch=1 entry={'seq': 28, 'op': 'put', 'song_id': '0lx5rQiUNmW8fVWLgI8HlE', 'vector': [0.336041, 0.269, 0.860442, 0.076382, 0.611973]}  (+57 ms)
+@   2257 ms  n2 -> n3    send     #328 replicate_ack shard=S3 seq=28
+@   2257 ms  n2          state    S2=primary e1, 351 songs, seq 32 S3=replica e1, 357 songs, seq 28
+@   2269 ms  n2 -> n3    deliver  #320 replicate_ack shard=S3 seq=26  (+80 ms)
+@   2269 ms  n3 -> c1    send     #329 write_result write_id=95 shard=S3 status=ok
+@   2269 ms  n3 -> c1    send     #330 write_result write_id=96 shard=S3 status=ok
+@   2269 ms  n2 -> c1    deliver  #325 write_result write_id=100 shard=S2 status=ok  (+47 ms)
+@   2282 ms  n2 -> n3    deliver  #327 replicate_ack shard=S3 seq=27  (+36 ms)
+@   2282 ms  n3 -> c1    send     #331 write_result write_id=98 shard=S3 status=ok
+@   2304 ms  n3 -> n2    deliver  #326 catch_up_reply shard=S3 epoch=1 entries=[{'seq': 25, 'op': 'put', 'song_id': '7wPG9nhX746x5qlnzjxl6J', 'vector': [0.450761, 0.674, 0.081928, 0.339698, 0.599366]}, {'seq': 26, 'op': 'put', 'song_id': '7eL0pC73XR5EF940YEk79k', 'vector': [0.897462, 0.77, 0.121486, 0.750754, 0.356364]}, {'seq': 27, 'op': 'put', 'song_id': '7DvR34weBiIehUpND2sN6O', 'vector': [0.172589, 0.000603, 0.988956, 0.120603, 0.483815]}, {'seq': 28, 'op': 'put', 'song_id': '0lx5rQiUNmW8fVWLgI8HlE', 'vector': [0.336041, 0.269, 0.860442, 0.076382, 0.611973]}] full=False  (+73 ms)
+@   2304 ms  n2 -> n3    send     #332 replicate_ack shard=S3 seq=28
+@   2311 ms  n2 -> n3    deliver  #328 replicate_ack shard=S3 seq=28  (+54 ms)
+@   2311 ms  n3 -> c1    send     #333 write_result write_id=99 shard=S3 status=ok
+@   2321 ms  n3 -> c1    deliver  #330 write_result write_id=96 shard=S3 status=ok  (+52 ms)
+@   2334 ms  n3 -> c1    deliver  #329 write_result write_id=95 shard=S3 status=ok  (+65 ms)
+@   2355 ms  n3 -> c1    deliver  #331 write_result write_id=98 shard=S3 status=ok  (+73 ms)
+@   2368 ms  n2 -> n3    deliver  #332 replicate_ack shard=S3 seq=28  (+64 ms)
+@   2372 ms  n3 -> c1    deliver  #333 write_result write_id=99 shard=S3 status=ok  (+61 ms)
+@   2500 ms  c1 -> n1    send     #334 ping coord_epoch=1
+@   2500 ms  c1 -> n1    drop     #334 ping coord_epoch=1  dropped by partition({n1})
+@   2500 ms  c1 -> n2    send     #335 ping coord_epoch=1
+@   2500 ms  c1 -> n3    send     #336 ping coord_epoch=1
+@   2500 ms  c2 -> c1    send     #337 ping coord_epoch=1
+@   2534 ms  c2 -> c1    deliver  #337 ping coord_epoch=1  (+34 ms)
+@   2534 ms  c1 -> c2    send     #338 pong role=active coord_epoch=1
+@   2545 ms  c1 -> n3    deliver  #336 ping coord_epoch=1  (+45 ms)
+@   2545 ms  n3 -> c1    send     #339 pong shards={'S1': {'role': 'replica', 'epoch': 1, 'last_seq': 13}, 'S3': {'role': 'primary', 'epoch': 1, 'last_seq': 28}}
+@   2564 ms  c1 -> n2    deliver  #335 ping coord_epoch=1  (+64 ms)
+@   2564 ms  n2 -> c1    send     #340 pong shards={'S2': {'role': 'primary', 'epoch': 1, 'last_seq': 32}, 'S3': {'role': 'replica', 'epoch': 1, 'last_seq': 28}}
+@   2577 ms  n3 -> c1    deliver  #339 pong shards={'S1': {'role': 'replica', 'epoch': 1, 'last_seq': 13}, 'S3': {'role': 'primary', 'epoch': 1, 'last_seq': 28}}  (+32 ms)
+@   2599 ms  n2 -> c1    deliver  #340 pong shards={'S2': {'role': 'primary', 'epoch': 1, 'last_seq': 32}, 'S3': {'role': 'replica', 'epoch': 1, 'last_seq': 28}}  (+35 ms)
+@   2610 ms  c1 -> c2    deliver  #338 pong role=active coord_epoch=1  (+76 ms)
+@   3000 ms  c1 -> n1    send     #341 ping coord_epoch=1
+@   3000 ms  c1 -> n1    drop     #341 ping coord_epoch=1  dropped by partition({n1})
+@   3000 ms  c1 -> n2    send     #342 ping coord_epoch=1
+@   3000 ms  c1 -> n3    send     #343 ping coord_epoch=1
+@   3000 ms  c1          note     n1: suspected -> dead
+@   3000 ms  c1 -> n3    send     #344 promote shard=S1 epoch=2 replicas=['n1'] coord_epoch=1
+@   3000 ms  c1          note     S1: promote n3, epoch 2
+@   3000 ms  c2 -> c1    send     #345 ping coord_epoch=1
+@   3040 ms  c1 -> n2    deliver  #342 ping coord_epoch=1  (+40 ms)
+@   3040 ms  n2 -> c1    send     #346 pong shards={'S2': {'role': 'primary', 'epoch': 1, 'last_seq': 32}, 'S3': {'role': 'replica', 'epoch': 1, 'last_seq': 28}}
+@   3040 ms  c1 -> n3    deliver  #343 ping coord_epoch=1  (+40 ms)
+@   3040 ms  n3 -> c1    send     #347 pong shards={'S1': {'role': 'replica', 'epoch': 1, 'last_seq': 13}, 'S3': {'role': 'primary', 'epoch': 1, 'last_seq': 28}}
+@   3043 ms  c2 -> c1    deliver  #345 ping coord_epoch=1  (+43 ms)
+@   3043 ms  c1 -> c2    send     #348 pong role=active coord_epoch=1
+@   3043 ms  c1          state    role=active e1 down=n1 dead primaries=S1:n3 e2 S2:n2 e1 S3:n3 e1
+@   3064 ms  c1 -> n3    deliver  #344 promote shard=S1 epoch=2 replicas=['n1'] coord_epoch=1  (+64 ms)
+@   3064 ms  n3          note     S1: promoted to primary, epoch 2
+@   3064 ms  n3          state    S1=primary e2, 365 songs, seq 13 S3=primary e1, 357 songs, seq 28
+@   3087 ms  n2 -> c1    deliver  #346 pong shards={'S2': {'role': 'primary', 'epoch': 1, 'last_seq': 32}, 'S3': {'role': 'replica', 'epoch': 1, 'last_seq': 28}}  (+47 ms)
+@   3094 ms  c1 -> c2    deliver  #348 pong role=active coord_epoch=1  (+51 ms)
+@   3118 ms  n3 -> c1    deliver  #347 pong shards={'S1': {'role': 'replica', 'epoch': 1, 'last_seq': 13}, 'S3': {'role': 'primary', 'epoch': 1, 'last_seq': 28}}  (+78 ms)
+@   3500 ms  c1 -> n1    send     #349 ping coord_epoch=1
+@   3500 ms  c1 -> n1    drop     #349 ping coord_epoch=1  dropped by partition({n1})
+@   3500 ms  c1 -> n2    send     #350 ping coord_epoch=1
+@   3500 ms  c1 -> n3    send     #351 ping coord_epoch=1
+@   3500 ms  c2 -> c1    send     #352 ping coord_epoch=1
+@   3546 ms  c1 -> n3    deliver  #351 ping coord_epoch=1  (+46 ms)
+@   3546 ms  n3 -> c1    send     #353 pong shards={'S1': {'role': 'primary', 'epoch': 2, 'last_seq': 13}, 'S3': {'role': 'primary', 'epoch': 1, 'last_seq': 28}}
+@   3553 ms  c2 -> c1    deliver  #352 ping coord_epoch=1  (+53 ms)
+@   3553 ms  c1 -> c2    send     #354 pong role=active coord_epoch=1
+@   3562 ms  c1 -> n2    deliver  #350 ping coord_epoch=1  (+62 ms)
+@   3562 ms  n2 -> c1    send     #355 pong shards={'S2': {'role': 'primary', 'epoch': 1, 'last_seq': 32}, 'S3': {'role': 'replica', 'epoch': 1, 'last_seq': 28}}
+@   3597 ms  n3 -> c1    deliver  #353 pong shards={'S1': {'role': 'primary', 'epoch': 2, 'last_seq': 13}, 'S3': {'role': 'primary', 'epoch': 1, 'last_seq': 28}}  (+51 ms)
+@   3599 ms  n2 -> c1    deliver  #355 pong shards={'S2': {'role': 'primary', 'epoch': 1, 'last_seq': 32}, 'S3': {'role': 'replica', 'epoch': 1, 'last_seq': 28}}  (+37 ms)
+@   3604 ms  c1 -> c2    deliver  #354 pong role=active coord_epoch=1  (+51 ms)
+@   4000 ms  n1          note     recovered
+@   4000 ms  c1 -> n1    send     #356 ping coord_epoch=1
+@   4000 ms  c1 -> n2    send     #357 ping coord_epoch=1
+@   4000 ms  c1 -> n3    send     #358 ping coord_epoch=1
+@   4000 ms  c2 -> c1    send     #359 ping coord_epoch=1
+@   4045 ms  c1 -> n2    deliver  #357 ping coord_epoch=1  (+45 ms)
+@   4045 ms  n2 -> c1    send     #360 pong shards={'S2': {'role': 'primary', 'epoch': 1, 'last_seq': 32}, 'S3': {'role': 'replica', 'epoch': 1, 'last_seq': 28}}
+@   4048 ms  c1 -> n1    deliver  #356 ping coord_epoch=1  (+48 ms)
+@   4048 ms  n1 -> c1    send     #361 pong shards={'S1': {'role': 'primary', 'epoch': 1, 'last_seq': 16}, 'S2': {'role': 'replica', 'epoch': 1, 'last_seq': 15}}
+@   4068 ms  c1 -> n3    deliver  #358 ping coord_epoch=1  (+68 ms)
+@   4068 ms  n3 -> c1    send     #362 pong shards={'S1': {'role': 'primary', 'epoch': 2, 'last_seq': 13}, 'S3': {'role': 'primary', 'epoch': 1, 'last_seq': 28}}
+@   4079 ms  c2 -> c1    deliver  #359 ping coord_epoch=1  (+79 ms)
+@   4079 ms  c1 -> c2    send     #363 pong role=active coord_epoch=1
+@   4106 ms  n3 -> c1    deliver  #362 pong shards={'S1': {'role': 'primary', 'epoch': 2, 'last_seq': 13}, 'S3': {'role': 'primary', 'epoch': 1, 'last_seq': 28}}  (+38 ms)
+@   4109 ms  n1 -> c1    deliver  #361 pong shards={'S1': {'role': 'primary', 'epoch': 1, 'last_seq': 16}, 'S2': {'role': 'replica', 'epoch': 1, 'last_seq': 15}}  (+61 ms)
+@   4109 ms  c1          note     n1: dead -> alive
+@   4109 ms  c1 -> n1    send     #364 follow shard=S1 primary=n3 coord_epoch=1
+@   4109 ms  c1 -> n1    send     #365 follow shard=S2 primary=n2 coord_epoch=1
+@   4109 ms  c1          state    role=active e1 down=none primaries=S1:n3 e2 S2:n2 e1 S3:n3 e1
+@   4120 ms  n2 -> c1    deliver  #360 pong shards={'S2': {'role': 'primary', 'epoch': 1, 'last_seq': 32}, 'S3': {'role': 'replica', 'epoch': 1, 'last_seq': 28}}  (+75 ms)
+@   4146 ms  c1 -> c2    deliver  #363 pong role=active coord_epoch=1  (+67 ms)
+@   4174 ms  c1 -> n1    deliver  #364 follow shard=S1 primary=n3 coord_epoch=1  (+65 ms)
+@   4174 ms  n1          note     S1: demoted to replica of n3
+@   4174 ms  n1 -> n3    send     #366 catch_up shard=S1 epoch=1 last_seq=16
+@   4174 ms  n1          state    S1=replica e1, 368 songs, seq 16 S2=replica e1, 334 songs, seq 15
+@   4188 ms  c1 -> n1    deliver  #365 follow shard=S2 primary=n2 coord_epoch=1  (+79 ms)
+@   4188 ms  n1 -> n2    send     #367 catch_up shard=S2 epoch=1 last_seq=15
+@   4210 ms  n1 -> n3    deliver  #366 catch_up shard=S1 epoch=1 last_seq=16  (+36 ms)
+@   4210 ms  n3 -> n1    send     #368 catch_up_reply shard=S1 epoch=2 entries=[{'seq': 1, 'op': 'put', 'song_id': '3qi98GCs3sbvbAJugWmdQY', 'vector': [0.603046, 0.644, 0.141566, 0.222111, 0.440071]}, {'seq': 2, 'op': 'put', 'song_id': '2FfgDLrH2ryEpQlHQsftlY', 'vector': [0.738071, 0.564, 0.709839, 0.619095, 0.3986]}, {'seq': 3, 'op': 'put', 'song_id': '6Xd5rIOykBDSwkBFhNbLN6', 'vector': [0.672081, 0.927, 0.010341, 0.299497, 0.608279]}, {'seq': 4, 'op': 'put', 'song_id': '4OvyV484U9sTbeHN9Ki1Gq', 'vector': [0.721827, 0.727, 0.053514, 0.617085, 0.513617]}, {'seq': 5, 'op': 'put', 'song_id': '0PF7SVd93G602xdi8SVyEz', 'vector': [0.766497, 0.792, 0.028112, 0.846231, 0.435609]}, {'seq': 6, 'op': 'put', 'song_id': '3tHSbUX7tg5uSjjl5PcmKp', 'vector': [0.527919, 0.96, 0.020181, 0.667337, 0.698712]}, {'seq': 7, 'op': 'put', 'song_id': '47uFA64u70EIIAda7rdItD', 'vector': [0.655838, 0.811, 0.671687, 0.933668, 0.467827]}, {'seq': 8, 'op': 'put', 'song_id': '5NDUmScXpBPg6NQS50bVTR', 'vector': [0.819289, 0.495, 0.276104, 0.603015, 0.422875]}, {'seq': 9, 'op': 'put', 'song_id': '7wOWGkw4WdV2uSnr5hvy6E', 'vector': [0.698477, 0.962, 0.000368, 0.451256, 0.525927]}, {'seq': 10, 'op': 'put', 'song_id': '5NnqBhxSQGgEkvT6sRt2zF', 'vector': [0.634518, 0.977, 0.026406, 0.80402, 0.558684]}, {'seq': 11, 'op': 'put', 'song_id': '4l1APBZCbhhaAmSBZ23neL', 'vector': [0.674112, 0.385, 0.335341, 0.721608, 0.407056]}, {'seq': 12, 'op': 'put', 'song_id': '3ddHcqV0TBPAdBiIqqa3YL', 'vector': [0.477157, 0.109, 0.995984, 0.463317, 0.218472]}, {'seq': 13, 'op': 'put', 'song_id': '1ctzNIXPvcj8hfoW4fHy8Q', 'vector': [0.369543, 0.307, 0.912651, 0.677387, 0.554583]}] full=True
+@   4238 ms  n1 -> n2    deliver  #367 catch_up shard=S2 epoch=1 last_seq=15  (+50 ms)
+@   4238 ms  n2 -> n1    send     #369 catch_up_reply shard=S2 epoch=1 entries=[{'seq': 16, 'op': 'put', 'song_id': '3mpF3RIt6EfMnQPuFqcTwI', 'vector': [0.624365, 0.344, 0.913655, 0.179899, 0.275286]}, {'seq': 17, 'op': 'put', 'song_id': '3zaQRBaW4ebS0zZtBWaDmg', 'vector': [0.573604, 0.108, 0.986948, 0.159799, 0.722359]}, {'seq': 18, 'op': 'put', 'song_id': '2N4lCwOeFRX7qrbMPRcZ7d', 'vector': [0.502538, 0.71, 0.009508, 0.61206, 0.607938]}, {'seq': 19, 'op': 'put', 'song_id': '27ZE9wQ9apnPqfbfT7YjBq', 'vector': [0.147208, 0.997, 0.100402, 0.019397, 0.338626]}, {'seq': 20, 'op': 'put', 'song_id': '3R24hJQ88Zo6gWYNHFqDdn', 'vector': [0.433503, 0.471, 0.649598, 0.929648, 0.754976]}, {'seq': 21, 'op': 'put', 'song_id': '7MoPVyB6vUWwzGoo2EMGD4', 'vector': [0.478173, 0.557, 0.414659, 0.261307, 0.522509]}, {'seq': 22, 'op': 'put', 'song_id': '7FTU46fy8Aqje9Emmx1P7M', 'vector': [0.368528, 0.983, 7.1e-05, 0.41206, 0.508127]}, {'seq': 23, 'op': 'put', 'song_id': '5eqZWYQ5tbIehx00NeKXz7', 'vector': [0.818274, 0.765, 0.023695, 0.354774, 0.472622]}, {'seq': 24, 'op': 'put', 'song_id': '5voGwQrvBz8ZlhU05NZvw4', 'vector': [0.575635, 0.526, 0.153614, 0.232161, 0.378018]}, {'seq': 25, 'op': 'put', 'song_id': '0bXeqAJeMZ8U0WTYj0ieNI', 'vector': [0.229442, 0.382, 0.848394, 0.165829, 0.336699]}, {'seq': 26, 'op': 'put', 'song_id': '0t3oBzyCujukURmeDes4Zv', 'vector': [0.076954, 0.485, 0.771084, 1e-05, 0.343022]}, {'seq': 27, 'op': 'put', 'song_id': '0vOgafMoTwYqrecmVOTUCi', 'vector': [0.753299, 0.975, 0.000141, 0.672362, 0.497226]}, {'seq': 28, 'op': 'put', 'song_id': '4CWP7Zw5iq6Pwy69xlhpvl', 'vector': [0.620305, 0.533, 0.056426, 0.289447, 0.390538]}, {'seq': 29, 'op': 'put', 'song_id': '5DGSkCuKfU95P87QI3s6bu', 'vector': [0.440609, 0.788, 0.004367, 0.307538, 0.574799]}, {'seq': 30, 'op': 'put', 'song_id': '0mLzs7HA6ERXy1RZuivjBO', 'vector': [0.809137, 0.562, 0.335341, 0.843216, 0.460304]}, {'seq': 31, 'op': 'put', 'song_id': '6V2SKZhymLim16ri8A7K6h', 'vector': [0.571574, 0.274, 0.483936, 0.18392, 0.336637]}, {'seq': 32, 'op': 'put', 'song_id': '3vkQehpUmpIPXNeuQeFeDC', 'vector': [0.73401, 0.558, 0.345382, 0.549749, 0.42726]}] full=False
+@   4242 ms  n3 -> n1    deliver  #368 catch_up_reply shard=S1 epoch=2 entries=[{'seq': 1, 'op': 'put', 'song_id': '3qi98GCs3sbvbAJugWmdQY', 'vector': [0.603046, 0.644, 0.141566, 0.222111, 0.440071]}, {'seq': 2, 'op': 'put', 'song_id': '2FfgDLrH2ryEpQlHQsftlY', 'vector': [0.738071, 0.564, 0.709839, 0.619095, 0.3986]}, {'seq': 3, 'op': 'put', 'song_id': '6Xd5rIOykBDSwkBFhNbLN6', 'vector': [0.672081, 0.927, 0.010341, 0.299497, 0.608279]}, {'seq': 4, 'op': 'put', 'song_id': '4OvyV484U9sTbeHN9Ki1Gq', 'vector': [0.721827, 0.727, 0.053514, 0.617085, 0.513617]}, {'seq': 5, 'op': 'put', 'song_id': '0PF7SVd93G602xdi8SVyEz', 'vector': [0.766497, 0.792, 0.028112, 0.846231, 0.435609]}, {'seq': 6, 'op': 'put', 'song_id': '3tHSbUX7tg5uSjjl5PcmKp', 'vector': [0.527919, 0.96, 0.020181, 0.667337, 0.698712]}, {'seq': 7, 'op': 'put', 'song_id': '47uFA64u70EIIAda7rdItD', 'vector': [0.655838, 0.811, 0.671687, 0.933668, 0.467827]}, {'seq': 8, 'op': 'put', 'song_id': '5NDUmScXpBPg6NQS50bVTR', 'vector': [0.819289, 0.495, 0.276104, 0.603015, 0.422875]}, {'seq': 9, 'op': 'put', 'song_id': '7wOWGkw4WdV2uSnr5hvy6E', 'vector': [0.698477, 0.962, 0.000368, 0.451256, 0.525927]}, {'seq': 10, 'op': 'put', 'song_id': '5NnqBhxSQGgEkvT6sRt2zF', 'vector': [0.634518, 0.977, 0.026406, 0.80402, 0.558684]}, {'seq': 11, 'op': 'put', 'song_id': '4l1APBZCbhhaAmSBZ23neL', 'vector': [0.674112, 0.385, 0.335341, 0.721608, 0.407056]}, {'seq': 12, 'op': 'put', 'song_id': '3ddHcqV0TBPAdBiIqqa3YL', 'vector': [0.477157, 0.109, 0.995984, 0.463317, 0.218472]}, {'seq': 13, 'op': 'put', 'song_id': '1ctzNIXPvcj8hfoW4fHy8Q', 'vector': [0.369543, 0.307, 0.912651, 0.677387, 0.554583]}] full=True  (+32 ms)
+@   4242 ms  n1 -> n3    send     #370 replicate_ack shard=S1 seq=13
+@   4242 ms  n1          state    S1=replica e2, 365 songs, seq 13 S2=replica e1, 334 songs, seq 15
+@   4276 ms  n1 -> n3    deliver  #370 replicate_ack shard=S1 seq=13  (+34 ms)
+@   4294 ms  n2 -> n1    deliver  #369 catch_up_reply shard=S2 epoch=1 entries=[{'seq': 16, 'op': 'put', 'song_id': '3mpF3RIt6EfMnQPuFqcTwI', 'vector': [0.624365, 0.344, 0.913655, 0.179899, 0.275286]}, {'seq': 17, 'op': 'put', 'song_id': '3zaQRBaW4ebS0zZtBWaDmg', 'vector': [0.573604, 0.108, 0.986948, 0.159799, 0.722359]}, {'seq': 18, 'op': 'put', 'song_id': '2N4lCwOeFRX7qrbMPRcZ7d', 'vector': [0.502538, 0.71, 0.009508, 0.61206, 0.607938]}, {'seq': 19, 'op': 'put', 'song_id': '27ZE9wQ9apnPqfbfT7YjBq', 'vector': [0.147208, 0.997, 0.100402, 0.019397, 0.338626]}, {'seq': 20, 'op': 'put', 'song_id': '3R24hJQ88Zo6gWYNHFqDdn', 'vector': [0.433503, 0.471, 0.649598, 0.929648, 0.754976]}, {'seq': 21, 'op': 'put', 'song_id': '7MoPVyB6vUWwzGoo2EMGD4', 'vector': [0.478173, 0.557, 0.414659, 0.261307, 0.522509]}, {'seq': 22, 'op': 'put', 'song_id': '7FTU46fy8Aqje9Emmx1P7M', 'vector': [0.368528, 0.983, 7.1e-05, 0.41206, 0.508127]}, {'seq': 23, 'op': 'put', 'song_id': '5eqZWYQ5tbIehx00NeKXz7', 'vector': [0.818274, 0.765, 0.023695, 0.354774, 0.472622]}, {'seq': 24, 'op': 'put', 'song_id': '5voGwQrvBz8ZlhU05NZvw4', 'vector': [0.575635, 0.526, 0.153614, 0.232161, 0.378018]}, {'seq': 25, 'op': 'put', 'song_id': '0bXeqAJeMZ8U0WTYj0ieNI', 'vector': [0.229442, 0.382, 0.848394, 0.165829, 0.336699]}, {'seq': 26, 'op': 'put', 'song_id': '0t3oBzyCujukURmeDes4Zv', 'vector': [0.076954, 0.485, 0.771084, 1e-05, 0.343022]}, {'seq': 27, 'op': 'put', 'song_id': '0vOgafMoTwYqrecmVOTUCi', 'vector': [0.753299, 0.975, 0.000141, 0.672362, 0.497226]}, {'seq': 28, 'op': 'put', 'song_id': '4CWP7Zw5iq6Pwy69xlhpvl', 'vector': [0.620305, 0.533, 0.056426, 0.289447, 0.390538]}, {'seq': 29, 'op': 'put', 'song_id': '5DGSkCuKfU95P87QI3s6bu', 'vector': [0.440609, 0.788, 0.004367, 0.307538, 0.574799]}, {'seq': 30, 'op': 'put', 'song_id': '0mLzs7HA6ERXy1RZuivjBO', 'vector': [0.809137, 0.562, 0.335341, 0.843216, 0.460304]}, {'seq': 31, 'op': 'put', 'song_id': '6V2SKZhymLim16ri8A7K6h', 'vector': [0.571574, 0.274, 0.483936, 0.18392, 0.336637]}, {'seq': 32, 'op': 'put', 'song_id': '3vkQehpUmpIPXNeuQeFeDC', 'vector': [0.73401, 0.558, 0.345382, 0.549749, 0.42726]}] full=False  (+56 ms)
+@   4294 ms  n1 -> n2    send     #371 replicate_ack shard=S2 seq=32
+@   4294 ms  n1          state    S1=replica e2, 365 songs, seq 13 S2=replica e1, 351 songs, seq 32
+@   4348 ms  n1 -> n2    deliver  #371 replicate_ack shard=S2 seq=32  (+54 ms)
+@   4348 ms  n2 -> c1    send     #372 write_result write_id=42 shard=S2 status=ok
+@   4348 ms  n2 -> c1    send     #373 write_result write_id=46 shard=S2 status=ok
+@   4348 ms  n2 -> c1    send     #374 write_result write_id=52 shard=S2 status=ok
+@   4348 ms  n2 -> c1    send     #375 write_result write_id=53 shard=S2 status=ok
+@   4348 ms  n2 -> c1    send     #376 write_result write_id=54 shard=S2 status=ok
+@   4348 ms  n2 -> c1    send     #377 write_result write_id=55 shard=S2 status=ok
+@   4348 ms  n2 -> c1    send     #378 write_result write_id=59 shard=S2 status=ok
+@   4348 ms  n2 -> c1    send     #379 write_result write_id=60 shard=S2 status=ok
+@   4348 ms  n2 -> c1    send     #380 write_result write_id=69 shard=S2 status=ok
+@   4348 ms  n2 -> c1    send     #381 write_result write_id=75 shard=S2 status=ok
+@   4348 ms  n2 -> c1    send     #382 write_result write_id=76 shard=S2 status=ok
+@   4348 ms  n2 -> c1    send     #383 write_result write_id=78 shard=S2 status=ok
+@   4348 ms  n2 -> c1    send     #384 write_result write_id=81 shard=S2 status=ok
+@   4348 ms  n2 -> c1    send     #385 write_result write_id=85 shard=S2 status=ok
+@   4348 ms  n2 -> c1    send     #386 write_result write_id=87 shard=S2 status=ok
+@   4348 ms  n2 -> c1    send     #387 write_result write_id=89 shard=S2 status=ok
+@   4382 ms  n2 -> c1    deliver  #381 write_result write_id=75 shard=S2 status=ok  (+34 ms)
+@   4383 ms  n2 -> c1    deliver  #386 write_result write_id=87 shard=S2 status=ok  (+35 ms)
+@   4385 ms  n2 -> c1    deliver  #376 write_result write_id=54 shard=S2 status=ok  (+37 ms)
+@   4386 ms  n2 -> c1    deliver  #374 write_result write_id=52 shard=S2 status=ok  (+38 ms)
+@   4387 ms  n2 -> c1    deliver  #373 write_result write_id=46 shard=S2 status=ok  (+39 ms)
+@   4392 ms  n2 -> c1    deliver  #384 write_result write_id=81 shard=S2 status=ok  (+44 ms)
+@   4395 ms  n2 -> c1    deliver  #387 write_result write_id=89 shard=S2 status=ok  (+47 ms)
+@   4399 ms  n2 -> c1    deliver  #375 write_result write_id=53 shard=S2 status=ok  (+51 ms)
+@   4402 ms  n2 -> c1    deliver  #380 write_result write_id=69 shard=S2 status=ok  (+54 ms)
+@   4413 ms  n2 -> c1    deliver  #383 write_result write_id=78 shard=S2 status=ok  (+65 ms)
+@   4414 ms  n2 -> c1    deliver  #382 write_result write_id=76 shard=S2 status=ok  (+66 ms)
+@   4414 ms  n2 -> c1    deliver  #385 write_result write_id=85 shard=S2 status=ok  (+66 ms)
+@   4415 ms  n2 -> c1    deliver  #378 write_result write_id=59 shard=S2 status=ok  (+67 ms)
+@   4417 ms  n2 -> c1    deliver  #377 write_result write_id=55 shard=S2 status=ok  (+69 ms)
+@   4428 ms  n2 -> c1    deliver  #372 write_result write_id=42 shard=S2 status=ok  (+80 ms)
+@   4428 ms  n2 -> c1    deliver  #379 write_result write_id=60 shard=S2 status=ok  (+80 ms)
+@   4500 ms  c1 -> n1    send     #388 ping coord_epoch=1
+@   4500 ms  c1 -> n2    send     #389 ping coord_epoch=1
+@   4500 ms  c1 -> n3    send     #390 ping coord_epoch=1
+@   4500 ms  c2 -> c1    send     #391 ping coord_epoch=1
+@   4548 ms  c1 -> n2    deliver  #389 ping coord_epoch=1  (+48 ms)
+@   4548 ms  n2 -> c1    send     #392 pong shards={'S2': {'role': 'primary', 'epoch': 1, 'last_seq': 32}, 'S3': {'role': 'replica', 'epoch': 1, 'last_seq': 28}}
+@   4553 ms  c1 -> n1    deliver  #388 ping coord_epoch=1  (+53 ms)
+@   4553 ms  n1 -> c1    send     #393 pong shards={'S1': {'role': 'replica', 'epoch': 2, 'last_seq': 13}, 'S2': {'role': 'replica', 'epoch': 1, 'last_seq': 32}}
+@   4564 ms  c2 -> c1    deliver  #391 ping coord_epoch=1  (+64 ms)
+@   4564 ms  c1 -> c2    send     #394 pong role=active coord_epoch=1
+@   4566 ms  c1 -> n3    deliver  #390 ping coord_epoch=1  (+66 ms)
+@   4566 ms  n3 -> c1    send     #395 pong shards={'S1': {'role': 'primary', 'epoch': 2, 'last_seq': 13}, 'S3': {'role': 'primary', 'epoch': 1, 'last_seq': 28}}
+@   4585 ms  n2 -> c1    deliver  #392 pong shards={'S2': {'role': 'primary', 'epoch': 1, 'last_seq': 32}, 'S3': {'role': 'replica', 'epoch': 1, 'last_seq': 28}}  (+37 ms)
+@   4602 ms  n3 -> c1    deliver  #395 pong shards={'S1': {'role': 'primary', 'epoch': 2, 'last_seq': 13}, 'S3': {'role': 'primary', 'epoch': 1, 'last_seq': 28}}  (+36 ms)
+@   4611 ms  c1 -> c2    deliver  #394 pong role=active coord_epoch=1  (+47 ms)
+@   4612 ms  n1 -> c1    deliver  #393 pong shards={'S1': {'role': 'replica', 'epoch': 2, 'last_seq': 13}, 'S2': {'role': 'replica', 'epoch': 1, 'last_seq': 32}}  (+59 ms)
+@   5000 ms  c1 -> n1    send     #396 ping coord_epoch=1
+@   5000 ms  c1 -> n2    send     #397 ping coord_epoch=1
+@   5000 ms  c1 -> n3    send     #398 ping coord_epoch=1
+@   5000 ms  c2 -> c1    send     #399 ping coord_epoch=1
+@   5030 ms  c2 -> c1    deliver  #399 ping coord_epoch=1  (+30 ms)
+@   5030 ms  c1 -> c2    send     #400 pong role=active coord_epoch=1
+@   5032 ms  c1 -> n2    deliver  #397 ping coord_epoch=1  (+32 ms)
+@   5032 ms  n2 -> c1    send     #401 pong shards={'S2': {'role': 'primary', 'epoch': 1, 'last_seq': 32}, 'S3': {'role': 'replica', 'epoch': 1, 'last_seq': 28}}
+@   5048 ms  c1 -> n3    deliver  #398 ping coord_epoch=1  (+48 ms)
+@   5048 ms  n3 -> c1    send     #402 pong shards={'S1': {'role': 'primary', 'epoch': 2, 'last_seq': 13}, 'S3': {'role': 'primary', 'epoch': 1, 'last_seq': 28}}
+@   5078 ms  n3 -> c1    deliver  #402 pong shards={'S1': {'role': 'primary', 'epoch': 2, 'last_seq': 13}, 'S3': {'role': 'primary', 'epoch': 1, 'last_seq': 28}}  (+30 ms)
+@   5080 ms  c1 -> n1    deliver  #396 ping coord_epoch=1  (+80 ms)
+@   5080 ms  n1 -> c1    send     #403 pong shards={'S1': {'role': 'replica', 'epoch': 2, 'last_seq': 13}, 'S2': {'role': 'replica', 'epoch': 1, 'last_seq': 32}}
+@   5099 ms  c1 -> c2    deliver  #400 pong role=active coord_epoch=1  (+69 ms)
+@   5104 ms  n2 -> c1    deliver  #401 pong shards={'S2': {'role': 'primary', 'epoch': 1, 'last_seq': 32}, 'S3': {'role': 'replica', 'epoch': 1, 'last_seq': 28}}  (+72 ms)
+@   5115 ms  n1 -> c1    deliver  #403 pong shards={'S1': {'role': 'replica', 'epoch': 2, 'last_seq': 13}, 'S2': {'role': 'replica', 'epoch': 1, 'last_seq': 32}}  (+35 ms)
+@   5500 ms  c1 -> n1    send     #404 ping coord_epoch=1
+@   5500 ms  c1 -> n2    send     #405 ping coord_epoch=1
+@   5500 ms  c1 -> n3    send     #406 ping coord_epoch=1
+@   5500 ms  c2 -> c1    send     #407 ping coord_epoch=1
+@   5532 ms  c2 -> c1    deliver  #407 ping coord_epoch=1  (+32 ms)
+@   5532 ms  c1 -> c2    send     #408 pong role=active coord_epoch=1
+@   5537 ms  c1 -> n2    deliver  #405 ping coord_epoch=1  (+37 ms)
+@   5537 ms  n2 -> c1    send     #409 pong shards={'S2': {'role': 'primary', 'epoch': 1, 'last_seq': 32}, 'S3': {'role': 'replica', 'epoch': 1, 'last_seq': 28}}
+@   5556 ms  c1 -> n1    deliver  #404 ping coord_epoch=1  (+56 ms)
+@   5556 ms  n1 -> c1    send     #410 pong shards={'S1': {'role': 'replica', 'epoch': 2, 'last_seq': 13}, 'S2': {'role': 'replica', 'epoch': 1, 'last_seq': 32}}
+@   5574 ms  c1 -> c2    deliver  #408 pong role=active coord_epoch=1  (+42 ms)
+@   5580 ms  c1 -> n3    deliver  #406 ping coord_epoch=1  (+80 ms)
+@   5580 ms  n3 -> c1    send     #411 pong shards={'S1': {'role': 'primary', 'epoch': 2, 'last_seq': 13}, 'S3': {'role': 'primary', 'epoch': 1, 'last_seq': 28}}
+@   5582 ms  n2 -> c1    deliver  #409 pong shards={'S2': {'role': 'primary', 'epoch': 1, 'last_seq': 32}, 'S3': {'role': 'replica', 'epoch': 1, 'last_seq': 28}}  (+45 ms)
+@   5636 ms  n1 -> c1    deliver  #410 pong shards={'S1': {'role': 'replica', 'epoch': 2, 'last_seq': 13}, 'S2': {'role': 'replica', 'epoch': 1, 'last_seq': 32}}  (+80 ms)
+@   5647 ms  n3 -> c1    deliver  #411 pong shards={'S1': {'role': 'primary', 'epoch': 2, 'last_seq': 13}, 'S3': {'role': 'primary', 'epoch': 1, 'last_seq': 28}}  (+67 ms)
+@   6000 ms  c1 -> n1    send     #412 ping coord_epoch=1
+@   6000 ms  c1 -> n2    send     #413 ping coord_epoch=1
+@   6000 ms  c1 -> n3    send     #414 ping coord_epoch=1
+@   6000 ms  c2 -> c1    send     #415 ping coord_epoch=1
+@   6037 ms  c1 -> n3    deliver  #414 ping coord_epoch=1  (+37 ms)
+@   6037 ms  n3 -> c1    send     #416 pong shards={'S1': {'role': 'primary', 'epoch': 2, 'last_seq': 13}, 'S3': {'role': 'primary', 'epoch': 1, 'last_seq': 28}}
+@   6040 ms  c1 -> n2    deliver  #413 ping coord_epoch=1  (+40 ms)
+@   6040 ms  n2 -> c1    send     #417 pong shards={'S2': {'role': 'primary', 'epoch': 1, 'last_seq': 32}, 'S3': {'role': 'replica', 'epoch': 1, 'last_seq': 28}}
+@   6056 ms  c1 -> n1    deliver  #412 ping coord_epoch=1  (+56 ms)
+@   6056 ms  n1 -> c1    send     #418 pong shards={'S1': {'role': 'replica', 'epoch': 2, 'last_seq': 13}, 'S2': {'role': 'replica', 'epoch': 1, 'last_seq': 32}}
+@   6058 ms  c2 -> c1    deliver  #415 ping coord_epoch=1  (+58 ms)
+@   6058 ms  c1 -> c2    send     #419 pong role=active coord_epoch=1
+@   6077 ms  n3 -> c1    deliver  #416 pong shards={'S1': {'role': 'primary', 'epoch': 2, 'last_seq': 13}, 'S3': {'role': 'primary', 'epoch': 1, 'last_seq': 28}}  (+40 ms)
+@   6098 ms  c1 -> c2    deliver  #419 pong role=active coord_epoch=1  (+40 ms)
+@   6101 ms  n1 -> c1    deliver  #418 pong shards={'S1': {'role': 'replica', 'epoch': 2, 'last_seq': 13}, 'S2': {'role': 'replica', 'epoch': 1, 'last_seq': 32}}  (+45 ms)
+@   6113 ms  n2 -> c1    deliver  #417 pong shards={'S2': {'role': 'primary', 'epoch': 1, 'last_seq': 32}, 'S3': {'role': 'replica', 'epoch': 1, 'last_seq': 28}}  (+73 ms)
+@   6500 ms  c1 -> n1    send     #420 ping coord_epoch=1
+@   6500 ms  c1 -> n2    send     #421 ping coord_epoch=1
+@   6500 ms  c1 -> n3    send     #422 ping coord_epoch=1
+@   6500 ms  c2 -> c1    send     #423 ping coord_epoch=1
+@   6536 ms  c1 -> n2    deliver  #421 ping coord_epoch=1  (+36 ms)
+@   6536 ms  n2 -> c1    send     #424 pong shards={'S2': {'role': 'primary', 'epoch': 1, 'last_seq': 32}, 'S3': {'role': 'replica', 'epoch': 1, 'last_seq': 28}}
+@   6554 ms  c2 -> c1    deliver  #423 ping coord_epoch=1  (+54 ms)
+@   6554 ms  c1 -> c2    send     #425 pong role=active coord_epoch=1
+@   6557 ms  c1 -> n3    deliver  #422 ping coord_epoch=1  (+57 ms)
+@   6557 ms  n3 -> c1    send     #426 pong shards={'S1': {'role': 'primary', 'epoch': 2, 'last_seq': 13}, 'S3': {'role': 'primary', 'epoch': 1, 'last_seq': 28}}
+@   6577 ms  c1 -> n1    deliver  #420 ping coord_epoch=1  (+77 ms)
+@   6577 ms  n1 -> c1    send     #427 pong shards={'S1': {'role': 'replica', 'epoch': 2, 'last_seq': 13}, 'S2': {'role': 'replica', 'epoch': 1, 'last_seq': 32}}
+@   6600 ms  n2 -> c1    deliver  #424 pong shards={'S2': {'role': 'primary', 'epoch': 1, 'last_seq': 32}, 'S3': {'role': 'replica', 'epoch': 1, 'last_seq': 28}}  (+64 ms)
+@   6602 ms  c1 -> c2    deliver  #425 pong role=active coord_epoch=1  (+48 ms)
+@   6622 ms  n3 -> c1    deliver  #426 pong shards={'S1': {'role': 'primary', 'epoch': 2, 'last_seq': 13}, 'S3': {'role': 'primary', 'epoch': 1, 'last_seq': 28}}  (+65 ms)
+@   6623 ms  n1 -> c1    deliver  #427 pong shards={'S1': {'role': 'replica', 'epoch': 2, 'last_seq': 13}, 'S2': {'role': 'replica', 'epoch': 1, 'last_seq': 32}}  (+46 ms)
+@   7000 ms  c1 -> n1    send     #428 ping coord_epoch=1
+@   7000 ms  c1 -> n2    send     #429 ping coord_epoch=1
+@   7000 ms  c1 -> n3    send     #430 ping coord_epoch=1
+@   7000 ms  c2 -> c1    send     #431 ping coord_epoch=1
+@   7036 ms  c2 -> c1    deliver  #431 ping coord_epoch=1  (+36 ms)
+@   7036 ms  c1 -> c2    send     #432 pong role=active coord_epoch=1
+@   7050 ms  c1 -> n3    deliver  #430 ping coord_epoch=1  (+50 ms)
+@   7050 ms  n3 -> c1    send     #433 pong shards={'S1': {'role': 'primary', 'epoch': 2, 'last_seq': 13}, 'S3': {'role': 'primary', 'epoch': 1, 'last_seq': 28}}
+@   7060 ms  c1 -> n2    deliver  #429 ping coord_epoch=1  (+60 ms)
+@   7060 ms  n2 -> c1    send     #434 pong shards={'S2': {'role': 'primary', 'epoch': 1, 'last_seq': 32}, 'S3': {'role': 'replica', 'epoch': 1, 'last_seq': 28}}
+@   7075 ms  c1 -> n1    deliver  #428 ping coord_epoch=1  (+75 ms)
+@   7075 ms  n1 -> c1    send     #435 pong shards={'S1': {'role': 'replica', 'epoch': 2, 'last_seq': 13}, 'S2': {'role': 'replica', 'epoch': 1, 'last_seq': 32}}
+@   7079 ms  c1 -> c2    deliver  #432 pong role=active coord_epoch=1  (+43 ms)
+@   7107 ms  n1 -> c1    deliver  #435 pong shards={'S1': {'role': 'replica', 'epoch': 2, 'last_seq': 13}, 'S2': {'role': 'replica', 'epoch': 1, 'last_seq': 32}}  (+32 ms)
+@   7110 ms  n2 -> c1    deliver  #434 pong shards={'S2': {'role': 'primary', 'epoch': 1, 'last_seq': 32}, 'S3': {'role': 'replica', 'epoch': 1, 'last_seq': 28}}  (+50 ms)
+@   7121 ms  n3 -> c1    deliver  #433 pong shards={'S1': {'role': 'primary', 'epoch': 2, 'last_seq': 13}, 'S3': {'role': 'primary', 'epoch': 1, 'last_seq': 28}}  (+71 ms)
+@   7500 ms  c1 -> n1    send     #436 ping coord_epoch=1
+@   7500 ms  c1 -> n2    send     #437 ping coord_epoch=1
+@   7500 ms  c1 -> n3    send     #438 ping coord_epoch=1
+@   7500 ms  c2 -> c1    send     #439 ping coord_epoch=1
+@   7530 ms  c1 -> n2    deliver  #437 ping coord_epoch=1  (+30 ms)
+@   7530 ms  n2 -> c1    send     #440 pong shards={'S2': {'role': 'primary', 'epoch': 1, 'last_seq': 32}, 'S3': {'role': 'replica', 'epoch': 1, 'last_seq': 28}}
+@   7531 ms  c1 -> n1    deliver  #436 ping coord_epoch=1  (+31 ms)
+@   7531 ms  n1 -> c1    send     #441 pong shards={'S1': {'role': 'replica', 'epoch': 2, 'last_seq': 13}, 'S2': {'role': 'replica', 'epoch': 1, 'last_seq': 32}}
+@   7548 ms  c2 -> c1    deliver  #439 ping coord_epoch=1  (+48 ms)
+@   7548 ms  c1 -> c2    send     #442 pong role=active coord_epoch=1
+@   7580 ms  c1 -> n3    deliver  #438 ping coord_epoch=1  (+80 ms)
+@   7580 ms  n3 -> c1    send     #443 pong shards={'S1': {'role': 'primary', 'epoch': 2, 'last_seq': 13}, 'S3': {'role': 'primary', 'epoch': 1, 'last_seq': 28}}
+@   7598 ms  c1 -> c2    deliver  #442 pong role=active coord_epoch=1  (+50 ms)
+@   7599 ms  n1 -> c1    deliver  #441 pong shards={'S1': {'role': 'replica', 'epoch': 2, 'last_seq': 13}, 'S2': {'role': 'replica', 'epoch': 1, 'last_seq': 32}}  (+68 ms)
+@   7606 ms  n2 -> c1    deliver  #440 pong shards={'S2': {'role': 'primary', 'epoch': 1, 'last_seq': 32}, 'S3': {'role': 'replica', 'epoch': 1, 'last_seq': 28}}  (+76 ms)
+@   7638 ms  n3 -> c1    deliver  #443 pong shards={'S1': {'role': 'primary', 'epoch': 2, 'last_seq': 13}, 'S3': {'role': 'primary', 'epoch': 1, 'last_seq': 28}}  (+58 ms)
+@   8000 ms  c1 -> n1    send     #444 ping coord_epoch=1
+@   8000 ms  c1 -> n2    send     #445 ping coord_epoch=1
+@   8000 ms  c1 -> n3    send     #446 ping coord_epoch=1
+@   8000 ms  c2 -> c1    send     #447 ping coord_epoch=1

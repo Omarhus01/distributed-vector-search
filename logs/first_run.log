@@ -1,0 +1,537 @@
+scenario: first_run
+simulated time: 8000 ms
+nodes: n1, n2, n3, c1, c2
+messages: 252 sent, 248 delivered, 0 dropped
+sent by type: ping 68, pong 64, search 60, results 60
+dropped because: nothing dropped
+client requests: search 20
+
+what happened (crashes, faults, status changes, promotions):
+  nothing
+
+every event, in time order:
+@      0 ms  n1          state    S1=primary e1, 352 songs, seq 0 S2=replica e1, 319 songs, seq 0
+@      0 ms  n2          state    S2=primary e1, 319 songs, seq 0 S3=replica e1, 329 songs, seq 0
+@      0 ms  n3          state    S1=replica e1, 352 songs, seq 0 S3=primary e1, 329 songs, seq 0
+@      0 ms  c1          state    role=active e1 down=none primaries=S1:n1 e1 S2:n2 e1 S3:n3 e1
+@      0 ms  c2          state    role=standby e1 down=none primaries=S1:n1 e1 S2:n2 e1 S3:n3 e1
+@      0 ms  c1 -> n1    send     #1 ping coord_epoch=1
+@      0 ms  c1 -> n2    send     #2 ping coord_epoch=1
+@      0 ms  c1 -> n3    send     #3 ping coord_epoch=1
+@      0 ms  c2 -> c1    send     #4 ping coord_epoch=1
+@      0 ms  c1          client   search: Mundo De Oz
+@      0 ms  c1 -> n1    send     #5 search query_id=1 shard=S1 vector=[0.412183, 0.553, 0.409639, 0.331658, 0.603188] k=5
+@      0 ms  c1 -> n2    send     #6 search query_id=1 shard=S2 vector=[0.412183, 0.553, 0.409639, 0.331658, 0.603188] k=5
+@      0 ms  c1 -> n3    send     #7 search query_id=1 shard=S3 vector=[0.412183, 0.553, 0.409639, 0.331658, 0.603188] k=5
+@     34 ms  c2 -> c1    deliver  #4 ping coord_epoch=1  (+34 ms)
+@     34 ms  c1 -> c2    send     #8 pong role=active coord_epoch=1
+@     37 ms  c1 -> n2    deliver  #6 search query_id=1 shard=S2 vector=[0.412183, 0.553, 0.409639, 0.331658, 0.603188] k=5  (+37 ms)
+@     37 ms  n2 -> c1    send     #9 results query_id=1 shard=S2 hits=[['32if1HxSotoQJtS81Dv5Ev', 0.12743078580154793], ['4jhmJ6cJ80KrDkcZjMb4cQ', 0.1874799555525871], ['0jpH3aJTsu8PNTHO5TzWPv', 0.21080753200490726], ['1ijcQhtl61JvOGho1kF0cm', 0.22529502748840244], ['5HAGOSvZSwes4XujkPWCd2', 0.26628258641901464]]
+@     38 ms  c1 -> n1    deliver  #1 ping coord_epoch=1  (+38 ms)
+@     38 ms  n1 -> c1    send     #10 pong shards={'S1': {'role': 'primary', 'epoch': 1, 'last_seq': 0}, 'S2': {'role': 'replica', 'epoch': 1, 'last_seq': 0}}
+@     46 ms  c1 -> n1    deliver  #5 search query_id=1 shard=S1 vector=[0.412183, 0.553, 0.409639, 0.331658, 0.603188] k=5  (+46 ms)
+@     46 ms  n1 -> c1    send     #11 results query_id=1 shard=S1 hits=[['58GqU6yKrt3JqJMmNGT7ZZ', 0.1680009061106517], ['6PrnqAkxifshpNad1rFk5t', 0.21478917137043949], ['2D64r44j7UbSfrpZJrnu80', 0.22079496042029578], ['0IAgufC1FlOg1nZMmRZxRr', 0.22677246549790825], ['2cTaSKEc8OZdF6Tpg2QQsS', 0.2292036521393148]]
+@     61 ms  c1 -> n3    deliver  #7 search query_id=1 shard=S3 vector=[0.412183, 0.553, 0.409639, 0.331658, 0.603188] k=5  (+61 ms)
+@     61 ms  n3 -> c1    send     #12 results query_id=1 shard=S3 hits=[['6HbysdF4MEKMSH7hphe8XW', 0.12812407225420214], ['0X7Rp8TOCxPGjqq5c9MD1r', 0.13183505282738722], ['21TKHZHZb4FWeJJjPYFqPb', 0.18844337484241783], ['7sesNXHb5NdVXmCtm6f9qo', 0.22059243819541957], ['0asl8EwEHiyOAPTHF31cAg', 0.23724215783034855]]
+@     66 ms  c1 -> n2    deliver  #2 ping coord_epoch=1  (+66 ms)
+@     66 ms  n2 -> c1    send     #13 pong shards={'S2': {'role': 'primary', 'epoch': 1, 'last_seq': 0}, 'S3': {'role': 'replica', 'epoch': 1, 'last_seq': 0}}
+@     78 ms  c1 -> n3    deliver  #3 ping coord_epoch=1  (+78 ms)
+@     78 ms  n3 -> c1    send     #14 pong shards={'S1': {'role': 'replica', 'epoch': 1, 'last_seq': 0}, 'S3': {'role': 'primary', 'epoch': 1, 'last_seq': 0}}
+@     95 ms  n2 -> c1    deliver  #9 results query_id=1 shard=S2 hits=[['32if1HxSotoQJtS81Dv5Ev', 0.12743078580154793], ['4jhmJ6cJ80KrDkcZjMb4cQ', 0.1874799555525871], ['0jpH3aJTsu8PNTHO5TzWPv', 0.21080753200490726], ['1ijcQhtl61JvOGho1kF0cm', 0.22529502748840244], ['5HAGOSvZSwes4XujkPWCd2', 0.26628258641901464]]  (+58 ms)
+@     98 ms  n1 -> c1    deliver  #10 pong shards={'S1': {'role': 'primary', 'epoch': 1, 'last_seq': 0}, 'S2': {'role': 'replica', 'epoch': 1, 'last_seq': 0}}  (+60 ms)
+@    112 ms  c1 -> c2    deliver  #8 pong role=active coord_epoch=1  (+78 ms)
+@    115 ms  n3 -> c1    deliver  #12 results query_id=1 shard=S3 hits=[['6HbysdF4MEKMSH7hphe8XW', 0.12812407225420214], ['0X7Rp8TOCxPGjqq5c9MD1r', 0.13183505282738722], ['21TKHZHZb4FWeJJjPYFqPb', 0.18844337484241783], ['7sesNXHb5NdVXmCtm6f9qo', 0.22059243819541957], ['0asl8EwEHiyOAPTHF31cAg', 0.23724215783034855]]  (+54 ms)
+@    117 ms  n1 -> c1    deliver  #11 results query_id=1 shard=S1 hits=[['58GqU6yKrt3JqJMmNGT7ZZ', 0.1680009061106517], ['6PrnqAkxifshpNad1rFk5t', 0.21478917137043949], ['2D64r44j7UbSfrpZJrnu80', 0.22079496042029578], ['0IAgufC1FlOg1nZMmRZxRr', 0.22677246549790825], ['2cTaSKEc8OZdF6Tpg2QQsS', 0.2292036521393148]]  (+71 ms)
+@    121 ms  n3 -> c1    deliver  #14 pong shards={'S1': {'role': 'replica', 'epoch': 1, 'last_seq': 0}, 'S3': {'role': 'primary', 'epoch': 1, 'last_seq': 0}}  (+43 ms)
+@    146 ms  n2 -> c1    deliver  #13 pong shards={'S2': {'role': 'primary', 'epoch': 1, 'last_seq': 0}, 'S3': {'role': 'replica', 'epoch': 1, 'last_seq': 0}}  (+80 ms)
+@    300 ms  c1          client   search: Take Me Home for Christmas
+@    300 ms  c1 -> n1    send     #15 search query_id=2 shard=S1 vector=[0.704569, 0.769, 0.163655, 0.666332, 0.382267] k=5
+@    300 ms  c1 -> n2    send     #16 search query_id=2 shard=S2 vector=[0.704569, 0.769, 0.163655, 0.666332, 0.382267] k=5
+@    300 ms  c1 -> n3    send     #17 search query_id=2 shard=S3 vector=[0.704569, 0.769, 0.163655, 0.666332, 0.382267] k=5
+@    331 ms  c1 -> n3    deliver  #17 search query_id=2 shard=S3 vector=[0.704569, 0.769, 0.163655, 0.666332, 0.382267] k=5  (+31 ms)
+@    331 ms  n3 -> c1    send     #18 results query_id=2 shard=S3 hits=[['7CRfakcQM3EFAWt9Rai1Xm', 0.113429650471118], ['7EI8SfODQRCTk3AMfSOgWb', 0.13846126184965957], ['2xJcg6YRu6plN23LQhvMP0', 0.1599378474095484], ['5QqSYrL0dN5fvwQYEfltOa', 0.18358176597363912], ['1pIMxRddmCGalHnRbLFkWg', 0.18409176727654067]]
+@    336 ms  c1 -> n1    deliver  #15 search query_id=2 shard=S1 vector=[0.704569, 0.769, 0.163655, 0.666332, 0.382267] k=5  (+36 ms)
+@    336 ms  n1 -> c1    send     #19 results query_id=2 shard=S1 hits=[['51RtdCbXnBFGz1gvQIj9cA', 0.10059551503422007], ['6L7edR8ePoAiOEthSAfeBD', 0.14066522100007525], ['3O4DdB07AoPwvy1fsIToiT', 0.15294113824278932], ['7qmj6GXCoataBL3kBYBrII', 0.15640321171574448], ['5EA8K8bSRUbTbNSs2KoCDJ', 0.16871421252224128]]
+@    361 ms  c1 -> n2    deliver  #16 search query_id=2 shard=S2 vector=[0.704569, 0.769, 0.163655, 0.666332, 0.382267] k=5  (+61 ms)
+@    361 ms  n2 -> c1    send     #20 results query_id=2 shard=S2 hits=[['4Dj3XZK1W8PdCp1SkNka0B', 0.11969023450557693], ['1HSc7UcNE3xsyhUy2keaDo', 0.14347831166416758], ['4MloswMM3eu7dHZ7MOzW3i', 0.15996359591169482], ['5swhl8mbCWW9UvSFpfSuBx', 0.18263936400184935], ['1WuUHpXs5m5DN6ZflYpIBN', 0.18711196835050398]]
+@    385 ms  n3 -> c1    deliver  #18 results query_id=2 shard=S3 hits=[['7CRfakcQM3EFAWt9Rai1Xm', 0.113429650471118], ['7EI8SfODQRCTk3AMfSOgWb', 0.13846126184965957], ['2xJcg6YRu6plN23LQhvMP0', 0.1599378474095484], ['5QqSYrL0dN5fvwQYEfltOa', 0.18358176597363912], ['1pIMxRddmCGalHnRbLFkWg', 0.18409176727654067]]  (+54 ms)
+@    393 ms  n1 -> c1    deliver  #19 results query_id=2 shard=S1 hits=[['51RtdCbXnBFGz1gvQIj9cA', 0.10059551503422007], ['6L7edR8ePoAiOEthSAfeBD', 0.14066522100007525], ['3O4DdB07AoPwvy1fsIToiT', 0.15294113824278932], ['7qmj6GXCoataBL3kBYBrII', 0.15640321171574448], ['5EA8K8bSRUbTbNSs2KoCDJ', 0.16871421252224128]]  (+57 ms)
+@    429 ms  n2 -> c1    deliver  #20 results query_id=2 shard=S2 hits=[['4Dj3XZK1W8PdCp1SkNka0B', 0.11969023450557693], ['1HSc7UcNE3xsyhUy2keaDo', 0.14347831166416758], ['4MloswMM3eu7dHZ7MOzW3i', 0.15996359591169482], ['5swhl8mbCWW9UvSFpfSuBx', 0.18263936400184935], ['1WuUHpXs5m5DN6ZflYpIBN', 0.18711196835050398]]  (+68 ms)
+@    500 ms  c1 -> n1    send     #21 ping coord_epoch=1
+@    500 ms  c1 -> n2    send     #22 ping coord_epoch=1
+@    500 ms  c1 -> n3    send     #23 ping coord_epoch=1
+@    500 ms  c2 -> c1    send     #24 ping coord_epoch=1
+@    530 ms  c1 -> n3    deliver  #23 ping coord_epoch=1  (+30 ms)
+@    530 ms  n3 -> c1    send     #25 pong shards={'S1': {'role': 'replica', 'epoch': 1, 'last_seq': 0}, 'S3': {'role': 'primary', 'epoch': 1, 'last_seq': 0}}
+@    574 ms  c2 -> c1    deliver  #24 ping coord_epoch=1  (+74 ms)
+@    574 ms  c1 -> c2    send     #26 pong role=active coord_epoch=1
+@    578 ms  c1 -> n1    deliver  #21 ping coord_epoch=1  (+78 ms)
+@    578 ms  n1 -> c1    send     #27 pong shards={'S1': {'role': 'primary', 'epoch': 1, 'last_seq': 0}, 'S2': {'role': 'replica', 'epoch': 1, 'last_seq': 0}}
+@    579 ms  c1 -> n2    deliver  #22 ping coord_epoch=1  (+79 ms)
+@    579 ms  n2 -> c1    send     #28 pong shards={'S2': {'role': 'primary', 'epoch': 1, 'last_seq': 0}, 'S3': {'role': 'replica', 'epoch': 1, 'last_seq': 0}}
+@    588 ms  n3 -> c1    deliver  #25 pong shards={'S1': {'role': 'replica', 'epoch': 1, 'last_seq': 0}, 'S3': {'role': 'primary', 'epoch': 1, 'last_seq': 0}}  (+58 ms)
+@    600 ms  c1          client   search: Piece Of Your Heart
+@    600 ms  c1 -> n1    send     #29 search query_id=3 shard=S1 vector=[0.68731, 0.744, 0.040663, 0.634171, 0.509824] k=5
+@    600 ms  c1 -> n2    send     #30 search query_id=3 shard=S2 vector=[0.68731, 0.744, 0.040663, 0.634171, 0.509824] k=5
+@    600 ms  c1 -> n3    send     #31 search query_id=3 shard=S3 vector=[0.68731, 0.744, 0.040663, 0.634171, 0.509824] k=5
+@    621 ms  c1 -> c2    deliver  #26 pong role=active coord_epoch=1  (+47 ms)
+@    623 ms  n2 -> c1    deliver  #28 pong shards={'S2': {'role': 'primary', 'epoch': 1, 'last_seq': 0}, 'S3': {'role': 'replica', 'epoch': 1, 'last_seq': 0}}  (+44 ms)
+@    636 ms  c1 -> n2    deliver  #30 search query_id=3 shard=S2 vector=[0.68731, 0.744, 0.040663, 0.634171, 0.509824] k=5  (+36 ms)
+@    636 ms  n2 -> c1    send     #32 results query_id=3 shard=S2 hits=[['4hdUJ0v1blMd8s7RAa2efu', 0.037833888261715756], ['3TNu35sUx6HoPlAS3OF0K7', 0.06754776966710302], ['6FNR3CddkzolYzctA2CY6b', 0.09782548330573179], ['4MloswMM3eu7dHZ7MOzW3i', 0.10880143894269045], ['5aFGo8wHEntVxFI8IF7Wuj', 0.10926377294876834]]
+@    650 ms  c1 -> n3    deliver  #31 search query_id=3 shard=S3 vector=[0.68731, 0.744, 0.040663, 0.634171, 0.509824] k=5  (+50 ms)
+@    650 ms  n3 -> c1    send     #33 results query_id=3 shard=S3 hits=[['1fSfbrzIlBuT1XIjqRe1eM', 0.06509852828597591], ['5PZn3Pmdih7m5lTHdiUH5i', 0.08137188641662427], ['2GFJZydzCSaaGYbU03Tw0g', 0.08517974701183367], ['2z4PMFI4qjetKHd1nFsewU', 0.1191396922356273], ['39RoL49thNQaVNXDx4T8tG', 0.1337535800380685]]
+@    654 ms  n1 -> c1    deliver  #27 pong shards={'S1': {'role': 'primary', 'epoch': 1, 'last_seq': 0}, 'S2': {'role': 'replica', 'epoch': 1, 'last_seq': 0}}  (+76 ms)
+@    667 ms  c1 -> n1    deliver  #29 search query_id=3 shard=S1 vector=[0.68731, 0.744, 0.040663, 0.634171, 0.509824] k=5  (+67 ms)
+@    667 ms  n1 -> c1    send     #34 results query_id=3 shard=S1 hits=[['7qmj6GXCoataBL3kBYBrII', 0.098385961163166], ['6Ip5YsnINOOdRR0AZQBWoG', 0.11508630728718335], ['3HvgGChFNkR9sTdBSgNbba', 0.13832021641105102], ['2zJmYDvL4DDhSFnlQ3cgnR', 0.14479712477117765], ['3O4DdB07AoPwvy1fsIToiT', 0.15450445420763761]]
+@    667 ms  n2 -> c1    deliver  #32 results query_id=3 shard=S2 hits=[['4hdUJ0v1blMd8s7RAa2efu', 0.037833888261715756], ['3TNu35sUx6HoPlAS3OF0K7', 0.06754776966710302], ['6FNR3CddkzolYzctA2CY6b', 0.09782548330573179], ['4MloswMM3eu7dHZ7MOzW3i', 0.10880143894269045], ['5aFGo8wHEntVxFI8IF7Wuj', 0.10926377294876834]]  (+31 ms)
+@    681 ms  n3 -> c1    deliver  #33 results query_id=3 shard=S3 hits=[['1fSfbrzIlBuT1XIjqRe1eM', 0.06509852828597591], ['5PZn3Pmdih7m5lTHdiUH5i', 0.08137188641662427], ['2GFJZydzCSaaGYbU03Tw0g', 0.08517974701183367], ['2z4PMFI4qjetKHd1nFsewU', 0.1191396922356273], ['39RoL49thNQaVNXDx4T8tG', 0.1337535800380685]]  (+31 ms)
+@    698 ms  n1 -> c1    deliver  #34 results query_id=3 shard=S1 hits=[['7qmj6GXCoataBL3kBYBrII', 0.098385961163166], ['6Ip5YsnINOOdRR0AZQBWoG', 0.11508630728718335], ['3HvgGChFNkR9sTdBSgNbba', 0.13832021641105102], ['2zJmYDvL4DDhSFnlQ3cgnR', 0.14479712477117765], ['3O4DdB07AoPwvy1fsIToiT', 0.15450445420763761]]  (+31 ms)
+@    900 ms  c1          client   search: Good bye - Previously Unreleased
+@    900 ms  c1 -> n1    send     #35 search query_id=4 shard=S1 vector=[0.525888, 0.517, 0.180723, 0.192965, 0.559822] k=5
+@    900 ms  c1 -> n2    send     #36 search query_id=4 shard=S2 vector=[0.525888, 0.517, 0.180723, 0.192965, 0.559822] k=5
+@    900 ms  c1 -> n3    send     #37 search query_id=4 shard=S3 vector=[0.525888, 0.517, 0.180723, 0.192965, 0.559822] k=5
+@    930 ms  c1 -> n3    deliver  #37 search query_id=4 shard=S3 vector=[0.525888, 0.517, 0.180723, 0.192965, 0.559822] k=5  (+30 ms)
+@    930 ms  n3 -> c1    send     #38 results query_id=4 shard=S3 hits=[['21TKHZHZb4FWeJJjPYFqPb', 0.16763964957610716], ['4JgCLSsPYhABzfDJUSOufy', 0.19025020652288396], ['3hcwsag9pLPp3JUzKeQMk1', 0.21631350608549618], ['3zNVQ2hDCiJ5QqUiS7vVxB', 0.2191011955832282], ['0Nxb56H6D3z2ZO9BniUcNj', 0.2402623207662824]]
+@    964 ms  c1 -> n2    deliver  #36 search query_id=4 shard=S2 vector=[0.525888, 0.517, 0.180723, 0.192965, 0.559822] k=5  (+64 ms)
+@    964 ms  n2 -> c1    send     #39 results query_id=4 shard=S2 hits=[['5HAGOSvZSwes4XujkPWCd2', 0.06466301491579252], ['0KzY8h4ReWfvp6QruM4hof', 0.07808160939043203], ['5AqNUScERfTOTto1b5Mycg', 0.11190458533053953], ['2audluGyqhja0vfNTsyisW', 0.18078528417711437], ['1O73ZKgl0THUImkHW6dfAL', 0.20842370302823043]]
+@    971 ms  c1 -> n1    deliver  #35 search query_id=4 shard=S1 vector=[0.525888, 0.517, 0.180723, 0.192965, 0.559822] k=5  (+71 ms)
+@    971 ms  n1 -> c1    send     #40 results query_id=4 shard=S1 hits=[['7Ay1JeXkSBpZRMB6dYHc3k', 0.1573089682154199], ['6s4xmXtMT7WVbmCTjC48MP', 0.1647176365238404], ['2mZEu8RtvC35q1Lwjg1zMd', 0.20479713841994965], ['2hxkbjPVAtDs2PCjvF56di', 0.2118715702731256], ['1fbjqiXopUoZiXt5JQnhLv', 0.22338020721406812]]
+@    984 ms  n3 -> c1    deliver  #38 results query_id=4 shard=S3 hits=[['21TKHZHZb4FWeJJjPYFqPb', 0.16763964957610716], ['4JgCLSsPYhABzfDJUSOufy', 0.19025020652288396], ['3hcwsag9pLPp3JUzKeQMk1', 0.21631350608549618], ['3zNVQ2hDCiJ5QqUiS7vVxB', 0.2191011955832282], ['0Nxb56H6D3z2ZO9BniUcNj', 0.2402623207662824]]  (+54 ms)
+@   1000 ms  c1 -> n1    send     #41 ping coord_epoch=1
+@   1000 ms  c1 -> n2    send     #42 ping coord_epoch=1
+@   1000 ms  c1 -> n3    send     #43 ping coord_epoch=1
+@   1000 ms  c2 -> c1    send     #44 ping coord_epoch=1
+@   1014 ms  n1 -> c1    deliver  #40 results query_id=4 shard=S1 hits=[['7Ay1JeXkSBpZRMB6dYHc3k', 0.1573089682154199], ['6s4xmXtMT7WVbmCTjC48MP', 0.1647176365238404], ['2mZEu8RtvC35q1Lwjg1zMd', 0.20479713841994965], ['2hxkbjPVAtDs2PCjvF56di', 0.2118715702731256], ['1fbjqiXopUoZiXt5JQnhLv', 0.22338020721406812]]  (+43 ms)
+@   1031 ms  c1 -> n3    deliver  #43 ping coord_epoch=1  (+31 ms)
+@   1031 ms  n3 -> c1    send     #45 pong shards={'S1': {'role': 'replica', 'epoch': 1, 'last_seq': 0}, 'S3': {'role': 'primary', 'epoch': 1, 'last_seq': 0}}
+@   1037 ms  n2 -> c1    deliver  #39 results query_id=4 shard=S2 hits=[['5HAGOSvZSwes4XujkPWCd2', 0.06466301491579252], ['0KzY8h4ReWfvp6QruM4hof', 0.07808160939043203], ['5AqNUScERfTOTto1b5Mycg', 0.11190458533053953], ['2audluGyqhja0vfNTsyisW', 0.18078528417711437], ['1O73ZKgl0THUImkHW6dfAL', 0.20842370302823043]]  (+73 ms)
+@   1057 ms  c1 -> n1    deliver  #41 ping coord_epoch=1  (+57 ms)
+@   1057 ms  n1 -> c1    send     #46 pong shards={'S1': {'role': 'primary', 'epoch': 1, 'last_seq': 0}, 'S2': {'role': 'replica', 'epoch': 1, 'last_seq': 0}}
+@   1063 ms  c2 -> c1    deliver  #44 ping coord_epoch=1  (+63 ms)
+@   1063 ms  c1 -> c2    send     #47 pong role=active coord_epoch=1
+@   1075 ms  n3 -> c1    deliver  #45 pong shards={'S1': {'role': 'replica', 'epoch': 1, 'last_seq': 0}, 'S3': {'role': 'primary', 'epoch': 1, 'last_seq': 0}}  (+44 ms)
+@   1076 ms  c1 -> n2    deliver  #42 ping coord_epoch=1  (+76 ms)
+@   1076 ms  n2 -> c1    send     #48 pong shards={'S2': {'role': 'primary', 'epoch': 1, 'last_seq': 0}, 'S3': {'role': 'replica', 'epoch': 1, 'last_seq': 0}}
+@   1121 ms  c1 -> c2    deliver  #47 pong role=active coord_epoch=1  (+58 ms)
+@   1135 ms  n1 -> c1    deliver  #46 pong shards={'S1': {'role': 'primary', 'epoch': 1, 'last_seq': 0}, 'S2': {'role': 'replica', 'epoch': 1, 'last_seq': 0}}  (+78 ms)
+@   1137 ms  n2 -> c1    deliver  #48 pong shards={'S2': {'role': 'primary', 'epoch': 1, 'last_seq': 0}, 'S3': {'role': 'replica', 'epoch': 1, 'last_seq': 0}}  (+61 ms)
+@   1200 ms  c1          client   search: Badam
+@   1200 ms  c1 -> n1    send     #49 search query_id=5 shard=S1 vector=[0.720812, 0.948, 0.010341, 0.434171, 0.423804] k=5
+@   1200 ms  c1 -> n2    send     #50 search query_id=5 shard=S2 vector=[0.720812, 0.948, 0.010341, 0.434171, 0.423804] k=5
+@   1200 ms  c1 -> n3    send     #51 search query_id=5 shard=S3 vector=[0.720812, 0.948, 0.010341, 0.434171, 0.423804] k=5
+@   1244 ms  c1 -> n2    deliver  #50 search query_id=5 shard=S2 vector=[0.720812, 0.948, 0.010341, 0.434171, 0.423804] k=5  (+44 ms)
+@   1244 ms  n2 -> c1    send     #52 results query_id=5 shard=S2 hits=[['0W41SRfxknKwHBc2oaYcAQ', 0.15567801820102922], ['08EcEPky2kYjSiNJ3tC1bP', 0.15967492990134677], ['68UW3plyDDNg1dkNIZRezJ', 0.177085355345946], ['4Haz8DCrtorRcaHKR1R8yo', 0.18105336424656682], ['1Thv8uCYzyOFC7PME9J936', 0.1828680403077585]]
+@   1252 ms  c1 -> n3    deliver  #51 search query_id=5 shard=S3 vector=[0.720812, 0.948, 0.010341, 0.434171, 0.423804] k=5  (+52 ms)
+@   1252 ms  n3 -> c1    send     #53 results query_id=5 shard=S3 hits=[['3ziPHAggrmXP6Dx9Dk7wVM', 0.11729539932154202], ['4m9HfhURlzkhM8kK4SqTqM', 0.18626595969473325], ['6A6vFhLjY5lWQIExaL6Btk', 0.2023960045381331], ['0L3XCv9i9IHs8cJEVhsJ3J', 0.20496026460267852], ['1N8MFkbeTDjVmUaVnYVKFg', 0.209286334107127]]
+@   1265 ms  c1 -> n1    deliver  #49 search query_id=5 shard=S1 vector=[0.720812, 0.948, 0.010341, 0.434171, 0.423804] k=5  (+65 ms)
+@   1265 ms  n1 -> c1    send     #54 results query_id=5 shard=S1 hits=[['4TCMm1N1zoNmRYaLbYwB2k', 0.1474656770879244], ['09wPwzAhF5LSl1kK0qYsTU', 0.14816971905554788], ['7CpbhqKUedOIrcvc94p60Y', 0.17035683936373094], ['6LXhrNQTvuCNNWCca2AjDr', 0.1867565062133044], ['5RmtuRIe8FJg9FRegwCqzW', 0.1969661655488069]]
+@   1288 ms  n2 -> c1    deliver  #52 results query_id=5 shard=S2 hits=[['0W41SRfxknKwHBc2oaYcAQ', 0.15567801820102922], ['08EcEPky2kYjSiNJ3tC1bP', 0.15967492990134677], ['68UW3plyDDNg1dkNIZRezJ', 0.177085355345946], ['4Haz8DCrtorRcaHKR1R8yo', 0.18105336424656682], ['1Thv8uCYzyOFC7PME9J936', 0.1828680403077585]]  (+44 ms)
+@   1309 ms  n1 -> c1    deliver  #54 results query_id=5 shard=S1 hits=[['4TCMm1N1zoNmRYaLbYwB2k', 0.1474656770879244], ['09wPwzAhF5LSl1kK0qYsTU', 0.14816971905554788], ['7CpbhqKUedOIrcvc94p60Y', 0.17035683936373094], ['6LXhrNQTvuCNNWCca2AjDr', 0.1867565062133044], ['5RmtuRIe8FJg9FRegwCqzW', 0.1969661655488069]]  (+44 ms)
+@   1325 ms  n3 -> c1    deliver  #53 results query_id=5 shard=S3 hits=[['3ziPHAggrmXP6Dx9Dk7wVM', 0.11729539932154202], ['4m9HfhURlzkhM8kK4SqTqM', 0.18626595969473325], ['6A6vFhLjY5lWQIExaL6Btk', 0.2023960045381331], ['0L3XCv9i9IHs8cJEVhsJ3J', 0.20496026460267852], ['1N8MFkbeTDjVmUaVnYVKFg', 0.209286334107127]]  (+73 ms)
+@   1500 ms  c1 -> n1    send     #55 ping coord_epoch=1
+@   1500 ms  c1 -> n2    send     #56 ping coord_epoch=1
+@   1500 ms  c1 -> n3    send     #57 ping coord_epoch=1
+@   1500 ms  c2 -> c1    send     #58 ping coord_epoch=1
+@   1500 ms  c1          client   search: Mr Loverman
+@   1500 ms  c1 -> n1    send     #59 search query_id=6 shard=S1 vector=[0.648731, 0.526, 0.245984, 0.490452, 0.534297] k=5
+@   1500 ms  c1 -> n2    send     #60 search query_id=6 shard=S2 vector=[0.648731, 0.526, 0.245984, 0.490452, 0.534297] k=5
+@   1500 ms  c1 -> n3    send     #61 search query_id=6 shard=S3 vector=[0.648731, 0.526, 0.245984, 0.490452, 0.534297] k=5
+@   1531 ms  c2 -> c1    deliver  #58 ping coord_epoch=1  (+31 ms)
+@   1531 ms  c1 -> c2    send     #62 pong role=active coord_epoch=1
+@   1548 ms  c1 -> n3    deliver  #57 ping coord_epoch=1  (+48 ms)
+@   1548 ms  n3 -> c1    send     #63 pong shards={'S1': {'role': 'replica', 'epoch': 1, 'last_seq': 0}, 'S3': {'role': 'primary', 'epoch': 1, 'last_seq': 0}}
+@   1556 ms  c1 -> n1    deliver  #59 search query_id=6 shard=S1 vector=[0.648731, 0.526, 0.245984, 0.490452, 0.534297] k=5  (+56 ms)
+@   1556 ms  n1 -> c1    send     #64 results query_id=6 shard=S1 hits=[['4mEqYN7XWHsxutgApicsG4', 0.0919369256283893], ['0Yi8lfqXkblPopcXNUZlha', 0.1191827081627197], ['63cvMijMjlzaFq6P8HVl8U', 0.12967260576929882], ['6mwyxXRojEFweYO7r655kL', 0.1541274240523081], ['2hxkbjPVAtDs2PCjvF56di', 0.15599077715685625]]
+@   1559 ms  c1 -> n2    deliver  #56 ping coord_epoch=1  (+59 ms)
+@   1559 ms  n2 -> c1    send     #65 pong shards={'S2': {'role': 'primary', 'epoch': 1, 'last_seq': 0}, 'S3': {'role': 'replica', 'epoch': 1, 'last_seq': 0}}
+@   1565 ms  c1 -> n2    deliver  #60 search query_id=6 shard=S2 vector=[0.648731, 0.526, 0.245984, 0.490452, 0.534297] k=5  (+65 ms)
+@   1565 ms  n2 -> c1    send     #66 results query_id=6 shard=S2 hits=[['3RiMKJZdZT3TSCXIXFk5LS', 0.1273717002712926], ['1YahyCiQ9cdvBify98PK9v', 0.1445705561654931], ['7ClEMzpSQixYIBEFdyJtX4', 0.15424044847574844], ['4Uxcm6gWvxoqUdgnxKw41H', 0.16257277718609597], ['4rOQnlCSZJn7arqbEAHZoP', 0.18739291371607414]]
+@   1567 ms  c1 -> c2    deliver  #62 pong role=active coord_epoch=1  (+36 ms)
+@   1571 ms  c1 -> n3    deliver  #61 search query_id=6 shard=S3 vector=[0.648731, 0.526, 0.245984, 0.490452, 0.534297] k=5  (+71 ms)
+@   1571 ms  n3 -> c1    send     #67 results query_id=6 shard=S3 hits=[['3hcwsag9pLPp3JUzKeQMk1', 0.14406841158630151], ['23IJ5wLRhEZ9DOuia5mPiZ', 0.1644404125785386], ['2Q0vnDYHgq4M9Ax3pahjPz', 0.17269735878119274], ['68IM1CzYx1ss90EstdELgK', 0.19737592624228514], ['4WwJ8Wb10DQMlmpYEMSUHK', 0.21880856506544707]]
+@   1578 ms  c1 -> n1    deliver  #55 ping coord_epoch=1  (+78 ms)
+@   1578 ms  n1 -> c1    send     #68 pong shards={'S1': {'role': 'primary', 'epoch': 1, 'last_seq': 0}, 'S2': {'role': 'replica', 'epoch': 1, 'last_seq': 0}}
+@   1589 ms  n3 -> c1    deliver  #63 pong shards={'S1': {'role': 'replica', 'epoch': 1, 'last_seq': 0}, 'S3': {'role': 'primary', 'epoch': 1, 'last_seq': 0}}  (+41 ms)
+@   1608 ms  n3 -> c1    deliver  #67 results query_id=6 shard=S3 hits=[['3hcwsag9pLPp3JUzKeQMk1', 0.14406841158630151], ['23IJ5wLRhEZ9DOuia5mPiZ', 0.1644404125785386], ['2Q0vnDYHgq4M9Ax3pahjPz', 0.17269735878119274], ['68IM1CzYx1ss90EstdELgK', 0.19737592624228514], ['4WwJ8Wb10DQMlmpYEMSUHK', 0.21880856506544707]]  (+37 ms)
+@   1613 ms  n2 -> c1    deliver  #66 results query_id=6 shard=S2 hits=[['3RiMKJZdZT3TSCXIXFk5LS', 0.1273717002712926], ['1YahyCiQ9cdvBify98PK9v', 0.1445705561654931], ['7ClEMzpSQixYIBEFdyJtX4', 0.15424044847574844], ['4Uxcm6gWvxoqUdgnxKw41H', 0.16257277718609597], ['4rOQnlCSZJn7arqbEAHZoP', 0.18739291371607414]]  (+48 ms)
+@   1626 ms  n1 -> c1    deliver  #64 results query_id=6 shard=S1 hits=[['4mEqYN7XWHsxutgApicsG4', 0.0919369256283893], ['0Yi8lfqXkblPopcXNUZlha', 0.1191827081627197], ['63cvMijMjlzaFq6P8HVl8U', 0.12967260576929882], ['6mwyxXRojEFweYO7r655kL', 0.1541274240523081], ['2hxkbjPVAtDs2PCjvF56di', 0.15599077715685625]]  (+70 ms)
+@   1635 ms  n2 -> c1    deliver  #65 pong shards={'S2': {'role': 'primary', 'epoch': 1, 'last_seq': 0}, 'S3': {'role': 'replica', 'epoch': 1, 'last_seq': 0}}  (+76 ms)
+@   1655 ms  n1 -> c1    deliver  #68 pong shards={'S1': {'role': 'primary', 'epoch': 1, 'last_seq': 0}, 'S2': {'role': 'replica', 'epoch': 1, 'last_seq': 0}}  (+77 ms)
+@   1800 ms  c1          client   search: Last Ride of the Day
+@   1800 ms  c1 -> n1    send     #69 search query_id=7 shard=S1 vector=[0.454822, 0.951, 0.00248, 0.58392, 0.665541] k=5
+@   1800 ms  c1 -> n2    send     #70 search query_id=7 shard=S2 vector=[0.454822, 0.951, 0.00248, 0.58392, 0.665541] k=5
+@   1800 ms  c1 -> n3    send     #71 search query_id=7 shard=S3 vector=[0.454822, 0.951, 0.00248, 0.58392, 0.665541] k=5
+@   1851 ms  c1 -> n1    deliver  #69 search query_id=7 shard=S1 vector=[0.454822, 0.951, 0.00248, 0.58392, 0.665541] k=5  (+51 ms)
+@   1851 ms  n1 -> c1    send     #72 results query_id=7 shard=S1 hits=[['1zVuDtGYWtwg2Id64zrL2K', 0.0662573433666035], ['6kZtQ48c4301K3CMiToe2o', 0.06993240981833818], ['3SEWdwCLfOTBynamvaaFgB', 0.1011573210301657], ['5IhtaTempjlVlPmSgI0FQS', 0.10473160215999755], ['6q8MD6e6NHGJYgmm3MLfbF', 0.11569293117126904]]
+@   1875 ms  c1 -> n3    deliver  #71 search query_id=7 shard=S3 vector=[0.454822, 0.951, 0.00248, 0.58392, 0.665541] k=5  (+75 ms)
+@   1875 ms  n3 -> c1    send     #73 results query_id=7 shard=S3 hits=[['3cQGb2POE359G9WH81bF60', 0.11216438255079017], ['7plI8XMJN3vIlPpSQAeIuR', 0.13061764252198094], ['090LRdcD8Tzjmu0VTyvjqr', 0.13141733120483012], ['449z5UnyKYcMjkmgnItHgd', 0.15084159075666106], ['3A0t8Bg8kFoVuCZFiKhY9k', 0.1929081531247448]]
+@   1876 ms  c1 -> n2    deliver  #70 search query_id=7 shard=S2 vector=[0.454822, 0.951, 0.00248, 0.58392, 0.665541] k=5  (+76 ms)
+@   1876 ms  n2 -> c1    send     #74 results query_id=7 shard=S2 hits=[['6sIbv1oWOuma2qV907MUbk', 0.02869584956051999], ['39EDrP6jZyBGyMZw48dGkG', 0.12129918675737282], ['0DKvcH4SCRdhVYTxStKx9h', 0.13783684714545671], ['7pETV41GUutaZ6KMHMAYIH', 0.16164287539201966], ['3BiD4pnu6vXAtL0exM084x', 0.1624340825596648]]
+@   1913 ms  n1 -> c1    deliver  #72 results query_id=7 shard=S1 hits=[['1zVuDtGYWtwg2Id64zrL2K', 0.0662573433666035], ['6kZtQ48c4301K3CMiToe2o', 0.06993240981833818], ['3SEWdwCLfOTBynamvaaFgB', 0.1011573210301657], ['5IhtaTempjlVlPmSgI0FQS', 0.10473160215999755], ['6q8MD6e6NHGJYgmm3MLfbF', 0.11569293117126904]]  (+62 ms)
+@   1932 ms  n3 -> c1    deliver  #73 results query_id=7 shard=S3 hits=[['3cQGb2POE359G9WH81bF60', 0.11216438255079017], ['7plI8XMJN3vIlPpSQAeIuR', 0.13061764252198094], ['090LRdcD8Tzjmu0VTyvjqr', 0.13141733120483012], ['449z5UnyKYcMjkmgnItHgd', 0.15084159075666106], ['3A0t8Bg8kFoVuCZFiKhY9k', 0.1929081531247448]]  (+57 ms)
+@   1938 ms  n2 -> c1    deliver  #74 results query_id=7 shard=S2 hits=[['6sIbv1oWOuma2qV907MUbk', 0.02869584956051999], ['39EDrP6jZyBGyMZw48dGkG', 0.12129918675737282], ['0DKvcH4SCRdhVYTxStKx9h', 0.13783684714545671], ['7pETV41GUutaZ6KMHMAYIH', 0.16164287539201966], ['3BiD4pnu6vXAtL0exM084x', 0.1624340825596648]]  (+62 ms)
+@   2000 ms  c1 -> n1    send     #75 ping coord_epoch=1
+@   2000 ms  c1 -> n2    send     #76 ping coord_epoch=1
+@   2000 ms  c1 -> n3    send     #77 ping coord_epoch=1
+@   2000 ms  c2 -> c1    send     #78 ping coord_epoch=1
+@   2042 ms  c1 -> n2    deliver  #76 ping coord_epoch=1  (+42 ms)
+@   2042 ms  n2 -> c1    send     #79 pong shards={'S2': {'role': 'primary', 'epoch': 1, 'last_seq': 0}, 'S3': {'role': 'replica', 'epoch': 1, 'last_seq': 0}}
+@   2048 ms  c2 -> c1    deliver  #78 ping coord_epoch=1  (+48 ms)
+@   2048 ms  c1 -> c2    send     #80 pong role=active coord_epoch=1
+@   2049 ms  c1 -> n3    deliver  #77 ping coord_epoch=1  (+49 ms)
+@   2049 ms  n3 -> c1    send     #81 pong shards={'S1': {'role': 'replica', 'epoch': 1, 'last_seq': 0}, 'S3': {'role': 'primary', 'epoch': 1, 'last_seq': 0}}
+@   2072 ms  c1 -> n1    deliver  #75 ping coord_epoch=1  (+72 ms)
+@   2072 ms  n1 -> c1    send     #82 pong shards={'S1': {'role': 'primary', 'epoch': 1, 'last_seq': 0}, 'S2': {'role': 'replica', 'epoch': 1, 'last_seq': 0}}
+@   2100 ms  c1          client   search: Desconstrução
+@   2100 ms  c1 -> n1    send     #83 search query_id=8 shard=S1 vector=[0.662944, 0.238, 0.105422, 0.237186, 0.504187] k=5
+@   2100 ms  c1 -> n2    send     #84 search query_id=8 shard=S2 vector=[0.662944, 0.238, 0.105422, 0.237186, 0.504187] k=5
+@   2100 ms  c1 -> n3    send     #85 search query_id=8 shard=S3 vector=[0.662944, 0.238, 0.105422, 0.237186, 0.504187] k=5
+@   2109 ms  n2 -> c1    deliver  #79 pong shards={'S2': {'role': 'primary', 'epoch': 1, 'last_seq': 0}, 'S3': {'role': 'replica', 'epoch': 1, 'last_seq': 0}}  (+67 ms)
+@   2109 ms  c1 -> c2    deliver  #80 pong role=active coord_epoch=1  (+61 ms)
+@   2111 ms  n3 -> c1    deliver  #81 pong shards={'S1': {'role': 'replica', 'epoch': 1, 'last_seq': 0}, 'S3': {'role': 'primary', 'epoch': 1, 'last_seq': 0}}  (+62 ms)
+@   2127 ms  n1 -> c1    deliver  #82 pong shards={'S1': {'role': 'primary', 'epoch': 1, 'last_seq': 0}, 'S2': {'role': 'replica', 'epoch': 1, 'last_seq': 0}}  (+55 ms)
+@   2132 ms  c1 -> n2    deliver  #84 search query_id=8 shard=S2 vector=[0.662944, 0.238, 0.105422, 0.237186, 0.504187] k=5  (+32 ms)
+@   2132 ms  n2 -> c1    send     #86 results query_id=8 shard=S2 hits=[['2qlv4y8WQN10vGEGoH2FHW', 0.18635922459057402], ['3jMLZmglAXlcw9c6gUpx3b', 0.21216915058980654], ['5j7FeEzvAhUG8XbhzQk3i0', 0.2548566176088037], ['5AqNUScERfTOTto1b5Mycg', 0.2881858727019768], ['0KzY8h4ReWfvp6QruM4hof', 0.300864496459785]]
+@   2160 ms  c1 -> n3    deliver  #85 search query_id=8 shard=S3 vector=[0.662944, 0.238, 0.105422, 0.237186, 0.504187] k=5  (+60 ms)
+@   2160 ms  n3 -> c1    send     #87 results query_id=8 shard=S3 hits=[['6dUUIDkS5ELSG3c6jAAdSN', 0.1464343200004698], ['2BzDh1kitD9Zliv03YtKtL', 0.23842440010410007], ['45widsiUmyfH9XLK7seWTG', 0.29012149524811154], ['06Ff1LSvn5WUw2EHPMSzcg', 0.2943440437736086], ['4OGn0e78ezPoLBGgVMPNtH', 0.30458469912489033]]
+@   2167 ms  c1 -> n1    deliver  #83 search query_id=8 shard=S1 vector=[0.662944, 0.238, 0.105422, 0.237186, 0.504187] k=5  (+67 ms)
+@   2167 ms  n1 -> c1    send     #88 results query_id=8 shard=S1 hits=[['6ISmTommsQb47avYPq79yZ', 0.11431779941898815], ['6C0wbB5MMFHgTPyWuZoLV4', 0.2615902836842378], ['32IGREEfY97uQ19npMKIlO', 0.2641342912043039], ['1fbjqiXopUoZiXt5JQnhLv', 0.2925403043650567], ['6qnSA1GSwRtgHCqaD1jQin', 0.32135700721627347]]
+@   2177 ms  n2 -> c1    deliver  #86 results query_id=8 shard=S2 hits=[['2qlv4y8WQN10vGEGoH2FHW', 0.18635922459057402], ['3jMLZmglAXlcw9c6gUpx3b', 0.21216915058980654], ['5j7FeEzvAhUG8XbhzQk3i0', 0.2548566176088037], ['5AqNUScERfTOTto1b5Mycg', 0.2881858727019768], ['0KzY8h4ReWfvp6QruM4hof', 0.300864496459785]]  (+45 ms)
+@   2222 ms  n1 -> c1    deliver  #88 results query_id=8 shard=S1 hits=[['6ISmTommsQb47avYPq79yZ', 0.11431779941898815], ['6C0wbB5MMFHgTPyWuZoLV4', 0.2615902836842378], ['32IGREEfY97uQ19npMKIlO', 0.2641342912043039], ['1fbjqiXopUoZiXt5JQnhLv', 0.2925403043650567], ['6qnSA1GSwRtgHCqaD1jQin', 0.32135700721627347]]  (+55 ms)
+@   2237 ms  n3 -> c1    deliver  #87 results query_id=8 shard=S3 hits=[['6dUUIDkS5ELSG3c6jAAdSN', 0.1464343200004698], ['2BzDh1kitD9Zliv03YtKtL', 0.23842440010410007], ['45widsiUmyfH9XLK7seWTG', 0.29012149524811154], ['06Ff1LSvn5WUw2EHPMSzcg', 0.2943440437736086], ['4OGn0e78ezPoLBGgVMPNtH', 0.30458469912489033]]  (+77 ms)
+@   2400 ms  c1          client   search: Spirituelle Erneuerung
+@   2400 ms  c1 -> n1    send     #89 search query_id=9 shard=S1 vector=[0.159391, 0.226, 0.876506, 0.055276, 0.247313] k=5
+@   2400 ms  c1 -> n2    send     #90 search query_id=9 shard=S2 vector=[0.159391, 0.226, 0.876506, 0.055276, 0.247313] k=5
+@   2400 ms  c1 -> n3    send     #91 search query_id=9 shard=S3 vector=[0.159391, 0.226, 0.876506, 0.055276, 0.247313] k=5
+@   2441 ms  c1 -> n3    deliver  #91 search query_id=9 shard=S3 vector=[0.159391, 0.226, 0.876506, 0.055276, 0.247313] k=5  (+41 ms)
+@   2441 ms  n3 -> c1    send     #92 results query_id=9 shard=S3 hits=[['3P0X3hU3NF6Hj5TL6z8OPR', 0.22887480155316353], ['2wmQki14Gwt1gZUQdrWI1W', 0.24125266391897104], ['6U3Gz3tlljM3F9nIk4bzWY', 0.24499238034273635], ['4ux7902I2z2k6CAmdRYXm7', 0.33073814477166075], ['5EnVWiDYhHRSVbcYw16Fo7', 0.37373684601334134]]
+@   2456 ms  c1 -> n1    deliver  #89 search query_id=9 shard=S1 vector=[0.159391, 0.226, 0.876506, 0.055276, 0.247313] k=5  (+56 ms)
+@   2456 ms  n1 -> c1    send     #93 results query_id=9 shard=S1 hits=[['1ewrD3hYHITiHpwEuQBOSQ', 0.1103574903031054], ['7zY46aSULMG2pDG2fMlaI7', 0.11918113517247601], ['04JGyy8CHRDXyh5Cfso5sv', 0.1277134539976114], ['4qZ3qGSX3SdFMuAfKfaTrc', 0.17699735356778645], ['5Kbk6C4AiUFB15XxDMtG0e', 0.2201215460671672]]
+@   2472 ms  c1 -> n2    deliver  #90 search query_id=9 shard=S2 vector=[0.159391, 0.226, 0.876506, 0.055276, 0.247313] k=5  (+72 ms)
+@   2472 ms  n2 -> c1    send     #94 results query_id=9 shard=S2 hits=[['2gMfOAs6YdVpZsunYWjpUM', 0.1862702484161118], ['0TCQVIvfxdmwEbswLAJPl4', 0.19191734825700363], ['3RbAhVb297X0g0dQVN03L1', 0.2565792878039847], ['1WEMtHLpmeV1jmCCYmeHHB', 0.2606654269710504], ['2kyEgPaAW8wdpvevPnkf0Z', 0.26991053042258284]]
+@   2494 ms  n3 -> c1    deliver  #92 results query_id=9 shard=S3 hits=[['3P0X3hU3NF6Hj5TL6z8OPR', 0.22887480155316353], ['2wmQki14Gwt1gZUQdrWI1W', 0.24125266391897104], ['6U3Gz3tlljM3F9nIk4bzWY', 0.24499238034273635], ['4ux7902I2z2k6CAmdRYXm7', 0.33073814477166075], ['5EnVWiDYhHRSVbcYw16Fo7', 0.37373684601334134]]  (+53 ms)
+@   2500 ms  c1 -> n1    send     #95 ping coord_epoch=1
+@   2500 ms  c1 -> n2    send     #96 ping coord_epoch=1
+@   2500 ms  c1 -> n3    send     #97 ping coord_epoch=1
+@   2500 ms  c2 -> c1    send     #98 ping coord_epoch=1
+@   2521 ms  n1 -> c1    deliver  #93 results query_id=9 shard=S1 hits=[['1ewrD3hYHITiHpwEuQBOSQ', 0.1103574903031054], ['7zY46aSULMG2pDG2fMlaI7', 0.11918113517247601], ['04JGyy8CHRDXyh5Cfso5sv', 0.1277134539976114], ['4qZ3qGSX3SdFMuAfKfaTrc', 0.17699735356778645], ['5Kbk6C4AiUFB15XxDMtG0e', 0.2201215460671672]]  (+65 ms)
+@   2546 ms  n2 -> c1    deliver  #94 results query_id=9 shard=S2 hits=[['2gMfOAs6YdVpZsunYWjpUM', 0.1862702484161118], ['0TCQVIvfxdmwEbswLAJPl4', 0.19191734825700363], ['3RbAhVb297X0g0dQVN03L1', 0.2565792878039847], ['1WEMtHLpmeV1jmCCYmeHHB', 0.2606654269710504], ['2kyEgPaAW8wdpvevPnkf0Z', 0.26991053042258284]]  (+74 ms)
+@   2553 ms  c2 -> c1    deliver  #98 ping coord_epoch=1  (+53 ms)
+@   2553 ms  c1 -> c2    send     #99 pong role=active coord_epoch=1
+@   2573 ms  c1 -> n2    deliver  #96 ping coord_epoch=1  (+73 ms)
+@   2573 ms  n2 -> c1    send     #100 pong shards={'S2': {'role': 'primary', 'epoch': 1, 'last_seq': 0}, 'S3': {'role': 'replica', 'epoch': 1, 'last_seq': 0}}
+@   2577 ms  c1 -> n3    deliver  #97 ping coord_epoch=1  (+77 ms)
+@   2577 ms  n3 -> c1    send     #101 pong shards={'S1': {'role': 'replica', 'epoch': 1, 'last_seq': 0}, 'S3': {'role': 'primary', 'epoch': 1, 'last_seq': 0}}
+@   2579 ms  c1 -> n1    deliver  #95 ping coord_epoch=1  (+79 ms)
+@   2579 ms  n1 -> c1    send     #102 pong shards={'S1': {'role': 'primary', 'epoch': 1, 'last_seq': 0}, 'S2': {'role': 'replica', 'epoch': 1, 'last_seq': 0}}
+@   2588 ms  c1 -> c2    deliver  #99 pong role=active coord_epoch=1  (+35 ms)
+@   2631 ms  n2 -> c1    deliver  #100 pong shards={'S2': {'role': 'primary', 'epoch': 1, 'last_seq': 0}, 'S3': {'role': 'replica', 'epoch': 1, 'last_seq': 0}}  (+58 ms)
+@   2641 ms  n1 -> c1    deliver  #102 pong shards={'S1': {'role': 'primary', 'epoch': 1, 'last_seq': 0}, 'S2': {'role': 'replica', 'epoch': 1, 'last_seq': 0}}  (+62 ms)
+@   2649 ms  n3 -> c1    deliver  #101 pong shards={'S1': {'role': 'replica', 'epoch': 1, 'last_seq': 0}, 'S3': {'role': 'primary', 'epoch': 1, 'last_seq': 0}}  (+72 ms)
+@   2700 ms  c1          client   search: Baila Para Mi
+@   2700 ms  c1 -> n1    send     #103 search query_id=10 shard=S1 vector=[0.769543, 0.887, 0.086747, 0.973869, 0.627007] k=5
+@   2700 ms  c1 -> n2    send     #104 search query_id=10 shard=S2 vector=[0.769543, 0.887, 0.086747, 0.973869, 0.627007] k=5
+@   2700 ms  c1 -> n3    send     #105 search query_id=10 shard=S3 vector=[0.769543, 0.887, 0.086747, 0.973869, 0.627007] k=5
+@   2736 ms  c1 -> n1    deliver  #103 search query_id=10 shard=S1 vector=[0.769543, 0.887, 0.086747, 0.973869, 0.627007] k=5  (+36 ms)
+@   2736 ms  n1 -> c1    send     #106 results query_id=10 shard=S1 hits=[['7963PdJLGFUHyc4a0qydqI', 0.0938292966402285], ['1fVZxmQ9PqxcbMqTUFIVHx', 0.15114650859348353], ['3AQbm1gIpyyqIV1MSyERkE', 0.17425649609125043], ['6o7RI92scC7x0d0exhdyvA', 0.18782787540192214], ['3sHEKLFX5F1cmQNDzlsvZp', 0.20467182043701077]]
+@   2740 ms  c1 -> n3    deliver  #105 search query_id=10 shard=S3 vector=[0.769543, 0.887, 0.086747, 0.973869, 0.627007] k=5  (+40 ms)
+@   2740 ms  n3 -> c1    send     #107 results query_id=10 shard=S3 hits=[['0Sdf3I1NiG3LH7QedbQm2t', 0.13602256063977033], ['21AziTMaZwcLflGMAj85o5', 0.14297366842184614], ['5jR2lmFzDVVahRlBzuV4HP', 0.14317479393035631], ['59wVkfF56di2L5g3KMCLH1', 0.16541855520466864], ['5aQoLhwKz5Vxjh63P7XfYi', 0.1671895982530013]]
+@   2779 ms  c1 -> n2    deliver  #104 search query_id=10 shard=S2 vector=[0.769543, 0.887, 0.086747, 0.973869, 0.627007] k=5  (+79 ms)
+@   2779 ms  n2 -> c1    send     #108 results query_id=10 shard=S2 hits=[['14o6crwwu4mZ9BN6RDOuMw', 0.1185671377153045], ['67ZZqOrQH4Bshguxw9GPkh', 0.14307326792591263], ['7EDhnC7KDEWhEf8usTF20d', 0.15039929756484896], ['3egSwvRPqL8BaaGkUaxqOc', 0.16129779271273362], ['5yf7KwimprrLD0k9ERKo3B', 0.17146700282561655]]
+@   2795 ms  n3 -> c1    deliver  #107 results query_id=10 shard=S3 hits=[['0Sdf3I1NiG3LH7QedbQm2t', 0.13602256063977033], ['21AziTMaZwcLflGMAj85o5', 0.14297366842184614], ['5jR2lmFzDVVahRlBzuV4HP', 0.14317479393035631], ['59wVkfF56di2L5g3KMCLH1', 0.16541855520466864], ['5aQoLhwKz5Vxjh63P7XfYi', 0.1671895982530013]]  (+55 ms)
+@   2799 ms  n1 -> c1    deliver  #106 results query_id=10 shard=S1 hits=[['7963PdJLGFUHyc4a0qydqI', 0.0938292966402285], ['1fVZxmQ9PqxcbMqTUFIVHx', 0.15114650859348353], ['3AQbm1gIpyyqIV1MSyERkE', 0.17425649609125043], ['6o7RI92scC7x0d0exhdyvA', 0.18782787540192214], ['3sHEKLFX5F1cmQNDzlsvZp', 0.20467182043701077]]  (+63 ms)
+@   2832 ms  n2 -> c1    deliver  #108 results query_id=10 shard=S2 hits=[['14o6crwwu4mZ9BN6RDOuMw', 0.1185671377153045], ['67ZZqOrQH4Bshguxw9GPkh', 0.14307326792591263], ['7EDhnC7KDEWhEf8usTF20d', 0.15039929756484896], ['3egSwvRPqL8BaaGkUaxqOc', 0.16129779271273362], ['5yf7KwimprrLD0k9ERKo3B', 0.17146700282561655]]  (+53 ms)
+@   3000 ms  c1 -> n1    send     #109 ping coord_epoch=1
+@   3000 ms  c1 -> n2    send     #110 ping coord_epoch=1
+@   3000 ms  c1 -> n3    send     #111 ping coord_epoch=1
+@   3000 ms  c2 -> c1    send     #112 ping coord_epoch=1
+@   3000 ms  c1          client   search: Av längtan till dig
+@   3000 ms  c1 -> n1    send     #113 search query_id=11 shard=S1 vector=[0.549239, 0.193, 0.824297, 0.535678, 0.482677] k=5
+@   3000 ms  c1 -> n2    send     #114 search query_id=11 shard=S2 vector=[0.549239, 0.193, 0.824297, 0.535678, 0.482677] k=5
+@   3000 ms  c1 -> n3    send     #115 search query_id=11 shard=S3 vector=[0.549239, 0.193, 0.824297, 0.535678, 0.482677] k=5
+@   3031 ms  c1 -> n3    deliver  #111 ping coord_epoch=1  (+31 ms)
+@   3031 ms  n3 -> c1    send     #116 pong shards={'S1': {'role': 'replica', 'epoch': 1, 'last_seq': 0}, 'S3': {'role': 'primary', 'epoch': 1, 'last_seq': 0}}
+@   3032 ms  c1 -> n1    deliver  #113 search query_id=11 shard=S1 vector=[0.549239, 0.193, 0.824297, 0.535678, 0.482677] k=5  (+32 ms)
+@   3032 ms  n1 -> c1    send     #117 results query_id=11 shard=S1 hits=[['0wuFmpRrUeadc71MuEYPgl', 0.09862748172289502], ['5s0M5MAHdkOBTxMBCBOHFr', 0.12952909387855685], ['4YWeZa7AfJArkijVVq8ayc', 0.14559927555451638], ['1GGPUkn7gZtsxoMdLqwHms', 0.19738722916389503], ['2U2goWDTnxAYwFJDSrRy4a', 0.2093771343461363]]
+@   3049 ms  c1 -> n2    deliver  #114 search query_id=11 shard=S2 vector=[0.549239, 0.193, 0.824297, 0.535678, 0.482677] k=5  (+49 ms)
+@   3049 ms  n2 -> c1    send     #118 results query_id=11 shard=S2 hits=[['5BagMLXQRdSzbzzK5oRwzv', 0.07489232650278663], ['6VScORohpeHSfdLkPUZuZX', 0.13704269327476024], ['3qgUOxcOSf5Lf6MfUCkThu', 0.163844868027656], ['2FOHl882HZGCdnetbhiEFE', 0.1905126678071566], ['5fSCYh1lTUep7vxSJKKrmp', 0.21093217618466847]]
+@   3060 ms  c2 -> c1    deliver  #112 ping coord_epoch=1  (+60 ms)
+@   3060 ms  c1 -> c2    send     #119 pong role=active coord_epoch=1
+@   3061 ms  c1 -> n1    deliver  #109 ping coord_epoch=1  (+61 ms)
+@   3061 ms  n1 -> c1    send     #120 pong shards={'S1': {'role': 'primary', 'epoch': 1, 'last_seq': 0}, 'S2': {'role': 'replica', 'epoch': 1, 'last_seq': 0}}
+@   3075 ms  c1 -> n3    deliver  #115 search query_id=11 shard=S3 vector=[0.549239, 0.193, 0.824297, 0.535678, 0.482677] k=5  (+75 ms)
+@   3075 ms  n3 -> c1    send     #121 results query_id=11 shard=S3 hits=[['20A2Xe76p9wxUFLbbzZjTM', 0.11905915947544739], ['2y9tVVMuq6c6o7NtIf88Jd', 0.17901984402573917], ['6md0jXzz5rg8WJxG80lcPG', 0.22777080784639633], ['4oyjyN00E3VDWcguBoZ85o', 0.23104485507580558], ['0CgtJy4Hj4t7hmLTHb9mTX', 0.2310889414251578]]
+@   3076 ms  c1 -> n2    deliver  #110 ping coord_epoch=1  (+76 ms)
+@   3076 ms  n2 -> c1    send     #122 pong shards={'S2': {'role': 'primary', 'epoch': 1, 'last_seq': 0}, 'S3': {'role': 'replica', 'epoch': 1, 'last_seq': 0}}
+@   3099 ms  n1 -> c1    deliver  #117 results query_id=11 shard=S1 hits=[['0wuFmpRrUeadc71MuEYPgl', 0.09862748172289502], ['5s0M5MAHdkOBTxMBCBOHFr', 0.12952909387855685], ['4YWeZa7AfJArkijVVq8ayc', 0.14559927555451638], ['1GGPUkn7gZtsxoMdLqwHms', 0.19738722916389503], ['2U2goWDTnxAYwFJDSrRy4a', 0.2093771343461363]]  (+67 ms)
+@   3100 ms  n3 -> c1    deliver  #116 pong shards={'S1': {'role': 'replica', 'epoch': 1, 'last_seq': 0}, 'S3': {'role': 'primary', 'epoch': 1, 'last_seq': 0}}  (+69 ms)
+@   3115 ms  c1 -> c2    deliver  #119 pong role=active coord_epoch=1  (+55 ms)
+@   3115 ms  n3 -> c1    deliver  #121 results query_id=11 shard=S3 hits=[['20A2Xe76p9wxUFLbbzZjTM', 0.11905915947544739], ['2y9tVVMuq6c6o7NtIf88Jd', 0.17901984402573917], ['6md0jXzz5rg8WJxG80lcPG', 0.22777080784639633], ['4oyjyN00E3VDWcguBoZ85o', 0.23104485507580558], ['0CgtJy4Hj4t7hmLTHb9mTX', 0.2310889414251578]]  (+40 ms)
+@   3116 ms  n2 -> c1    deliver  #118 results query_id=11 shard=S2 hits=[['5BagMLXQRdSzbzzK5oRwzv', 0.07489232650278663], ['6VScORohpeHSfdLkPUZuZX', 0.13704269327476024], ['3qgUOxcOSf5Lf6MfUCkThu', 0.163844868027656], ['2FOHl882HZGCdnetbhiEFE', 0.1905126678071566], ['5fSCYh1lTUep7vxSJKKrmp', 0.21093217618466847]]  (+67 ms)
+@   3116 ms  n2 -> c1    deliver  #122 pong shards={'S2': {'role': 'primary', 'epoch': 1, 'last_seq': 0}, 'S3': {'role': 'replica', 'epoch': 1, 'last_seq': 0}}  (+40 ms)
+@   3132 ms  n1 -> c1    deliver  #120 pong shards={'S1': {'role': 'primary', 'epoch': 1, 'last_seq': 0}, 'S2': {'role': 'replica', 'epoch': 1, 'last_seq': 0}}  (+71 ms)
+@   3300 ms  c1          client   search: Midnight Blue Train (single / 2005)
+@   3300 ms  c1 -> n1    send     #123 search query_id=12 shard=S1 vector=[0.486294, 0.57, 0.410643, 0.250251, 0.576126] k=5
+@   3300 ms  c1 -> n2    send     #124 search query_id=12 shard=S2 vector=[0.486294, 0.57, 0.410643, 0.250251, 0.576126] k=5
+@   3300 ms  c1 -> n3    send     #125 search query_id=12 shard=S3 vector=[0.486294, 0.57, 0.410643, 0.250251, 0.576126] k=5
+@   3330 ms  c1 -> n3    deliver  #125 search query_id=12 shard=S3 vector=[0.486294, 0.57, 0.410643, 0.250251, 0.576126] k=5  (+30 ms)
+@   3330 ms  n3 -> c1    send     #126 results query_id=12 shard=S3 hits=[['0X7Rp8TOCxPGjqq5c9MD1r', 0.08013449297275178], ['6HbysdF4MEKMSH7hphe8XW', 0.1747091459912731], ['21TKHZHZb4FWeJJjPYFqPb', 0.18435704432974617], ['3qxNT7aipw9k0RSFxbzV8O', 0.1867898987820273], ['2xzrwtnHmDyezhpjl9IQia', 0.2247398825598163]]
+@   3344 ms  c1 -> n2    deliver  #124 search query_id=12 shard=S2 vector=[0.486294, 0.57, 0.410643, 0.250251, 0.576126] k=5  (+44 ms)
+@   3344 ms  n2 -> c1    send     #127 results query_id=12 shard=S2 hits=[['32if1HxSotoQJtS81Dv5Ev', 0.13385194183126375], ['1ijcQhtl61JvOGho1kF0cm', 0.19655667782855918], ['4jhmJ6cJ80KrDkcZjMb4cQ', 0.2089822900534875], ['1O73ZKgl0THUImkHW6dfAL', 0.21870185211835771], ['5HAGOSvZSwes4XujkPWCd2', 0.22556889629113316]]
+@   3362 ms  c1 -> n1    deliver  #123 search query_id=12 shard=S1 vector=[0.486294, 0.57, 0.410643, 0.250251, 0.576126] k=5  (+62 ms)
+@   3362 ms  n1 -> c1    send     #128 results query_id=12 shard=S1 hits=[['58GqU6yKrt3JqJMmNGT7ZZ', 0.13309797505597148], ['2mZEu8RtvC35q1Lwjg1zMd', 0.16741928223773986], ['2hxkbjPVAtDs2PCjvF56di', 0.21146002396197727], ['2cTaSKEc8OZdF6Tpg2QQsS', 0.22396784408035006], ['3nqqDo8CcCLke3ZoTgiOKf', 0.22714879603026739]]
+@   3386 ms  n2 -> c1    deliver  #127 results query_id=12 shard=S2 hits=[['32if1HxSotoQJtS81Dv5Ev', 0.13385194183126375], ['1ijcQhtl61JvOGho1kF0cm', 0.19655667782855918], ['4jhmJ6cJ80KrDkcZjMb4cQ', 0.2089822900534875], ['1O73ZKgl0THUImkHW6dfAL', 0.21870185211835771], ['5HAGOSvZSwes4XujkPWCd2', 0.22556889629113316]]  (+42 ms)
+@   3409 ms  n3 -> c1    deliver  #126 results query_id=12 shard=S3 hits=[['0X7Rp8TOCxPGjqq5c9MD1r', 0.08013449297275178], ['6HbysdF4MEKMSH7hphe8XW', 0.1747091459912731], ['21TKHZHZb4FWeJJjPYFqPb', 0.18435704432974617], ['3qxNT7aipw9k0RSFxbzV8O', 0.1867898987820273], ['2xzrwtnHmDyezhpjl9IQia', 0.2247398825598163]]  (+79 ms)
+@   3426 ms  n1 -> c1    deliver  #128 results query_id=12 shard=S1 hits=[['58GqU6yKrt3JqJMmNGT7ZZ', 0.13309797505597148], ['2mZEu8RtvC35q1Lwjg1zMd', 0.16741928223773986], ['2hxkbjPVAtDs2PCjvF56di', 0.21146002396197727], ['2cTaSKEc8OZdF6Tpg2QQsS', 0.22396784408035006], ['3nqqDo8CcCLke3ZoTgiOKf', 0.22714879603026739]]  (+64 ms)
+@   3500 ms  c1 -> n1    send     #129 ping coord_epoch=1
+@   3500 ms  c1 -> n2    send     #130 ping coord_epoch=1
+@   3500 ms  c1 -> n3    send     #131 ping coord_epoch=1
+@   3500 ms  c2 -> c1    send     #132 ping coord_epoch=1
+@   3544 ms  c1 -> n2    deliver  #130 ping coord_epoch=1  (+44 ms)
+@   3544 ms  n2 -> c1    send     #133 pong shards={'S2': {'role': 'primary', 'epoch': 1, 'last_seq': 0}, 'S3': {'role': 'replica', 'epoch': 1, 'last_seq': 0}}
+@   3555 ms  c1 -> n3    deliver  #131 ping coord_epoch=1  (+55 ms)
+@   3555 ms  n3 -> c1    send     #134 pong shards={'S1': {'role': 'replica', 'epoch': 1, 'last_seq': 0}, 'S3': {'role': 'primary', 'epoch': 1, 'last_seq': 0}}
+@   3562 ms  c2 -> c1    deliver  #132 ping coord_epoch=1  (+62 ms)
+@   3562 ms  c1 -> c2    send     #135 pong role=active coord_epoch=1
+@   3565 ms  c1 -> n1    deliver  #129 ping coord_epoch=1  (+65 ms)
+@   3565 ms  n1 -> c1    send     #136 pong shards={'S1': {'role': 'primary', 'epoch': 1, 'last_seq': 0}, 'S2': {'role': 'replica', 'epoch': 1, 'last_seq': 0}}
+@   3596 ms  n2 -> c1    deliver  #133 pong shards={'S2': {'role': 'primary', 'epoch': 1, 'last_seq': 0}, 'S3': {'role': 'replica', 'epoch': 1, 'last_seq': 0}}  (+52 ms)
+@   3600 ms  c1          client   search: Slippery People - 2005 Remaster
+@   3600 ms  c1 -> n1    send     #137 search query_id=13 shard=S1 vector=[0.903553, 0.63, 0.008795, 0.832161, 0.428168] k=5
+@   3600 ms  c1 -> n2    send     #138 search query_id=13 shard=S2 vector=[0.903553, 0.63, 0.008795, 0.832161, 0.428168] k=5
+@   3600 ms  c1 -> n3    send     #139 search query_id=13 shard=S3 vector=[0.903553, 0.63, 0.008795, 0.832161, 0.428168] k=5
+@   3614 ms  c1 -> c2    deliver  #135 pong role=active coord_epoch=1  (+52 ms)
+@   3621 ms  n3 -> c1    deliver  #134 pong shards={'S1': {'role': 'replica', 'epoch': 1, 'last_seq': 0}, 'S3': {'role': 'primary', 'epoch': 1, 'last_seq': 0}}  (+66 ms)
+@   3624 ms  n1 -> c1    deliver  #136 pong shards={'S1': {'role': 'primary', 'epoch': 1, 'last_seq': 0}, 'S2': {'role': 'replica', 'epoch': 1, 'last_seq': 0}}  (+59 ms)
+@   3647 ms  c1 -> n1    deliver  #137 search query_id=13 shard=S1 vector=[0.903553, 0.63, 0.008795, 0.832161, 0.428168] k=5  (+47 ms)
+@   3647 ms  n1 -> c1    send     #140 results query_id=13 shard=S1 hits=[['46isbLazuTWYLoIgQka2L5', 0.14664957833215886], ['4cexElUa8dC41ns1YW1pF0', 0.14773830326966664], ['1r6cqbmfVlAZYrrJMhBk7K', 0.18394546927554375], ['0XVF3UyzEoIoQsGNBlz9gz', 0.18746576841919704], ['1DA1HMWSAGuL9UWZlAWer6', 0.19649763785348673]]
+@   3665 ms  c1 -> n3    deliver  #139 search query_id=13 shard=S3 vector=[0.903553, 0.63, 0.008795, 0.832161, 0.428168] k=5  (+65 ms)
+@   3665 ms  n3 -> c1    send     #141 results query_id=13 shard=S3 hits=[['6eN9ojhdC7vf72Fb8HBgP9', 0.14770010567023975], ['2UxHigf7Mmgkm03eJ5xe9b', 0.1609467554472597], ['1n2AYj4E5hgkgKBBw1BaO3', 0.17784419303142848], ['2CGhzWArXQZG86V1Ztv4Q2', 0.20800076594570513], ['6ZqWXWIh6yy2tfJwX0xnO3', 0.21512829703690778]]
+@   3672 ms  c1 -> n2    deliver  #138 search query_id=13 shard=S2 vector=[0.903553, 0.63, 0.008795, 0.832161, 0.428168] k=5  (+72 ms)
+@   3672 ms  n2 -> c1    send     #142 results query_id=13 shard=S2 hits=[['0XPWOuLNzlgrV4H6JKd5kk', 0.03136039366780974], ['58r4JuwHhXLAkttkaUZfLw', 0.13111681640430414], ['6uz9eJxcD9HmyRgWmk9h9H', 0.1413730737304669], ['1qy1BWTJMXW4Q1oVbB4ybO', 0.14717060404170393], ['6rGz0FddK18McPSG6lNlip', 0.17399084319009442]]
+@   3702 ms  n2 -> c1    deliver  #142 results query_id=13 shard=S2 hits=[['0XPWOuLNzlgrV4H6JKd5kk', 0.03136039366780974], ['58r4JuwHhXLAkttkaUZfLw', 0.13111681640430414], ['6uz9eJxcD9HmyRgWmk9h9H', 0.1413730737304669], ['1qy1BWTJMXW4Q1oVbB4ybO', 0.14717060404170393], ['6rGz0FddK18McPSG6lNlip', 0.17399084319009442]]  (+30 ms)
+@   3715 ms  n1 -> c1    deliver  #140 results query_id=13 shard=S1 hits=[['46isbLazuTWYLoIgQka2L5', 0.14664957833215886], ['4cexElUa8dC41ns1YW1pF0', 0.14773830326966664], ['1r6cqbmfVlAZYrrJMhBk7K', 0.18394546927554375], ['0XVF3UyzEoIoQsGNBlz9gz', 0.18746576841919704], ['1DA1HMWSAGuL9UWZlAWer6', 0.19649763785348673]]  (+68 ms)
+@   3741 ms  n3 -> c1    deliver  #141 results query_id=13 shard=S3 hits=[['6eN9ojhdC7vf72Fb8HBgP9', 0.14770010567023975], ['2UxHigf7Mmgkm03eJ5xe9b', 0.1609467554472597], ['1n2AYj4E5hgkgKBBw1BaO3', 0.17784419303142848], ['2CGhzWArXQZG86V1Ztv4Q2', 0.20800076594570513], ['6ZqWXWIh6yy2tfJwX0xnO3', 0.21512829703690778]]  (+76 ms)
+@   3900 ms  c1          client   search: Jungle Drum
+@   3900 ms  c1 -> n1    send     #143 search query_id=14 shard=S1 vector=[0.646701, 0.89, 0.131526, 0.862312, 0.486149] k=5
+@   3900 ms  c1 -> n2    send     #144 search query_id=14 shard=S2 vector=[0.646701, 0.89, 0.131526, 0.862312, 0.486149] k=5
+@   3900 ms  c1 -> n3    send     #145 search query_id=14 shard=S3 vector=[0.646701, 0.89, 0.131526, 0.862312, 0.486149] k=5
+@   3954 ms  c1 -> n1    deliver  #143 search query_id=14 shard=S1 vector=[0.646701, 0.89, 0.131526, 0.862312, 0.486149] k=5  (+54 ms)
+@   3954 ms  n1 -> c1    send     #146 results query_id=14 shard=S1 hits=[['6o7RI92scC7x0d0exhdyvA', 0.1041543093971633], ['3Q2YTJihx6gPSyEgSzi44U', 0.11587505258251231], ['40KeMi4kkYpAlT1VmjrxDb', 0.1362779301721302], ['6gjWaNJ7hRldKF76o5ruFe', 0.14179847679717864], ['5z4AXu1gorKi6CU08B6uEk', 0.14851824514180062]]
+@   3977 ms  c1 -> n3    deliver  #145 search query_id=14 shard=S3 vector=[0.646701, 0.89, 0.131526, 0.862312, 0.486149] k=5  (+77 ms)
+@   3977 ms  n3 -> c1    send     #147 results query_id=14 shard=S3 hits=[['5aQoLhwKz5Vxjh63P7XfYi', 0.11869542510981625], ['0q6UFfew9uxNgxqWM0Q7wd', 0.1259596730902395], ['3y82llo6mdfHpUw9hgSeqX', 0.1269236386060532], ['5OHNTGHfzm41FeJJdSUPSM', 0.14109799270365256], ['3u5GmyJP2MU3tEJgyiAG2T', 0.14256581422276518]]
+@   3980 ms  c1 -> n2    deliver  #144 search query_id=14 shard=S2 vector=[0.646701, 0.89, 0.131526, 0.862312, 0.486149] k=5  (+80 ms)
+@   3980 ms  n2 -> c1    send     #148 results query_id=14 shard=S2 hits=[['1ARMzxkdm9zZVADKViuYS9', 0.10775225698796287], ['6wXdVXcWyAKbtnytIdgsYS', 0.11736741392737599], ['5sqPE9h98DkO5ms20NUiUg', 0.13669273231960802], ['67ZZqOrQH4Bshguxw9GPkh', 0.13808852692747509], ['3iPBvMNzfa9e4RkWa6biwC', 0.14228377600766715]]
+@   4000 ms  c1 -> n1    send     #149 ping coord_epoch=1
+@   4000 ms  c1 -> n2    send     #150 ping coord_epoch=1
+@   4000 ms  c1 -> n3    send     #151 ping coord_epoch=1
+@   4000 ms  c2 -> c1    send     #152 ping coord_epoch=1
+@   4015 ms  n3 -> c1    deliver  #147 results query_id=14 shard=S3 hits=[['5aQoLhwKz5Vxjh63P7XfYi', 0.11869542510981625], ['0q6UFfew9uxNgxqWM0Q7wd', 0.1259596730902395], ['3y82llo6mdfHpUw9hgSeqX', 0.1269236386060532], ['5OHNTGHfzm41FeJJdSUPSM', 0.14109799270365256], ['3u5GmyJP2MU3tEJgyiAG2T', 0.14256581422276518]]  (+38 ms)
+@   4016 ms  n1 -> c1    deliver  #146 results query_id=14 shard=S1 hits=[['6o7RI92scC7x0d0exhdyvA', 0.1041543093971633], ['3Q2YTJihx6gPSyEgSzi44U', 0.11587505258251231], ['40KeMi4kkYpAlT1VmjrxDb', 0.1362779301721302], ['6gjWaNJ7hRldKF76o5ruFe', 0.14179847679717864], ['5z4AXu1gorKi6CU08B6uEk', 0.14851824514180062]]  (+62 ms)
+@   4043 ms  n2 -> c1    deliver  #148 results query_id=14 shard=S2 hits=[['1ARMzxkdm9zZVADKViuYS9', 0.10775225698796287], ['6wXdVXcWyAKbtnytIdgsYS', 0.11736741392737599], ['5sqPE9h98DkO5ms20NUiUg', 0.13669273231960802], ['67ZZqOrQH4Bshguxw9GPkh', 0.13808852692747509], ['3iPBvMNzfa9e4RkWa6biwC', 0.14228377600766715]]  (+63 ms)
+@   4043 ms  c1 -> n3    deliver  #151 ping coord_epoch=1  (+43 ms)
+@   4043 ms  n3 -> c1    send     #153 pong shards={'S1': {'role': 'replica', 'epoch': 1, 'last_seq': 0}, 'S3': {'role': 'primary', 'epoch': 1, 'last_seq': 0}}
+@   4057 ms  c2 -> c1    deliver  #152 ping coord_epoch=1  (+57 ms)
+@   4057 ms  c1 -> c2    send     #154 pong role=active coord_epoch=1
+@   4065 ms  c1 -> n2    deliver  #150 ping coord_epoch=1  (+65 ms)
+@   4065 ms  n2 -> c1    send     #155 pong shards={'S2': {'role': 'primary', 'epoch': 1, 'last_seq': 0}, 'S3': {'role': 'replica', 'epoch': 1, 'last_seq': 0}}
+@   4076 ms  n3 -> c1    deliver  #153 pong shards={'S1': {'role': 'replica', 'epoch': 1, 'last_seq': 0}, 'S3': {'role': 'primary', 'epoch': 1, 'last_seq': 0}}  (+33 ms)
+@   4079 ms  c1 -> n1    deliver  #149 ping coord_epoch=1  (+79 ms)
+@   4079 ms  n1 -> c1    send     #156 pong shards={'S1': {'role': 'primary', 'epoch': 1, 'last_seq': 0}, 'S2': {'role': 'replica', 'epoch': 1, 'last_seq': 0}}
+@   4117 ms  c1 -> c2    deliver  #154 pong role=active coord_epoch=1  (+60 ms)
+@   4118 ms  n2 -> c1    deliver  #155 pong shards={'S2': {'role': 'primary', 'epoch': 1, 'last_seq': 0}, 'S3': {'role': 'replica', 'epoch': 1, 'last_seq': 0}}  (+53 ms)
+@   4145 ms  n1 -> c1    deliver  #156 pong shards={'S1': {'role': 'primary', 'epoch': 1, 'last_seq': 0}, 'S2': {'role': 'replica', 'epoch': 1, 'last_seq': 0}}  (+66 ms)
+@   4200 ms  c1          client   search: El aire de la calle
+@   4200 ms  c1 -> n1    send     #157 search query_id=15 shard=S1 vector=[0.766497, 0.614, 0.528112, 0.891457, 0.410853] k=5
+@   4200 ms  c1 -> n2    send     #158 search query_id=15 shard=S2 vector=[0.766497, 0.614, 0.528112, 0.891457, 0.410853] k=5
+@   4200 ms  c1 -> n3    send     #159 search query_id=15 shard=S3 vector=[0.766497, 0.614, 0.528112, 0.891457, 0.410853] k=5
+@   4242 ms  c1 -> n2    deliver  #158 search query_id=15 shard=S2 vector=[0.766497, 0.614, 0.528112, 0.891457, 0.410853] k=5  (+42 ms)
+@   4242 ms  n2 -> c1    send     #160 results query_id=15 shard=S2 hits=[['5JW9gM2wG8dE4fvLbkvHcy', 0.1757149999886179], ['5tELOEXo8pkuKb9EeSghXt', 0.1929240703437495], ['7b4TVBg0ia6mDUafJjeH0N', 0.20654825915267355], ['4F3GHDGt4yznPzdn9ScHYq', 0.26746249861616117], ['7JJmb5XwzOO8jgpou264Ml', 0.2979208932955189]]
+@   4262 ms  c1 -> n3    deliver  #159 search query_id=15 shard=S3 vector=[0.766497, 0.614, 0.528112, 0.891457, 0.410853] k=5  (+62 ms)
+@   4262 ms  n3 -> c1    send     #161 results query_id=15 shard=S3 hits=[['055xoYPMw5bQYFxlbBZ123', 0.08511027402728766], ['7tnOSv6Q3GreYZQWarWIz4', 0.10928876537412252], ['7Kvr4zY7aNcHzhXHmLxVN1', 0.1125887612108775], ['1WXzAqsM3KICUiL0tspOkW', 0.17032185212414758], ['3CQ50kvvvUIWMIOlUrvTBm', 0.17260769071510107]]
+@   4265 ms  c1 -> n1    deliver  #157 search query_id=15 shard=S1 vector=[0.766497, 0.614, 0.528112, 0.891457, 0.410853] k=5  (+65 ms)
+@   4265 ms  n1 -> c1    send     #162 results query_id=15 shard=S1 hits=[['0Dsj4OiiWw4WkgbAkQaMY1', 0.1351650995967524], ['5Dz8nrwQlPLE68WaTEIqY5', 0.16845261463984468], ['0Ne4nzvVi5FQXwiYCkjUqX', 0.20266290628282232], ['50IsRhksHs6Uic61RaGoed', 0.21530792132664325], ['4SrXpaZtMokUhhFkgzDMpK', 0.23700076052409616]]
+@   4298 ms  n2 -> c1    deliver  #160 results query_id=15 shard=S2 hits=[['5JW9gM2wG8dE4fvLbkvHcy', 0.1757149999886179], ['5tELOEXo8pkuKb9EeSghXt', 0.1929240703437495], ['7b4TVBg0ia6mDUafJjeH0N', 0.20654825915267355], ['4F3GHDGt4yznPzdn9ScHYq', 0.26746249861616117], ['7JJmb5XwzOO8jgpou264Ml', 0.2979208932955189]]  (+56 ms)
+@   4317 ms  n1 -> c1    deliver  #162 results query_id=15 shard=S1 hits=[['0Dsj4OiiWw4WkgbAkQaMY1', 0.1351650995967524], ['5Dz8nrwQlPLE68WaTEIqY5', 0.16845261463984468], ['0Ne4nzvVi5FQXwiYCkjUqX', 0.20266290628282232], ['50IsRhksHs6Uic61RaGoed', 0.21530792132664325], ['4SrXpaZtMokUhhFkgzDMpK', 0.23700076052409616]]  (+52 ms)
+@   4323 ms  n3 -> c1    deliver  #161 results query_id=15 shard=S3 hits=[['055xoYPMw5bQYFxlbBZ123', 0.08511027402728766], ['7tnOSv6Q3GreYZQWarWIz4', 0.10928876537412252], ['7Kvr4zY7aNcHzhXHmLxVN1', 0.1125887612108775], ['1WXzAqsM3KICUiL0tspOkW', 0.17032185212414758], ['3CQ50kvvvUIWMIOlUrvTBm', 0.17260769071510107]]  (+61 ms)
+@   4500 ms  c1 -> n1    send     #163 ping coord_epoch=1
+@   4500 ms  c1 -> n2    send     #164 ping coord_epoch=1
+@   4500 ms  c1 -> n3    send     #165 ping coord_epoch=1
+@   4500 ms  c2 -> c1    send     #166 ping coord_epoch=1
+@   4500 ms  c1          client   search: Noaptea Nimanui
+@   4500 ms  c1 -> n1    send     #167 search query_id=16 shard=S1 vector=[0.273096, 0.913, 0.000232, 0.155779, 0.403107] k=5
+@   4500 ms  c1 -> n2    send     #168 search query_id=16 shard=S2 vector=[0.273096, 0.913, 0.000232, 0.155779, 0.403107] k=5
+@   4500 ms  c1 -> n3    send     #169 search query_id=16 shard=S3 vector=[0.273096, 0.913, 0.000232, 0.155779, 0.403107] k=5
+@   4530 ms  c1 -> n3    deliver  #165 ping coord_epoch=1  (+30 ms)
+@   4530 ms  n3 -> c1    send     #170 pong shards={'S1': {'role': 'replica', 'epoch': 1, 'last_seq': 0}, 'S3': {'role': 'primary', 'epoch': 1, 'last_seq': 0}}
+@   4552 ms  c1 -> n2    deliver  #164 ping coord_epoch=1  (+52 ms)
+@   4552 ms  n2 -> c1    send     #171 pong shards={'S2': {'role': 'primary', 'epoch': 1, 'last_seq': 0}, 'S3': {'role': 'replica', 'epoch': 1, 'last_seq': 0}}
+@   4556 ms  c1 -> n1    deliver  #163 ping coord_epoch=1  (+56 ms)
+@   4556 ms  n1 -> c1    send     #172 pong shards={'S1': {'role': 'primary', 'epoch': 1, 'last_seq': 0}, 'S2': {'role': 'replica', 'epoch': 1, 'last_seq': 0}}
+@   4564 ms  c2 -> c1    deliver  #166 ping coord_epoch=1  (+64 ms)
+@   4564 ms  c1 -> c2    send     #173 pong role=active coord_epoch=1
+@   4564 ms  c1 -> n1    deliver  #167 search query_id=16 shard=S1 vector=[0.273096, 0.913, 0.000232, 0.155779, 0.403107] k=5  (+64 ms)
+@   4564 ms  n1 -> c1    send     #174 results query_id=16 shard=S1 hits=[['3bhjayogyBpFaOT91JQQLG', 0.09440471797002518], ['6pNVaFHQqN8enURB2dcVxr', 0.1064916395544739], ['0qZfhc3NDoeWKomjWX3DBU', 0.1093914787129235], ['4GRgeMNKXKSqmkKRqzoXB7', 0.13511048392704397], ['56iv5TqfvxVa4zLMs6SvmP', 0.1735294776428489]]
+@   4569 ms  c1 -> n2    deliver  #168 search query_id=16 shard=S2 vector=[0.273096, 0.913, 0.000232, 0.155779, 0.403107] k=5  (+69 ms)
+@   4569 ms  n2 -> c1    send     #175 results query_id=16 shard=S2 hits=[['1I7svqfHDQ5mJLjgKaJlh5', 0.08123554853018475], ['0V9vSWEA68zl8AFxewA1Gm', 0.08833210594115819], ['1E0yt5XSdjE9NOu897RilW', 0.11455980911733396], ['5wWRdIjndDOh1j4OXAPpdD', 0.12108162402693483], ['2tZXHn7C9QibvCjbDSO0rT', 0.1337314734309018]]
+@   4580 ms  c1 -> n3    deliver  #169 search query_id=16 shard=S3 vector=[0.273096, 0.913, 0.000232, 0.155779, 0.403107] k=5  (+80 ms)
+@   4580 ms  n3 -> c1    send     #176 results query_id=16 shard=S3 hits=[['5s944C3ziYbQKqpm7IYqFr', 0.14640528291356153], ['5qG4mrKUlmGce1FA4wGrr7', 0.1520856942549167], ['4HlVUapocBDBqkPtET2knz', 0.1846155511678255], ['4PLTg9CoKRCzXP1ViIK9HU', 0.19679373977085757], ['2ICxlnvhk4Kz8YjTAr22k0', 0.21355554900540516]]
+@   4595 ms  n1 -> c1    deliver  #174 results query_id=16 shard=S1 hits=[['3bhjayogyBpFaOT91JQQLG', 0.09440471797002518], ['6pNVaFHQqN8enURB2dcVxr', 0.1064916395544739], ['0qZfhc3NDoeWKomjWX3DBU', 0.1093914787129235], ['4GRgeMNKXKSqmkKRqzoXB7', 0.13511048392704397], ['56iv5TqfvxVa4zLMs6SvmP', 0.1735294776428489]]  (+31 ms)
+@   4599 ms  n3 -> c1    deliver  #170 pong shards={'S1': {'role': 'replica', 'epoch': 1, 'last_seq': 0}, 'S3': {'role': 'primary', 'epoch': 1, 'last_seq': 0}}  (+69 ms)
+@   4603 ms  n2 -> c1    deliver  #171 pong shards={'S2': {'role': 'primary', 'epoch': 1, 'last_seq': 0}, 'S3': {'role': 'replica', 'epoch': 1, 'last_seq': 0}}  (+51 ms)
+@   4613 ms  n2 -> c1    deliver  #175 results query_id=16 shard=S2 hits=[['1I7svqfHDQ5mJLjgKaJlh5', 0.08123554853018475], ['0V9vSWEA68zl8AFxewA1Gm', 0.08833210594115819], ['1E0yt5XSdjE9NOu897RilW', 0.11455980911733396], ['5wWRdIjndDOh1j4OXAPpdD', 0.12108162402693483], ['2tZXHn7C9QibvCjbDSO0rT', 0.1337314734309018]]  (+44 ms)
+@   4615 ms  n1 -> c1    deliver  #172 pong shards={'S1': {'role': 'primary', 'epoch': 1, 'last_seq': 0}, 'S2': {'role': 'replica', 'epoch': 1, 'last_seq': 0}}  (+59 ms)
+@   4632 ms  c1 -> c2    deliver  #173 pong role=active coord_epoch=1  (+68 ms)
+@   4650 ms  n3 -> c1    deliver  #176 results query_id=16 shard=S3 hits=[['5s944C3ziYbQKqpm7IYqFr', 0.14640528291356153], ['5qG4mrKUlmGce1FA4wGrr7', 0.1520856942549167], ['4HlVUapocBDBqkPtET2knz', 0.1846155511678255], ['4PLTg9CoKRCzXP1ViIK9HU', 0.19679373977085757], ['2ICxlnvhk4Kz8YjTAr22k0', 0.21355554900540516]]  (+70 ms)
+@   4800 ms  c1          client   search: Let Me Die
+@   4800 ms  c1 -> n1    send     #177 search query_id=17 shard=S1 vector=[0.51066, 0.37, 0.771084, 0.102513, 0.324454] k=5
+@   4800 ms  c1 -> n2    send     #178 search query_id=17 shard=S2 vector=[0.51066, 0.37, 0.771084, 0.102513, 0.324454] k=5
+@   4800 ms  c1 -> n3    send     #179 search query_id=17 shard=S3 vector=[0.51066, 0.37, 0.771084, 0.102513, 0.324454] k=5
+@   4841 ms  c1 -> n1    deliver  #177 search query_id=17 shard=S1 vector=[0.51066, 0.37, 0.771084, 0.102513, 0.324454] k=5  (+41 ms)
+@   4841 ms  n1 -> c1    send     #180 results query_id=17 shard=S1 hits=[['176s8JW6yBZn0Nn1e8jgHX', 0.20737773527310008], ['4WiUPMZxY0QVDQ9UVkjPix', 0.21167641992909833], ['4jb16FwQt75m6nogSOZwBu', 0.2320696604922754], ['3sHl6w5wL2D2XxQdAWiz5i', 0.23489295182699715], ['1ndhpiJgFIjK2TbQAEKrbM', 0.24737716903546292]]
+@   4865 ms  c1 -> n2    deliver  #178 search query_id=17 shard=S2 vector=[0.51066, 0.37, 0.771084, 0.102513, 0.324454] k=5  (+65 ms)
+@   4865 ms  n2 -> c1    send     #181 results query_id=17 shard=S2 hits=[['3sjiHBkn28c9FDyasXJqZf', 0.1540212045434004], ['1tsRYe8D2uVAj0I17BCmQJ', 0.19045486534084655], ['519WGo9DQCtYP72a7Lmprj', 0.20758701231290938], ['2Cv9iOD22UTRwaDluwebKx', 0.2425383985660827], ['0v6v4ycE1TJpkhDNGJRVar', 0.25304828947258273]]
+@   4867 ms  c1 -> n3    deliver  #179 search query_id=17 shard=S3 vector=[0.51066, 0.37, 0.771084, 0.102513, 0.324454] k=5  (+67 ms)
+@   4867 ms  n3 -> c1    send     #182 results query_id=17 shard=S3 hits=[['0ymfFsWTnT4JKViMPZ3rid', 0.09787488849035791], ['71EGDqRmdmC1Y4w5ZNM14B', 0.21642218639270788], ['1q32AhBbgDPdBr5VyCRHq6', 0.24528735725878734], ['6Z5ryvEQNRdk9YQ7GbI4Wh', 0.24528882004893737], ['1td6b58gC8XtZ87OTDtoWk', 0.26754048907408384]]
+@   4882 ms  n1 -> c1    deliver  #180 results query_id=17 shard=S1 hits=[['176s8JW6yBZn0Nn1e8jgHX', 0.20737773527310008], ['4WiUPMZxY0QVDQ9UVkjPix', 0.21167641992909833], ['4jb16FwQt75m6nogSOZwBu', 0.2320696604922754], ['3sHl6w5wL2D2XxQdAWiz5i', 0.23489295182699715], ['1ndhpiJgFIjK2TbQAEKrbM', 0.24737716903546292]]  (+41 ms)
+@   4900 ms  n2 -> c1    deliver  #181 results query_id=17 shard=S2 hits=[['3sjiHBkn28c9FDyasXJqZf', 0.1540212045434004], ['1tsRYe8D2uVAj0I17BCmQJ', 0.19045486534084655], ['519WGo9DQCtYP72a7Lmprj', 0.20758701231290938], ['2Cv9iOD22UTRwaDluwebKx', 0.2425383985660827], ['0v6v4ycE1TJpkhDNGJRVar', 0.25304828947258273]]  (+35 ms)
+@   4932 ms  n3 -> c1    deliver  #182 results query_id=17 shard=S3 hits=[['0ymfFsWTnT4JKViMPZ3rid', 0.09787488849035791], ['71EGDqRmdmC1Y4w5ZNM14B', 0.21642218639270788], ['1q32AhBbgDPdBr5VyCRHq6', 0.24528735725878734], ['6Z5ryvEQNRdk9YQ7GbI4Wh', 0.24528882004893737], ['1td6b58gC8XtZ87OTDtoWk', 0.26754048907408384]]  (+65 ms)
+@   5000 ms  c1 -> n1    send     #183 ping coord_epoch=1
+@   5000 ms  c1 -> n2    send     #184 ping coord_epoch=1
+@   5000 ms  c1 -> n3    send     #185 ping coord_epoch=1
+@   5000 ms  c2 -> c1    send     #186 ping coord_epoch=1
+@   5032 ms  c1 -> n2    deliver  #184 ping coord_epoch=1  (+32 ms)
+@   5032 ms  n2 -> c1    send     #187 pong shards={'S2': {'role': 'primary', 'epoch': 1, 'last_seq': 0}, 'S3': {'role': 'replica', 'epoch': 1, 'last_seq': 0}}
+@   5034 ms  c2 -> c1    deliver  #186 ping coord_epoch=1  (+34 ms)
+@   5034 ms  c1 -> c2    send     #188 pong role=active coord_epoch=1
+@   5046 ms  c1 -> n1    deliver  #183 ping coord_epoch=1  (+46 ms)
+@   5046 ms  n1 -> c1    send     #189 pong shards={'S1': {'role': 'primary', 'epoch': 1, 'last_seq': 0}, 'S2': {'role': 'replica', 'epoch': 1, 'last_seq': 0}}
+@   5065 ms  c1 -> c2    deliver  #188 pong role=active coord_epoch=1  (+31 ms)
+@   5067 ms  n2 -> c1    deliver  #187 pong shards={'S2': {'role': 'primary', 'epoch': 1, 'last_seq': 0}, 'S3': {'role': 'replica', 'epoch': 1, 'last_seq': 0}}  (+35 ms)
+@   5073 ms  c1 -> n3    deliver  #185 ping coord_epoch=1  (+73 ms)
+@   5073 ms  n3 -> c1    send     #190 pong shards={'S1': {'role': 'replica', 'epoch': 1, 'last_seq': 0}, 'S3': {'role': 'primary', 'epoch': 1, 'last_seq': 0}}
+@   5100 ms  c1          client   search: WALK IN THE PARK
+@   5100 ms  c1 -> n1    send     #191 search query_id=18 shard=S1 vector=[0.970558, 0.519, 0.071486, 0.531658, 0.542618] k=5
+@   5100 ms  c1 -> n2    send     #192 search query_id=18 shard=S2 vector=[0.970558, 0.519, 0.071486, 0.531658, 0.542618] k=5
+@   5100 ms  c1 -> n3    send     #193 search query_id=18 shard=S3 vector=[0.970558, 0.519, 0.071486, 0.531658, 0.542618] k=5
+@   5103 ms  n3 -> c1    deliver  #190 pong shards={'S1': {'role': 'replica', 'epoch': 1, 'last_seq': 0}, 'S3': {'role': 'primary', 'epoch': 1, 'last_seq': 0}}  (+30 ms)
+@   5104 ms  n1 -> c1    deliver  #189 pong shards={'S1': {'role': 'primary', 'epoch': 1, 'last_seq': 0}, 'S2': {'role': 'replica', 'epoch': 1, 'last_seq': 0}}  (+58 ms)
+@   5147 ms  c1 -> n3    deliver  #193 search query_id=18 shard=S3 vector=[0.970558, 0.519, 0.071486, 0.531658, 0.542618] k=5  (+47 ms)
+@   5147 ms  n3 -> c1    send     #194 results query_id=18 shard=S3 hits=[['4rTg32mR6ETu2Aw30LPibh', 0.18286020598533737], ['0wJMDTFRqqzYfBu1LbNBeY', 0.18983036615884197], ['2CGhzWArXQZG86V1Ztv4Q2', 0.2548975608572982], ['5RDFTdftUZQ0VCjviQaNm2', 0.2577178276448877], ['41oY4WCTj5kccfesTVFnvN', 0.272126089592674]]
+@   5178 ms  c1 -> n1    deliver  #191 search query_id=18 shard=S1 vector=[0.970558, 0.519, 0.071486, 0.531658, 0.542618] k=5  (+78 ms)
+@   5178 ms  n1 -> c1    send     #195 results query_id=18 shard=S1 hits=[['2GqCEJpzmD81AJ2H0Hyz5T', 0.09616056319510613], ['0VljLybFVhAQbc5qBDHawU', 0.11903699662709906], ['6YL3u5DlRkS0q6aoljEhhk', 0.17550875388709253], ['0VpwHOIAAWoeOgM8KFoirT', 0.21547036771444936], ['0XVF3UyzEoIoQsGNBlz9gz', 0.226114534486397]]
+@   5178 ms  c1 -> n2    deliver  #192 search query_id=18 shard=S2 vector=[0.970558, 0.519, 0.071486, 0.531658, 0.542618] k=5  (+78 ms)
+@   5178 ms  n2 -> c1    send     #196 results query_id=18 shard=S2 hits=[['4OuiDQdjh3I7aswGHyT0rC', 0.22185490445559233], ['5DxXgozhkPLgrbKFY91w0c', 0.23837026202318115], ['3w9rbjxB0vGRaEZH0G2qCo', 0.25851504732606967], ['6uz9eJxcD9HmyRgWmk9h9H', 0.26930542123581547], ['5swhl8mbCWW9UvSFpfSuBx', 0.27600966360256307]]
+@   5192 ms  n3 -> c1    deliver  #194 results query_id=18 shard=S3 hits=[['4rTg32mR6ETu2Aw30LPibh', 0.18286020598533737], ['0wJMDTFRqqzYfBu1LbNBeY', 0.18983036615884197], ['2CGhzWArXQZG86V1Ztv4Q2', 0.2548975608572982], ['5RDFTdftUZQ0VCjviQaNm2', 0.2577178276448877], ['41oY4WCTj5kccfesTVFnvN', 0.272126089592674]]  (+45 ms)
+@   5215 ms  n2 -> c1    deliver  #196 results query_id=18 shard=S2 hits=[['4OuiDQdjh3I7aswGHyT0rC', 0.22185490445559233], ['5DxXgozhkPLgrbKFY91w0c', 0.23837026202318115], ['3w9rbjxB0vGRaEZH0G2qCo', 0.25851504732606967], ['6uz9eJxcD9HmyRgWmk9h9H', 0.26930542123581547], ['5swhl8mbCWW9UvSFpfSuBx', 0.27600966360256307]]  (+37 ms)
+@   5225 ms  n1 -> c1    deliver  #195 results query_id=18 shard=S1 hits=[['2GqCEJpzmD81AJ2H0Hyz5T', 0.09616056319510613], ['0VljLybFVhAQbc5qBDHawU', 0.11903699662709906], ['6YL3u5DlRkS0q6aoljEhhk', 0.17550875388709253], ['0VpwHOIAAWoeOgM8KFoirT', 0.21547036771444936], ['0XVF3UyzEoIoQsGNBlz9gz', 0.226114534486397]]  (+47 ms)
+@   5400 ms  c1          client   search: Ulepimy dziś bałwana? - z filmu "Kraina lodu"
+@   5400 ms  c1 -> n1    send     #197 search query_id=19 shard=S1 vector=[0.320812, 0.118, 0.908635, 0.153769, 0.190363] k=5
+@   5400 ms  c1 -> n2    send     #198 search query_id=19 shard=S2 vector=[0.320812, 0.118, 0.908635, 0.153769, 0.190363] k=5
+@   5400 ms  c1 -> n3    send     #199 search query_id=19 shard=S3 vector=[0.320812, 0.118, 0.908635, 0.153769, 0.190363] k=5
+@   5441 ms  c1 -> n2    deliver  #198 search query_id=19 shard=S2 vector=[0.320812, 0.118, 0.908635, 0.153769, 0.190363] k=5  (+41 ms)
+@   5441 ms  n2 -> c1    send     #200 results query_id=19 shard=S2 hits=[['1hiWYCNFjrBkunLBo528Z7', 0.14622760730450318], ['6UercFDayTyW9wICDOHukW', 0.1889734555195517], ['4umW3q5Cl7PHx7DMQvwYFa', 0.19806292836116507], ['2gMfOAs6YdVpZsunYWjpUM', 0.25255324871796836], ['0x4WfZkQ3rTlUgHm8ngBdb', 0.2695118561102647]]
+@   5452 ms  c1 -> n3    deliver  #199 search query_id=19 shard=S3 vector=[0.320812, 0.118, 0.908635, 0.153769, 0.190363] k=5  (+52 ms)
+@   5452 ms  n3 -> c1    send     #201 results query_id=19 shard=S3 hits=[['2wmQki14Gwt1gZUQdrWI1W', 0.1639220360750805], ['6U3Gz3tlljM3F9nIk4bzWY', 0.18819469548581863], ['7pWAX5kJBULFTDNiH8oB42', 0.2274112471097241], ['3P0X3hU3NF6Hj5TL6z8OPR', 0.23934652624803227], ['5JG7sDluJPAh8zcW2JuxvS', 0.2955359407550967]]
+@   5469 ms  c1 -> n1    deliver  #197 search query_id=19 shard=S1 vector=[0.320812, 0.118, 0.908635, 0.153769, 0.190363] k=5  (+69 ms)
+@   5469 ms  n1 -> c1    send     #202 results query_id=19 shard=S1 hits=[['4Vbwap6K56bB5sYnBBD6GY', 0.1619131352268864], ['28GCsymrcDUXXLC12nkhp3', 0.19180568697251915], ['7dsDIENmLdbXdjbkzCMxAT', 0.20173291533857335], ['3ue8Wc8I52nGNMwj6LPpjE', 0.20354898472603591], ['7zY46aSULMG2pDG2fMlaI7', 0.2351909417388348]]
+@   5486 ms  n3 -> c1    deliver  #201 results query_id=19 shard=S3 hits=[['2wmQki14Gwt1gZUQdrWI1W', 0.1639220360750805], ['6U3Gz3tlljM3F9nIk4bzWY', 0.18819469548581863], ['7pWAX5kJBULFTDNiH8oB42', 0.2274112471097241], ['3P0X3hU3NF6Hj5TL6z8OPR', 0.23934652624803227], ['5JG7sDluJPAh8zcW2JuxvS', 0.2955359407550967]]  (+34 ms)
+@   5489 ms  n2 -> c1    deliver  #200 results query_id=19 shard=S2 hits=[['1hiWYCNFjrBkunLBo528Z7', 0.14622760730450318], ['6UercFDayTyW9wICDOHukW', 0.1889734555195517], ['4umW3q5Cl7PHx7DMQvwYFa', 0.19806292836116507], ['2gMfOAs6YdVpZsunYWjpUM', 0.25255324871796836], ['0x4WfZkQ3rTlUgHm8ngBdb', 0.2695118561102647]]  (+48 ms)
+@   5500 ms  c1 -> n1    send     #203 ping coord_epoch=1
+@   5500 ms  c1 -> n2    send     #204 ping coord_epoch=1
+@   5500 ms  c1 -> n3    send     #205 ping coord_epoch=1
+@   5500 ms  c2 -> c1    send     #206 ping coord_epoch=1
+@   5509 ms  n1 -> c1    deliver  #202 results query_id=19 shard=S1 hits=[['4Vbwap6K56bB5sYnBBD6GY', 0.1619131352268864], ['28GCsymrcDUXXLC12nkhp3', 0.19180568697251915], ['7dsDIENmLdbXdjbkzCMxAT', 0.20173291533857335], ['3ue8Wc8I52nGNMwj6LPpjE', 0.20354898472603591], ['7zY46aSULMG2pDG2fMlaI7', 0.2351909417388348]]  (+40 ms)
+@   5540 ms  c1 -> n1    deliver  #203 ping coord_epoch=1  (+40 ms)
+@   5540 ms  n1 -> c1    send     #207 pong shards={'S1': {'role': 'primary', 'epoch': 1, 'last_seq': 0}, 'S2': {'role': 'replica', 'epoch': 1, 'last_seq': 0}}
+@   5540 ms  c2 -> c1    deliver  #206 ping coord_epoch=1  (+40 ms)
+@   5540 ms  c1 -> c2    send     #208 pong role=active coord_epoch=1
+@   5546 ms  c1 -> n2    deliver  #204 ping coord_epoch=1  (+46 ms)
+@   5546 ms  n2 -> c1    send     #209 pong shards={'S2': {'role': 'primary', 'epoch': 1, 'last_seq': 0}, 'S3': {'role': 'replica', 'epoch': 1, 'last_seq': 0}}
+@   5563 ms  c1 -> n3    deliver  #205 ping coord_epoch=1  (+63 ms)
+@   5563 ms  n3 -> c1    send     #210 pong shards={'S1': {'role': 'replica', 'epoch': 1, 'last_seq': 0}, 'S3': {'role': 'primary', 'epoch': 1, 'last_seq': 0}}
+@   5587 ms  c1 -> c2    deliver  #208 pong role=active coord_epoch=1  (+47 ms)
+@   5612 ms  n1 -> c1    deliver  #207 pong shards={'S1': {'role': 'primary', 'epoch': 1, 'last_seq': 0}, 'S2': {'role': 'replica', 'epoch': 1, 'last_seq': 0}}  (+72 ms)
+@   5617 ms  n2 -> c1    deliver  #209 pong shards={'S2': {'role': 'primary', 'epoch': 1, 'last_seq': 0}, 'S3': {'role': 'replica', 'epoch': 1, 'last_seq': 0}}  (+71 ms)
+@   5638 ms  n3 -> c1    deliver  #210 pong shards={'S1': {'role': 'replica', 'epoch': 1, 'last_seq': 0}, 'S3': {'role': 'primary', 'epoch': 1, 'last_seq': 0}}  (+75 ms)
+@   5700 ms  c1          client   search: Pearl of Carolina
+@   5700 ms  c1 -> n1    send     #211 search query_id=20 shard=S1 vector=[0.513706, 0.798, 0.473896, 0.605025, 0.471698] k=5
+@   5700 ms  c1 -> n2    send     #212 search query_id=20 shard=S2 vector=[0.513706, 0.798, 0.473896, 0.605025, 0.471698] k=5
+@   5700 ms  c1 -> n3    send     #213 search query_id=20 shard=S3 vector=[0.513706, 0.798, 0.473896, 0.605025, 0.471698] k=5
+@   5748 ms  c1 -> n1    deliver  #211 search query_id=20 shard=S1 vector=[0.513706, 0.798, 0.473896, 0.605025, 0.471698] k=5  (+48 ms)
+@   5748 ms  n1 -> c1    send     #214 results query_id=20 shard=S1 hits=[['5JCuRQPbg4yGKqPqR3y8GQ', 0.21189375619635417], ['0mh4VutnDyBn1sqcp05MZD', 0.23854570047477275], ['2g1NkntVbpgKlKcIa6O7K9', 0.26281629274457097], ['3yRybJJFvHXgYtHqam2MUJ', 0.2655554570668808], ['5bHzv7vwApROsBQFEqkZOP', 0.2661135560714636]]
+@   5759 ms  c1 -> n2    deliver  #212 search query_id=20 shard=S2 vector=[0.513706, 0.798, 0.473896, 0.605025, 0.471698] k=5  (+59 ms)
+@   5759 ms  n2 -> c1    send     #215 results query_id=20 shard=S2 hits=[['20dBbZTllUAqglAipVZDnu', 0.16939430534702157], ['6KHJPfbBFbSTFYi5cbQ0rE', 0.20583786371073715], ['2Pm0vTiiS8Tfk8286K4KMy', 0.218572532251882], ['4BrvRsCZ1fY6NPJMtDKGFD', 0.2282963667144092], ['39VxarnBZV8POFPXvnAD2U', 0.233368633423603]]
+@   5774 ms  c1 -> n3    deliver  #213 search query_id=20 shard=S3 vector=[0.513706, 0.798, 0.473896, 0.605025, 0.471698] k=5  (+74 ms)
+@   5774 ms  n3 -> c1    send     #216 results query_id=20 shard=S3 hits=[['5TTGoX70AFrTvuEtqHK37S', 0.17417632505883232], ['70uATunn1xElZ5qWjbQnGO', 0.18682327628804718], ['0NHg798nLYDeJ2SuMbhCCj', 0.18893680486871794], ['5FDdviWQzhw7NWH2TiDl9d', 0.21788079698082616], ['5Z4EgTCCoObfO1WfrvrQ9v', 0.2376778547677507]]
+@   5798 ms  n1 -> c1    deliver  #214 results query_id=20 shard=S1 hits=[['5JCuRQPbg4yGKqPqR3y8GQ', 0.21189375619635417], ['0mh4VutnDyBn1sqcp05MZD', 0.23854570047477275], ['2g1NkntVbpgKlKcIa6O7K9', 0.26281629274457097], ['3yRybJJFvHXgYtHqam2MUJ', 0.2655554570668808], ['5bHzv7vwApROsBQFEqkZOP', 0.2661135560714636]]  (+50 ms)
+@   5820 ms  n2 -> c1    deliver  #215 results query_id=20 shard=S2 hits=[['20dBbZTllUAqglAipVZDnu', 0.16939430534702157], ['6KHJPfbBFbSTFYi5cbQ0rE', 0.20583786371073715], ['2Pm0vTiiS8Tfk8286K4KMy', 0.218572532251882], ['4BrvRsCZ1fY6NPJMtDKGFD', 0.2282963667144092], ['39VxarnBZV8POFPXvnAD2U', 0.233368633423603]]  (+61 ms)
+@   5834 ms  n3 -> c1    deliver  #216 results query_id=20 shard=S3 hits=[['5TTGoX70AFrTvuEtqHK37S', 0.17417632505883232], ['70uATunn1xElZ5qWjbQnGO', 0.18682327628804718], ['0NHg798nLYDeJ2SuMbhCCj', 0.18893680486871794], ['5FDdviWQzhw7NWH2TiDl9d', 0.21788079698082616], ['5Z4EgTCCoObfO1WfrvrQ9v', 0.2376778547677507]]  (+60 ms)
+@   6000 ms  c1 -> n1    send     #217 ping coord_epoch=1
+@   6000 ms  c1 -> n2    send     #218 ping coord_epoch=1
+@   6000 ms  c1 -> n3    send     #219 ping coord_epoch=1
+@   6000 ms  c2 -> c1    send     #220 ping coord_epoch=1
+@   6031 ms  c1 -> n2    deliver  #218 ping coord_epoch=1  (+31 ms)
+@   6031 ms  n2 -> c1    send     #221 pong shards={'S2': {'role': 'primary', 'epoch': 1, 'last_seq': 0}, 'S3': {'role': 'replica', 'epoch': 1, 'last_seq': 0}}
+@   6037 ms  c1 -> n1    deliver  #217 ping coord_epoch=1  (+37 ms)
+@   6037 ms  n1 -> c1    send     #222 pong shards={'S1': {'role': 'primary', 'epoch': 1, 'last_seq': 0}, 'S2': {'role': 'replica', 'epoch': 1, 'last_seq': 0}}
+@   6049 ms  c1 -> n3    deliver  #219 ping coord_epoch=1  (+49 ms)
+@   6049 ms  n3 -> c1    send     #223 pong shards={'S1': {'role': 'replica', 'epoch': 1, 'last_seq': 0}, 'S3': {'role': 'primary', 'epoch': 1, 'last_seq': 0}}
+@   6054 ms  c2 -> c1    deliver  #220 ping coord_epoch=1  (+54 ms)
+@   6054 ms  c1 -> c2    send     #224 pong role=active coord_epoch=1
+@   6082 ms  n2 -> c1    deliver  #221 pong shards={'S2': {'role': 'primary', 'epoch': 1, 'last_seq': 0}, 'S3': {'role': 'replica', 'epoch': 1, 'last_seq': 0}}  (+51 ms)
+@   6093 ms  n1 -> c1    deliver  #222 pong shards={'S1': {'role': 'primary', 'epoch': 1, 'last_seq': 0}, 'S2': {'role': 'replica', 'epoch': 1, 'last_seq': 0}}  (+56 ms)
+@   6096 ms  c1 -> c2    deliver  #224 pong role=active coord_epoch=1  (+42 ms)
+@   6129 ms  n3 -> c1    deliver  #223 pong shards={'S1': {'role': 'replica', 'epoch': 1, 'last_seq': 0}, 'S3': {'role': 'primary', 'epoch': 1, 'last_seq': 0}}  (+80 ms)
+@   6500 ms  c1 -> n1    send     #225 ping coord_epoch=1
+@   6500 ms  c1 -> n2    send     #226 ping coord_epoch=1
+@   6500 ms  c1 -> n3    send     #227 ping coord_epoch=1
+@   6500 ms  c2 -> c1    send     #228 ping coord_epoch=1
+@   6536 ms  c1 -> n2    deliver  #226 ping coord_epoch=1  (+36 ms)
+@   6536 ms  n2 -> c1    send     #229 pong shards={'S2': {'role': 'primary', 'epoch': 1, 'last_seq': 0}, 'S3': {'role': 'replica', 'epoch': 1, 'last_seq': 0}}
+@   6546 ms  c1 -> n1    deliver  #225 ping coord_epoch=1  (+46 ms)
+@   6546 ms  n1 -> c1    send     #230 pong shards={'S1': {'role': 'primary', 'epoch': 1, 'last_seq': 0}, 'S2': {'role': 'replica', 'epoch': 1, 'last_seq': 0}}
+@   6546 ms  c1 -> n3    deliver  #227 ping coord_epoch=1  (+46 ms)
+@   6546 ms  n3 -> c1    send     #231 pong shards={'S1': {'role': 'replica', 'epoch': 1, 'last_seq': 0}, 'S3': {'role': 'primary', 'epoch': 1, 'last_seq': 0}}
+@   6576 ms  c2 -> c1    deliver  #228 ping coord_epoch=1  (+76 ms)
+@   6576 ms  c1 -> c2    send     #232 pong role=active coord_epoch=1
+@   6589 ms  n1 -> c1    deliver  #230 pong shards={'S1': {'role': 'primary', 'epoch': 1, 'last_seq': 0}, 'S2': {'role': 'replica', 'epoch': 1, 'last_seq': 0}}  (+43 ms)
+@   6598 ms  n2 -> c1    deliver  #229 pong shards={'S2': {'role': 'primary', 'epoch': 1, 'last_seq': 0}, 'S3': {'role': 'replica', 'epoch': 1, 'last_seq': 0}}  (+62 ms)
+@   6614 ms  n3 -> c1    deliver  #231 pong shards={'S1': {'role': 'replica', 'epoch': 1, 'last_seq': 0}, 'S3': {'role': 'primary', 'epoch': 1, 'last_seq': 0}}  (+68 ms)
+@   6633 ms  c1 -> c2    deliver  #232 pong role=active coord_epoch=1  (+57 ms)
+@   7000 ms  c1 -> n1    send     #233 ping coord_epoch=1
+@   7000 ms  c1 -> n2    send     #234 ping coord_epoch=1
+@   7000 ms  c1 -> n3    send     #235 ping coord_epoch=1
+@   7000 ms  c2 -> c1    send     #236 ping coord_epoch=1
+@   7031 ms  c1 -> n1    deliver  #233 ping coord_epoch=1  (+31 ms)
+@   7031 ms  n1 -> c1    send     #237 pong shards={'S1': {'role': 'primary', 'epoch': 1, 'last_seq': 0}, 'S2': {'role': 'replica', 'epoch': 1, 'last_seq': 0}}
+@   7031 ms  c1 -> n3    deliver  #235 ping coord_epoch=1  (+31 ms)
+@   7031 ms  n3 -> c1    send     #238 pong shards={'S1': {'role': 'replica', 'epoch': 1, 'last_seq': 0}, 'S3': {'role': 'primary', 'epoch': 1, 'last_seq': 0}}
+@   7044 ms  c1 -> n2    deliver  #234 ping coord_epoch=1  (+44 ms)
+@   7044 ms  n2 -> c1    send     #239 pong shards={'S2': {'role': 'primary', 'epoch': 1, 'last_seq': 0}, 'S3': {'role': 'replica', 'epoch': 1, 'last_seq': 0}}
+@   7055 ms  c2 -> c1    deliver  #236 ping coord_epoch=1  (+55 ms)
+@   7055 ms  c1 -> c2    send     #240 pong role=active coord_epoch=1
+@   7063 ms  n3 -> c1    deliver  #238 pong shards={'S1': {'role': 'replica', 'epoch': 1, 'last_seq': 0}, 'S3': {'role': 'primary', 'epoch': 1, 'last_seq': 0}}  (+32 ms)
+@   7070 ms  n1 -> c1    deliver  #237 pong shards={'S1': {'role': 'primary', 'epoch': 1, 'last_seq': 0}, 'S2': {'role': 'replica', 'epoch': 1, 'last_seq': 0}}  (+39 ms)
+@   7095 ms  c1 -> c2    deliver  #240 pong role=active coord_epoch=1  (+40 ms)
+@   7120 ms  n2 -> c1    deliver  #239 pong shards={'S2': {'role': 'primary', 'epoch': 1, 'last_seq': 0}, 'S3': {'role': 'replica', 'epoch': 1, 'last_seq': 0}}  (+76 ms)
+@   7500 ms  c1 -> n1    send     #241 ping coord_epoch=1
+@   7500 ms  c1 -> n2    send     #242 ping coord_epoch=1
+@   7500 ms  c1 -> n3    send     #243 ping coord_epoch=1
+@   7500 ms  c2 -> c1    send     #244 ping coord_epoch=1
+@   7558 ms  c1 -> n1    deliver  #241 ping coord_epoch=1  (+58 ms)
+@   7558 ms  n1 -> c1    send     #245 pong shards={'S1': {'role': 'primary', 'epoch': 1, 'last_seq': 0}, 'S2': {'role': 'replica', 'epoch': 1, 'last_seq': 0}}
+@   7562 ms  c1 -> n3    deliver  #243 ping coord_epoch=1  (+62 ms)
+@   7562 ms  n3 -> c1    send     #246 pong shards={'S1': {'role': 'replica', 'epoch': 1, 'last_seq': 0}, 'S3': {'role': 'primary', 'epoch': 1, 'last_seq': 0}}
+@   7573 ms  c2 -> c1    deliver  #244 ping coord_epoch=1  (+73 ms)
+@   7573 ms  c1 -> c2    send     #247 pong role=active coord_epoch=1
+@   7575 ms  c1 -> n2    deliver  #242 ping coord_epoch=1  (+75 ms)
+@   7575 ms  n2 -> c1    send     #248 pong shards={'S2': {'role': 'primary', 'epoch': 1, 'last_seq': 0}, 'S3': {'role': 'replica', 'epoch': 1, 'last_seq': 0}}
+@   7615 ms  n1 -> c1    deliver  #245 pong shards={'S1': {'role': 'primary', 'epoch': 1, 'last_seq': 0}, 'S2': {'role': 'replica', 'epoch': 1, 'last_seq': 0}}  (+57 ms)
+@   7617 ms  c1 -> c2    deliver  #247 pong role=active coord_epoch=1  (+44 ms)
+@   7626 ms  n3 -> c1    deliver  #246 pong shards={'S1': {'role': 'replica', 'epoch': 1, 'last_seq': 0}, 'S3': {'role': 'primary', 'epoch': 1, 'last_seq': 0}}  (+64 ms)
+@   7645 ms  n2 -> c1    deliver  #248 pong shards={'S2': {'role': 'primary', 'epoch': 1, 'last_seq': 0}, 'S3': {'role': 'replica', 'epoch': 1, 'last_seq': 0}}  (+70 ms)
+@   8000 ms  c1 -> n1    send     #249 ping coord_epoch=1
+@   8000 ms  c1 -> n2    send     #250 ping coord_epoch=1
+@   8000 ms  c1 -> n3    send     #251 ping coord_epoch=1
+@   8000 ms  c2 -> c1    send     #252 ping coord_epoch=1
