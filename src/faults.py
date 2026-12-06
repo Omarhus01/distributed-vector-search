@@ -66,3 +66,4 @@ def lose_messages(cluster, probability):
 def remove_fault(cluster, rule):
     """Remove a rule returned by slow_down or lose_messages."""
     cluster.network.remove_rule(rule)
+    cluster.scheduler.trace.note("c1", f"fault removed: {rule.__name__}")
