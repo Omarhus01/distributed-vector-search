@@ -24267,6 +24267,12 @@
    "msg_id": 523
   },
   {
+   "t_ms": 15000,
+   "kind": "note",
+   "node": "c1",
+   "text": "fault removed: slow(n2)"
+  },
+  {
    "t_ms": 15036,
    "kind": "deliver",
    "frm": "c1",

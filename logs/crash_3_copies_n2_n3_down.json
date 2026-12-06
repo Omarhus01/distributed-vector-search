@@ -12297,6 +12297,27 @@
    "t_ms": 8000,
    "kind": "send",
    "frm": "c1",
+   "to": "n1",
+   "msg": {
+    "type": "search",
+    "query_id": 21,
+    "shard": "S2",
+    "vector": [
+     0.412183,
+     0.553,
+     0.409639,
+     0.331658,
+     0.603188
+    ],
+    "k": 5,
+    "from": "c1"
+   },
+   "msg_id": 261
+  },
+  {
+   "t_ms": 8000,
+   "kind": "send",
+   "frm": "c1",
    "to": "n2",
    "msg": {
     "type": "search",
@@ -12312,7 +12333,7 @@
     "k": 5,
     "from": "c1"
    },
-   "msg_id": 261
+   "msg_id": 262
   },
   {
    "t_ms": 8000,
@@ -12333,33 +12354,12 @@
     "k": 5,
     "from": "c1"
    },
-   "msg_id": 261,
-   "delay_ms": 70,
+   "msg_id": 262,
+   "delay_ms": 57,
    "rule": "partition({n2})"
   },
   {
-   "t_ms": 8000,
-   "kind": "send",
-   "frm": "c1",
-   "to": "n1",
-   "msg": {
-    "type": "search",
-    "query_id": 21,
-    "shard": "S2",
-    "vector": [
-     0.412183,
-     0.553,
-     0.409639,
-     0.331658,
-     0.603188
-    ],
-    "k": 5,
-    "from": "c1"
-   },
-   "msg_id": 262
-  },
-  {
-   "t_ms": 8057,
+   "t_ms": 8070,
    "kind": "deliver",
    "frm": "c1",
    "to": "n1",
@@ -12377,11 +12377,11 @@
     "k": 5,
     "from": "c1"
    },
-   "msg_id": 262,
-   "delay_ms": 57
+   "msg_id": 261,
+   "delay_ms": 70
   },
   {
-   "t_ms": 8057,
+   "t_ms": 8070,
    "kind": "send",
    "frm": "n1",
    "to": "c1",
@@ -12481,42 +12481,6 @@
     "from": "n1"
    },
    "msg_id": 265
-  },
-  {
-   "t_ms": 8090,
-   "kind": "deliver",
-   "frm": "n1",
-   "to": "c1",
-   "msg": {
-    "type": "results",
-    "query_id": 21,
-    "shard": "S2",
-    "hits": [
-     [
-      "32if1HxSotoQJtS81Dv5Ev",
-      0.12743078580154793
-     ],
-     [
-      "4jhmJ6cJ80KrDkcZjMb4cQ",
-      0.1874799555525871
-     ],
-     [
-      "0jpH3aJTsu8PNTHO5TzWPv",
-      0.21080753200490726
-     ],
-     [
-      "1ijcQhtl61JvOGho1kF0cm",
-      0.22529502748840244
-     ],
-     [
-      "5HAGOSvZSwes4XujkPWCd2",
-      0.26628258641901464
-     ]
-    ],
-    "from": "n1"
-   },
-   "msg_id": 263,
-   "delay_ms": 33
   },
   {
    "t_ms": 8100,
@@ -12632,6 +12596,42 @@
    "msg_id": 268,
    "delay_ms": 33,
    "rule": "partition({n3})"
+  },
+  {
+   "t_ms": 8103,
+   "kind": "deliver",
+   "frm": "n1",
+   "to": "c1",
+   "msg": {
+    "type": "results",
+    "query_id": 21,
+    "shard": "S2",
+    "hits": [
+     [
+      "32if1HxSotoQJtS81Dv5Ev",
+      0.12743078580154793
+     ],
+     [
+      "4jhmJ6cJ80KrDkcZjMb4cQ",
+      0.1874799555525871
+     ],
+     [
+      "0jpH3aJTsu8PNTHO5TzWPv",
+      0.21080753200490726
+     ],
+     [
+      "1ijcQhtl61JvOGho1kF0cm",
+      0.22529502748840244
+     ],
+     [
+      "5HAGOSvZSwes4XujkPWCd2",
+      0.26628258641901464
+     ]
+    ],
+    "from": "n1"
+   },
+   "msg_id": 263,
+   "delay_ms": 33
   },
   {
    "t_ms": 8122,
@@ -12795,6 +12795,27 @@
    "t_ms": 8300,
    "kind": "send",
    "frm": "c1",
+   "to": "n1",
+   "msg": {
+    "type": "search",
+    "query_id": 22,
+    "shard": "S2",
+    "vector": [
+     0.704569,
+     0.769,
+     0.163655,
+     0.666332,
+     0.382267
+    ],
+    "k": 5,
+    "from": "c1"
+   },
+   "msg_id": 270
+  },
+  {
+   "t_ms": 8300,
+   "kind": "send",
+   "frm": "c1",
    "to": "n2",
    "msg": {
     "type": "search",
@@ -12810,7 +12831,7 @@
     "k": 5,
     "from": "c1"
    },
-   "msg_id": 270
+   "msg_id": 271
   },
   {
    "t_ms": 8300,
@@ -12831,30 +12852,9 @@
     "k": 5,
     "from": "c1"
    },
-   "msg_id": 270,
+   "msg_id": 271,
    "delay_ms": 34,
    "rule": "partition({n2})"
-  },
-  {
-   "t_ms": 8300,
-   "kind": "send",
-   "frm": "c1",
-   "to": "n1",
-   "msg": {
-    "type": "search",
-    "query_id": 22,
-    "shard": "S2",
-    "vector": [
-     0.704569,
-     0.769,
-     0.163655,
-     0.666332,
-     0.382267
-    ],
-    "k": 5,
-    "from": "c1"
-   },
-   "msg_id": 271
   },
   {
    "t_ms": 8334,
@@ -12875,7 +12875,7 @@
     "k": 5,
     "from": "c1"
    },
-   "msg_id": 271,
+   "msg_id": 270,
    "delay_ms": 34
   },
   {
@@ -13487,6 +13487,27 @@
    "t_ms": 8600,
    "kind": "send",
    "frm": "c1",
+   "to": "n1",
+   "msg": {
+    "type": "search",
+    "query_id": 23,
+    "shard": "S2",
+    "vector": [
+     0.68731,
+     0.744,
+     0.040663,
+     0.634171,
+     0.509824
+    ],
+    "k": 5,
+    "from": "c1"
+   },
+   "msg_id": 285
+  },
+  {
+   "t_ms": 8600,
+   "kind": "send",
+   "frm": "c1",
    "to": "n2",
    "msg": {
     "type": "search",
@@ -13502,7 +13523,7 @@
     "k": 5,
     "from": "c1"
    },
-   "msg_id": 285
+   "msg_id": 286
   },
   {
    "t_ms": 8600,
@@ -13523,33 +13544,12 @@
     "k": 5,
     "from": "c1"
    },
-   "msg_id": 285,
-   "delay_ms": 66,
+   "msg_id": 286,
+   "delay_ms": 59,
    "rule": "partition({n2})"
   },
   {
-   "t_ms": 8600,
-   "kind": "send",
-   "frm": "c1",
-   "to": "n1",
-   "msg": {
-    "type": "search",
-    "query_id": 23,
-    "shard": "S2",
-    "vector": [
-     0.68731,
-     0.744,
-     0.040663,
-     0.634171,
-     0.509824
-    ],
-    "k": 5,
-    "from": "c1"
-   },
-   "msg_id": 286
-  },
-  {
-   "t_ms": 8659,
+   "t_ms": 8666,
    "kind": "deliver",
    "frm": "c1",
    "to": "n1",
@@ -13567,11 +13567,11 @@
     "k": 5,
     "from": "c1"
    },
-   "msg_id": 286,
-   "delay_ms": 59
+   "msg_id": 285,
+   "delay_ms": 66
   },
   {
-   "t_ms": 8659,
+   "t_ms": 8666,
    "kind": "send",
    "frm": "n1",
    "to": "c1",
@@ -13604,42 +13604,6 @@
     "from": "n1"
    },
    "msg_id": 287
-  },
-  {
-   "t_ms": 8699,
-   "kind": "deliver",
-   "frm": "n1",
-   "to": "c1",
-   "msg": {
-    "type": "results",
-    "query_id": 23,
-    "shard": "S2",
-    "hits": [
-     [
-      "4hdUJ0v1blMd8s7RAa2efu",
-      0.037833888261715756
-     ],
-     [
-      "3TNu35sUx6HoPlAS3OF0K7",
-      0.06754776966710302
-     ],
-     [
-      "6FNR3CddkzolYzctA2CY6b",
-      0.09782548330573179
-     ],
-     [
-      "4MloswMM3eu7dHZ7MOzW3i",
-      0.10880143894269045
-     ],
-     [
-      "5aFGo8wHEntVxFI8IF7Wuj",
-      0.10926377294876834
-     ]
-    ],
-    "from": "n1"
-   },
-   "msg_id": 287,
-   "delay_ms": 40
   },
   {
    "t_ms": 8700,
@@ -13709,6 +13673,42 @@
     "from": "c1"
    },
    "msg_id": 290
+  },
+  {
+   "t_ms": 8706,
+   "kind": "deliver",
+   "frm": "n1",
+   "to": "c1",
+   "msg": {
+    "type": "results",
+    "query_id": 23,
+    "shard": "S2",
+    "hits": [
+     [
+      "4hdUJ0v1blMd8s7RAa2efu",
+      0.037833888261715756
+     ],
+     [
+      "3TNu35sUx6HoPlAS3OF0K7",
+      0.06754776966710302
+     ],
+     [
+      "6FNR3CddkzolYzctA2CY6b",
+      0.09782548330573179
+     ],
+     [
+      "4MloswMM3eu7dHZ7MOzW3i",
+      0.10880143894269045
+     ],
+     [
+      "5aFGo8wHEntVxFI8IF7Wuj",
+      0.10926377294876834
+     ]
+    ],
+    "from": "n1"
+   },
+   "msg_id": 287,
+   "delay_ms": 40
   },
   {
    "t_ms": 8769,

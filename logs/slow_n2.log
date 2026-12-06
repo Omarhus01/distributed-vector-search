@@ -8,6 +8,7 @@ client requests: search 60
 
 what happened (crashes, faults, status changes, promotions):
     7500 ms  n2  slowed down by 600 ms
+   15000 ms  c1  fault removed: slow(n2)
 
 every event, in time order:
 @      0 ms  n1          state    S1=primary e1, 352 songs, seq 0 S2=replica e1, 319 songs, seq 0
@@ -1096,6 +1097,7 @@ every event, in time order:
 @  15000 ms  c1 -> n2    send     #521 ping coord_epoch=1
 @  15000 ms  c1 -> n3    send     #522 ping coord_epoch=1
 @  15000 ms  c2 -> c1    send     #523 ping coord_epoch=1
+@  15000 ms  c1          note     fault removed: slow(n2)
 @  15036 ms  c1 -> n1    deliver  #520 ping coord_epoch=1  (+36 ms)
 @  15036 ms  n1 -> c1    send     #524 pong shards={'S1': {'role': 'primary', 'epoch': 1, 'last_seq': 0}, 'S2': {'role': 'replica', 'epoch': 1, 'last_seq': 0}}
 @  15079 ms  c1 -> n3    deliver  #522 ping coord_epoch=1  (+79 ms)

@@ -563,10 +563,10 @@ every event, in time order:
 @   2550 ms  c1 -> n3    drop     #247 search query_id=24 shard=S3 vector=[0.525888, 0.517, 0.180723, 0.192965, 0.559822] k=5  dropped by partition({c1})
 @   2550 ms  c1 -> n1    send     #248 search query_id=19 shard=S2 vector=[0.320812, 0.118, 0.908635, 0.153769, 0.190363] k=5
 @   2550 ms  c1 -> n1    drop     #248 search query_id=19 shard=S2 vector=[0.320812, 0.118, 0.908635, 0.153769, 0.190363] k=5  dropped by partition({c1})
-@   2550 ms  c1 -> n2    send     #249 search query_id=19 shard=S3 vector=[0.320812, 0.118, 0.908635, 0.153769, 0.190363] k=5
-@   2550 ms  c1 -> n2    drop     #249 search query_id=19 shard=S3 vector=[0.320812, 0.118, 0.908635, 0.153769, 0.190363] k=5  dropped by partition({c1})
-@   2550 ms  c1 -> n3    send     #250 search query_id=19 shard=S1 vector=[0.320812, 0.118, 0.908635, 0.153769, 0.190363] k=5
-@   2550 ms  c1 -> n3    drop     #250 search query_id=19 shard=S1 vector=[0.320812, 0.118, 0.908635, 0.153769, 0.190363] k=5  dropped by partition({c1})
+@   2550 ms  c1 -> n3    send     #249 search query_id=19 shard=S1 vector=[0.320812, 0.118, 0.908635, 0.153769, 0.190363] k=5
+@   2550 ms  c1 -> n3    drop     #249 search query_id=19 shard=S1 vector=[0.320812, 0.118, 0.908635, 0.153769, 0.190363] k=5  dropped by partition({c1})
+@   2550 ms  c1 -> n2    send     #250 search query_id=19 shard=S3 vector=[0.320812, 0.118, 0.908635, 0.153769, 0.190363] k=5
+@   2550 ms  c1 -> n2    drop     #250 search query_id=19 shard=S3 vector=[0.320812, 0.118, 0.908635, 0.153769, 0.190363] k=5  dropped by partition({c1})
 @   2600 ms  c1 -> n2    send     #251 put song={'id': '3lbJXoFLpQkQ9XipJ8cRME', 'name': 'Youngstown', 'artist': 'Blue Moon Rising', 'genre': 'bluegrass', 'vector': [0.478173, 0.482, 0.817269, 0.484422, 0.608003]} write_id=25 shard=S2 wait_for=['n2', 'n1'] epoch=1 coord_epoch=1
 @   2600 ms  c1 -> n2    drop     #251 put song={'id': '3lbJXoFLpQkQ9XipJ8cRME', 'name': 'Youngstown', 'artist': 'Blue Moon Rising', 'genre': 'bluegrass', 'vector': [0.478173, 0.482, 0.817269, 0.484422, 0.608003]} write_id=25 shard=S2 wait_for=['n2', 'n1'] epoch=1 coord_epoch=1  dropped by partition({c1})
 @   2650 ms  c1 -> n1    send     #252 search query_id=25 shard=S1 vector=[0.720812, 0.948, 0.010341, 0.434171, 0.423804] k=5
@@ -577,10 +577,10 @@ every event, in time order:
 @   2650 ms  c1 -> n3    drop     #254 search query_id=25 shard=S3 vector=[0.720812, 0.948, 0.010341, 0.434171, 0.423804] k=5  dropped by partition({c1})
 @   2650 ms  c1 -> n1    send     #255 search query_id=20 shard=S2 vector=[0.513706, 0.798, 0.473896, 0.605025, 0.471698] k=5
 @   2650 ms  c1 -> n1    drop     #255 search query_id=20 shard=S2 vector=[0.513706, 0.798, 0.473896, 0.605025, 0.471698] k=5  dropped by partition({c1})
-@   2650 ms  c1 -> n2    send     #256 search query_id=20 shard=S3 vector=[0.513706, 0.798, 0.473896, 0.605025, 0.471698] k=5
-@   2650 ms  c1 -> n2    drop     #256 search query_id=20 shard=S3 vector=[0.513706, 0.798, 0.473896, 0.605025, 0.471698] k=5  dropped by partition({c1})
-@   2650 ms  c1 -> n3    send     #257 search query_id=20 shard=S1 vector=[0.513706, 0.798, 0.473896, 0.605025, 0.471698] k=5
-@   2650 ms  c1 -> n3    drop     #257 search query_id=20 shard=S1 vector=[0.513706, 0.798, 0.473896, 0.605025, 0.471698] k=5  dropped by partition({c1})
+@   2650 ms  c1 -> n3    send     #256 search query_id=20 shard=S1 vector=[0.513706, 0.798, 0.473896, 0.605025, 0.471698] k=5
+@   2650 ms  c1 -> n3    drop     #256 search query_id=20 shard=S1 vector=[0.513706, 0.798, 0.473896, 0.605025, 0.471698] k=5  dropped by partition({c1})
+@   2650 ms  c1 -> n2    send     #257 search query_id=20 shard=S3 vector=[0.513706, 0.798, 0.473896, 0.605025, 0.471698] k=5
+@   2650 ms  c1 -> n2    drop     #257 search query_id=20 shard=S3 vector=[0.513706, 0.798, 0.473896, 0.605025, 0.471698] k=5  dropped by partition({c1})
 @   2700 ms  c1 -> n3    send     #258 put song={'id': '0BEkmbZtuVZj8LWgw56d0S', 'name': 'さよなら秘密基地', 'artist': 'Shiritsu Ebisu Chugaku', 'genre': 'j-idol', 'vector': [0.586802, 0.787, 0.045482, 0.41005, 0.654747]} write_id=26 shard=S3 wait_for=['n3', 'n2'] epoch=1 coord_epoch=1
 @   2700 ms  c1 -> n3    drop     #258 put song={'id': '0BEkmbZtuVZj8LWgw56d0S', 'name': 'さよなら秘密基地', 'artist': 'Shiritsu Ebisu Chugaku', 'genre': 'j-idol', 'vector': [0.586802, 0.787, 0.045482, 0.41005, 0.654747]} write_id=26 shard=S3 wait_for=['n3', 'n2'] epoch=1 coord_epoch=1  dropped by partition({c1})
 @   2750 ms  c1 -> n1    send     #259 search query_id=26 shard=S1 vector=[0.648731, 0.526, 0.245984, 0.490452, 0.534297] k=5
@@ -591,10 +591,10 @@ every event, in time order:
 @   2750 ms  c1 -> n3    drop     #261 search query_id=26 shard=S3 vector=[0.648731, 0.526, 0.245984, 0.490452, 0.534297] k=5  dropped by partition({c1})
 @   2750 ms  c1 -> n1    send     #262 search query_id=21 shard=S2 vector=[0.412183, 0.553, 0.409639, 0.331658, 0.603188] k=5
 @   2750 ms  c1 -> n1    drop     #262 search query_id=21 shard=S2 vector=[0.412183, 0.553, 0.409639, 0.331658, 0.603188] k=5  dropped by partition({c1})
-@   2750 ms  c1 -> n2    send     #263 search query_id=21 shard=S3 vector=[0.412183, 0.553, 0.409639, 0.331658, 0.603188] k=5
-@   2750 ms  c1 -> n2    drop     #263 search query_id=21 shard=S3 vector=[0.412183, 0.553, 0.409639, 0.331658, 0.603188] k=5  dropped by partition({c1})
-@   2750 ms  c1 -> n3    send     #264 search query_id=21 shard=S1 vector=[0.412183, 0.553, 0.409639, 0.331658, 0.603188] k=5
-@   2750 ms  c1 -> n3    drop     #264 search query_id=21 shard=S1 vector=[0.412183, 0.553, 0.409639, 0.331658, 0.603188] k=5  dropped by partition({c1})
+@   2750 ms  c1 -> n3    send     #263 search query_id=21 shard=S1 vector=[0.412183, 0.553, 0.409639, 0.331658, 0.603188] k=5
+@   2750 ms  c1 -> n3    drop     #263 search query_id=21 shard=S1 vector=[0.412183, 0.553, 0.409639, 0.331658, 0.603188] k=5  dropped by partition({c1})
+@   2750 ms  c1 -> n2    send     #264 search query_id=21 shard=S3 vector=[0.412183, 0.553, 0.409639, 0.331658, 0.603188] k=5
+@   2750 ms  c1 -> n2    drop     #264 search query_id=21 shard=S3 vector=[0.412183, 0.553, 0.409639, 0.331658, 0.603188] k=5  dropped by partition({c1})
 @   2800 ms  c1 -> n2    send     #265 put song={'id': '4rvn5djkLdm5AT6b58pVS5', 'name': 'Om Jai Jagdish Hare', 'artist': 'Anuradha Paudwal', 'genre': 'k-pop', 'vector': [0.539086, 0.837, 0.769076, 0.779899, 0.39576]} write_id=27 shard=S2 wait_for=['n2', 'n1'] epoch=1 coord_epoch=1
 @   2800 ms  c1 -> n2    drop     #265 put song={'id': '4rvn5djkLdm5AT6b58pVS5', 'name': 'Om Jai Jagdish Hare', 'artist': 'Anuradha Paudwal', 'genre': 'k-pop', 'vector': [0.539086, 0.837, 0.769076, 0.779899, 0.39576]} write_id=27 shard=S2 wait_for=['n2', 'n1'] epoch=1 coord_epoch=1  dropped by partition({c1})
 @   2850 ms  c1 -> n1    send     #266 search query_id=27 shard=S1 vector=[0.454822, 0.951, 0.00248, 0.58392, 0.665541] k=5
@@ -605,10 +605,10 @@ every event, in time order:
 @   2850 ms  c1 -> n3    drop     #268 search query_id=27 shard=S3 vector=[0.454822, 0.951, 0.00248, 0.58392, 0.665541] k=5  dropped by partition({c1})
 @   2850 ms  c1 -> n1    send     #269 search query_id=22 shard=S2 vector=[0.704569, 0.769, 0.163655, 0.666332, 0.382267] k=5
 @   2850 ms  c1 -> n1    drop     #269 search query_id=22 shard=S2 vector=[0.704569, 0.769, 0.163655, 0.666332, 0.382267] k=5  dropped by partition({c1})
-@   2850 ms  c1 -> n2    send     #270 search query_id=22 shard=S3 vector=[0.704569, 0.769, 0.163655, 0.666332, 0.382267] k=5
-@   2850 ms  c1 -> n2    drop     #270 search query_id=22 shard=S3 vector=[0.704569, 0.769, 0.163655, 0.666332, 0.382267] k=5  dropped by partition({c1})
-@   2850 ms  c1 -> n3    send     #271 search query_id=22 shard=S1 vector=[0.704569, 0.769, 0.163655, 0.666332, 0.382267] k=5
-@   2850 ms  c1 -> n3    drop     #271 search query_id=22 shard=S1 vector=[0.704569, 0.769, 0.163655, 0.666332, 0.382267] k=5  dropped by partition({c1})
+@   2850 ms  c1 -> n3    send     #270 search query_id=22 shard=S1 vector=[0.704569, 0.769, 0.163655, 0.666332, 0.382267] k=5
+@   2850 ms  c1 -> n3    drop     #270 search query_id=22 shard=S1 vector=[0.704569, 0.769, 0.163655, 0.666332, 0.382267] k=5  dropped by partition({c1})
+@   2850 ms  c1 -> n2    send     #271 search query_id=22 shard=S3 vector=[0.704569, 0.769, 0.163655, 0.666332, 0.382267] k=5
+@   2850 ms  c1 -> n2    drop     #271 search query_id=22 shard=S3 vector=[0.704569, 0.769, 0.163655, 0.666332, 0.382267] k=5  dropped by partition({c1})
 @   2900 ms  c1 -> n2    send     #272 put song={'id': '0AQnCv1a4nk0lhutSLS7f7', 'name': 'Ketchup vs Mustard', 'artist': 'Onyx Kids', 'genre': 'kids', 'vector': [0.928934, 0.536, 0.01003, 0.649246, 0.575378]} write_id=28 shard=S2 wait_for=['n2', 'n1'] epoch=1 coord_epoch=1
 @   2900 ms  c1 -> n2    drop     #272 put song={'id': '0AQnCv1a4nk0lhutSLS7f7', 'name': 'Ketchup vs Mustard', 'artist': 'Onyx Kids', 'genre': 'kids', 'vector': [0.928934, 0.536, 0.01003, 0.649246, 0.575378]} write_id=28 shard=S2 wait_for=['n2', 'n1'] epoch=1 coord_epoch=1  dropped by partition({c1})
 @   2950 ms  c1 -> n1    send     #273 search query_id=28 shard=S1 vector=[0.662944, 0.238, 0.105422, 0.237186, 0.504187] k=5
@@ -619,10 +619,10 @@ every event, in time order:
 @   2950 ms  c1 -> n3    drop     #275 search query_id=28 shard=S3 vector=[0.662944, 0.238, 0.105422, 0.237186, 0.504187] k=5  dropped by partition({c1})
 @   2950 ms  c1 -> n1    send     #276 search query_id=23 shard=S2 vector=[0.68731, 0.744, 0.040663, 0.634171, 0.509824] k=5
 @   2950 ms  c1 -> n1    drop     #276 search query_id=23 shard=S2 vector=[0.68731, 0.744, 0.040663, 0.634171, 0.509824] k=5  dropped by partition({c1})
-@   2950 ms  c1 -> n2    send     #277 search query_id=23 shard=S3 vector=[0.68731, 0.744, 0.040663, 0.634171, 0.509824] k=5
-@   2950 ms  c1 -> n2    drop     #277 search query_id=23 shard=S3 vector=[0.68731, 0.744, 0.040663, 0.634171, 0.509824] k=5  dropped by partition({c1})
-@   2950 ms  c1 -> n3    send     #278 search query_id=23 shard=S1 vector=[0.68731, 0.744, 0.040663, 0.634171, 0.509824] k=5
-@   2950 ms  c1 -> n3    drop     #278 search query_id=23 shard=S1 vector=[0.68731, 0.744, 0.040663, 0.634171, 0.509824] k=5  dropped by partition({c1})
+@   2950 ms  c1 -> n3    send     #277 search query_id=23 shard=S1 vector=[0.68731, 0.744, 0.040663, 0.634171, 0.509824] k=5
+@   2950 ms  c1 -> n3    drop     #277 search query_id=23 shard=S1 vector=[0.68731, 0.744, 0.040663, 0.634171, 0.509824] k=5  dropped by partition({c1})
+@   2950 ms  c1 -> n2    send     #278 search query_id=23 shard=S3 vector=[0.68731, 0.744, 0.040663, 0.634171, 0.509824] k=5
+@   2950 ms  c1 -> n2    drop     #278 search query_id=23 shard=S3 vector=[0.68731, 0.744, 0.040663, 0.634171, 0.509824] k=5  dropped by partition({c1})
 @   3000 ms  c1 -> n1    send     #279 put song={'id': '5NDUmScXpBPg6NQS50bVTR', 'name': 'Amsterdam', 'artist': 'Eno', 'genre': 'german', 'vector': [0.819289, 0.495, 0.276104, 0.603015, 0.422875]} write_id=29 shard=S1 wait_for=['n1', 'n3'] epoch=1 coord_epoch=1
 @   3000 ms  c1 -> n1    drop     #279 put song={'id': '5NDUmScXpBPg6NQS50bVTR', 'name': 'Amsterdam', 'artist': 'Eno', 'genre': 'german', 'vector': [0.819289, 0.495, 0.276104, 0.603015, 0.422875]} write_id=29 shard=S1 wait_for=['n1', 'n3'] epoch=1 coord_epoch=1  dropped by partition({c1})
 @   3000 ms  c1 -> n1    send     #280 ping coord_epoch=1
@@ -645,10 +645,10 @@ every event, in time order:
 @   3050 ms  c1 -> n3    drop     #286 search query_id=29 shard=S3 vector=[0.159391, 0.226, 0.876506, 0.055276, 0.247313] k=5  dropped by partition({c1})
 @   3050 ms  c1 -> n1    send     #287 search query_id=24 shard=S2 vector=[0.525888, 0.517, 0.180723, 0.192965, 0.559822] k=5
 @   3050 ms  c1 -> n1    drop     #287 search query_id=24 shard=S2 vector=[0.525888, 0.517, 0.180723, 0.192965, 0.559822] k=5  dropped by partition({c1})
-@   3050 ms  c1 -> n2    send     #288 search query_id=24 shard=S3 vector=[0.525888, 0.517, 0.180723, 0.192965, 0.559822] k=5
-@   3050 ms  c1 -> n2    drop     #288 search query_id=24 shard=S3 vector=[0.525888, 0.517, 0.180723, 0.192965, 0.559822] k=5  dropped by partition({c1})
-@   3050 ms  c1 -> n3    send     #289 search query_id=24 shard=S1 vector=[0.525888, 0.517, 0.180723, 0.192965, 0.559822] k=5
-@   3050 ms  c1 -> n3    drop     #289 search query_id=24 shard=S1 vector=[0.525888, 0.517, 0.180723, 0.192965, 0.559822] k=5  dropped by partition({c1})
+@   3050 ms  c1 -> n3    send     #288 search query_id=24 shard=S1 vector=[0.525888, 0.517, 0.180723, 0.192965, 0.559822] k=5
+@   3050 ms  c1 -> n3    drop     #288 search query_id=24 shard=S1 vector=[0.525888, 0.517, 0.180723, 0.192965, 0.559822] k=5  dropped by partition({c1})
+@   3050 ms  c1 -> n2    send     #289 search query_id=24 shard=S3 vector=[0.525888, 0.517, 0.180723, 0.192965, 0.559822] k=5
+@   3050 ms  c1 -> n2    drop     #289 search query_id=24 shard=S3 vector=[0.525888, 0.517, 0.180723, 0.192965, 0.559822] k=5  dropped by partition({c1})
 @   3150 ms  c1 -> n1    send     #290 search query_id=30 shard=S1 vector=[0.769543, 0.887, 0.086747, 0.973869, 0.627007] k=5
 @   3150 ms  c1 -> n1    drop     #290 search query_id=30 shard=S1 vector=[0.769543, 0.887, 0.086747, 0.973869, 0.627007] k=5  dropped by partition({c1})
 @   3150 ms  c1 -> n2    send     #291 search query_id=30 shard=S2 vector=[0.769543, 0.887, 0.086747, 0.973869, 0.627007] k=5
@@ -657,10 +657,10 @@ every event, in time order:
 @   3150 ms  c1 -> n3    drop     #292 search query_id=30 shard=S3 vector=[0.769543, 0.887, 0.086747, 0.973869, 0.627007] k=5  dropped by partition({c1})
 @   3150 ms  c1 -> n1    send     #293 search query_id=25 shard=S2 vector=[0.720812, 0.948, 0.010341, 0.434171, 0.423804] k=5
 @   3150 ms  c1 -> n1    drop     #293 search query_id=25 shard=S2 vector=[0.720812, 0.948, 0.010341, 0.434171, 0.423804] k=5  dropped by partition({c1})
-@   3150 ms  c1 -> n2    send     #294 search query_id=25 shard=S3 vector=[0.720812, 0.948, 0.010341, 0.434171, 0.423804] k=5
-@   3150 ms  c1 -> n2    drop     #294 search query_id=25 shard=S3 vector=[0.720812, 0.948, 0.010341, 0.434171, 0.423804] k=5  dropped by partition({c1})
-@   3150 ms  c1 -> n3    send     #295 search query_id=25 shard=S1 vector=[0.720812, 0.948, 0.010341, 0.434171, 0.423804] k=5
-@   3150 ms  c1 -> n3    drop     #295 search query_id=25 shard=S1 vector=[0.720812, 0.948, 0.010341, 0.434171, 0.423804] k=5  dropped by partition({c1})
+@   3150 ms  c1 -> n3    send     #294 search query_id=25 shard=S1 vector=[0.720812, 0.948, 0.010341, 0.434171, 0.423804] k=5
+@   3150 ms  c1 -> n3    drop     #294 search query_id=25 shard=S1 vector=[0.720812, 0.948, 0.010341, 0.434171, 0.423804] k=5  dropped by partition({c1})
+@   3150 ms  c1 -> n2    send     #295 search query_id=25 shard=S3 vector=[0.720812, 0.948, 0.010341, 0.434171, 0.423804] k=5
+@   3150 ms  c1 -> n2    drop     #295 search query_id=25 shard=S3 vector=[0.720812, 0.948, 0.010341, 0.434171, 0.423804] k=5  dropped by partition({c1})
 @   3250 ms  c1 -> n1    send     #296 search query_id=31 shard=S1 vector=[0.549239, 0.193, 0.824297, 0.535678, 0.482677] k=5
 @   3250 ms  c1 -> n1    drop     #296 search query_id=31 shard=S1 vector=[0.549239, 0.193, 0.824297, 0.535678, 0.482677] k=5  dropped by partition({c1})
 @   3250 ms  c1 -> n2    send     #297 search query_id=31 shard=S2 vector=[0.549239, 0.193, 0.824297, 0.535678, 0.482677] k=5
@@ -669,10 +669,10 @@ every event, in time order:
 @   3250 ms  c1 -> n3    drop     #298 search query_id=31 shard=S3 vector=[0.549239, 0.193, 0.824297, 0.535678, 0.482677] k=5  dropped by partition({c1})
 @   3250 ms  c1 -> n1    send     #299 search query_id=26 shard=S2 vector=[0.648731, 0.526, 0.245984, 0.490452, 0.534297] k=5
 @   3250 ms  c1 -> n1    drop     #299 search query_id=26 shard=S2 vector=[0.648731, 0.526, 0.245984, 0.490452, 0.534297] k=5  dropped by partition({c1})
-@   3250 ms  c1 -> n2    send     #300 search query_id=26 shard=S3 vector=[0.648731, 0.526, 0.245984, 0.490452, 0.534297] k=5
-@   3250 ms  c1 -> n2    drop     #300 search query_id=26 shard=S3 vector=[0.648731, 0.526, 0.245984, 0.490452, 0.534297] k=5  dropped by partition({c1})
-@   3250 ms  c1 -> n3    send     #301 search query_id=26 shard=S1 vector=[0.648731, 0.526, 0.245984, 0.490452, 0.534297] k=5
-@   3250 ms  c1 -> n3    drop     #301 search query_id=26 shard=S1 vector=[0.648731, 0.526, 0.245984, 0.490452, 0.534297] k=5  dropped by partition({c1})
+@   3250 ms  c1 -> n3    send     #300 search query_id=26 shard=S1 vector=[0.648731, 0.526, 0.245984, 0.490452, 0.534297] k=5
+@   3250 ms  c1 -> n3    drop     #300 search query_id=26 shard=S1 vector=[0.648731, 0.526, 0.245984, 0.490452, 0.534297] k=5  dropped by partition({c1})
+@   3250 ms  c1 -> n2    send     #301 search query_id=26 shard=S3 vector=[0.648731, 0.526, 0.245984, 0.490452, 0.534297] k=5
+@   3250 ms  c1 -> n2    drop     #301 search query_id=26 shard=S3 vector=[0.648731, 0.526, 0.245984, 0.490452, 0.534297] k=5  dropped by partition({c1})
 @   3350 ms  c1 -> n1    send     #302 search query_id=32 shard=S1 vector=[0.486294, 0.57, 0.410643, 0.250251, 0.576126] k=5
 @   3350 ms  c1 -> n1    drop     #302 search query_id=32 shard=S1 vector=[0.486294, 0.57, 0.410643, 0.250251, 0.576126] k=5  dropped by partition({c1})
 @   3350 ms  c1 -> n2    send     #303 search query_id=32 shard=S2 vector=[0.486294, 0.57, 0.410643, 0.250251, 0.576126] k=5
@@ -681,10 +681,10 @@ every event, in time order:
 @   3350 ms  c1 -> n3    drop     #304 search query_id=32 shard=S3 vector=[0.486294, 0.57, 0.410643, 0.250251, 0.576126] k=5  dropped by partition({c1})
 @   3350 ms  c1 -> n1    send     #305 search query_id=27 shard=S2 vector=[0.454822, 0.951, 0.00248, 0.58392, 0.665541] k=5
 @   3350 ms  c1 -> n1    drop     #305 search query_id=27 shard=S2 vector=[0.454822, 0.951, 0.00248, 0.58392, 0.665541] k=5  dropped by partition({c1})
-@   3350 ms  c1 -> n2    send     #306 search query_id=27 shard=S3 vector=[0.454822, 0.951, 0.00248, 0.58392, 0.665541] k=5
-@   3350 ms  c1 -> n2    drop     #306 search query_id=27 shard=S3 vector=[0.454822, 0.951, 0.00248, 0.58392, 0.665541] k=5  dropped by partition({c1})
-@   3350 ms  c1 -> n3    send     #307 search query_id=27 shard=S1 vector=[0.454822, 0.951, 0.00248, 0.58392, 0.665541] k=5
-@   3350 ms  c1 -> n3    drop     #307 search query_id=27 shard=S1 vector=[0.454822, 0.951, 0.00248, 0.58392, 0.665541] k=5  dropped by partition({c1})
+@   3350 ms  c1 -> n3    send     #306 search query_id=27 shard=S1 vector=[0.454822, 0.951, 0.00248, 0.58392, 0.665541] k=5
+@   3350 ms  c1 -> n3    drop     #306 search query_id=27 shard=S1 vector=[0.454822, 0.951, 0.00248, 0.58392, 0.665541] k=5  dropped by partition({c1})
+@   3350 ms  c1 -> n2    send     #307 search query_id=27 shard=S3 vector=[0.454822, 0.951, 0.00248, 0.58392, 0.665541] k=5
+@   3350 ms  c1 -> n2    drop     #307 search query_id=27 shard=S3 vector=[0.454822, 0.951, 0.00248, 0.58392, 0.665541] k=5  dropped by partition({c1})
 @   3450 ms  c1 -> n1    send     #308 search query_id=33 shard=S1 vector=[0.903553, 0.63, 0.008795, 0.832161, 0.428168] k=5
 @   3450 ms  c1 -> n1    drop     #308 search query_id=33 shard=S1 vector=[0.903553, 0.63, 0.008795, 0.832161, 0.428168] k=5  dropped by partition({c1})
 @   3450 ms  c1 -> n2    send     #309 search query_id=33 shard=S2 vector=[0.903553, 0.63, 0.008795, 0.832161, 0.428168] k=5
@@ -693,10 +693,10 @@ every event, in time order:
 @   3450 ms  c1 -> n3    drop     #310 search query_id=33 shard=S3 vector=[0.903553, 0.63, 0.008795, 0.832161, 0.428168] k=5  dropped by partition({c1})
 @   3450 ms  c1 -> n1    send     #311 search query_id=28 shard=S2 vector=[0.662944, 0.238, 0.105422, 0.237186, 0.504187] k=5
 @   3450 ms  c1 -> n1    drop     #311 search query_id=28 shard=S2 vector=[0.662944, 0.238, 0.105422, 0.237186, 0.504187] k=5  dropped by partition({c1})
-@   3450 ms  c1 -> n2    send     #312 search query_id=28 shard=S3 vector=[0.662944, 0.238, 0.105422, 0.237186, 0.504187] k=5
-@   3450 ms  c1 -> n2    drop     #312 search query_id=28 shard=S3 vector=[0.662944, 0.238, 0.105422, 0.237186, 0.504187] k=5  dropped by partition({c1})
-@   3450 ms  c1 -> n3    send     #313 search query_id=28 shard=S1 vector=[0.662944, 0.238, 0.105422, 0.237186, 0.504187] k=5
-@   3450 ms  c1 -> n3    drop     #313 search query_id=28 shard=S1 vector=[0.662944, 0.238, 0.105422, 0.237186, 0.504187] k=5  dropped by partition({c1})
+@   3450 ms  c1 -> n3    send     #312 search query_id=28 shard=S1 vector=[0.662944, 0.238, 0.105422, 0.237186, 0.504187] k=5
+@   3450 ms  c1 -> n3    drop     #312 search query_id=28 shard=S1 vector=[0.662944, 0.238, 0.105422, 0.237186, 0.504187] k=5  dropped by partition({c1})
+@   3450 ms  c1 -> n2    send     #313 search query_id=28 shard=S3 vector=[0.662944, 0.238, 0.105422, 0.237186, 0.504187] k=5
+@   3450 ms  c1 -> n2    drop     #313 search query_id=28 shard=S3 vector=[0.662944, 0.238, 0.105422, 0.237186, 0.504187] k=5  dropped by partition({c1})
 @   3500 ms  c1 -> n1    send     #314 ping coord_epoch=1
 @   3500 ms  c1 -> n1    drop     #314 ping coord_epoch=1  dropped by partition({c1})
 @   3500 ms  c1 -> n2    send     #315 ping coord_epoch=1
@@ -713,10 +713,10 @@ every event, in time order:
 @   3550 ms  c1 -> n3    drop     #320 search query_id=34 shard=S3 vector=[0.646701, 0.89, 0.131526, 0.862312, 0.486149] k=5  dropped by partition({c1})
 @   3550 ms  c1 -> n1    send     #321 search query_id=29 shard=S2 vector=[0.159391, 0.226, 0.876506, 0.055276, 0.247313] k=5
 @   3550 ms  c1 -> n1    drop     #321 search query_id=29 shard=S2 vector=[0.159391, 0.226, 0.876506, 0.055276, 0.247313] k=5  dropped by partition({c1})
-@   3550 ms  c1 -> n2    send     #322 search query_id=29 shard=S3 vector=[0.159391, 0.226, 0.876506, 0.055276, 0.247313] k=5
-@   3550 ms  c1 -> n2    drop     #322 search query_id=29 shard=S3 vector=[0.159391, 0.226, 0.876506, 0.055276, 0.247313] k=5  dropped by partition({c1})
-@   3550 ms  c1 -> n3    send     #323 search query_id=29 shard=S1 vector=[0.159391, 0.226, 0.876506, 0.055276, 0.247313] k=5
-@   3550 ms  c1 -> n3    drop     #323 search query_id=29 shard=S1 vector=[0.159391, 0.226, 0.876506, 0.055276, 0.247313] k=5  dropped by partition({c1})
+@   3550 ms  c1 -> n3    send     #322 search query_id=29 shard=S1 vector=[0.159391, 0.226, 0.876506, 0.055276, 0.247313] k=5
+@   3550 ms  c1 -> n3    drop     #322 search query_id=29 shard=S1 vector=[0.159391, 0.226, 0.876506, 0.055276, 0.247313] k=5  dropped by partition({c1})
+@   3550 ms  c1 -> n2    send     #323 search query_id=29 shard=S3 vector=[0.159391, 0.226, 0.876506, 0.055276, 0.247313] k=5
+@   3550 ms  c1 -> n2    drop     #323 search query_id=29 shard=S3 vector=[0.159391, 0.226, 0.876506, 0.055276, 0.247313] k=5  dropped by partition({c1})
 @   3650 ms  c1 -> n1    send     #324 search query_id=35 shard=S1 vector=[0.766497, 0.614, 0.528112, 0.891457, 0.410853] k=5
 @   3650 ms  c1 -> n1    drop     #324 search query_id=35 shard=S1 vector=[0.766497, 0.614, 0.528112, 0.891457, 0.410853] k=5  dropped by partition({c1})
 @   3650 ms  c1 -> n2    send     #325 search query_id=35 shard=S2 vector=[0.766497, 0.614, 0.528112, 0.891457, 0.410853] k=5
@@ -725,10 +725,10 @@ every event, in time order:
 @   3650 ms  c1 -> n3    drop     #326 search query_id=35 shard=S3 vector=[0.766497, 0.614, 0.528112, 0.891457, 0.410853] k=5  dropped by partition({c1})
 @   3650 ms  c1 -> n1    send     #327 search query_id=30 shard=S2 vector=[0.769543, 0.887, 0.086747, 0.973869, 0.627007] k=5
 @   3650 ms  c1 -> n1    drop     #327 search query_id=30 shard=S2 vector=[0.769543, 0.887, 0.086747, 0.973869, 0.627007] k=5  dropped by partition({c1})
-@   3650 ms  c1 -> n2    send     #328 search query_id=30 shard=S3 vector=[0.769543, 0.887, 0.086747, 0.973869, 0.627007] k=5
-@   3650 ms  c1 -> n2    drop     #328 search query_id=30 shard=S3 vector=[0.769543, 0.887, 0.086747, 0.973869, 0.627007] k=5  dropped by partition({c1})
-@   3650 ms  c1 -> n3    send     #329 search query_id=30 shard=S1 vector=[0.769543, 0.887, 0.086747, 0.973869, 0.627007] k=5
-@   3650 ms  c1 -> n3    drop     #329 search query_id=30 shard=S1 vector=[0.769543, 0.887, 0.086747, 0.973869, 0.627007] k=5  dropped by partition({c1})
+@   3650 ms  c1 -> n3    send     #328 search query_id=30 shard=S1 vector=[0.769543, 0.887, 0.086747, 0.973869, 0.627007] k=5
+@   3650 ms  c1 -> n3    drop     #328 search query_id=30 shard=S1 vector=[0.769543, 0.887, 0.086747, 0.973869, 0.627007] k=5  dropped by partition({c1})
+@   3650 ms  c1 -> n2    send     #329 search query_id=30 shard=S3 vector=[0.769543, 0.887, 0.086747, 0.973869, 0.627007] k=5
+@   3650 ms  c1 -> n2    drop     #329 search query_id=30 shard=S3 vector=[0.769543, 0.887, 0.086747, 0.973869, 0.627007] k=5  dropped by partition({c1})
 @   3750 ms  c1 -> n1    send     #330 search query_id=36 shard=S1 vector=[0.273096, 0.913, 0.000232, 0.155779, 0.403107] k=5
 @   3750 ms  c1 -> n1    drop     #330 search query_id=36 shard=S1 vector=[0.273096, 0.913, 0.000232, 0.155779, 0.403107] k=5  dropped by partition({c1})
 @   3750 ms  c1 -> n2    send     #331 search query_id=36 shard=S2 vector=[0.273096, 0.913, 0.000232, 0.155779, 0.403107] k=5
@@ -737,10 +737,10 @@ every event, in time order:
 @   3750 ms  c1 -> n3    drop     #332 search query_id=36 shard=S3 vector=[0.273096, 0.913, 0.000232, 0.155779, 0.403107] k=5  dropped by partition({c1})
 @   3750 ms  c1 -> n1    send     #333 search query_id=31 shard=S2 vector=[0.549239, 0.193, 0.824297, 0.535678, 0.482677] k=5
 @   3750 ms  c1 -> n1    drop     #333 search query_id=31 shard=S2 vector=[0.549239, 0.193, 0.824297, 0.535678, 0.482677] k=5  dropped by partition({c1})
-@   3750 ms  c1 -> n2    send     #334 search query_id=31 shard=S3 vector=[0.549239, 0.193, 0.824297, 0.535678, 0.482677] k=5
-@   3750 ms  c1 -> n2    drop     #334 search query_id=31 shard=S3 vector=[0.549239, 0.193, 0.824297, 0.535678, 0.482677] k=5  dropped by partition({c1})
-@   3750 ms  c1 -> n3    send     #335 search query_id=31 shard=S1 vector=[0.549239, 0.193, 0.824297, 0.535678, 0.482677] k=5
-@   3750 ms  c1 -> n3    drop     #335 search query_id=31 shard=S1 vector=[0.549239, 0.193, 0.824297, 0.535678, 0.482677] k=5  dropped by partition({c1})
+@   3750 ms  c1 -> n3    send     #334 search query_id=31 shard=S1 vector=[0.549239, 0.193, 0.824297, 0.535678, 0.482677] k=5
+@   3750 ms  c1 -> n3    drop     #334 search query_id=31 shard=S1 vector=[0.549239, 0.193, 0.824297, 0.535678, 0.482677] k=5  dropped by partition({c1})
+@   3750 ms  c1 -> n2    send     #335 search query_id=31 shard=S3 vector=[0.549239, 0.193, 0.824297, 0.535678, 0.482677] k=5
+@   3750 ms  c1 -> n2    drop     #335 search query_id=31 shard=S3 vector=[0.549239, 0.193, 0.824297, 0.535678, 0.482677] k=5  dropped by partition({c1})
 @   3850 ms  c1 -> n1    send     #336 search query_id=37 shard=S1 vector=[0.51066, 0.37, 0.771084, 0.102513, 0.324454] k=5
 @   3850 ms  c1 -> n1    drop     #336 search query_id=37 shard=S1 vector=[0.51066, 0.37, 0.771084, 0.102513, 0.324454] k=5  dropped by partition({c1})
 @   3850 ms  c1 -> n2    send     #337 search query_id=37 shard=S2 vector=[0.51066, 0.37, 0.771084, 0.102513, 0.324454] k=5
@@ -749,10 +749,10 @@ every event, in time order:
 @   3850 ms  c1 -> n3    drop     #338 search query_id=37 shard=S3 vector=[0.51066, 0.37, 0.771084, 0.102513, 0.324454] k=5  dropped by partition({c1})
 @   3850 ms  c1 -> n1    send     #339 search query_id=32 shard=S2 vector=[0.486294, 0.57, 0.410643, 0.250251, 0.576126] k=5
 @   3850 ms  c1 -> n1    drop     #339 search query_id=32 shard=S2 vector=[0.486294, 0.57, 0.410643, 0.250251, 0.576126] k=5  dropped by partition({c1})
-@   3850 ms  c1 -> n2    send     #340 search query_id=32 shard=S3 vector=[0.486294, 0.57, 0.410643, 0.250251, 0.576126] k=5
-@   3850 ms  c1 -> n2    drop     #340 search query_id=32 shard=S3 vector=[0.486294, 0.57, 0.410643, 0.250251, 0.576126] k=5  dropped by partition({c1})
-@   3850 ms  c1 -> n3    send     #341 search query_id=32 shard=S1 vector=[0.486294, 0.57, 0.410643, 0.250251, 0.576126] k=5
-@   3850 ms  c1 -> n3    drop     #341 search query_id=32 shard=S1 vector=[0.486294, 0.57, 0.410643, 0.250251, 0.576126] k=5  dropped by partition({c1})
+@   3850 ms  c1 -> n3    send     #340 search query_id=32 shard=S1 vector=[0.486294, 0.57, 0.410643, 0.250251, 0.576126] k=5
+@   3850 ms  c1 -> n3    drop     #340 search query_id=32 shard=S1 vector=[0.486294, 0.57, 0.410643, 0.250251, 0.576126] k=5  dropped by partition({c1})
+@   3850 ms  c1 -> n2    send     #341 search query_id=32 shard=S3 vector=[0.486294, 0.57, 0.410643, 0.250251, 0.576126] k=5
+@   3850 ms  c1 -> n2    drop     #341 search query_id=32 shard=S3 vector=[0.486294, 0.57, 0.410643, 0.250251, 0.576126] k=5  dropped by partition({c1})
 @   3950 ms  c1 -> n1    send     #342 search query_id=38 shard=S1 vector=[0.970558, 0.519, 0.071486, 0.531658, 0.542618] k=5
 @   3950 ms  c1 -> n1    drop     #342 search query_id=38 shard=S1 vector=[0.970558, 0.519, 0.071486, 0.531658, 0.542618] k=5  dropped by partition({c1})
 @   3950 ms  c1 -> n2    send     #343 search query_id=38 shard=S2 vector=[0.970558, 0.519, 0.071486, 0.531658, 0.542618] k=5
@@ -761,10 +761,10 @@ every event, in time order:
 @   3950 ms  c1 -> n3    drop     #344 search query_id=38 shard=S3 vector=[0.970558, 0.519, 0.071486, 0.531658, 0.542618] k=5  dropped by partition({c1})
 @   3950 ms  c1 -> n1    send     #345 search query_id=33 shard=S2 vector=[0.903553, 0.63, 0.008795, 0.832161, 0.428168] k=5
 @   3950 ms  c1 -> n1    drop     #345 search query_id=33 shard=S2 vector=[0.903553, 0.63, 0.008795, 0.832161, 0.428168] k=5  dropped by partition({c1})
-@   3950 ms  c1 -> n2    send     #346 search query_id=33 shard=S3 vector=[0.903553, 0.63, 0.008795, 0.832161, 0.428168] k=5
-@   3950 ms  c1 -> n2    drop     #346 search query_id=33 shard=S3 vector=[0.903553, 0.63, 0.008795, 0.832161, 0.428168] k=5  dropped by partition({c1})
-@   3950 ms  c1 -> n3    send     #347 search query_id=33 shard=S1 vector=[0.903553, 0.63, 0.008795, 0.832161, 0.428168] k=5
-@   3950 ms  c1 -> n3    drop     #347 search query_id=33 shard=S1 vector=[0.903553, 0.63, 0.008795, 0.832161, 0.428168] k=5  dropped by partition({c1})
+@   3950 ms  c1 -> n3    send     #346 search query_id=33 shard=S1 vector=[0.903553, 0.63, 0.008795, 0.832161, 0.428168] k=5
+@   3950 ms  c1 -> n3    drop     #346 search query_id=33 shard=S1 vector=[0.903553, 0.63, 0.008795, 0.832161, 0.428168] k=5  dropped by partition({c1})
+@   3950 ms  c1 -> n2    send     #347 search query_id=33 shard=S3 vector=[0.903553, 0.63, 0.008795, 0.832161, 0.428168] k=5
+@   3950 ms  c1 -> n2    drop     #347 search query_id=33 shard=S3 vector=[0.903553, 0.63, 0.008795, 0.832161, 0.428168] k=5  dropped by partition({c1})
 @   4000 ms  c1 -> n1    send     #348 ping coord_epoch=1
 @   4000 ms  c1 -> n1    drop     #348 ping coord_epoch=1  dropped by partition({c1})
 @   4000 ms  c1 -> n2    send     #349 ping coord_epoch=1

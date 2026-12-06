@@ -1,0 +1,247 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='960' height='680' viewBox='0 0 960 680' font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size='11'>
+<style>.dsl-lbl{paint-order:stroke;stroke:#ffffff;stroke-width:3px;stroke-linejoin:round}</style>
+<defs>
+<marker id='dsl4-deliver' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto'><path d='M0,0 L10,5 L0,10 z' fill='#2b6cb0'/></marker>
+<marker id='dsl4-duplicate' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto'><path d='M0,0 L10,5 L0,10 z' fill='#dd6b20'/></marker>
+<clipPath id='dsl4-clip'><rect x='66' y='40' width='870' height='588'/></clipPath>
+</defs>
+<rect width='960' height='680' fill='#ffffff'/>
+<line x1='72' y1='30' x2='930' y2='30' stroke='#718096'/>
+<line x1='163.9' y1='26' x2='163.9' y2='34' stroke='#718096'/>
+<text x='163.9' y='22.0' text-anchor='middle' font-size='10' fill='#718096' class='dsl-lbl' style=''>7500 ms</text>
+<line x1='317.1' y1='26' x2='317.1' y2='34' stroke='#718096'/>
+<text x='317.1' y='22.0' text-anchor='middle' font-size='10' fill='#718096' class='dsl-lbl' style=''>8000 ms</text>
+<line x1='470.4' y1='26' x2='470.4' y2='34' stroke='#718096'/>
+<text x='470.4' y='22.0' text-anchor='middle' font-size='10' fill='#718096' class='dsl-lbl' style=''>8500 ms</text>
+<line x1='623.6' y1='26' x2='623.6' y2='34' stroke='#718096'/>
+<text x='623.6' y='22.0' text-anchor='middle' font-size='10' fill='#718096' class='dsl-lbl' style=''>9000 ms</text>
+<line x1='776.8' y1='26' x2='776.8' y2='34' stroke='#718096'/>
+<text x='776.8' y='22.0' text-anchor='middle' font-size='10' fill='#718096' class='dsl-lbl' style=''>9500 ms</text>
+<line x1='930.0' y1='26' x2='930.0' y2='34' stroke='#718096'/>
+<text x='930.0' y='22.0' text-anchor='middle' font-size='10' fill='#718096' class='dsl-lbl' style=''>10000 ms</text>
+<line x1='72' y1='80' x2='930' y2='80' stroke='#cbd5e0' stroke-width='1.5'/>
+<text x='60.0' y='84.0' text-anchor='end' font-size='12' fill='#1a202c' class='dsl-lbl' style='font-weight:bold;'>n1</text>
+<line x1='72' y1='200' x2='930' y2='200' stroke='#cbd5e0' stroke-width='1.5'/>
+<text x='60.0' y='204.0' text-anchor='end' font-size='12' fill='#1a202c' class='dsl-lbl' style='font-weight:bold;'>n2</text>
+<line x1='72' y1='320' x2='930' y2='320' stroke='#cbd5e0' stroke-width='1.5'/>
+<text x='60.0' y='324.0' text-anchor='end' font-size='12' fill='#1a202c' class='dsl-lbl' style='font-weight:bold;'>n3</text>
+<line x1='72' y1='440' x2='930' y2='440' stroke='#cbd5e0' stroke-width='1.5'/>
+<text x='60.0' y='444.0' text-anchor='end' font-size='12' fill='#1a202c' class='dsl-lbl' style='font-weight:bold;'>c1</text>
+<line x1='72' y1='560' x2='930' y2='560' stroke='#cbd5e0' stroke-width='1.5'/>
+<text x='60.0' y='564.0' text-anchor='end' font-size='12' fill='#1a202c' class='dsl-lbl' style='font-weight:bold;'>c2</text>
+<g clip-path='url(#dsl4-clip)'>
+<circle cx='163.9' cy='440' r='2.5' fill='#2b6cb0'/>
+<circle cx='163.9' cy='440' r='2.5' fill='#2b6cb0'/>
+<line x1='163.9' y1='440' x2='168.8' y2='380.0' stroke='#c53030' stroke-width='1.5' stroke-dasharray='4 3'><title>#246 c1 -&gt; n2: search query_id=21 shard=S2 vector=[0.412183, 0.553, 0.409639, 0.331658, 0.603188] k=5
+sent @ 7500 ms, dropped by partition({n2})</title></line>
+<path d='M164.8,376.0 l8,8 M172.8,376.0 l-8,8' stroke='#c53030' stroke-width='2'><title>#246 c1 -&gt; n2: search query_id=21 shard=S2 vector=[0.412183, 0.553, 0.409639, 0.331658, 0.603188] k=5
+sent @ 7500 ms, dropped by partition({n2})</title></path>
+<circle cx='163.9' cy='440' r='2.5' fill='#2b6cb0'/>
+<line x1='163.9' y1='440' x2='177.4' y2='320' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#247 c1 -&gt; n3: search query_id=21 shard=S3 vector=[0.412183, 0.553, 0.409639, 0.331658, 0.603188] k=5
+sent @ 7500 ms, delivered @ 7544 ms (+44 ms)</title></line>
+<circle cx='177.4' cy='320' r='2.5' fill='#2b6cb0'/>
+<line x1='163.9' y1='440' x2='181.4' y2='80' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#245 c1 -&gt; n1: search query_id=21 shard=S1 vector=[0.412183, 0.553, 0.409639, 0.331658, 0.603188] k=5
+sent @ 7500 ms, delivered @ 7557 ms (+57 ms)</title></line>
+<circle cx='181.4' cy='80' r='2.5' fill='#2b6cb0'/>
+<line x1='177.4' y1='320' x2='198.9' y2='440' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#248 n3 -&gt; c1: results query_id=21 shard=S3 hits=[[&#x27;6HbysdF4MEKMSH7hphe8XW&#x27;, 0.12812407225420214], [&#x27;0X7Rp8TOCxPGjqq5c9MD1r&#x27;, 0.13183505282738722], [&#x27;21TKHZHZb4FWeJJjPYFqPb&#x27;, 0.18844337484241783], [&#x27;7sesNXHb5NdVXmCtm6f9qo&#x27;, 0.22059243819541957], [&#x27;0asl8EwEHiyOAPTHF31cAg&#x27;, 0.23724215783034855]]
+sent @ 7544 ms, delivered @ 7614 ms (+70 ms)</title></line>
+<line x1='181.4' y1='80' x2='204.1' y2='440' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#249 n1 -&gt; c1: results query_id=21 shard=S1 hits=[[&#x27;58GqU6yKrt3JqJMmNGT7ZZ&#x27;, 0.1680009061106517], [&#x27;6PrnqAkxifshpNad1rFk5t&#x27;, 0.21478917137043949], [&#x27;2D64r44j7UbSfrpZJrnu80&#x27;, 0.22079496042029578], [&#x27;0IAgufC1FlOg1nZMmRZxRr&#x27;, 0.22677246549790825], [&#x27;2cTaSKEc8OZdF6Tpg2QQsS&#x27;, 0.2292036521393148]]
+sent @ 7557 ms, delivered @ 7631 ms (+74 ms)</title></line>
+<circle cx='255.9' cy='440' r='2.5' fill='#2b6cb0'/>
+<circle cx='255.9' cy='440' r='2.5' fill='#2b6cb0'/>
+<line x1='255.9' y1='440' x2='258.2' y2='380.0' stroke='#c53030' stroke-width='1.5' stroke-dasharray='4 3'><title>#255 c1 -&gt; n2: search query_id=22 shard=S2 vector=[0.704569, 0.769, 0.163655, 0.666332, 0.382267] k=5
+sent @ 7800 ms, dropped by partition({n2})</title></line>
+<path d='M254.2,376.0 l8,8 M262.2,376.0 l-8,8' stroke='#c53030' stroke-width='2'><title>#255 c1 -&gt; n2: search query_id=22 shard=S2 vector=[0.704569, 0.769, 0.163655, 0.666332, 0.382267] k=5
+sent @ 7800 ms, dropped by partition({n2})</title></path>
+<circle cx='255.9' cy='440' r='2.5' fill='#2b6cb0'/>
+<line x1='255.9' y1='440' x2='272.7' y2='320' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#256 c1 -&gt; n3: search query_id=22 shard=S3 vector=[0.704569, 0.769, 0.163655, 0.666332, 0.382267] k=5
+sent @ 7800 ms, delivered @ 7855 ms (+55 ms)</title></line>
+<circle cx='272.7' cy='320' r='2.5' fill='#2b6cb0'/>
+<line x1='255.9' y1='440' x2='277.6' y2='80' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#254 c1 -&gt; n1: search query_id=22 shard=S1 vector=[0.704569, 0.769, 0.163655, 0.666332, 0.382267] k=5
+sent @ 7800 ms, delivered @ 7871 ms (+71 ms)</title></line>
+<circle cx='277.6' cy='80' r='2.5' fill='#2b6cb0'/>
+<line x1='272.7' y1='320' x2='295.1' y2='440' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#257 n3 -&gt; c1: results query_id=22 shard=S3 hits=[[&#x27;7CRfakcQM3EFAWt9Rai1Xm&#x27;, 0.113429650471118], [&#x27;7EI8SfODQRCTk3AMfSOgWb&#x27;, 0.13846126184965957], [&#x27;2xJcg6YRu6plN23LQhvMP0&#x27;, 0.1599378474095484], [&#x27;5QqSYrL0dN5fvwQYEfltOa&#x27;, 0.18358176597363912], [&#x27;1pIMxRddmCGalHnRbLFkWg&#x27;, 0.18409176727654067]]
+sent @ 7855 ms, delivered @ 7928 ms (+73 ms)</title></line>
+<line x1='277.6' y1='80' x2='297.8' y2='440' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#258 n1 -&gt; c1: results query_id=22 shard=S1 hits=[[&#x27;51RtdCbXnBFGz1gvQIj9cA&#x27;, 0.10059551503422007], [&#x27;6L7edR8ePoAiOEthSAfeBD&#x27;, 0.14066522100007525], [&#x27;3O4DdB07AoPwvy1fsIToiT&#x27;, 0.15294113824278932], [&#x27;7qmj6GXCoataBL3kBYBrII&#x27;, 0.15640321171574448], [&#x27;5EA8K8bSRUbTbNSs2KoCDJ&#x27;, 0.16871421252224128]]
+sent @ 7871 ms, delivered @ 7937 ms (+66 ms)</title></line>
+<circle cx='317.1' cy='440' r='2.5' fill='#2b6cb0'/>
+<line x1='317.1' y1='440' x2='327.3' y2='80' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#263 c1 -&gt; n1: search query_id=21 shard=S2 vector=[0.412183, 0.553, 0.409639, 0.331658, 0.603188] k=5
+sent @ 8000 ms, delivered @ 8033 ms (+33 ms)</title></line>
+<circle cx='327.3' cy='80' r='2.5' fill='#2b6cb0'/>
+<circle cx='347.8' cy='440' r='2.5' fill='#2b6cb0'/>
+<circle cx='347.8' cy='440' r='2.5' fill='#2b6cb0'/>
+<line x1='347.8' y1='440' x2='351.5' y2='380.0' stroke='#c53030' stroke-width='1.5' stroke-dasharray='4 3'><title>#269 c1 -&gt; n2: search query_id=23 shard=S2 vector=[0.68731, 0.744, 0.040663, 0.634171, 0.509824] k=5
+sent @ 8100 ms, dropped by partition({n2})</title></line>
+<path d='M347.5,376.0 l8,8 M355.5,376.0 l-8,8' stroke='#c53030' stroke-width='2'><title>#269 c1 -&gt; n2: search query_id=23 shard=S2 vector=[0.68731, 0.744, 0.040663, 0.634171, 0.509824] k=5
+sent @ 8100 ms, dropped by partition({n2})</title></path>
+<circle cx='347.8' cy='440' r='2.5' fill='#2b6cb0'/>
+<line x1='327.3' y1='80' x2='350.9' y2='440' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#264 n1 -&gt; c1: results query_id=21 shard=S2 hits=[[&#x27;32if1HxSotoQJtS81Dv5Ev&#x27;, 0.12743078580154793], [&#x27;4jhmJ6cJ80KrDkcZjMb4cQ&#x27;, 0.1874799555525871], [&#x27;0jpH3aJTsu8PNTHO5TzWPv&#x27;, 0.21080753200490726], [&#x27;1ijcQhtl61JvOGho1kF0cm&#x27;, 0.22529502748840244], [&#x27;5HAGOSvZSwes4XujkPWCd2&#x27;, 0.26628258641901464]]
+sent @ 8033 ms, delivered @ 8110 ms (+77 ms)</title></line>
+<line x1='347.8' y1='440' x2='357.9' y2='80' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#268 c1 -&gt; n1: search query_id=23 shard=S1 vector=[0.68731, 0.744, 0.040663, 0.634171, 0.509824] k=5
+sent @ 8100 ms, delivered @ 8133 ms (+33 ms)</title></line>
+<circle cx='357.9' cy='80' r='2.5' fill='#2b6cb0'/>
+<line x1='347.8' y1='440' x2='358.2' y2='320' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#270 c1 -&gt; n3: search query_id=23 shard=S3 vector=[0.68731, 0.744, 0.040663, 0.634171, 0.509824] k=5
+sent @ 8100 ms, delivered @ 8134 ms (+34 ms)</title></line>
+<circle cx='358.2' cy='320' r='2.5' fill='#2b6cb0'/>
+<line x1='357.9' y1='80' x2='368.3' y2='440' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#271 n1 -&gt; c1: results query_id=23 shard=S1 hits=[[&#x27;7qmj6GXCoataBL3kBYBrII&#x27;, 0.098385961163166], [&#x27;6Ip5YsnINOOdRR0AZQBWoG&#x27;, 0.11508630728718335], [&#x27;3HvgGChFNkR9sTdBSgNbba&#x27;, 0.13832021641105102], [&#x27;2zJmYDvL4DDhSFnlQ3cgnR&#x27;, 0.14479712477117765], [&#x27;3O4DdB07AoPwvy1fsIToiT&#x27;, 0.15450445420763761]]
+sent @ 8133 ms, delivered @ 8167 ms (+34 ms)</title></line>
+<line x1='358.2' y1='320' x2='373.2' y2='440' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#272 n3 -&gt; c1: results query_id=23 shard=S3 hits=[[&#x27;1fSfbrzIlBuT1XIjqRe1eM&#x27;, 0.06509852828597591], [&#x27;5PZn3Pmdih7m5lTHdiUH5i&#x27;, 0.08137188641662427], [&#x27;2GFJZydzCSaaGYbU03Tw0g&#x27;, 0.08517974701183367], [&#x27;2z4PMFI4qjetKHd1nFsewU&#x27;, 0.1191396922356273], [&#x27;39RoL49thNQaVNXDx4T8tG&#x27;, 0.1337535800380685]]
+sent @ 8134 ms, delivered @ 8183 ms (+49 ms)</title></line>
+<circle cx='409.1' cy='440' r='2.5' fill='#2b6cb0'/>
+<line x1='409.1' y1='440' x2='424.1' y2='80' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#273 c1 -&gt; n1: search query_id=22 shard=S2 vector=[0.704569, 0.769, 0.163655, 0.666332, 0.382267] k=5
+sent @ 8300 ms, delivered @ 8349 ms (+49 ms)</title></line>
+<circle cx='424.1' cy='80' r='2.5' fill='#2b6cb0'/>
+<circle cx='439.7' cy='440' r='2.5' fill='#2b6cb0'/>
+<circle cx='439.7' cy='440' r='2.5' fill='#2b6cb0'/>
+<line x1='439.7' y1='440' x2='444.0' y2='380.0' stroke='#c53030' stroke-width='1.5' stroke-dasharray='4 3'><title>#276 c1 -&gt; n2: search query_id=24 shard=S2 vector=[0.525888, 0.517, 0.180723, 0.192965, 0.559822] k=5
+sent @ 8400 ms, dropped by partition({n2})</title></line>
+<path d='M440.0,376.0 l8,8 M448.0,376.0 l-8,8' stroke='#c53030' stroke-width='2'><title>#276 c1 -&gt; n2: search query_id=24 shard=S2 vector=[0.525888, 0.517, 0.180723, 0.192965, 0.559822] k=5
+sent @ 8400 ms, dropped by partition({n2})</title></path>
+<circle cx='439.7' cy='440' r='2.5' fill='#2b6cb0'/>
+<line x1='424.1' y1='80' x2='447.7' y2='440' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#274 n1 -&gt; c1: results query_id=22 shard=S2 hits=[[&#x27;4Dj3XZK1W8PdCp1SkNka0B&#x27;, 0.11969023450557693], [&#x27;1HSc7UcNE3xsyhUy2keaDo&#x27;, 0.14347831166416758], [&#x27;4MloswMM3eu7dHZ7MOzW3i&#x27;, 0.15996359591169482], [&#x27;5swhl8mbCWW9UvSFpfSuBx&#x27;, 0.18263936400184935], [&#x27;1WuUHpXs5m5DN6ZflYpIBN&#x27;, 0.18711196835050398]]
+sent @ 8349 ms, delivered @ 8426 ms (+77 ms)</title></line>
+<line x1='439.7' y1='440' x2='452.0' y2='80' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#275 c1 -&gt; n1: search query_id=24 shard=S1 vector=[0.525888, 0.517, 0.180723, 0.192965, 0.559822] k=5
+sent @ 8400 ms, delivered @ 8440 ms (+40 ms)</title></line>
+<circle cx='452.0' cy='80' r='2.5' fill='#2b6cb0'/>
+<line x1='439.7' y1='440' x2='459.9' y2='320' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#277 c1 -&gt; n3: search query_id=24 shard=S3 vector=[0.525888, 0.517, 0.180723, 0.192965, 0.559822] k=5
+sent @ 8400 ms, delivered @ 8466 ms (+66 ms)</title></line>
+<circle cx='459.9' cy='320' r='2.5' fill='#2b6cb0'/>
+<line x1='452.0' y1='80' x2='466.1' y2='440' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#278 n1 -&gt; c1: results query_id=24 shard=S1 hits=[[&#x27;7Ay1JeXkSBpZRMB6dYHc3k&#x27;, 0.1573089682154199], [&#x27;6s4xmXtMT7WVbmCTjC48MP&#x27;, 0.1647176365238404], [&#x27;2mZEu8RtvC35q1Lwjg1zMd&#x27;, 0.20479713841994965], [&#x27;2hxkbjPVAtDs2PCjvF56di&#x27;, 0.2118715702731256], [&#x27;1fbjqiXopUoZiXt5JQnhLv&#x27;, 0.22338020721406812]]
+sent @ 8440 ms, delivered @ 8486 ms (+46 ms)</title></line>
+<line x1='459.9' y1='320' x2='471.6' y2='440' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#279 n3 -&gt; c1: results query_id=24 shard=S3 hits=[[&#x27;21TKHZHZb4FWeJJjPYFqPb&#x27;, 0.16763964957610716], [&#x27;4JgCLSsPYhABzfDJUSOufy&#x27;, 0.19025020652288396], [&#x27;3hcwsag9pLPp3JUzKeQMk1&#x27;, 0.21631350608549618], [&#x27;3zNVQ2hDCiJ5QqUiS7vVxB&#x27;, 0.2191011955832282], [&#x27;0Nxb56H6D3z2ZO9BniUcNj&#x27;, 0.2402623207662824]]
+sent @ 8466 ms, delivered @ 8504 ms (+38 ms)</title></line>
+<circle cx='501.0' cy='440' r='2.5' fill='#2b6cb0'/>
+<line x1='501.0' y1='440' x2='513.3' y2='80' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#287 c1 -&gt; n1: search query_id=23 shard=S2 vector=[0.68731, 0.744, 0.040663, 0.634171, 0.509824] k=5
+sent @ 8600 ms, delivered @ 8640 ms (+40 ms)</title></line>
+<circle cx='513.3' cy='80' r='2.5' fill='#2b6cb0'/>
+<circle cx='531.6' cy='440' r='2.5' fill='#2b6cb0'/>
+<circle cx='531.6' cy='440' r='2.5' fill='#2b6cb0'/>
+<circle cx='531.6' cy='440' r='2.5' fill='#2b6cb0'/>
+<line x1='513.3' y1='80' x2='537.5' y2='440' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#288 n1 -&gt; c1: results query_id=23 shard=S2 hits=[[&#x27;4hdUJ0v1blMd8s7RAa2efu&#x27;, 0.037833888261715756], [&#x27;3TNu35sUx6HoPlAS3OF0K7&#x27;, 0.06754776966710302], [&#x27;6FNR3CddkzolYzctA2CY6b&#x27;, 0.09782548330573179], [&#x27;4MloswMM3eu7dHZ7MOzW3i&#x27;, 0.10880143894269045], [&#x27;5aFGo8wHEntVxFI8IF7Wuj&#x27;, 0.10926377294876834]]
+sent @ 8640 ms, delivered @ 8719 ms (+79 ms)</title></line>
+<line x1='531.6' y1='440' x2='550.6' y2='320' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#291 c1 -&gt; n3: search query_id=25 shard=S3 vector=[0.720812, 0.948, 0.010341, 0.434171, 0.423804] k=5
+sent @ 8700 ms, delivered @ 8762 ms (+62 ms)</title></line>
+<circle cx='550.6' cy='320' r='2.5' fill='#2b6cb0'/>
+<line x1='531.6' y1='440' x2='552.8' y2='80' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#290 c1 -&gt; n1: search query_id=25 shard=S2 vector=[0.720812, 0.948, 0.010341, 0.434171, 0.423804] k=5
+sent @ 8700 ms, delivered @ 8769 ms (+69 ms)</title></line>
+<circle cx='552.8' cy='80' r='2.5' fill='#2b6cb0'/>
+<line x1='531.6' y1='440' x2='554.6' y2='80' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#289 c1 -&gt; n1: search query_id=25 shard=S1 vector=[0.720812, 0.948, 0.010341, 0.434171, 0.423804] k=5
+sent @ 8700 ms, delivered @ 8775 ms (+75 ms)</title></line>
+<circle cx='554.6' cy='80' r='2.5' fill='#2b6cb0'/>
+<line x1='550.6' y1='320' x2='560.4' y2='440' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#292 n3 -&gt; c1: results query_id=25 shard=S3 hits=[[&#x27;3ziPHAggrmXP6Dx9Dk7wVM&#x27;, 0.11729539932154202], [&#x27;4m9HfhURlzkhM8kK4SqTqM&#x27;, 0.18626595969473325], [&#x27;6A6vFhLjY5lWQIExaL6Btk&#x27;, 0.2023960045381331], [&#x27;0L3XCv9i9IHs8cJEVhsJ3J&#x27;, 0.20496026460267852], [&#x27;1N8MFkbeTDjVmUaVnYVKFg&#x27;, 0.209286334107127]]
+sent @ 8762 ms, delivered @ 8794 ms (+32 ms)</title></line>
+<line x1='554.6' y1='80' x2='567.5' y2='440' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#294 n1 -&gt; c1: results query_id=25 shard=S1 hits=[[&#x27;4TCMm1N1zoNmRYaLbYwB2k&#x27;, 0.1474656770879244], [&#x27;09wPwzAhF5LSl1kK0qYsTU&#x27;, 0.14816971905554788], [&#x27;7CpbhqKUedOIrcvc94p60Y&#x27;, 0.17035683936373094], [&#x27;6LXhrNQTvuCNNWCca2AjDr&#x27;, 0.1867565062133044], [&#x27;5RmtuRIe8FJg9FRegwCqzW&#x27;, 0.1969661655488069]]
+sent @ 8775 ms, delivered @ 8817 ms (+42 ms)</title></line>
+<line x1='552.8' y1='80' x2='569.3' y2='440' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#293 n1 -&gt; c1: results query_id=25 shard=S2 hits=[[&#x27;0W41SRfxknKwHBc2oaYcAQ&#x27;, 0.15567801820102922], [&#x27;08EcEPky2kYjSiNJ3tC1bP&#x27;, 0.15967492990134677], [&#x27;68UW3plyDDNg1dkNIZRezJ&#x27;, 0.177085355345946], [&#x27;4Haz8DCrtorRcaHKR1R8yo&#x27;, 0.18105336424656682], [&#x27;1Thv8uCYzyOFC7PME9J936&#x27;, 0.1828680403077585]]
+sent @ 8769 ms, delivered @ 8823 ms (+54 ms)</title></line>
+<circle cx='592.9' cy='440' r='2.5' fill='#2b6cb0'/>
+<line x1='592.9' y1='440' x2='608.9' y2='80' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#295 c1 -&gt; n1: search query_id=24 shard=S2 vector=[0.525888, 0.517, 0.180723, 0.192965, 0.559822] k=5
+sent @ 8900 ms, delivered @ 8952 ms (+52 ms)</title></line>
+<circle cx='608.9' cy='80' r='2.5' fill='#2b6cb0'/>
+<line x1='608.9' y1='80' x2='619.9' y2='440' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#296 n1 -&gt; c1: results query_id=24 shard=S2 hits=[[&#x27;5HAGOSvZSwes4XujkPWCd2&#x27;, 0.06466301491579252], [&#x27;0KzY8h4ReWfvp6QruM4hof&#x27;, 0.07808160939043203], [&#x27;5AqNUScERfTOTto1b5Mycg&#x27;, 0.11190458533053953], [&#x27;2audluGyqhja0vfNTsyisW&#x27;, 0.18078528417711437], [&#x27;1O73ZKgl0THUImkHW6dfAL&#x27;, 0.20842370302823043]]
+sent @ 8952 ms, delivered @ 8988 ms (+36 ms)</title></line>
+<circle cx='623.6' cy='440' r='2.5' fill='#2b6cb0'/>
+<circle cx='623.6' cy='440' r='2.5' fill='#2b6cb0'/>
+<circle cx='623.6' cy='440' r='2.5' fill='#2b6cb0'/>
+<line x1='623.6' y1='440' x2='636.4' y2='80' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#302 c1 -&gt; n1: search query_id=26 shard=S2 vector=[0.648731, 0.526, 0.245984, 0.490452, 0.534297] k=5
+sent @ 9000 ms, delivered @ 9042 ms (+42 ms)</title></line>
+<circle cx='636.4' cy='80' r='2.5' fill='#2b6cb0'/>
+<line x1='623.6' y1='440' x2='642.3' y2='320' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#303 c1 -&gt; n3: search query_id=26 shard=S3 vector=[0.648731, 0.526, 0.245984, 0.490452, 0.534297] k=5
+sent @ 9000 ms, delivered @ 9061 ms (+61 ms)</title></line>
+<circle cx='642.3' cy='320' r='2.5' fill='#2b6cb0'/>
+<line x1='623.6' y1='440' x2='644.1' y2='80' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#301 c1 -&gt; n1: search query_id=26 shard=S1 vector=[0.648731, 0.526, 0.245984, 0.490452, 0.534297] k=5
+sent @ 9000 ms, delivered @ 9067 ms (+67 ms)</title></line>
+<circle cx='644.1' cy='80' r='2.5' fill='#2b6cb0'/>
+<line x1='636.4' y1='80' x2='647.5' y2='440' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#304 n1 -&gt; c1: results query_id=26 shard=S2 hits=[[&#x27;3RiMKJZdZT3TSCXIXFk5LS&#x27;, 0.1273717002712926], [&#x27;1YahyCiQ9cdvBify98PK9v&#x27;, 0.1445705561654931], [&#x27;7ClEMzpSQixYIBEFdyJtX4&#x27;, 0.15424044847574844], [&#x27;4Uxcm6gWvxoqUdgnxKw41H&#x27;, 0.16257277718609597], [&#x27;4rOQnlCSZJn7arqbEAHZoP&#x27;, 0.18739291371607414]]
+sent @ 9042 ms, delivered @ 9078 ms (+36 ms)</title></line>
+<line x1='642.3' y1='320' x2='657.0' y2='440' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#307 n3 -&gt; c1: results query_id=26 shard=S3 hits=[[&#x27;3hcwsag9pLPp3JUzKeQMk1&#x27;, 0.14406841158630151], [&#x27;23IJ5wLRhEZ9DOuia5mPiZ&#x27;, 0.1644404125785386], [&#x27;2Q0vnDYHgq4M9Ax3pahjPz&#x27;, 0.17269735878119274], [&#x27;68IM1CzYx1ss90EstdELgK&#x27;, 0.19737592624228514], [&#x27;4WwJ8Wb10DQMlmpYEMSUHK&#x27;, 0.21880856506544707]]
+sent @ 9061 ms, delivered @ 9109 ms (+48 ms)</title></line>
+<line x1='644.1' y1='80' x2='663.1' y2='440' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#308 n1 -&gt; c1: results query_id=26 shard=S1 hits=[[&#x27;4mEqYN7XWHsxutgApicsG4&#x27;, 0.0919369256283893], [&#x27;0Yi8lfqXkblPopcXNUZlha&#x27;, 0.1191827081627197], [&#x27;63cvMijMjlzaFq6P8HVl8U&#x27;, 0.12967260576929882], [&#x27;6mwyxXRojEFweYO7r655kL&#x27;, 0.1541274240523081], [&#x27;2hxkbjPVAtDs2PCjvF56di&#x27;, 0.15599077715685625]]
+sent @ 9067 ms, delivered @ 9129 ms (+62 ms)</title></line>
+<circle cx='664.6' cy='440' r='2.5' fill='#2b6cb0'/>
+<line x1='664.6' y1='440' x2='674.1' y2='80' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#310 c1 -&gt; n1: promote shard=S2 epoch=2 replicas=[&#x27;n2&#x27;] coord_epoch=1
+sent @ 9134 ms, delivered @ 9165 ms (+31 ms)</title></line>
+<circle cx='715.5' cy='440' r='2.5' fill='#2b6cb0'/>
+<circle cx='715.5' cy='440' r='2.5' fill='#2b6cb0'/>
+<circle cx='715.5' cy='440' r='2.5' fill='#2b6cb0'/>
+<line x1='715.5' y1='440' x2='730.8' y2='80' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#311 c1 -&gt; n1: search query_id=27 shard=S1 vector=[0.454822, 0.951, 0.00248, 0.58392, 0.665541] k=5
+sent @ 9300 ms, delivered @ 9350 ms (+50 ms)</title></line>
+<circle cx='730.8' cy='80' r='2.5' fill='#2b6cb0'/>
+<line x1='715.5' y1='440' x2='732.4' y2='320' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#313 c1 -&gt; n3: search query_id=27 shard=S3 vector=[0.454822, 0.951, 0.00248, 0.58392, 0.665541] k=5
+sent @ 9300 ms, delivered @ 9355 ms (+55 ms)</title></line>
+<circle cx='732.4' cy='320' r='2.5' fill='#2b6cb0'/>
+<line x1='715.5' y1='440' x2='736.6' y2='80' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#312 c1 -&gt; n1: search query_id=27 shard=S2 vector=[0.454822, 0.951, 0.00248, 0.58392, 0.665541] k=5
+sent @ 9300 ms, delivered @ 9369 ms (+69 ms)</title></line>
+<circle cx='736.6' cy='80' r='2.5' fill='#2b6cb0'/>
+<line x1='732.4' y1='320' x2='741.9' y2='440' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#315 n3 -&gt; c1: results query_id=27 shard=S3 hits=[[&#x27;3cQGb2POE359G9WH81bF60&#x27;, 0.11216438255079017], [&#x27;7plI8XMJN3vIlPpSQAeIuR&#x27;, 0.13061764252198094], [&#x27;090LRdcD8Tzjmu0VTyvjqr&#x27;, 0.13141733120483012], [&#x27;449z5UnyKYcMjkmgnItHgd&#x27;, 0.15084159075666106], [&#x27;3A0t8Bg8kFoVuCZFiKhY9k&#x27;, 0.1929081531247448]]
+sent @ 9355 ms, delivered @ 9386 ms (+31 ms)</title></line>
+<line x1='730.8' y1='80' x2='745.5' y2='440' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#314 n1 -&gt; c1: results query_id=27 shard=S1 hits=[[&#x27;1zVuDtGYWtwg2Id64zrL2K&#x27;, 0.0662573433666035], [&#x27;6kZtQ48c4301K3CMiToe2o&#x27;, 0.06993240981833818], [&#x27;3SEWdwCLfOTBynamvaaFgB&#x27;, 0.1011573210301657], [&#x27;5IhtaTempjlVlPmSgI0FQS&#x27;, 0.10473160215999755], [&#x27;6q8MD6e6NHGJYgmm3MLfbF&#x27;, 0.11569293117126904]]
+sent @ 9350 ms, delivered @ 9398 ms (+48 ms)</title></line>
+<line x1='736.6' y1='80' x2='748.9' y2='440' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#316 n1 -&gt; c1: results query_id=27 shard=S2 hits=[[&#x27;6sIbv1oWOuma2qV907MUbk&#x27;, 0.02869584956051999], [&#x27;39EDrP6jZyBGyMZw48dGkG&#x27;, 0.12129918675737282], [&#x27;0DKvcH4SCRdhVYTxStKx9h&#x27;, 0.13783684714545671], [&#x27;7pETV41GUutaZ6KMHMAYIH&#x27;, 0.16164287539201966], [&#x27;3BiD4pnu6vXAtL0exM084x&#x27;, 0.1624340825596648]]
+sent @ 9369 ms, delivered @ 9409 ms (+40 ms)</title></line>
+<circle cx='807.4' cy='440' r='2.5' fill='#2b6cb0'/>
+<circle cx='807.4' cy='440' r='2.5' fill='#2b6cb0'/>
+<circle cx='807.4' cy='440' r='2.5' fill='#2b6cb0'/>
+<line x1='807.4' y1='440' x2='820.6' y2='80' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#324 c1 -&gt; n1: search query_id=28 shard=S1 vector=[0.662944, 0.238, 0.105422, 0.237186, 0.504187] k=5
+sent @ 9600 ms, delivered @ 9643 ms (+43 ms)</title></line>
+<circle cx='820.6' cy='80' r='2.5' fill='#2b6cb0'/>
+<line x1='807.4' y1='440' x2='821.8' y2='80' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#325 c1 -&gt; n1: search query_id=28 shard=S2 vector=[0.662944, 0.238, 0.105422, 0.237186, 0.504187] k=5
+sent @ 9600 ms, delivered @ 9647 ms (+47 ms)</title></line>
+<circle cx='821.8' cy='80' r='2.5' fill='#2b6cb0'/>
+<line x1='807.4' y1='440' x2='829.8' y2='320' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#326 c1 -&gt; n3: search query_id=28 shard=S3 vector=[0.662944, 0.238, 0.105422, 0.237186, 0.504187] k=5
+sent @ 9600 ms, delivered @ 9673 ms (+73 ms)</title></line>
+<circle cx='829.8' cy='320' r='2.5' fill='#2b6cb0'/>
+<line x1='820.6' y1='80' x2='831.6' y2='440' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#327 n1 -&gt; c1: results query_id=28 shard=S1 hits=[[&#x27;6ISmTommsQb47avYPq79yZ&#x27;, 0.11431779941898815], [&#x27;6C0wbB5MMFHgTPyWuZoLV4&#x27;, 0.2615902836842378], [&#x27;32IGREEfY97uQ19npMKIlO&#x27;, 0.2641342912043039], [&#x27;1fbjqiXopUoZiXt5JQnhLv&#x27;, 0.2925403043650567], [&#x27;6qnSA1GSwRtgHCqaD1jQin&#x27;, 0.32135700721627347]]
+sent @ 9643 ms, delivered @ 9679 ms (+36 ms)</title></line>
+<line x1='821.8' y1='80' x2='838.4' y2='440' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#328 n1 -&gt; c1: results query_id=28 shard=S2 hits=[[&#x27;2qlv4y8WQN10vGEGoH2FHW&#x27;, 0.18635922459057402], [&#x27;3jMLZmglAXlcw9c6gUpx3b&#x27;, 0.21216915058980654], [&#x27;5j7FeEzvAhUG8XbhzQk3i0&#x27;, 0.2548566176088037], [&#x27;5AqNUScERfTOTto1b5Mycg&#x27;, 0.2881858727019768], [&#x27;0KzY8h4ReWfvp6QruM4hof&#x27;, 0.300864496459785]]
+sent @ 9647 ms, delivered @ 9701 ms (+54 ms)</title></line>
+<line x1='829.8' y1='320' x2='849.7' y2='440' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#329 n3 -&gt; c1: results query_id=28 shard=S3 hits=[[&#x27;6dUUIDkS5ELSG3c6jAAdSN&#x27;, 0.1464343200004698], [&#x27;2BzDh1kitD9Zliv03YtKtL&#x27;, 0.23842440010410007], [&#x27;45widsiUmyfH9XLK7seWTG&#x27;, 0.29012149524811154], [&#x27;06Ff1LSvn5WUw2EHPMSzcg&#x27;, 0.2943440437736086], [&#x27;4OGn0e78ezPoLBGgVMPNtH&#x27;, 0.30458469912489033]]
+sent @ 9673 ms, delivered @ 9738 ms (+65 ms)</title></line>
+<circle cx='899.4' cy='440' r='2.5' fill='#2b6cb0'/>
+<circle cx='899.4' cy='440' r='2.5' fill='#2b6cb0'/>
+<circle cx='899.4' cy='440' r='2.5' fill='#2b6cb0'/>
+<line x1='899.4' y1='440' x2='915.3' y2='80' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#330 c1 -&gt; n1: search query_id=29 shard=S1 vector=[0.159391, 0.226, 0.876506, 0.055276, 0.247313] k=5
+sent @ 9900 ms, delivered @ 9952 ms (+52 ms)</title></line>
+<circle cx='915.3' cy='80' r='2.5' fill='#2b6cb0'/>
+<line x1='899.4' y1='440' x2='919.0' y2='320' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#332 c1 -&gt; n3: search query_id=29 shard=S3 vector=[0.159391, 0.226, 0.876506, 0.055276, 0.247313] k=5
+sent @ 9900 ms, delivered @ 9964 ms (+64 ms)</title></line>
+<circle cx='919.0' cy='320' r='2.5' fill='#2b6cb0'/>
+<line x1='899.4' y1='440' x2='921.7' y2='80' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#331 c1 -&gt; n1: search query_id=29 shard=S2 vector=[0.159391, 0.226, 0.876506, 0.055276, 0.247313] k=5
+sent @ 9900 ms, delivered @ 9973 ms (+73 ms)</title></line>
+<circle cx='921.7' cy='80' r='2.5' fill='#2b6cb0'/>
+<line x1='915.3' y1='80' x2='934.0' y2='440' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#333 n1 -&gt; c1: results query_id=29 shard=S1 hits=[[&#x27;1ewrD3hYHITiHpwEuQBOSQ&#x27;, 0.1103574903031054], [&#x27;7zY46aSULMG2pDG2fMlaI7&#x27;, 0.11918113517247601], [&#x27;04JGyy8CHRDXyh5Cfso5sv&#x27;, 0.1277134539976114], [&#x27;4qZ3qGSX3SdFMuAfKfaTrc&#x27;, 0.17699735356778645], [&#x27;5Kbk6C4AiUFB15XxDMtG0e&#x27;, 0.2201215460671672]]
+sent @ 9952 ms, delivered @ 10013 ms (+61 ms)</title></line>
+<line x1='921.7' y1='80' x2='941.3' y2='440' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#335 n1 -&gt; c1: results query_id=29 shard=S2 hits=[[&#x27;2gMfOAs6YdVpZsunYWjpUM&#x27;, 0.1862702484161118], [&#x27;0TCQVIvfxdmwEbswLAJPl4&#x27;, 0.19191734825700363], [&#x27;3RbAhVb297X0g0dQVN03L1&#x27;, 0.2565792878039847], [&#x27;1WEMtHLpmeV1jmCCYmeHHB&#x27;, 0.2606654269710504], [&#x27;2kyEgPaAW8wdpvevPnkf0Z&#x27;, 0.26991053042258284]]
+sent @ 9973 ms, delivered @ 10037 ms (+64 ms)</title></line>
+<line x1='919.0' y1='320' x2='943.2' y2='440' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#334 n3 -&gt; c1: results query_id=29 shard=S3 hits=[[&#x27;3P0X3hU3NF6Hj5TL6z8OPR&#x27;, 0.22887480155316353], [&#x27;2wmQki14Gwt1gZUQdrWI1W&#x27;, 0.24125266391897104], [&#x27;6U3Gz3tlljM3F9nIk4bzWY&#x27;, 0.24499238034273635], [&#x27;4ux7902I2z2k6CAmdRYXm7&#x27;, 0.33073814477166075], [&#x27;5EnVWiDYhHRSVbcYw16Fo7&#x27;, 0.37373684601334134]]
+sent @ 9964 ms, delivered @ 10043 ms (+79 ms)</title></line>
+<text x='166.9' y='254.0' text-anchor='start' font-size='10' fill='#4a5568' class='dsl-lbl' style='font-style:italic;'><title>7500 ms: crashed</title>crashed</text>
+<circle cx='163.9' cy='440' r='4' fill='#2f855a'><title>7500 ms: search: Mundo De Oz</title></circle>
+<circle cx='255.9' cy='440' r='4' fill='#2f855a'><title>7800 ms: search: Take Me Home for Christmas</title></circle>
+<circle cx='347.8' cy='440' r='4' fill='#2f855a'><title>8100 ms: search: Piece Of Your Heart</title></circle>
+<circle cx='439.7' cy='440' r='4' fill='#2f855a'><title>8400 ms: search: Good bye - Previously Unreleased</title></circle>
+<text x='473.4' y='494.0' text-anchor='start' font-size='10' fill='#4a5568' class='dsl-lbl' style='font-style:italic;'><title>8500 ms: n2: alive -&gt; suspected</title>n2: alive -&gt; suspected</text>
+<circle cx='531.6' cy='440' r='4' fill='#2f855a'><title>8700 ms: search: Badam</title></circle>
+<circle cx='623.6' cy='440' r='4' fill='#2f855a'><title>9000 ms: search: Mr Loverman</title></circle>
+<text x='667.6' y='494.0' text-anchor='start' font-size='10' fill='#4a5568' class='dsl-lbl' style='font-style:italic;'><title>9134 ms: n2: suspected -&gt; dead</title>n2: suspected -&gt; dead</text>
+<text x='667.6' y='494.0' text-anchor='start' font-size='10' fill='#4a5568' class='dsl-lbl' style='font-style:italic;'><title>9134 ms: S2: promote n1, epoch 2</title>S2: promote n1, epoch 2</text>
+<text x='677.1' y='134.0' text-anchor='start' font-size='10' fill='#4a5568' class='dsl-lbl' style='font-style:italic;'><title>9165 ms: S2: promoted to primary, epoch 2</title>S2: promoted to primary, epoch 2</text>
+<circle cx='715.5' cy='440' r='4' fill='#2f855a'><title>9300 ms: search: Last Ride of the Day</title></circle>
+<circle cx='807.4' cy='440' r='4' fill='#2f855a'><title>9600 ms: search: Desconstrução</title></circle>
+<circle cx='899.4' cy='440' r='4' fill='#2f855a'><title>9900 ms: search: Spirituelle Erneuerung</title></circle>
+</g>
+<line x1='72' y1='662' x2='98' y2='662' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'/>
+<text x='103.0' y='665.5' text-anchor='start' font-size='10' fill='#2b6cb0' class='dsl-lbl' style=''>delivered</text>
+<line x1='176.8' y1='662' x2='202.8' y2='662' stroke='#dd6b20' stroke-width='1.5' marker-end='url(#dsl4-duplicate)'/>
+<text x='207.8' y='665.5' text-anchor='start' font-size='10' fill='#dd6b20' class='dsl-lbl' style=''>duplicate</text>
+<g><line x1='281.6' y1='662' x2='299.6' y2='662' stroke='#c53030' stroke-width='1.5' stroke-dasharray='4 3'/><path d='M296.6,658 l8,8 M304.6,658 l-8,8' stroke='#c53030' stroke-width='2'/></g>
+<text x='312.6' y='665.5' text-anchor='start' font-size='10' fill='#c53030' class='dsl-lbl' style=''>dropped</text>
+<circle cx='374.0' cy='662' r='4' fill='#2f855a' transform='translate(4,0)'/>
+<text x='387.0' y='665.5' text-anchor='start' font-size='10' fill='#2f855a' class='dsl-lbl' style=''>client request</text>
+<line x1='491.8' y1='662' x2='517.8' y2='662' stroke='#805ad5' stroke-dasharray='2 3'/>
+<text x='522.8' y='665.5' text-anchor='start' font-size='10' fill='#805ad5' class='dsl-lbl' style=''>timer</text>
+<text x='571.8' y='665.5' font-size='10' fill='#1a202c'>x=1</text>
+<text x='596.8' y='665.5' text-anchor='start' font-size='10' fill='#1a202c' class='dsl-lbl' style=''>node state</text>
+<text x='676.8' y='665.5' font-size='10' fill='#4a5568' style='font-style:italic'>note</text>
+<text x='703.8' y='665.5' text-anchor='start' font-size='10' fill='#4a5568' class='dsl-lbl' style=''>note</text>
+</svg>

@@ -1,0 +1,894 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='960' height='680' viewBox='0 0 960 680' font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size='11'>
+<style>.dsl-lbl{paint-order:stroke;stroke:#ffffff;stroke-width:3px;stroke-linejoin:round}</style>
+<defs>
+<marker id='dsl4-deliver' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto'><path d='M0,0 L10,5 L0,10 z' fill='#2b6cb0'/></marker>
+<marker id='dsl4-duplicate' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto'><path d='M0,0 L10,5 L0,10 z' fill='#dd6b20'/></marker>
+<clipPath id='dsl4-clip'><rect x='66' y='40' width='870' height='588'/></clipPath>
+</defs>
+<rect width='960' height='680' fill='#ffffff'/>
+<line x1='72' y1='30' x2='930' y2='30' stroke='#718096'/>
+<line x1='163.9' y1='26' x2='163.9' y2='34' stroke='#718096'/>
+<text x='163.9' y='22.0' text-anchor='middle' font-size='10' fill='#718096' class='dsl-lbl' style=''>2000 ms</text>
+<line x1='317.1' y1='26' x2='317.1' y2='34' stroke='#718096'/>
+<text x='317.1' y='22.0' text-anchor='middle' font-size='10' fill='#718096' class='dsl-lbl' style=''>2500 ms</text>
+<line x1='470.4' y1='26' x2='470.4' y2='34' stroke='#718096'/>
+<text x='470.4' y='22.0' text-anchor='middle' font-size='10' fill='#718096' class='dsl-lbl' style=''>3000 ms</text>
+<line x1='623.6' y1='26' x2='623.6' y2='34' stroke='#718096'/>
+<text x='623.6' y='22.0' text-anchor='middle' font-size='10' fill='#718096' class='dsl-lbl' style=''>3500 ms</text>
+<line x1='776.8' y1='26' x2='776.8' y2='34' stroke='#718096'/>
+<text x='776.8' y='22.0' text-anchor='middle' font-size='10' fill='#718096' class='dsl-lbl' style=''>4000 ms</text>
+<line x1='930.0' y1='26' x2='930.0' y2='34' stroke='#718096'/>
+<text x='930.0' y='22.0' text-anchor='middle' font-size='10' fill='#718096' class='dsl-lbl' style=''>4500 ms</text>
+<line x1='72' y1='80' x2='930' y2='80' stroke='#cbd5e0' stroke-width='1.5'/>
+<text x='60.0' y='84.0' text-anchor='end' font-size='12' fill='#1a202c' class='dsl-lbl' style='font-weight:bold;'>n1</text>
+<line x1='72' y1='200' x2='930' y2='200' stroke='#cbd5e0' stroke-width='1.5'/>
+<text x='60.0' y='204.0' text-anchor='end' font-size='12' fill='#1a202c' class='dsl-lbl' style='font-weight:bold;'>n2</text>
+<line x1='72' y1='320' x2='930' y2='320' stroke='#cbd5e0' stroke-width='1.5'/>
+<text x='60.0' y='324.0' text-anchor='end' font-size='12' fill='#1a202c' class='dsl-lbl' style='font-weight:bold;'>n3</text>
+<line x1='72' y1='440' x2='930' y2='440' stroke='#cbd5e0' stroke-width='1.5'/>
+<text x='60.0' y='444.0' text-anchor='end' font-size='12' fill='#1a202c' class='dsl-lbl' style='font-weight:bold;'>c1</text>
+<line x1='72' y1='560' x2='930' y2='560' stroke='#cbd5e0' stroke-width='1.5'/>
+<text x='60.0' y='564.0' text-anchor='end' font-size='12' fill='#1a202c' class='dsl-lbl' style='font-weight:bold;'>c2</text>
+<g clip-path='url(#dsl4-clip)'>
+<circle cx='72.0' cy='440' r='2.5' fill='#2b6cb0'/>
+<line x1='61.0' y1='320' x2='74.5' y2='440' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#175 n3 -&gt; c1: write_result write_id=15 shard=S3 status=ok
+sent @ 1664 ms, delivered @ 1708 ms (+44 ms)</title></line>
+<line x1='56.7' y1='440' x2='74.8' y2='80' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#172 c1 -&gt; n1: search query_id=15 shard=S1 vector=[0.766497, 0.614, 0.528112, 0.891457, 0.410853] k=5
+sent @ 1650 ms, delivered @ 1709 ms (+59 ms)</title></line>
+<circle cx='74.8' cy='80' r='2.5' fill='#2b6cb0'/>
+<line x1='56.7' y1='440' x2='77.5' y2='200' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#173 c1 -&gt; n2: search query_id=15 shard=S2 vector=[0.766497, 0.614, 0.528112, 0.891457, 0.410853] k=5
+sent @ 1650 ms, delivered @ 1718 ms (+68 ms)</title></line>
+<circle cx='77.5' cy='200' r='2.5' fill='#2b6cb0'/>
+<line x1='66.2' y1='320' x2='78.7' y2='440' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#177 n3 -&gt; c1: results query_id=15 shard=S3 hits=[[&#x27;055xoYPMw5bQYFxlbBZ123&#x27;, 0.08511027402728766], [&#x27;7tnOSv6Q3GreYZQWarWIz4&#x27;, 0.10928876537412252], [&#x27;7Kvr4zY7aNcHzhXHmLxVN1&#x27;, 0.1125887612108775], [&#x27;1WXzAqsM3KICUiL0tspOkW&#x27;, 0.17032185212414758], [&#x27;3CQ50kvvvUIWMIOlUrvTBm&#x27;, 0.17260769071510107]]
+sent @ 1681 ms, delivered @ 1722 ms (+41 ms)</title></line>
+<line x1='65.6' y1='200' x2='87.0' y2='80' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#176 n2 -&gt; n1: replicate shard=S2 epoch=1 entry={&#x27;seq&#x27;: 5, &#x27;op&#x27;: &#x27;put&#x27;, &#x27;song_id&#x27;: &#x27;4E43YlwUlpYDJIxcMjt0S7&#x27;, &#x27;vector&#x27;: [0.362437, 0.552, 0.153614, 0.21809, 0.599128]}
+sent @ 1679 ms, delivered @ 1749 ms (+70 ms)</title></line>
+<circle cx='87.0' cy='80' r='2.5' fill='#2b6cb0'/>
+<circle cx='87.3' cy='440' r='2.5' fill='#2b6cb0'/>
+<circle cx='87.3' cy='440' r='2.5' fill='#2b6cb0'/>
+<circle cx='87.3' cy='440' r='2.5' fill='#2b6cb0'/>
+<line x1='77.5' y1='200' x2='90.1' y2='440' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#180 n2 -&gt; c1: results query_id=15 shard=S2 hits=[[&#x27;5JW9gM2wG8dE4fvLbkvHcy&#x27;, 0.1757149999886179], [&#x27;5tELOEXo8pkuKb9EeSghXt&#x27;, 0.1929240703437495], [&#x27;7b4TVBg0ia6mDUafJjeH0N&#x27;, 0.20654825915267355], [&#x27;4F3GHDGt4yznPzdn9ScHYq&#x27;, 0.26746249861616117], [&#x27;7JJmb5XwzOO8jgpou264Ml&#x27;, 0.2979208932955189]]
+sent @ 1718 ms, delivered @ 1759 ms (+41 ms)</title></line>
+<circle cx='91.6' cy='320' r='2.5' fill='#2b6cb0'/>
+<line x1='72.0' y1='440' x2='91.9' y2='200' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#178 c1 -&gt; n2: put song={&#x27;id&#x27;: &#x27;2cbFotGJZ5FoT50oItc6BB&#x27;, &#x27;name&#x27;: &#x27;Something Wonderful&#x27;, &#x27;artist&#x27;: &#x27;Revolting Cocks&#x27;, &#x27;genre&#x27;: &#x27;industrial&#x27;, &#x27;vector&#x27;: [0.662944, 0.804, 3.4e-05, 0.635176, 0.608229]} write_id=16 shard=S2 wait_for=[&#x27;n2&#x27;, &#x27;n1&#x27;] epoch=1 coord_epoch=1
+sent @ 1700 ms, delivered @ 1765 ms (+65 ms)</title></line>
+<circle cx='91.9' cy='200' r='2.5' fill='#2b6cb0'/>
+<line x1='74.8' y1='80' x2='95.3' y2='440' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#179 n1 -&gt; c1: results query_id=15 shard=S1 hits=[[&#x27;0Dsj4OiiWw4WkgbAkQaMY1&#x27;, 0.1351650995967524], [&#x27;5Dz8nrwQlPLE68WaTEIqY5&#x27;, 0.16845261463984468], [&#x27;0Ne4nzvVi5FQXwiYCkjUqX&#x27;, 0.20266290628282232], [&#x27;50IsRhksHs6Uic61RaGoed&#x27;, 0.21530792132664325], [&#x27;4SrXpaZtMokUhhFkgzDMpK&#x27;, 0.23700076052409616]]
+sent @ 1709 ms, delivered @ 1776 ms (+67 ms)</title></line>
+<line x1='87.3' y1='440' x2='97.1' y2='320' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#184 c1 -&gt; n3: search query_id=16 shard=S3 vector=[0.273096, 0.913, 0.000232, 0.155779, 0.403107] k=5
+sent @ 1750 ms, delivered @ 1782 ms (+32 ms)</title></line>
+<circle cx='97.1' cy='320' r='2.5' fill='#2b6cb0'/>
+<line x1='87.0' y1='80' x2='97.7' y2='200' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#181 n1 -&gt; n2: replicate_ack shard=S2 seq=5
+sent @ 1749 ms, delivered @ 1784 ms (+35 ms)</title></line>
+<line x1='87.3' y1='440' x2='101.4' y2='200' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#183 c1 -&gt; n2: search query_id=16 shard=S2 vector=[0.273096, 0.913, 0.000232, 0.155779, 0.403107] k=5
+sent @ 1750 ms, delivered @ 1796 ms (+46 ms)</title></line>
+<circle cx='101.4' cy='200' r='2.5' fill='#2b6cb0'/>
+<line x1='91.9' y1='200' x2='102.3' y2='440' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#186 n2 -&gt; c1: write_result write_id=16 shard=S2 status=ok
+sent @ 1765 ms, delivered @ 1799 ms (+34 ms)</title></line>
+<circle cx='102.6' cy='440' r='2.5' fill='#2b6cb0'/>
+<line x1='87.3' y1='440' x2='107.2' y2='80' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#182 c1 -&gt; n1: search query_id=16 shard=S1 vector=[0.273096, 0.913, 0.000232, 0.155779, 0.403107] k=5
+sent @ 1750 ms, delivered @ 1815 ms (+65 ms)</title></line>
+<circle cx='107.2' cy='80' r='2.5' fill='#2b6cb0'/>
+<line x1='97.1' y1='320' x2='107.9' y2='440' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#187 n3 -&gt; c1: results query_id=16 shard=S3 hits=[[&#x27;5s944C3ziYbQKqpm7IYqFr&#x27;, 0.14640528291356153], [&#x27;5qG4mrKUlmGce1FA4wGrr7&#x27;, 0.1520856942549167], [&#x27;4HlVUapocBDBqkPtET2knz&#x27;, 0.1846155511678255], [&#x27;4PLTg9CoKRCzXP1ViIK9HU&#x27;, 0.19679373977085757], [&#x27;2ICxlnvhk4Kz8YjTAr22k0&#x27;, 0.21355554900540516]]
+sent @ 1782 ms, delivered @ 1817 ms (+35 ms)</title></line>
+<line x1='101.4' y1='200' x2='110.9' y2='440' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#188 n2 -&gt; c1: results query_id=16 shard=S2 hits=[[&#x27;1I7svqfHDQ5mJLjgKaJlh5&#x27;, 0.08123554853018475], [&#x27;0V9vSWEA68zl8AFxewA1Gm&#x27;, 0.08833210594115819], [&#x27;1E0yt5XSdjE9NOu897RilW&#x27;, 0.11455980911733396], [&#x27;5wWRdIjndDOh1j4OXAPpdD&#x27;, 0.12108162402693483], [&#x27;2tZXHn7C9QibvCjbDSO0rT&#x27;, 0.1337314734309018]]
+sent @ 1796 ms, delivered @ 1827 ms (+31 ms)</title></line>
+<line x1='91.6' y1='320' x2='114.0' y2='200' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#185 n3 -&gt; n2: replicate shard=S3 epoch=1 entry={&#x27;seq&#x27;: 4, &#x27;op&#x27;: &#x27;put&#x27;, &#x27;song_id&#x27;: &#x27;68Q6c22JNyLUlZYX4dE2tn&#x27;, &#x27;vector&#x27;: [0.82335, 0.647, 0.01747, 0.711558, 0.493113]}
+sent @ 1764 ms, delivered @ 1837 ms (+73 ms)</title></line>
+<circle cx='114.0' cy='200' r='2.5' fill='#2b6cb0'/>
+<line x1='107.2' y1='80' x2='116.4' y2='440' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#190 n1 -&gt; c1: results query_id=16 shard=S1 hits=[[&#x27;3bhjayogyBpFaOT91JQQLG&#x27;, 0.09440471797002518], [&#x27;6pNVaFHQqN8enURB2dcVxr&#x27;, 0.1064916395544739], [&#x27;0qZfhc3NDoeWKomjWX3DBU&#x27;, 0.1093914787129235], [&#x27;4GRgeMNKXKSqmkKRqzoXB7&#x27;, 0.13511048392704397], [&#x27;56iv5TqfvxVa4zLMs6SvmP&#x27;, 0.1735294776428489]]
+sent @ 1815 ms, delivered @ 1845 ms (+30 ms)</title></line>
+<circle cx='118.0' cy='440' r='2.5' fill='#2b6cb0'/>
+<circle cx='118.0' cy='440' r='2.5' fill='#2b6cb0'/>
+<circle cx='118.0' cy='440' r='2.5' fill='#2b6cb0'/>
+<line x1='102.6' y1='440' x2='120.4' y2='200' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#189 c1 -&gt; n2: put song={&#x27;id&#x27;: &#x27;4AQujgKKlS7R02rw3R3JYy&#x27;, &#x27;name&#x27;: &#x27;Chýbanie&#x27;, &#x27;artist&#x27;: &#x27;Desmod&#x27;, &#x27;genre&#x27;: &#x27;punk&#x27;, &#x27;vector&#x27;: [0.570558, 0.514, 0.065462, 0.21608, 0.312748]} write_id=17 shard=S2 wait_for=[&#x27;n2&#x27;, &#x27;n1&#x27;] epoch=1 coord_epoch=1
+sent @ 1800 ms, delivered @ 1858 ms (+58 ms)</title></line>
+<circle cx='120.4' cy='200' r='2.5' fill='#2b6cb0'/>
+<circle cx='122.6' cy='200' r='2.5' fill='#2b6cb0'/>
+<line x1='118.0' y1='440' x2='131.8' y2='320' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#194 c1 -&gt; n3: search query_id=17 shard=S3 vector=[0.51066, 0.37, 0.771084, 0.102513, 0.324454] k=5
+sent @ 1850 ms, delivered @ 1895 ms (+45 ms)</title></line>
+<circle cx='131.8' cy='320' r='2.5' fill='#2b6cb0'/>
+<line x1='118.0' y1='440' x2='132.4' y2='200' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#193 c1 -&gt; n2: search query_id=17 shard=S2 vector=[0.51066, 0.37, 0.771084, 0.102513, 0.324454] k=5
+sent @ 1850 ms, delivered @ 1897 ms (+47 ms)</title></line>
+<circle cx='132.4' cy='200' r='2.5' fill='#2b6cb0'/>
+<circle cx='133.3' cy='440' r='2.5' fill='#2b6cb0'/>
+<line x1='122.6' y1='200' x2='133.9' y2='80' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#196 n2 -&gt; n1: replicate shard=S2 epoch=1 entry={&#x27;seq&#x27;: 6, &#x27;op&#x27;: &#x27;put&#x27;, &#x27;song_id&#x27;: &#x27;2cbFotGJZ5FoT50oItc6BB&#x27;, &#x27;vector&#x27;: [0.662944, 0.804, 3.4e-05, 0.635176, 0.608229]}
+sent @ 1865 ms, delivered @ 1902 ms (+37 ms)</title></line>
+<circle cx='133.9' cy='80' r='2.5' fill='#2b6cb0'/>
+<line x1='120.4' y1='200' x2='134.8' y2='440' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#195 n2 -&gt; c1: write_result write_id=17 shard=S2 status=ok
+sent @ 1858 ms, delivered @ 1905 ms (+47 ms)</title></line>
+<line x1='114.0' y1='200' x2='137.9' y2='320' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#191 n2 -&gt; n3: replicate_ack shard=S3 seq=4
+sent @ 1837 ms, delivered @ 1915 ms (+78 ms)</title></line>
+<line x1='118.0' y1='440' x2='141.9' y2='80' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#192 c1 -&gt; n1: search query_id=17 shard=S1 vector=[0.51066, 0.37, 0.771084, 0.102513, 0.324454] k=5
+sent @ 1850 ms, delivered @ 1928 ms (+78 ms)</title></line>
+<circle cx='141.9' cy='80' r='2.5' fill='#2b6cb0'/>
+<line x1='132.4' y1='200' x2='144.9' y2='440' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#198 n2 -&gt; c1: results query_id=17 shard=S2 hits=[[&#x27;3sjiHBkn28c9FDyasXJqZf&#x27;, 0.1540212045434004], [&#x27;1tsRYe8D2uVAj0I17BCmQJ&#x27;, 0.19045486534084655], [&#x27;519WGo9DQCtYP72a7Lmprj&#x27;, 0.20758701231290938], [&#x27;2Cv9iOD22UTRwaDluwebKx&#x27;, 0.2425383985660827], [&#x27;0v6v4ycE1TJpkhDNGJRVar&#x27;, 0.25304828947258273]]
+sent @ 1897 ms, delivered @ 1938 ms (+41 ms)</title></line>
+<circle cx='148.6' cy='440' r='2.5' fill='#2b6cb0'/>
+<circle cx='148.6' cy='440' r='2.5' fill='#2b6cb0'/>
+<circle cx='148.6' cy='440' r='2.5' fill='#2b6cb0'/>
+<line x1='133.9' y1='80' x2='148.6' y2='200' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#200 n1 -&gt; n2: replicate_ack shard=S2 seq=6
+sent @ 1902 ms, delivered @ 1950 ms (+48 ms)</title></line>
+<line x1='133.3' y1='440' x2='149.2' y2='320' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#199 c1 -&gt; n3: put song={&#x27;id&#x27;: &#x27;2oe6dDthgthqUkfL3czpEd&#x27;, &#x27;name&#x27;: &#x27;ALONE, PART 3&#x27;, &#x27;artist&#x27;: &#x27;XXXTENTACION&#x27;, &#x27;genre&#x27;: &#x27;emo&#x27;, &#x27;vector&#x27;: [0.619289, 0.258, 0.886546, 0.164824, 0.522164]} write_id=18 shard=S3 wait_for=[&#x27;n3&#x27;, &#x27;n2&#x27;] epoch=1 coord_epoch=1
+sent @ 1900 ms, delivered @ 1952 ms (+52 ms)</title></line>
+<circle cx='149.2' cy='320' r='2.5' fill='#2b6cb0'/>
+<circle cx='151.1' cy='200' r='2.5' fill='#2b6cb0'/>
+<line x1='141.9' y1='80' x2='152.3' y2='440' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#201 n1 -&gt; c1: results query_id=17 shard=S1 hits=[[&#x27;176s8JW6yBZn0Nn1e8jgHX&#x27;, 0.20737773527310008], [&#x27;4WiUPMZxY0QVDQ9UVkjPix&#x27;, 0.21167641992909833], [&#x27;4jb16FwQt75m6nogSOZwBu&#x27;, 0.2320696604922754], [&#x27;3sHl6w5wL2D2XxQdAWiz5i&#x27;, 0.23489295182699715], [&#x27;1ndhpiJgFIjK2TbQAEKrbM&#x27;, 0.24737716903546292]]
+sent @ 1928 ms, delivered @ 1962 ms (+34 ms)</title></line>
+<line x1='131.8' y1='320' x2='152.9' y2='440' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#197 n3 -&gt; c1: results query_id=17 shard=S3 hits=[[&#x27;0ymfFsWTnT4JKViMPZ3rid&#x27;, 0.09787488849035791], [&#x27;71EGDqRmdmC1Y4w5ZNM14B&#x27;, 0.21642218639270788], [&#x27;1q32AhBbgDPdBr5VyCRHq6&#x27;, 0.24528735725878734], [&#x27;6Z5ryvEQNRdk9YQ7GbI4Wh&#x27;, 0.24528882004893737], [&#x27;1td6b58gC8XtZ87OTDtoWk&#x27;, 0.26754048907408384]]
+sent @ 1895 ms, delivered @ 1964 ms (+69 ms)</title></line>
+<line x1='148.6' y1='440' x2='160.9' y2='80' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#202 c1 -&gt; n1: search query_id=18 shard=S1 vector=[0.970558, 0.519, 0.071486, 0.531658, 0.542618] k=5
+sent @ 1950 ms, delivered @ 1990 ms (+40 ms)</title></line>
+<circle cx='160.9' cy='80' r='2.5' fill='#2b6cb0'/>
+<line x1='148.6' y1='440' x2='160.9' y2='200' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#203 c1 -&gt; n2: search query_id=18 shard=S2 vector=[0.970558, 0.519, 0.071486, 0.531658, 0.542618] k=5
+sent @ 1950 ms, delivered @ 1990 ms (+40 ms)</title></line>
+<circle cx='160.9' cy='200' r='2.5' fill='#2b6cb0'/>
+<line x1='148.6' y1='440' x2='162.7' y2='320' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#204 c1 -&gt; n3: search query_id=18 shard=S3 vector=[0.970558, 0.519, 0.071486, 0.531658, 0.542618] k=5
+sent @ 1950 ms, delivered @ 1996 ms (+46 ms)</title></line>
+<circle cx='162.7' cy='320' r='2.5' fill='#2b6cb0'/>
+<line x1='151.1' y1='200' x2='163.3' y2='80' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#206 n2 -&gt; n1: replicate shard=S2 epoch=1 entry={&#x27;seq&#x27;: 7, &#x27;op&#x27;: &#x27;put&#x27;, &#x27;song_id&#x27;: &#x27;4AQujgKKlS7R02rw3R3JYy&#x27;, &#x27;vector&#x27;: [0.570558, 0.514, 0.065462, 0.21608, 0.312748]}
+sent @ 1958 ms, delivered @ 1998 ms (+40 ms)</title></line>
+<circle cx='163.3' cy='80' r='2.5' fill='#2b6cb0'/>
+<circle cx='163.9' cy='440' r='2.5' fill='#2b6cb0'/>
+<line x1='149.2' y1='320' x2='168.5' y2='440' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#205 n3 -&gt; c1: write_result write_id=18 shard=S3 status=ok
+sent @ 1952 ms, delivered @ 2015 ms (+63 ms)</title></line>
+<line x1='160.9' y1='200' x2='175.3' y2='440' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#208 n2 -&gt; c1: results query_id=18 shard=S2 hits=[[&#x27;4OuiDQdjh3I7aswGHyT0rC&#x27;, 0.22185490445559233], [&#x27;5DxXgozhkPLgrbKFY91w0c&#x27;, 0.23837026202318115], [&#x27;3w9rbjxB0vGRaEZH0G2qCo&#x27;, 0.25851504732606967], [&#x27;6uz9eJxcD9HmyRgWmk9h9H&#x27;, 0.26930542123581547], [&#x27;5swhl8mbCWW9UvSFpfSuBx&#x27;, 0.27600966360256307]]
+sent @ 1990 ms, delivered @ 2037 ms (+47 ms)</title></line>
+<line x1='163.9' y1='440' x2='178.6' y2='200' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#211 c1 -&gt; n2: put song={&#x27;id&#x27;: &#x27;3Ebx5xEUEoB6iod7vSak8R&#x27;, &#x27;name&#x27;: &#x27;Iris&#x27;, &#x27;artist&#x27;: &#x27;Bailey Jehl&#x27;, &#x27;genre&#x27;: &#x27;acoustic&#x27;, &#x27;vector&#x27;: [0.614213, 0.316, 0.87249, 0.345729, 0.550819]} write_id=19 shard=S2 wait_for=[&#x27;n2&#x27;, &#x27;n1&#x27;] epoch=1 coord_epoch=1
+sent @ 2000 ms, delivered @ 2048 ms (+48 ms)</title></line>
+<circle cx='178.6' cy='200' r='2.5' fill='#2b6cb0'/>
+<line x1='178.6' y1='200' x2='183.2' y2='260.0' stroke='#c53030' stroke-width='1.5' stroke-dasharray='4 3'><title>#216 n2 -&gt; c1: write_result write_id=19 shard=S2 status=ok
+sent @ 2048 ms, dropped by partition({c1})</title></line>
+<path d='M179.2,256.0 l8,8 M187.2,256.0 l-8,8' stroke='#c53030' stroke-width='2'><title>#216 n2 -&gt; c1: write_result write_id=19 shard=S2 status=ok
+sent @ 2048 ms, dropped by partition({c1})</title></path>
+<circle cx='179.2' cy='440' r='2.5' fill='#2b6cb0'/>
+<line x1='179.2' y1='440' x2='181.1' y2='380.0' stroke='#c53030' stroke-width='1.5' stroke-dasharray='4 3'><title>#217 c1 -&gt; n1: search query_id=19 shard=S1 vector=[0.320812, 0.118, 0.908635, 0.153769, 0.190363] k=5
+sent @ 2050 ms, dropped by partition({c1})</title></line>
+<path d='M177.1,376.0 l8,8 M185.1,376.0 l-8,8' stroke='#c53030' stroke-width='2'><title>#217 c1 -&gt; n1: search query_id=19 shard=S1 vector=[0.320812, 0.118, 0.908635, 0.153769, 0.190363] k=5
+sent @ 2050 ms, dropped by partition({c1})</title></path>
+<circle cx='179.2' cy='440' r='2.5' fill='#2b6cb0'/>
+<line x1='179.2' y1='440' x2='181.6' y2='380.0' stroke='#c53030' stroke-width='1.5' stroke-dasharray='4 3'><title>#218 c1 -&gt; n2: search query_id=19 shard=S2 vector=[0.320812, 0.118, 0.908635, 0.153769, 0.190363] k=5
+sent @ 2050 ms, dropped by partition({c1})</title></line>
+<path d='M177.6,376.0 l8,8 M185.6,376.0 l-8,8' stroke='#c53030' stroke-width='2'><title>#218 c1 -&gt; n2: search query_id=19 shard=S2 vector=[0.320812, 0.118, 0.908635, 0.153769, 0.190363] k=5
+sent @ 2050 ms, dropped by partition({c1})</title></path>
+<circle cx='179.2' cy='440' r='2.5' fill='#2b6cb0'/>
+<line x1='179.2' y1='440' x2='186.8' y2='380.0' stroke='#c53030' stroke-width='1.5' stroke-dasharray='4 3'><title>#219 c1 -&gt; n3: search query_id=19 shard=S3 vector=[0.320812, 0.118, 0.908635, 0.153769, 0.190363] k=5
+sent @ 2050 ms, dropped by partition({c1})</title></line>
+<path d='M182.8,376.0 l8,8 M190.8,376.0 l-8,8' stroke='#c53030' stroke-width='2'><title>#219 c1 -&gt; n3: search query_id=19 shard=S3 vector=[0.320812, 0.118, 0.908635, 0.153769, 0.190363] k=5
+sent @ 2050 ms, dropped by partition({c1})</title></path>
+<circle cx='179.9' cy='320' r='2.5' fill='#2b6cb0'/>
+<line x1='160.9' y1='80' x2='182.9' y2='440' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#207 n1 -&gt; c1: results query_id=18 shard=S1 hits=[[&#x27;2GqCEJpzmD81AJ2H0Hyz5T&#x27;, 0.09616056319510613], [&#x27;0VljLybFVhAQbc5qBDHawU&#x27;, 0.11903699662709906], [&#x27;6YL3u5DlRkS0q6aoljEhhk&#x27;, 0.17550875388709253], [&#x27;0VpwHOIAAWoeOgM8KFoirT&#x27;, 0.21547036771444936], [&#x27;0XVF3UyzEoIoQsGNBlz9gz&#x27;, 0.226114534486397]]
+sent @ 1990 ms, delivered @ 2062 ms (+72 ms)</title></line>
+<line x1='162.7' y1='320' x2='184.5' y2='440' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#209 n3 -&gt; c1: results query_id=18 shard=S3 hits=[[&#x27;4rTg32mR6ETu2Aw30LPibh&#x27;, 0.18286020598533737], [&#x27;0wJMDTFRqqzYfBu1LbNBeY&#x27;, 0.18983036615884197], [&#x27;2CGhzWArXQZG86V1Ztv4Q2&#x27;, 0.2548975608572982], [&#x27;5RDFTdftUZQ0VCjviQaNm2&#x27;, 0.2577178276448877], [&#x27;41oY4WCTj5kccfesTVFnvN&#x27;, 0.272126089592674]]
+sent @ 1996 ms, delivered @ 2067 ms (+71 ms)</title></line>
+<line x1='163.3' y1='80' x2='186.3' y2='200' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#210 n1 -&gt; n2: replicate_ack shard=S2 seq=7
+sent @ 1998 ms, delivered @ 2073 ms (+75 ms)</title></line>
+<circle cx='194.6' cy='440' r='2.5' fill='#2b6cb0'/>
+<line x1='194.6' y1='440' x2='198.5' y2='380.0' stroke='#c53030' stroke-width='1.5' stroke-dasharray='4 3'><title>#221 c1 -&gt; n2: put song={&#x27;id&#x27;: &#x27;7ASYsUj4MYg5WP42xIvrkg&#x27;, &#x27;name&#x27;: &#x27;Fish Catch&#x27;, &#x27;artist&#x27;: &#x27;Ivan Rebroff;Balalaika-Ensemble Troika&#x27;, &#x27;genre&#x27;: &#x27;romance&#x27;, &#x27;vector&#x27;: [0.371574, 0.612, 0.7249, 0.904523, 0.403822]} write_id=20 shard=S2 wait_for=[&#x27;n2&#x27;, &#x27;n1&#x27;] epoch=1 coord_epoch=1
+sent @ 2100 ms, dropped by partition({c1})</title></line>
+<path d='M194.5,376.0 l8,8 M202.5,376.0 l-8,8' stroke='#c53030' stroke-width='2'><title>#221 c1 -&gt; n2: put song={&#x27;id&#x27;: &#x27;7ASYsUj4MYg5WP42xIvrkg&#x27;, &#x27;name&#x27;: &#x27;Fish Catch&#x27;, &#x27;artist&#x27;: &#x27;Ivan Rebroff;Balalaika-Ensemble Troika&#x27;, &#x27;genre&#x27;: &#x27;romance&#x27;, &#x27;vector&#x27;: [0.371574, 0.612, 0.7249, 0.904523, 0.403822]} write_id=20 shard=S2 wait_for=[&#x27;n2&#x27;, &#x27;n1&#x27;] epoch=1 coord_epoch=1
+sent @ 2100 ms, dropped by partition({c1})</title></path>
+<line x1='179.9' y1='320' x2='196.4' y2='200' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#220 n3 -&gt; n2: replicate shard=S3 epoch=1 entry={&#x27;seq&#x27;: 5, &#x27;op&#x27;: &#x27;put&#x27;, &#x27;song_id&#x27;: &#x27;2oe6dDthgthqUkfL3czpEd&#x27;, &#x27;vector&#x27;: [0.619289, 0.258, 0.886546, 0.164824, 0.522164]}
+sent @ 2052 ms, delivered @ 2106 ms (+54 ms)</title></line>
+<circle cx='196.4' cy='200' r='2.5' fill='#2b6cb0'/>
+<circle cx='209.3' cy='200' r='2.5' fill='#2b6cb0'/>
+<circle cx='209.9' cy='440' r='2.5' fill='#2b6cb0'/>
+<line x1='209.9' y1='440' x2='212.0' y2='380.0' stroke='#c53030' stroke-width='1.5' stroke-dasharray='4 3'><title>#224 c1 -&gt; n1: search query_id=20 shard=S1 vector=[0.513706, 0.798, 0.473896, 0.605025, 0.471698] k=5
+sent @ 2150 ms, dropped by partition({c1})</title></line>
+<path d='M208.0,376.0 l8,8 M216.0,376.0 l-8,8' stroke='#c53030' stroke-width='2'><title>#224 c1 -&gt; n1: search query_id=20 shard=S1 vector=[0.513706, 0.798, 0.473896, 0.605025, 0.471698] k=5
+sent @ 2150 ms, dropped by partition({c1})</title></path>
+<circle cx='209.9' cy='440' r='2.5' fill='#2b6cb0'/>
+<line x1='209.9' y1='440' x2='213.4' y2='380.0' stroke='#c53030' stroke-width='1.5' stroke-dasharray='4 3'><title>#225 c1 -&gt; n2: search query_id=20 shard=S2 vector=[0.513706, 0.798, 0.473896, 0.605025, 0.471698] k=5
+sent @ 2150 ms, dropped by partition({c1})</title></line>
+<path d='M209.4,376.0 l8,8 M217.4,376.0 l-8,8' stroke='#c53030' stroke-width='2'><title>#225 c1 -&gt; n2: search query_id=20 shard=S2 vector=[0.513706, 0.798, 0.473896, 0.605025, 0.471698] k=5
+sent @ 2150 ms, dropped by partition({c1})</title></path>
+<circle cx='209.9' cy='440' r='2.5' fill='#2b6cb0'/>
+<line x1='209.9' y1='440' x2='215.4' y2='380.0' stroke='#c53030' stroke-width='1.5' stroke-dasharray='4 3'><title>#226 c1 -&gt; n3: search query_id=20 shard=S3 vector=[0.513706, 0.798, 0.473896, 0.605025, 0.471698] k=5
+sent @ 2150 ms, dropped by partition({c1})</title></line>
+<path d='M211.4,376.0 l8,8 M219.4,376.0 l-8,8' stroke='#c53030' stroke-width='2'><title>#226 c1 -&gt; n3: search query_id=20 shard=S3 vector=[0.513706, 0.798, 0.473896, 0.605025, 0.471698] k=5
+sent @ 2150 ms, dropped by partition({c1})</title></path>
+<line x1='196.4' y1='200' x2='213.6' y2='320' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#222 n2 -&gt; n3: replicate_ack shard=S3 seq=5
+sent @ 2106 ms, delivered @ 2162 ms (+56 ms)</title></line>
+<circle cx='225.2' cy='440' r='2.5' fill='#2b6cb0'/>
+<line x1='225.2' y1='440' x2='228.7' y2='380.0' stroke='#c53030' stroke-width='1.5' stroke-dasharray='4 3'><title>#227 c1 -&gt; n2: put song={&#x27;id&#x27;: &#x27;4cG7HUWYHBV6R6tHn1gxrl&#x27;, &#x27;name&#x27;: &#x27;Friday (feat. Mufasa &amp; Hypeman) - Dopamine Re-Edit&#x27;, &#x27;artist&#x27;: &#x27;Riton;Nightcrawlers;Mufasa &amp; Hypeman;Dopamine&#x27;, &#x27;genre&#x27;: &#x27;edm&#x27;, &#x27;vector&#x27;: [0.836548, 0.862, 0.007631, 0.805025, 0.505317]} write_id=21 shard=S2 wait_for=[&#x27;n2&#x27;, &#x27;n1&#x27;] epoch=1 coord_epoch=1
+sent @ 2200 ms, dropped by partition({c1})</title></line>
+<path d='M224.7,376.0 l8,8 M232.7,376.0 l-8,8' stroke='#c53030' stroke-width='2'><title>#227 c1 -&gt; n2: put song={&#x27;id&#x27;: &#x27;4cG7HUWYHBV6R6tHn1gxrl&#x27;, &#x27;name&#x27;: &#x27;Friday (feat. Mufasa &amp; Hypeman) - Dopamine Re-Edit&#x27;, &#x27;artist&#x27;: &#x27;Riton;Nightcrawlers;Mufasa &amp; Hypeman;Dopamine&#x27;, &#x27;genre&#x27;: &#x27;edm&#x27;, &#x27;vector&#x27;: [0.836548, 0.862, 0.007631, 0.805025, 0.505317]} write_id=21 shard=S2 wait_for=[&#x27;n2&#x27;, &#x27;n1&#x27;] epoch=1 coord_epoch=1
+sent @ 2200 ms, dropped by partition({c1})</title></path>
+<line x1='209.3' y1='200' x2='233.8' y2='80' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#223 n2 -&gt; n1: replicate shard=S2 epoch=1 entry={&#x27;seq&#x27;: 8, &#x27;op&#x27;: &#x27;put&#x27;, &#x27;song_id&#x27;: &#x27;3Ebx5xEUEoB6iod7vSak8R&#x27;, &#x27;vector&#x27;: [0.614213, 0.316, 0.87249, 0.345729, 0.550819]}
+sent @ 2148 ms, delivered @ 2228 ms (+80 ms)</title></line>
+<circle cx='233.8' cy='80' r='2.5' fill='#2b6cb0'/>
+<circle cx='240.5' cy='440' r='2.5' fill='#2b6cb0'/>
+<line x1='240.5' y1='440' x2='243.7' y2='380.0' stroke='#c53030' stroke-width='1.5' stroke-dasharray='4 3'><title>#229 c1 -&gt; n1: search query_id=21 shard=S1 vector=[0.412183, 0.553, 0.409639, 0.331658, 0.603188] k=5
+sent @ 2250 ms, dropped by partition({c1})</title></line>
+<path d='M239.7,376.0 l8,8 M247.7,376.0 l-8,8' stroke='#c53030' stroke-width='2'><title>#229 c1 -&gt; n1: search query_id=21 shard=S1 vector=[0.412183, 0.553, 0.409639, 0.331658, 0.603188] k=5
+sent @ 2250 ms, dropped by partition({c1})</title></path>
+<circle cx='240.5' cy='440' r='2.5' fill='#2b6cb0'/>
+<line x1='240.5' y1='440' x2='243.8' y2='380.0' stroke='#c53030' stroke-width='1.5' stroke-dasharray='4 3'><title>#230 c1 -&gt; n2: search query_id=21 shard=S2 vector=[0.412183, 0.553, 0.409639, 0.331658, 0.603188] k=5
+sent @ 2250 ms, dropped by partition({c1})</title></line>
+<path d='M239.8,376.0 l8,8 M247.8,376.0 l-8,8' stroke='#c53030' stroke-width='2'><title>#230 c1 -&gt; n2: search query_id=21 shard=S2 vector=[0.412183, 0.553, 0.409639, 0.331658, 0.603188] k=5
+sent @ 2250 ms, dropped by partition({c1})</title></path>
+<circle cx='240.5' cy='440' r='2.5' fill='#2b6cb0'/>
+<line x1='240.5' y1='440' x2='251.0' y2='380.0' stroke='#c53030' stroke-width='1.5' stroke-dasharray='4 3'><title>#231 c1 -&gt; n3: search query_id=21 shard=S3 vector=[0.412183, 0.553, 0.409639, 0.331658, 0.603188] k=5
+sent @ 2250 ms, dropped by partition({c1})</title></line>
+<path d='M247.0,376.0 l8,8 M255.0,376.0 l-8,8' stroke='#c53030' stroke-width='2'><title>#231 c1 -&gt; n3: search query_id=21 shard=S3 vector=[0.412183, 0.553, 0.409639, 0.331658, 0.603188] k=5
+sent @ 2250 ms, dropped by partition({c1})</title></path>
+<circle cx='255.9' cy='440' r='2.5' fill='#2b6cb0'/>
+<line x1='255.9' y1='440' x2='258.8' y2='380.0' stroke='#c53030' stroke-width='1.5' stroke-dasharray='4 3'><title>#232 c1 -&gt; n1: put song={&#x27;id&#x27;: &#x27;47uFA64u70EIIAda7rdItD&#x27;, &#x27;name&#x27;: &#x27;Estrela Da Paz - Ao Vivo&#x27;, &#x27;artist&#x27;: &#x27;Péricles;Xande De Pilares&#x27;, &#x27;genre&#x27;: &#x27;pagode&#x27;, &#x27;vector&#x27;: [0.655838, 0.811, 0.671687, 0.933668, 0.467827]} write_id=22 shard=S1 wait_for=[&#x27;n1&#x27;, &#x27;n3&#x27;] epoch=1 coord_epoch=1
+sent @ 2300 ms, dropped by partition({c1})</title></line>
+<path d='M254.8,376.0 l8,8 M262.8,376.0 l-8,8' stroke='#c53030' stroke-width='2'><title>#232 c1 -&gt; n1: put song={&#x27;id&#x27;: &#x27;47uFA64u70EIIAda7rdItD&#x27;, &#x27;name&#x27;: &#x27;Estrela Da Paz - Ao Vivo&#x27;, &#x27;artist&#x27;: &#x27;Péricles;Xande De Pilares&#x27;, &#x27;genre&#x27;: &#x27;pagode&#x27;, &#x27;vector&#x27;: [0.655838, 0.811, 0.671687, 0.933668, 0.467827]} write_id=22 shard=S1 wait_for=[&#x27;n1&#x27;, &#x27;n3&#x27;] epoch=1 coord_epoch=1
+sent @ 2300 ms, dropped by partition({c1})</title></path>
+<line x1='233.8' y1='80' x2='257.1' y2='200' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#228 n1 -&gt; n2: replicate_ack shard=S2 seq=8
+sent @ 2228 ms, delivered @ 2304 ms (+76 ms)</title></line>
+<circle cx='271.2' cy='440' r='2.5' fill='#2b6cb0'/>
+<line x1='271.2' y1='440' x2='272.8' y2='380.0' stroke='#c53030' stroke-width='1.5' stroke-dasharray='4 3'><title>#233 c1 -&gt; n1: search query_id=22 shard=S1 vector=[0.704569, 0.769, 0.163655, 0.666332, 0.382267] k=5
+sent @ 2350 ms, dropped by partition({c1})</title></line>
+<path d='M268.8,376.0 l8,8 M276.8,376.0 l-8,8' stroke='#c53030' stroke-width='2'><title>#233 c1 -&gt; n1: search query_id=22 shard=S1 vector=[0.704569, 0.769, 0.163655, 0.666332, 0.382267] k=5
+sent @ 2350 ms, dropped by partition({c1})</title></path>
+<circle cx='271.2' cy='440' r='2.5' fill='#2b6cb0'/>
+<line x1='271.2' y1='440' x2='274.5' y2='380.0' stroke='#c53030' stroke-width='1.5' stroke-dasharray='4 3'><title>#234 c1 -&gt; n2: search query_id=22 shard=S2 vector=[0.704569, 0.769, 0.163655, 0.666332, 0.382267] k=5
+sent @ 2350 ms, dropped by partition({c1})</title></line>
+<path d='M270.5,376.0 l8,8 M278.5,376.0 l-8,8' stroke='#c53030' stroke-width='2'><title>#234 c1 -&gt; n2: search query_id=22 shard=S2 vector=[0.704569, 0.769, 0.163655, 0.666332, 0.382267] k=5
+sent @ 2350 ms, dropped by partition({c1})</title></path>
+<circle cx='271.2' cy='440' r='2.5' fill='#2b6cb0'/>
+<line x1='271.2' y1='440' x2='275.9' y2='380.0' stroke='#c53030' stroke-width='1.5' stroke-dasharray='4 3'><title>#235 c1 -&gt; n3: search query_id=22 shard=S3 vector=[0.704569, 0.769, 0.163655, 0.666332, 0.382267] k=5
+sent @ 2350 ms, dropped by partition({c1})</title></line>
+<path d='M271.9,376.0 l8,8 M279.9,376.0 l-8,8' stroke='#c53030' stroke-width='2'><title>#235 c1 -&gt; n3: search query_id=22 shard=S3 vector=[0.704569, 0.769, 0.163655, 0.666332, 0.382267] k=5
+sent @ 2350 ms, dropped by partition({c1})</title></path>
+<circle cx='286.5' cy='440' r='2.5' fill='#2b6cb0'/>
+<line x1='286.5' y1='440' x2='294.9' y2='380.0' stroke='#c53030' stroke-width='1.5' stroke-dasharray='4 3'><title>#236 c1 -&gt; n3: put song={&#x27;id&#x27;: &#x27;0P4PBrTrYiS1Bn6oYXIskf&#x27;, &#x27;name&#x27;: &#x27;Yö päivää keinuttaa&#x27;, &#x27;artist&#x27;: &#x27;Kotiteollisuus&#x27;, &#x27;genre&#x27;: &#x27;heavy-metal&#x27;, &#x27;vector&#x27;: [0.401015, 0.843, 8e-06, 0.203015, 0.373708]} write_id=23 shard=S3 wait_for=[&#x27;n3&#x27;, &#x27;n2&#x27;] epoch=1 coord_epoch=1
+sent @ 2400 ms, dropped by partition({c1})</title></line>
+<path d='M290.9,376.0 l8,8 M298.9,376.0 l-8,8' stroke='#c53030' stroke-width='2'><title>#236 c1 -&gt; n3: put song={&#x27;id&#x27;: &#x27;0P4PBrTrYiS1Bn6oYXIskf&#x27;, &#x27;name&#x27;: &#x27;Yö päivää keinuttaa&#x27;, &#x27;artist&#x27;: &#x27;Kotiteollisuus&#x27;, &#x27;genre&#x27;: &#x27;heavy-metal&#x27;, &#x27;vector&#x27;: [0.401015, 0.843, 8e-06, 0.203015, 0.373708]} write_id=23 shard=S3 wait_for=[&#x27;n3&#x27;, &#x27;n2&#x27;] epoch=1 coord_epoch=1
+sent @ 2400 ms, dropped by partition({c1})</title></path>
+<circle cx='301.8' cy='440' r='2.5' fill='#2b6cb0'/>
+<line x1='301.8' y1='440' x2='303.8' y2='380.0' stroke='#c53030' stroke-width='1.5' stroke-dasharray='4 3'><title>#237 c1 -&gt; n1: search query_id=23 shard=S1 vector=[0.68731, 0.744, 0.040663, 0.634171, 0.509824] k=5
+sent @ 2450 ms, dropped by partition({c1})</title></line>
+<path d='M299.8,376.0 l8,8 M307.8,376.0 l-8,8' stroke='#c53030' stroke-width='2'><title>#237 c1 -&gt; n1: search query_id=23 shard=S1 vector=[0.68731, 0.744, 0.040663, 0.634171, 0.509824] k=5
+sent @ 2450 ms, dropped by partition({c1})</title></path>
+<circle cx='301.8' cy='440' r='2.5' fill='#2b6cb0'/>
+<line x1='301.8' y1='440' x2='304.3' y2='380.0' stroke='#c53030' stroke-width='1.5' stroke-dasharray='4 3'><title>#238 c1 -&gt; n2: search query_id=23 shard=S2 vector=[0.68731, 0.744, 0.040663, 0.634171, 0.509824] k=5
+sent @ 2450 ms, dropped by partition({c1})</title></line>
+<path d='M300.3,376.0 l8,8 M308.3,376.0 l-8,8' stroke='#c53030' stroke-width='2'><title>#238 c1 -&gt; n2: search query_id=23 shard=S2 vector=[0.68731, 0.744, 0.040663, 0.634171, 0.509824] k=5
+sent @ 2450 ms, dropped by partition({c1})</title></path>
+<circle cx='301.8' cy='440' r='2.5' fill='#2b6cb0'/>
+<line x1='301.8' y1='440' x2='313.5' y2='380.0' stroke='#c53030' stroke-width='1.5' stroke-dasharray='4 3'><title>#239 c1 -&gt; n3: search query_id=23 shard=S3 vector=[0.68731, 0.744, 0.040663, 0.634171, 0.509824] k=5
+sent @ 2450 ms, dropped by partition({c1})</title></line>
+<path d='M309.5,376.0 l8,8 M317.5,376.0 l-8,8' stroke='#c53030' stroke-width='2'><title>#239 c1 -&gt; n3: search query_id=23 shard=S3 vector=[0.68731, 0.744, 0.040663, 0.634171, 0.509824] k=5
+sent @ 2450 ms, dropped by partition({c1})</title></path>
+<circle cx='317.1' cy='440' r='2.5' fill='#2b6cb0'/>
+<line x1='317.1' y1='440' x2='320.2' y2='380.0' stroke='#c53030' stroke-width='1.5' stroke-dasharray='4 3'><title>#240 c1 -&gt; n2: put song={&#x27;id&#x27;: &#x27;3j56pKoPJO2Jhr4SFN1M1S&#x27;, &#x27;name&#x27;: &#x27;Muthuchippi&#x27;, &#x27;artist&#x27;: &#x27;Sachin Warrier;Ramya Nambessan&#x27;, &#x27;genre&#x27;: &#x27;malay&#x27;, &#x27;vector&#x27;: [0.793909, 0.405, 0.461847, 0.658291, 0.472499]} write_id=24 shard=S2 wait_for=[&#x27;n2&#x27;, &#x27;n1&#x27;] epoch=1 coord_epoch=1
+sent @ 2500 ms, dropped by partition({c1})</title></line>
+<path d='M316.2,376.0 l8,8 M324.2,376.0 l-8,8' stroke='#c53030' stroke-width='2'><title>#240 c1 -&gt; n2: put song={&#x27;id&#x27;: &#x27;3j56pKoPJO2Jhr4SFN1M1S&#x27;, &#x27;name&#x27;: &#x27;Muthuchippi&#x27;, &#x27;artist&#x27;: &#x27;Sachin Warrier;Ramya Nambessan&#x27;, &#x27;genre&#x27;: &#x27;malay&#x27;, &#x27;vector&#x27;: [0.793909, 0.405, 0.461847, 0.658291, 0.472499]} write_id=24 shard=S2 wait_for=[&#x27;n2&#x27;, &#x27;n1&#x27;] epoch=1 coord_epoch=1
+sent @ 2500 ms, dropped by partition({c1})</title></path>
+<circle cx='332.5' cy='440' r='2.5' fill='#2b6cb0'/>
+<line x1='332.5' y1='440' x2='335.4' y2='380.0' stroke='#c53030' stroke-width='1.5' stroke-dasharray='4 3'><title>#245 c1 -&gt; n1: search query_id=24 shard=S1 vector=[0.525888, 0.517, 0.180723, 0.192965, 0.559822] k=5
+sent @ 2550 ms, dropped by partition({c1})</title></line>
+<path d='M331.4,376.0 l8,8 M339.4,376.0 l-8,8' stroke='#c53030' stroke-width='2'><title>#245 c1 -&gt; n1: search query_id=24 shard=S1 vector=[0.525888, 0.517, 0.180723, 0.192965, 0.559822] k=5
+sent @ 2550 ms, dropped by partition({c1})</title></path>
+<circle cx='332.5' cy='440' r='2.5' fill='#2b6cb0'/>
+<line x1='332.5' y1='440' x2='337.4' y2='380.0' stroke='#c53030' stroke-width='1.5' stroke-dasharray='4 3'><title>#246 c1 -&gt; n2: search query_id=24 shard=S2 vector=[0.525888, 0.517, 0.180723, 0.192965, 0.559822] k=5
+sent @ 2550 ms, dropped by partition({c1})</title></line>
+<path d='M333.4,376.0 l8,8 M341.4,376.0 l-8,8' stroke='#c53030' stroke-width='2'><title>#246 c1 -&gt; n2: search query_id=24 shard=S2 vector=[0.525888, 0.517, 0.180723, 0.192965, 0.559822] k=5
+sent @ 2550 ms, dropped by partition({c1})</title></path>
+<circle cx='332.5' cy='440' r='2.5' fill='#2b6cb0'/>
+<line x1='332.5' y1='440' x2='339.2' y2='380.0' stroke='#c53030' stroke-width='1.5' stroke-dasharray='4 3'><title>#247 c1 -&gt; n3: search query_id=24 shard=S3 vector=[0.525888, 0.517, 0.180723, 0.192965, 0.559822] k=5
+sent @ 2550 ms, dropped by partition({c1})</title></line>
+<path d='M335.2,376.0 l8,8 M343.2,376.0 l-8,8' stroke='#c53030' stroke-width='2'><title>#247 c1 -&gt; n3: search query_id=24 shard=S3 vector=[0.525888, 0.517, 0.180723, 0.192965, 0.559822] k=5
+sent @ 2550 ms, dropped by partition({c1})</title></path>
+<circle cx='332.5' cy='440' r='2.5' fill='#2b6cb0'/>
+<line x1='332.5' y1='440' x2='336.0' y2='380.0' stroke='#c53030' stroke-width='1.5' stroke-dasharray='4 3'><title>#248 c1 -&gt; n1: search query_id=19 shard=S2 vector=[0.320812, 0.118, 0.908635, 0.153769, 0.190363] k=5
+sent @ 2550 ms, dropped by partition({c1})</title></line>
+<path d='M332.0,376.0 l8,8 M340.0,376.0 l-8,8' stroke='#c53030' stroke-width='2'><title>#248 c1 -&gt; n1: search query_id=19 shard=S2 vector=[0.320812, 0.118, 0.908635, 0.153769, 0.190363] k=5
+sent @ 2550 ms, dropped by partition({c1})</title></path>
+<circle cx='332.5' cy='440' r='2.5' fill='#2b6cb0'/>
+<line x1='332.5' y1='440' x2='343.8' y2='380.0' stroke='#c53030' stroke-width='1.5' stroke-dasharray='4 3'><title>#249 c1 -&gt; n3: search query_id=19 shard=S1 vector=[0.320812, 0.118, 0.908635, 0.153769, 0.190363] k=5
+sent @ 2550 ms, dropped by partition({c1})</title></line>
+<path d='M339.8,376.0 l8,8 M347.8,376.0 l-8,8' stroke='#c53030' stroke-width='2'><title>#249 c1 -&gt; n3: search query_id=19 shard=S1 vector=[0.320812, 0.118, 0.908635, 0.153769, 0.190363] k=5
+sent @ 2550 ms, dropped by partition({c1})</title></path>
+<circle cx='332.5' cy='440' r='2.5' fill='#2b6cb0'/>
+<line x1='332.5' y1='440' x2='337.3' y2='380.0' stroke='#c53030' stroke-width='1.5' stroke-dasharray='4 3'><title>#250 c1 -&gt; n2: search query_id=19 shard=S3 vector=[0.320812, 0.118, 0.908635, 0.153769, 0.190363] k=5
+sent @ 2550 ms, dropped by partition({c1})</title></line>
+<path d='M333.3,376.0 l8,8 M341.3,376.0 l-8,8' stroke='#c53030' stroke-width='2'><title>#250 c1 -&gt; n2: search query_id=19 shard=S3 vector=[0.320812, 0.118, 0.908635, 0.153769, 0.190363] k=5
+sent @ 2550 ms, dropped by partition({c1})</title></path>
+<circle cx='347.8' cy='440' r='2.5' fill='#2b6cb0'/>
+<line x1='347.8' y1='440' x2='352.2' y2='380.0' stroke='#c53030' stroke-width='1.5' stroke-dasharray='4 3'><title>#251 c1 -&gt; n2: put song={&#x27;id&#x27;: &#x27;3lbJXoFLpQkQ9XipJ8cRME&#x27;, &#x27;name&#x27;: &#x27;Youngstown&#x27;, &#x27;artist&#x27;: &#x27;Blue Moon Rising&#x27;, &#x27;genre&#x27;: &#x27;bluegrass&#x27;, &#x27;vector&#x27;: [0.478173, 0.482, 0.817269, 0.484422, 0.608003]} write_id=25 shard=S2 wait_for=[&#x27;n2&#x27;, &#x27;n1&#x27;] epoch=1 coord_epoch=1
+sent @ 2600 ms, dropped by partition({c1})</title></line>
+<path d='M348.2,376.0 l8,8 M356.2,376.0 l-8,8' stroke='#c53030' stroke-width='2'><title>#251 c1 -&gt; n2: put song={&#x27;id&#x27;: &#x27;3lbJXoFLpQkQ9XipJ8cRME&#x27;, &#x27;name&#x27;: &#x27;Youngstown&#x27;, &#x27;artist&#x27;: &#x27;Blue Moon Rising&#x27;, &#x27;genre&#x27;: &#x27;bluegrass&#x27;, &#x27;vector&#x27;: [0.478173, 0.482, 0.817269, 0.484422, 0.608003]} write_id=25 shard=S2 wait_for=[&#x27;n2&#x27;, &#x27;n1&#x27;] epoch=1 coord_epoch=1
+sent @ 2600 ms, dropped by partition({c1})</title></path>
+<circle cx='363.1' cy='440' r='2.5' fill='#2b6cb0'/>
+<line x1='363.1' y1='440' x2='365.4' y2='380.0' stroke='#c53030' stroke-width='1.5' stroke-dasharray='4 3'><title>#252 c1 -&gt; n1: search query_id=25 shard=S1 vector=[0.720812, 0.948, 0.010341, 0.434171, 0.423804] k=5
+sent @ 2650 ms, dropped by partition({c1})</title></line>
+<path d='M361.4,376.0 l8,8 M369.4,376.0 l-8,8' stroke='#c53030' stroke-width='2'><title>#252 c1 -&gt; n1: search query_id=25 shard=S1 vector=[0.720812, 0.948, 0.010341, 0.434171, 0.423804] k=5
+sent @ 2650 ms, dropped by partition({c1})</title></path>
+<circle cx='363.1' cy='440' r='2.5' fill='#2b6cb0'/>
+<line x1='363.1' y1='440' x2='367.9' y2='380.0' stroke='#c53030' stroke-width='1.5' stroke-dasharray='4 3'><title>#253 c1 -&gt; n2: search query_id=25 shard=S2 vector=[0.720812, 0.948, 0.010341, 0.434171, 0.423804] k=5
+sent @ 2650 ms, dropped by partition({c1})</title></line>
+<path d='M363.9,376.0 l8,8 M371.9,376.0 l-8,8' stroke='#c53030' stroke-width='2'><title>#253 c1 -&gt; n2: search query_id=25 shard=S2 vector=[0.720812, 0.948, 0.010341, 0.434171, 0.423804] k=5
+sent @ 2650 ms, dropped by partition({c1})</title></path>
+<circle cx='363.1' cy='440' r='2.5' fill='#2b6cb0'/>
+<line x1='363.1' y1='440' x2='374.0' y2='380.0' stroke='#c53030' stroke-width='1.5' stroke-dasharray='4 3'><title>#254 c1 -&gt; n3: search query_id=25 shard=S3 vector=[0.720812, 0.948, 0.010341, 0.434171, 0.423804] k=5
+sent @ 2650 ms, dropped by partition({c1})</title></line>
+<path d='M370.0,376.0 l8,8 M378.0,376.0 l-8,8' stroke='#c53030' stroke-width='2'><title>#254 c1 -&gt; n3: search query_id=25 shard=S3 vector=[0.720812, 0.948, 0.010341, 0.434171, 0.423804] k=5
+sent @ 2650 ms, dropped by partition({c1})</title></path>
+<circle cx='363.1' cy='440' r='2.5' fill='#2b6cb0'/>
+<line x1='363.1' y1='440' x2='364.7' y2='380.0' stroke='#c53030' stroke-width='1.5' stroke-dasharray='4 3'><title>#255 c1 -&gt; n1: search query_id=20 shard=S2 vector=[0.513706, 0.798, 0.473896, 0.605025, 0.471698] k=5
+sent @ 2650 ms, dropped by partition({c1})</title></line>
+<path d='M360.7,376.0 l8,8 M368.7,376.0 l-8,8' stroke='#c53030' stroke-width='2'><title>#255 c1 -&gt; n1: search query_id=20 shard=S2 vector=[0.513706, 0.798, 0.473896, 0.605025, 0.471698] k=5
+sent @ 2650 ms, dropped by partition({c1})</title></path>
+<circle cx='363.1' cy='440' r='2.5' fill='#2b6cb0'/>
+<line x1='363.1' y1='440' x2='371.5' y2='380.0' stroke='#c53030' stroke-width='1.5' stroke-dasharray='4 3'><title>#256 c1 -&gt; n3: search query_id=20 shard=S1 vector=[0.513706, 0.798, 0.473896, 0.605025, 0.471698] k=5
+sent @ 2650 ms, dropped by partition({c1})</title></line>
+<path d='M367.5,376.0 l8,8 M375.5,376.0 l-8,8' stroke='#c53030' stroke-width='2'><title>#256 c1 -&gt; n3: search query_id=20 shard=S1 vector=[0.513706, 0.798, 0.473896, 0.605025, 0.471698] k=5
+sent @ 2650 ms, dropped by partition({c1})</title></path>
+<circle cx='363.1' cy='440' r='2.5' fill='#2b6cb0'/>
+<line x1='363.1' y1='440' x2='368.7' y2='380.0' stroke='#c53030' stroke-width='1.5' stroke-dasharray='4 3'><title>#257 c1 -&gt; n2: search query_id=20 shard=S3 vector=[0.513706, 0.798, 0.473896, 0.605025, 0.471698] k=5
+sent @ 2650 ms, dropped by partition({c1})</title></line>
+<path d='M364.7,376.0 l8,8 M372.7,376.0 l-8,8' stroke='#c53030' stroke-width='2'><title>#257 c1 -&gt; n2: search query_id=20 shard=S3 vector=[0.513706, 0.798, 0.473896, 0.605025, 0.471698] k=5
+sent @ 2650 ms, dropped by partition({c1})</title></path>
+<circle cx='378.4' cy='440' r='2.5' fill='#2b6cb0'/>
+<line x1='378.4' y1='440' x2='388.5' y2='380.0' stroke='#c53030' stroke-width='1.5' stroke-dasharray='4 3'><title>#258 c1 -&gt; n3: put song={&#x27;id&#x27;: &#x27;0BEkmbZtuVZj8LWgw56d0S&#x27;, &#x27;name&#x27;: &#x27;さよなら秘密基地&#x27;, &#x27;artist&#x27;: &#x27;Shiritsu Ebisu Chugaku&#x27;, &#x27;genre&#x27;: &#x27;j-idol&#x27;, &#x27;vector&#x27;: [0.586802, 0.787, 0.045482, 0.41005, 0.654747]} write_id=26 shard=S3 wait_for=[&#x27;n3&#x27;, &#x27;n2&#x27;] epoch=1 coord_epoch=1
+sent @ 2700 ms, dropped by partition({c1})</title></line>
+<path d='M384.5,376.0 l8,8 M392.5,376.0 l-8,8' stroke='#c53030' stroke-width='2'><title>#258 c1 -&gt; n3: put song={&#x27;id&#x27;: &#x27;0BEkmbZtuVZj8LWgw56d0S&#x27;, &#x27;name&#x27;: &#x27;さよなら秘密基地&#x27;, &#x27;artist&#x27;: &#x27;Shiritsu Ebisu Chugaku&#x27;, &#x27;genre&#x27;: &#x27;j-idol&#x27;, &#x27;vector&#x27;: [0.586802, 0.787, 0.045482, 0.41005, 0.654747]} write_id=26 shard=S3 wait_for=[&#x27;n3&#x27;, &#x27;n2&#x27;] epoch=1 coord_epoch=1
+sent @ 2700 ms, dropped by partition({c1})</title></path>
+<circle cx='393.8' cy='440' r='2.5' fill='#2b6cb0'/>
+<line x1='393.8' y1='440' x2='396.3' y2='380.0' stroke='#c53030' stroke-width='1.5' stroke-dasharray='4 3'><title>#259 c1 -&gt; n1: search query_id=26 shard=S1 vector=[0.648731, 0.526, 0.245984, 0.490452, 0.534297] k=5
+sent @ 2750 ms, dropped by partition({c1})</title></line>
+<path d='M392.3,376.0 l8,8 M400.3,376.0 l-8,8' stroke='#c53030' stroke-width='2'><title>#259 c1 -&gt; n1: search query_id=26 shard=S1 vector=[0.648731, 0.526, 0.245984, 0.490452, 0.534297] k=5
+sent @ 2750 ms, dropped by partition({c1})</title></path>
+<circle cx='393.8' cy='440' r='2.5' fill='#2b6cb0'/>
+<line x1='393.8' y1='440' x2='399.3' y2='380.0' stroke='#c53030' stroke-width='1.5' stroke-dasharray='4 3'><title>#260 c1 -&gt; n2: search query_id=26 shard=S2 vector=[0.648731, 0.526, 0.245984, 0.490452, 0.534297] k=5
+sent @ 2750 ms, dropped by partition({c1})</title></line>
+<path d='M395.3,376.0 l8,8 M403.3,376.0 l-8,8' stroke='#c53030' stroke-width='2'><title>#260 c1 -&gt; n2: search query_id=26 shard=S2 vector=[0.648731, 0.526, 0.245984, 0.490452, 0.534297] k=5
+sent @ 2750 ms, dropped by partition({c1})</title></path>
+<circle cx='393.8' cy='440' r='2.5' fill='#2b6cb0'/>
+<line x1='393.8' y1='440' x2='404.5' y2='380.0' stroke='#c53030' stroke-width='1.5' stroke-dasharray='4 3'><title>#261 c1 -&gt; n3: search query_id=26 shard=S3 vector=[0.648731, 0.526, 0.245984, 0.490452, 0.534297] k=5
+sent @ 2750 ms, dropped by partition({c1})</title></line>
+<path d='M400.5,376.0 l8,8 M408.5,376.0 l-8,8' stroke='#c53030' stroke-width='2'><title>#261 c1 -&gt; n3: search query_id=26 shard=S3 vector=[0.648731, 0.526, 0.245984, 0.490452, 0.534297] k=5
+sent @ 2750 ms, dropped by partition({c1})</title></path>
+<circle cx='393.8' cy='440' r='2.5' fill='#2b6cb0'/>
+<line x1='393.8' y1='440' x2='396.7' y2='380.0' stroke='#c53030' stroke-width='1.5' stroke-dasharray='4 3'><title>#262 c1 -&gt; n1: search query_id=21 shard=S2 vector=[0.412183, 0.553, 0.409639, 0.331658, 0.603188] k=5
+sent @ 2750 ms, dropped by partition({c1})</title></line>
+<path d='M392.7,376.0 l8,8 M400.7,376.0 l-8,8' stroke='#c53030' stroke-width='2'><title>#262 c1 -&gt; n1: search query_id=21 shard=S2 vector=[0.412183, 0.553, 0.409639, 0.331658, 0.603188] k=5
+sent @ 2750 ms, dropped by partition({c1})</title></path>
+<circle cx='393.8' cy='440' r='2.5' fill='#2b6cb0'/>
+<line x1='393.8' y1='440' x2='398.8' y2='380.0' stroke='#c53030' stroke-width='1.5' stroke-dasharray='4 3'><title>#263 c1 -&gt; n3: search query_id=21 shard=S1 vector=[0.412183, 0.553, 0.409639, 0.331658, 0.603188] k=5
+sent @ 2750 ms, dropped by partition({c1})</title></line>
+<path d='M394.8,376.0 l8,8 M402.8,376.0 l-8,8' stroke='#c53030' stroke-width='2'><title>#263 c1 -&gt; n3: search query_id=21 shard=S1 vector=[0.412183, 0.553, 0.409639, 0.331658, 0.603188] k=5
+sent @ 2750 ms, dropped by partition({c1})</title></path>
+<circle cx='393.8' cy='440' r='2.5' fill='#2b6cb0'/>
+<line x1='393.8' y1='440' x2='399.6' y2='380.0' stroke='#c53030' stroke-width='1.5' stroke-dasharray='4 3'><title>#264 c1 -&gt; n2: search query_id=21 shard=S3 vector=[0.412183, 0.553, 0.409639, 0.331658, 0.603188] k=5
+sent @ 2750 ms, dropped by partition({c1})</title></line>
+<path d='M395.6,376.0 l8,8 M403.6,376.0 l-8,8' stroke='#c53030' stroke-width='2'><title>#264 c1 -&gt; n2: search query_id=21 shard=S3 vector=[0.412183, 0.553, 0.409639, 0.331658, 0.603188] k=5
+sent @ 2750 ms, dropped by partition({c1})</title></path>
+<circle cx='409.1' cy='440' r='2.5' fill='#2b6cb0'/>
+<line x1='409.1' y1='440' x2='412.8' y2='380.0' stroke='#c53030' stroke-width='1.5' stroke-dasharray='4 3'><title>#265 c1 -&gt; n2: put song={&#x27;id&#x27;: &#x27;4rvn5djkLdm5AT6b58pVS5&#x27;, &#x27;name&#x27;: &#x27;Om Jai Jagdish Hare&#x27;, &#x27;artist&#x27;: &#x27;Anuradha Paudwal&#x27;, &#x27;genre&#x27;: &#x27;k-pop&#x27;, &#x27;vector&#x27;: [0.539086, 0.837, 0.769076, 0.779899, 0.39576]} write_id=27 shard=S2 wait_for=[&#x27;n2&#x27;, &#x27;n1&#x27;] epoch=1 coord_epoch=1
+sent @ 2800 ms, dropped by partition({c1})</title></line>
+<path d='M408.8,376.0 l8,8 M416.8,376.0 l-8,8' stroke='#c53030' stroke-width='2'><title>#265 c1 -&gt; n2: put song={&#x27;id&#x27;: &#x27;4rvn5djkLdm5AT6b58pVS5&#x27;, &#x27;name&#x27;: &#x27;Om Jai Jagdish Hare&#x27;, &#x27;artist&#x27;: &#x27;Anuradha Paudwal&#x27;, &#x27;genre&#x27;: &#x27;k-pop&#x27;, &#x27;vector&#x27;: [0.539086, 0.837, 0.769076, 0.779899, 0.39576]} write_id=27 shard=S2 wait_for=[&#x27;n2&#x27;, &#x27;n1&#x27;] epoch=1 coord_epoch=1
+sent @ 2800 ms, dropped by partition({c1})</title></path>
+<circle cx='424.4' cy='440' r='2.5' fill='#2b6cb0'/>
+<line x1='424.4' y1='440' x2='426.3' y2='380.0' stroke='#c53030' stroke-width='1.5' stroke-dasharray='4 3'><title>#266 c1 -&gt; n1: search query_id=27 shard=S1 vector=[0.454822, 0.951, 0.00248, 0.58392, 0.665541] k=5
+sent @ 2850 ms, dropped by partition({c1})</title></line>
+<path d='M422.3,376.0 l8,8 M430.3,376.0 l-8,8' stroke='#c53030' stroke-width='2'><title>#266 c1 -&gt; n1: search query_id=27 shard=S1 vector=[0.454822, 0.951, 0.00248, 0.58392, 0.665541] k=5
+sent @ 2850 ms, dropped by partition({c1})</title></path>
+<circle cx='424.4' cy='440' r='2.5' fill='#2b6cb0'/>
+<line x1='424.4' y1='440' x2='427.7' y2='380.0' stroke='#c53030' stroke-width='1.5' stroke-dasharray='4 3'><title>#267 c1 -&gt; n2: search query_id=27 shard=S2 vector=[0.454822, 0.951, 0.00248, 0.58392, 0.665541] k=5
+sent @ 2850 ms, dropped by partition({c1})</title></line>
+<path d='M423.7,376.0 l8,8 M431.7,376.0 l-8,8' stroke='#c53030' stroke-width='2'><title>#267 c1 -&gt; n2: search query_id=27 shard=S2 vector=[0.454822, 0.951, 0.00248, 0.58392, 0.665541] k=5
+sent @ 2850 ms, dropped by partition({c1})</title></path>
+<circle cx='424.4' cy='440' r='2.5' fill='#2b6cb0'/>
+<line x1='424.4' y1='440' x2='429.4' y2='380.0' stroke='#c53030' stroke-width='1.5' stroke-dasharray='4 3'><title>#268 c1 -&gt; n3: search query_id=27 shard=S3 vector=[0.454822, 0.951, 0.00248, 0.58392, 0.665541] k=5
+sent @ 2850 ms, dropped by partition({c1})</title></line>
+<path d='M425.4,376.0 l8,8 M433.4,376.0 l-8,8' stroke='#c53030' stroke-width='2'><title>#268 c1 -&gt; n3: search query_id=27 shard=S3 vector=[0.454822, 0.951, 0.00248, 0.58392, 0.665541] k=5
+sent @ 2850 ms, dropped by partition({c1})</title></path>
+<circle cx='424.4' cy='440' r='2.5' fill='#2b6cb0'/>
+<line x1='424.4' y1='440' x2='426.9' y2='380.0' stroke='#c53030' stroke-width='1.5' stroke-dasharray='4 3'><title>#269 c1 -&gt; n1: search query_id=22 shard=S2 vector=[0.704569, 0.769, 0.163655, 0.666332, 0.382267] k=5
+sent @ 2850 ms, dropped by partition({c1})</title></line>
+<path d='M422.9,376.0 l8,8 M430.9,376.0 l-8,8' stroke='#c53030' stroke-width='2'><title>#269 c1 -&gt; n1: search query_id=22 shard=S2 vector=[0.704569, 0.769, 0.163655, 0.666332, 0.382267] k=5
+sent @ 2850 ms, dropped by partition({c1})</title></path>
+<circle cx='424.4' cy='440' r='2.5' fill='#2b6cb0'/>
+<line x1='424.4' y1='440' x2='429.6' y2='380.0' stroke='#c53030' stroke-width='1.5' stroke-dasharray='4 3'><title>#270 c1 -&gt; n3: search query_id=22 shard=S1 vector=[0.704569, 0.769, 0.163655, 0.666332, 0.382267] k=5
+sent @ 2850 ms, dropped by partition({c1})</title></line>
+<path d='M425.6,376.0 l8,8 M433.6,376.0 l-8,8' stroke='#c53030' stroke-width='2'><title>#270 c1 -&gt; n3: search query_id=22 shard=S1 vector=[0.704569, 0.769, 0.163655, 0.666332, 0.382267] k=5
+sent @ 2850 ms, dropped by partition({c1})</title></path>
+<circle cx='424.4' cy='440' r='2.5' fill='#2b6cb0'/>
+<line x1='424.4' y1='440' x2='427.0' y2='380.0' stroke='#c53030' stroke-width='1.5' stroke-dasharray='4 3'><title>#271 c1 -&gt; n2: search query_id=22 shard=S3 vector=[0.704569, 0.769, 0.163655, 0.666332, 0.382267] k=5
+sent @ 2850 ms, dropped by partition({c1})</title></line>
+<path d='M423.0,376.0 l8,8 M431.0,376.0 l-8,8' stroke='#c53030' stroke-width='2'><title>#271 c1 -&gt; n2: search query_id=22 shard=S3 vector=[0.704569, 0.769, 0.163655, 0.666332, 0.382267] k=5
+sent @ 2850 ms, dropped by partition({c1})</title></path>
+<circle cx='439.7' cy='440' r='2.5' fill='#2b6cb0'/>
+<line x1='439.7' y1='440' x2='443.5' y2='380.0' stroke='#c53030' stroke-width='1.5' stroke-dasharray='4 3'><title>#272 c1 -&gt; n2: put song={&#x27;id&#x27;: &#x27;0AQnCv1a4nk0lhutSLS7f7&#x27;, &#x27;name&#x27;: &#x27;Ketchup vs Mustard&#x27;, &#x27;artist&#x27;: &#x27;Onyx Kids&#x27;, &#x27;genre&#x27;: &#x27;kids&#x27;, &#x27;vector&#x27;: [0.928934, 0.536, 0.01003, 0.649246, 0.575378]} write_id=28 shard=S2 wait_for=[&#x27;n2&#x27;, &#x27;n1&#x27;] epoch=1 coord_epoch=1
+sent @ 2900 ms, dropped by partition({c1})</title></line>
+<path d='M439.5,376.0 l8,8 M447.5,376.0 l-8,8' stroke='#c53030' stroke-width='2'><title>#272 c1 -&gt; n2: put song={&#x27;id&#x27;: &#x27;0AQnCv1a4nk0lhutSLS7f7&#x27;, &#x27;name&#x27;: &#x27;Ketchup vs Mustard&#x27;, &#x27;artist&#x27;: &#x27;Onyx Kids&#x27;, &#x27;genre&#x27;: &#x27;kids&#x27;, &#x27;vector&#x27;: [0.928934, 0.536, 0.01003, 0.649246, 0.575378]} write_id=28 shard=S2 wait_for=[&#x27;n2&#x27;, &#x27;n1&#x27;] epoch=1 coord_epoch=1
+sent @ 2900 ms, dropped by partition({c1})</title></path>
+<circle cx='455.0' cy='440' r='2.5' fill='#2b6cb0'/>
+<line x1='455.0' y1='440' x2='457.5' y2='380.0' stroke='#c53030' stroke-width='1.5' stroke-dasharray='4 3'><title>#273 c1 -&gt; n1: search query_id=28 shard=S1 vector=[0.662944, 0.238, 0.105422, 0.237186, 0.504187] k=5
+sent @ 2950 ms, dropped by partition({c1})</title></line>
+<path d='M453.5,376.0 l8,8 M461.5,376.0 l-8,8' stroke='#c53030' stroke-width='2'><title>#273 c1 -&gt; n1: search query_id=28 shard=S1 vector=[0.662944, 0.238, 0.105422, 0.237186, 0.504187] k=5
+sent @ 2950 ms, dropped by partition({c1})</title></path>
+<circle cx='455.0' cy='440' r='2.5' fill='#2b6cb0'/>
+<line x1='455.0' y1='440' x2='460.9' y2='380.0' stroke='#c53030' stroke-width='1.5' stroke-dasharray='4 3'><title>#274 c1 -&gt; n2: search query_id=28 shard=S2 vector=[0.662944, 0.238, 0.105422, 0.237186, 0.504187] k=5
+sent @ 2950 ms, dropped by partition({c1})</title></line>
+<path d='M456.9,376.0 l8,8 M464.9,376.0 l-8,8' stroke='#c53030' stroke-width='2'><title>#274 c1 -&gt; n2: search query_id=28 shard=S2 vector=[0.662944, 0.238, 0.105422, 0.237186, 0.504187] k=5
+sent @ 2950 ms, dropped by partition({c1})</title></path>
+<circle cx='455.0' cy='440' r='2.5' fill='#2b6cb0'/>
+<line x1='455.0' y1='440' x2='461.2' y2='380.0' stroke='#c53030' stroke-width='1.5' stroke-dasharray='4 3'><title>#275 c1 -&gt; n3: search query_id=28 shard=S3 vector=[0.662944, 0.238, 0.105422, 0.237186, 0.504187] k=5
+sent @ 2950 ms, dropped by partition({c1})</title></line>
+<path d='M457.2,376.0 l8,8 M465.2,376.0 l-8,8' stroke='#c53030' stroke-width='2'><title>#275 c1 -&gt; n3: search query_id=28 shard=S3 vector=[0.662944, 0.238, 0.105422, 0.237186, 0.504187] k=5
+sent @ 2950 ms, dropped by partition({c1})</title></path>
+<circle cx='455.0' cy='440' r='2.5' fill='#2b6cb0'/>
+<line x1='455.0' y1='440' x2='457.9' y2='380.0' stroke='#c53030' stroke-width='1.5' stroke-dasharray='4 3'><title>#276 c1 -&gt; n1: search query_id=23 shard=S2 vector=[0.68731, 0.744, 0.040663, 0.634171, 0.509824] k=5
+sent @ 2950 ms, dropped by partition({c1})</title></line>
+<path d='M453.9,376.0 l8,8 M461.9,376.0 l-8,8' stroke='#c53030' stroke-width='2'><title>#276 c1 -&gt; n1: search query_id=23 shard=S2 vector=[0.68731, 0.744, 0.040663, 0.634171, 0.509824] k=5
+sent @ 2950 ms, dropped by partition({c1})</title></path>
+<circle cx='455.0' cy='440' r='2.5' fill='#2b6cb0'/>
+<line x1='455.0' y1='440' x2='465.1' y2='380.0' stroke='#c53030' stroke-width='1.5' stroke-dasharray='4 3'><title>#277 c1 -&gt; n3: search query_id=23 shard=S1 vector=[0.68731, 0.744, 0.040663, 0.634171, 0.509824] k=5
+sent @ 2950 ms, dropped by partition({c1})</title></line>
+<path d='M461.1,376.0 l8,8 M469.1,376.0 l-8,8' stroke='#c53030' stroke-width='2'><title>#277 c1 -&gt; n3: search query_id=23 shard=S1 vector=[0.68731, 0.744, 0.040663, 0.634171, 0.509824] k=5
+sent @ 2950 ms, dropped by partition({c1})</title></path>
+<circle cx='455.0' cy='440' r='2.5' fill='#2b6cb0'/>
+<line x1='455.0' y1='440' x2='458.6' y2='380.0' stroke='#c53030' stroke-width='1.5' stroke-dasharray='4 3'><title>#278 c1 -&gt; n2: search query_id=23 shard=S3 vector=[0.68731, 0.744, 0.040663, 0.634171, 0.509824] k=5
+sent @ 2950 ms, dropped by partition({c1})</title></line>
+<path d='M454.6,376.0 l8,8 M462.6,376.0 l-8,8' stroke='#c53030' stroke-width='2'><title>#278 c1 -&gt; n2: search query_id=23 shard=S3 vector=[0.68731, 0.744, 0.040663, 0.634171, 0.509824] k=5
+sent @ 2950 ms, dropped by partition({c1})</title></path>
+<circle cx='470.4' cy='440' r='2.5' fill='#2b6cb0'/>
+<line x1='470.4' y1='440' x2='472.3' y2='380.0' stroke='#c53030' stroke-width='1.5' stroke-dasharray='4 3'><title>#279 c1 -&gt; n1: put song={&#x27;id&#x27;: &#x27;5NDUmScXpBPg6NQS50bVTR&#x27;, &#x27;name&#x27;: &#x27;Amsterdam&#x27;, &#x27;artist&#x27;: &#x27;Eno&#x27;, &#x27;genre&#x27;: &#x27;german&#x27;, &#x27;vector&#x27;: [0.819289, 0.495, 0.276104, 0.603015, 0.422875]} write_id=29 shard=S1 wait_for=[&#x27;n1&#x27;, &#x27;n3&#x27;] epoch=1 coord_epoch=1
+sent @ 3000 ms, dropped by partition({c1})</title></line>
+<path d='M468.3,376.0 l8,8 M476.3,376.0 l-8,8' stroke='#c53030' stroke-width='2'><title>#279 c1 -&gt; n1: put song={&#x27;id&#x27;: &#x27;5NDUmScXpBPg6NQS50bVTR&#x27;, &#x27;name&#x27;: &#x27;Amsterdam&#x27;, &#x27;artist&#x27;: &#x27;Eno&#x27;, &#x27;genre&#x27;: &#x27;german&#x27;, &#x27;vector&#x27;: [0.819289, 0.495, 0.276104, 0.603015, 0.422875]} write_id=29 shard=S1 wait_for=[&#x27;n1&#x27;, &#x27;n3&#x27;] epoch=1 coord_epoch=1
+sent @ 3000 ms, dropped by partition({c1})</title></path>
+<circle cx='485.7' cy='440' r='2.5' fill='#2b6cb0'/>
+<line x1='485.7' y1='440' x2='487.9' y2='380.0' stroke='#c53030' stroke-width='1.5' stroke-dasharray='4 3'><title>#284 c1 -&gt; n1: search query_id=29 shard=S1 vector=[0.159391, 0.226, 0.876506, 0.055276, 0.247313] k=5
+sent @ 3050 ms, dropped by partition({c1})</title></line>
+<path d='M483.9,376.0 l8,8 M491.9,376.0 l-8,8' stroke='#c53030' stroke-width='2'><title>#284 c1 -&gt; n1: search query_id=29 shard=S1 vector=[0.159391, 0.226, 0.876506, 0.055276, 0.247313] k=5
+sent @ 3050 ms, dropped by partition({c1})</title></path>
+<circle cx='485.7' cy='440' r='2.5' fill='#2b6cb0'/>
+<line x1='485.7' y1='440' x2='490.7' y2='380.0' stroke='#c53030' stroke-width='1.5' stroke-dasharray='4 3'><title>#285 c1 -&gt; n2: search query_id=29 shard=S2 vector=[0.159391, 0.226, 0.876506, 0.055276, 0.247313] k=5
+sent @ 3050 ms, dropped by partition({c1})</title></line>
+<path d='M486.7,376.0 l8,8 M494.7,376.0 l-8,8' stroke='#c53030' stroke-width='2'><title>#285 c1 -&gt; n2: search query_id=29 shard=S2 vector=[0.159391, 0.226, 0.876506, 0.055276, 0.247313] k=5
+sent @ 3050 ms, dropped by partition({c1})</title></path>
+<circle cx='485.7' cy='440' r='2.5' fill='#2b6cb0'/>
+<line x1='485.7' y1='440' x2='494.7' y2='380.0' stroke='#c53030' stroke-width='1.5' stroke-dasharray='4 3'><title>#286 c1 -&gt; n3: search query_id=29 shard=S3 vector=[0.159391, 0.226, 0.876506, 0.055276, 0.247313] k=5
+sent @ 3050 ms, dropped by partition({c1})</title></line>
+<path d='M490.7,376.0 l8,8 M498.7,376.0 l-8,8' stroke='#c53030' stroke-width='2'><title>#286 c1 -&gt; n3: search query_id=29 shard=S3 vector=[0.159391, 0.226, 0.876506, 0.055276, 0.247313] k=5
+sent @ 3050 ms, dropped by partition({c1})</title></path>
+<circle cx='485.7' cy='440' r='2.5' fill='#2b6cb0'/>
+<line x1='485.7' y1='440' x2='487.7' y2='380.0' stroke='#c53030' stroke-width='1.5' stroke-dasharray='4 3'><title>#287 c1 -&gt; n1: search query_id=24 shard=S2 vector=[0.525888, 0.517, 0.180723, 0.192965, 0.559822] k=5
+sent @ 3050 ms, dropped by partition({c1})</title></line>
+<path d='M483.7,376.0 l8,8 M491.7,376.0 l-8,8' stroke='#c53030' stroke-width='2'><title>#287 c1 -&gt; n1: search query_id=24 shard=S2 vector=[0.525888, 0.517, 0.180723, 0.192965, 0.559822] k=5
+sent @ 3050 ms, dropped by partition({c1})</title></path>
+<circle cx='485.7' cy='440' r='2.5' fill='#2b6cb0'/>
+<line x1='485.7' y1='440' x2='497.8' y2='380.0' stroke='#c53030' stroke-width='1.5' stroke-dasharray='4 3'><title>#288 c1 -&gt; n3: search query_id=24 shard=S1 vector=[0.525888, 0.517, 0.180723, 0.192965, 0.559822] k=5
+sent @ 3050 ms, dropped by partition({c1})</title></line>
+<path d='M493.8,376.0 l8,8 M501.8,376.0 l-8,8' stroke='#c53030' stroke-width='2'><title>#288 c1 -&gt; n3: search query_id=24 shard=S1 vector=[0.525888, 0.517, 0.180723, 0.192965, 0.559822] k=5
+sent @ 3050 ms, dropped by partition({c1})</title></path>
+<circle cx='485.7' cy='440' r='2.5' fill='#2b6cb0'/>
+<line x1='485.7' y1='440' x2='491.4' y2='380.0' stroke='#c53030' stroke-width='1.5' stroke-dasharray='4 3'><title>#289 c1 -&gt; n2: search query_id=24 shard=S3 vector=[0.525888, 0.517, 0.180723, 0.192965, 0.559822] k=5
+sent @ 3050 ms, dropped by partition({c1})</title></line>
+<path d='M487.4,376.0 l8,8 M495.4,376.0 l-8,8' stroke='#c53030' stroke-width='2'><title>#289 c1 -&gt; n2: search query_id=24 shard=S3 vector=[0.525888, 0.517, 0.180723, 0.192965, 0.559822] k=5
+sent @ 3050 ms, dropped by partition({c1})</title></path>
+<circle cx='516.3' cy='440' r='2.5' fill='#2b6cb0'/>
+<line x1='516.3' y1='440' x2='519.8' y2='380.0' stroke='#c53030' stroke-width='1.5' stroke-dasharray='4 3'><title>#290 c1 -&gt; n1: search query_id=30 shard=S1 vector=[0.769543, 0.887, 0.086747, 0.973869, 0.627007] k=5
+sent @ 3150 ms, dropped by partition({c1})</title></line>
+<path d='M515.8,376.0 l8,8 M523.8,376.0 l-8,8' stroke='#c53030' stroke-width='2'><title>#290 c1 -&gt; n1: search query_id=30 shard=S1 vector=[0.769543, 0.887, 0.086747, 0.973869, 0.627007] k=5
+sent @ 3150 ms, dropped by partition({c1})</title></path>
+<circle cx='516.3' cy='440' r='2.5' fill='#2b6cb0'/>
+<line x1='516.3' y1='440' x2='521.1' y2='380.0' stroke='#c53030' stroke-width='1.5' stroke-dasharray='4 3'><title>#291 c1 -&gt; n2: search query_id=30 shard=S2 vector=[0.769543, 0.887, 0.086747, 0.973869, 0.627007] k=5
+sent @ 3150 ms, dropped by partition({c1})</title></line>
+<path d='M517.1,376.0 l8,8 M525.1,376.0 l-8,8' stroke='#c53030' stroke-width='2'><title>#291 c1 -&gt; n2: search query_id=30 shard=S2 vector=[0.769543, 0.887, 0.086747, 0.973869, 0.627007] k=5
+sent @ 3150 ms, dropped by partition({c1})</title></path>
+<circle cx='516.3' cy='440' r='2.5' fill='#2b6cb0'/>
+<line x1='516.3' y1='440' x2='521.2' y2='380.0' stroke='#c53030' stroke-width='1.5' stroke-dasharray='4 3'><title>#292 c1 -&gt; n3: search query_id=30 shard=S3 vector=[0.769543, 0.887, 0.086747, 0.973869, 0.627007] k=5
+sent @ 3150 ms, dropped by partition({c1})</title></line>
+<path d='M517.2,376.0 l8,8 M525.2,376.0 l-8,8' stroke='#c53030' stroke-width='2'><title>#292 c1 -&gt; n3: search query_id=30 shard=S3 vector=[0.769543, 0.887, 0.086747, 0.973869, 0.627007] k=5
+sent @ 3150 ms, dropped by partition({c1})</title></path>
+<circle cx='516.3' cy='440' r='2.5' fill='#2b6cb0'/>
+<line x1='516.3' y1='440' x2='519.1' y2='380.0' stroke='#c53030' stroke-width='1.5' stroke-dasharray='4 3'><title>#293 c1 -&gt; n1: search query_id=25 shard=S2 vector=[0.720812, 0.948, 0.010341, 0.434171, 0.423804] k=5
+sent @ 3150 ms, dropped by partition({c1})</title></line>
+<path d='M515.1,376.0 l8,8 M523.1,376.0 l-8,8' stroke='#c53030' stroke-width='2'><title>#293 c1 -&gt; n1: search query_id=25 shard=S2 vector=[0.720812, 0.948, 0.010341, 0.434171, 0.423804] k=5
+sent @ 3150 ms, dropped by partition({c1})</title></path>
+<circle cx='516.3' cy='440' r='2.5' fill='#2b6cb0'/>
+<line x1='516.3' y1='440' x2='522.8' y2='380.0' stroke='#c53030' stroke-width='1.5' stroke-dasharray='4 3'><title>#294 c1 -&gt; n3: search query_id=25 shard=S1 vector=[0.720812, 0.948, 0.010341, 0.434171, 0.423804] k=5
+sent @ 3150 ms, dropped by partition({c1})</title></line>
+<path d='M518.8,376.0 l8,8 M526.8,376.0 l-8,8' stroke='#c53030' stroke-width='2'><title>#294 c1 -&gt; n3: search query_id=25 shard=S1 vector=[0.720812, 0.948, 0.010341, 0.434171, 0.423804] k=5
+sent @ 3150 ms, dropped by partition({c1})</title></path>
+<circle cx='516.3' cy='440' r='2.5' fill='#2b6cb0'/>
+<line x1='516.3' y1='440' x2='520.3' y2='380.0' stroke='#c53030' stroke-width='1.5' stroke-dasharray='4 3'><title>#295 c1 -&gt; n2: search query_id=25 shard=S3 vector=[0.720812, 0.948, 0.010341, 0.434171, 0.423804] k=5
+sent @ 3150 ms, dropped by partition({c1})</title></line>
+<path d='M516.3,376.0 l8,8 M524.3,376.0 l-8,8' stroke='#c53030' stroke-width='2'><title>#295 c1 -&gt; n2: search query_id=25 shard=S3 vector=[0.720812, 0.948, 0.010341, 0.434171, 0.423804] k=5
+sent @ 3150 ms, dropped by partition({c1})</title></path>
+<circle cx='547.0' cy='440' r='2.5' fill='#2b6cb0'/>
+<line x1='547.0' y1='440' x2='548.8' y2='380.0' stroke='#c53030' stroke-width='1.5' stroke-dasharray='4 3'><title>#296 c1 -&gt; n1: search query_id=31 shard=S1 vector=[0.549239, 0.193, 0.824297, 0.535678, 0.482677] k=5
+sent @ 3250 ms, dropped by partition({c1})</title></line>
+<path d='M544.8,376.0 l8,8 M552.8,376.0 l-8,8' stroke='#c53030' stroke-width='2'><title>#296 c1 -&gt; n1: search query_id=31 shard=S1 vector=[0.549239, 0.193, 0.824297, 0.535678, 0.482677] k=5
+sent @ 3250 ms, dropped by partition({c1})</title></path>
+<circle cx='547.0' cy='440' r='2.5' fill='#2b6cb0'/>
+<line x1='547.0' y1='440' x2='550.3' y2='380.0' stroke='#c53030' stroke-width='1.5' stroke-dasharray='4 3'><title>#297 c1 -&gt; n2: search query_id=31 shard=S2 vector=[0.549239, 0.193, 0.824297, 0.535678, 0.482677] k=5
+sent @ 3250 ms, dropped by partition({c1})</title></line>
+<path d='M546.3,376.0 l8,8 M554.3,376.0 l-8,8' stroke='#c53030' stroke-width='2'><title>#297 c1 -&gt; n2: search query_id=31 shard=S2 vector=[0.549239, 0.193, 0.824297, 0.535678, 0.482677] k=5
+sent @ 3250 ms, dropped by partition({c1})</title></path>
+<circle cx='547.0' cy='440' r='2.5' fill='#2b6cb0'/>
+<line x1='547.0' y1='440' x2='557.1' y2='380.0' stroke='#c53030' stroke-width='1.5' stroke-dasharray='4 3'><title>#298 c1 -&gt; n3: search query_id=31 shard=S3 vector=[0.549239, 0.193, 0.824297, 0.535678, 0.482677] k=5
+sent @ 3250 ms, dropped by partition({c1})</title></line>
+<path d='M553.1,376.0 l8,8 M561.1,376.0 l-8,8' stroke='#c53030' stroke-width='2'><title>#298 c1 -&gt; n3: search query_id=31 shard=S3 vector=[0.549239, 0.193, 0.824297, 0.535678, 0.482677] k=5
+sent @ 3250 ms, dropped by partition({c1})</title></path>
+<circle cx='547.0' cy='440' r='2.5' fill='#2b6cb0'/>
+<line x1='547.0' y1='440' x2='550.7' y2='380.0' stroke='#c53030' stroke-width='1.5' stroke-dasharray='4 3'><title>#299 c1 -&gt; n1: search query_id=26 shard=S2 vector=[0.648731, 0.526, 0.245984, 0.490452, 0.534297] k=5
+sent @ 3250 ms, dropped by partition({c1})</title></line>
+<path d='M546.7,376.0 l8,8 M554.7,376.0 l-8,8' stroke='#c53030' stroke-width='2'><title>#299 c1 -&gt; n1: search query_id=26 shard=S2 vector=[0.648731, 0.526, 0.245984, 0.490452, 0.534297] k=5
+sent @ 3250 ms, dropped by partition({c1})</title></path>
+<circle cx='547.0' cy='440' r='2.5' fill='#2b6cb0'/>
+<line x1='547.0' y1='440' x2='555.7' y2='380.0' stroke='#c53030' stroke-width='1.5' stroke-dasharray='4 3'><title>#300 c1 -&gt; n3: search query_id=26 shard=S1 vector=[0.648731, 0.526, 0.245984, 0.490452, 0.534297] k=5
+sent @ 3250 ms, dropped by partition({c1})</title></line>
+<path d='M551.7,376.0 l8,8 M559.7,376.0 l-8,8' stroke='#c53030' stroke-width='2'><title>#300 c1 -&gt; n3: search query_id=26 shard=S1 vector=[0.648731, 0.526, 0.245984, 0.490452, 0.534297] k=5
+sent @ 3250 ms, dropped by partition({c1})</title></path>
+<circle cx='547.0' cy='440' r='2.5' fill='#2b6cb0'/>
+<line x1='547.0' y1='440' x2='552.1' y2='380.0' stroke='#c53030' stroke-width='1.5' stroke-dasharray='4 3'><title>#301 c1 -&gt; n2: search query_id=26 shard=S3 vector=[0.648731, 0.526, 0.245984, 0.490452, 0.534297] k=5
+sent @ 3250 ms, dropped by partition({c1})</title></line>
+<path d='M548.1,376.0 l8,8 M556.1,376.0 l-8,8' stroke='#c53030' stroke-width='2'><title>#301 c1 -&gt; n2: search query_id=26 shard=S3 vector=[0.648731, 0.526, 0.245984, 0.490452, 0.534297] k=5
+sent @ 3250 ms, dropped by partition({c1})</title></path>
+<circle cx='577.6' cy='440' r='2.5' fill='#2b6cb0'/>
+<line x1='577.6' y1='440' x2='579.8' y2='380.0' stroke='#c53030' stroke-width='1.5' stroke-dasharray='4 3'><title>#302 c1 -&gt; n1: search query_id=32 shard=S1 vector=[0.486294, 0.57, 0.410643, 0.250251, 0.576126] k=5
+sent @ 3350 ms, dropped by partition({c1})</title></line>
+<path d='M575.8,376.0 l8,8 M583.8,376.0 l-8,8' stroke='#c53030' stroke-width='2'><title>#302 c1 -&gt; n1: search query_id=32 shard=S1 vector=[0.486294, 0.57, 0.410643, 0.250251, 0.576126] k=5
+sent @ 3350 ms, dropped by partition({c1})</title></path>
+<circle cx='577.6' cy='440' r='2.5' fill='#2b6cb0'/>
+<line x1='577.6' y1='440' x2='582.3' y2='380.0' stroke='#c53030' stroke-width='1.5' stroke-dasharray='4 3'><title>#303 c1 -&gt; n2: search query_id=32 shard=S2 vector=[0.486294, 0.57, 0.410643, 0.250251, 0.576126] k=5
+sent @ 3350 ms, dropped by partition({c1})</title></line>
+<path d='M578.3,376.0 l8,8 M586.3,376.0 l-8,8' stroke='#c53030' stroke-width='2'><title>#303 c1 -&gt; n2: search query_id=32 shard=S2 vector=[0.486294, 0.57, 0.410643, 0.250251, 0.576126] k=5
+sent @ 3350 ms, dropped by partition({c1})</title></path>
+<circle cx='577.6' cy='440' r='2.5' fill='#2b6cb0'/>
+<line x1='577.6' y1='440' x2='583.1' y2='380.0' stroke='#c53030' stroke-width='1.5' stroke-dasharray='4 3'><title>#304 c1 -&gt; n3: search query_id=32 shard=S3 vector=[0.486294, 0.57, 0.410643, 0.250251, 0.576126] k=5
+sent @ 3350 ms, dropped by partition({c1})</title></line>
+<path d='M579.1,376.0 l8,8 M587.1,376.0 l-8,8' stroke='#c53030' stroke-width='2'><title>#304 c1 -&gt; n3: search query_id=32 shard=S3 vector=[0.486294, 0.57, 0.410643, 0.250251, 0.576126] k=5
+sent @ 3350 ms, dropped by partition({c1})</title></path>
+<circle cx='577.6' cy='440' r='2.5' fill='#2b6cb0'/>
+<line x1='577.6' y1='440' x2='581.3' y2='380.0' stroke='#c53030' stroke-width='1.5' stroke-dasharray='4 3'><title>#305 c1 -&gt; n1: search query_id=27 shard=S2 vector=[0.454822, 0.951, 0.00248, 0.58392, 0.665541] k=5
+sent @ 3350 ms, dropped by partition({c1})</title></line>
+<path d='M577.3,376.0 l8,8 M585.3,376.0 l-8,8' stroke='#c53030' stroke-width='2'><title>#305 c1 -&gt; n1: search query_id=27 shard=S2 vector=[0.454822, 0.951, 0.00248, 0.58392, 0.665541] k=5
+sent @ 3350 ms, dropped by partition({c1})</title></path>
+<circle cx='577.6' cy='440' r='2.5' fill='#2b6cb0'/>
+<line x1='577.6' y1='440' x2='585.9' y2='380.0' stroke='#c53030' stroke-width='1.5' stroke-dasharray='4 3'><title>#306 c1 -&gt; n3: search query_id=27 shard=S1 vector=[0.454822, 0.951, 0.00248, 0.58392, 0.665541] k=5
+sent @ 3350 ms, dropped by partition({c1})</title></line>
+<path d='M581.9,376.0 l8,8 M589.9,376.0 l-8,8' stroke='#c53030' stroke-width='2'><title>#306 c1 -&gt; n3: search query_id=27 shard=S1 vector=[0.454822, 0.951, 0.00248, 0.58392, 0.665541] k=5
+sent @ 3350 ms, dropped by partition({c1})</title></path>
+<circle cx='577.6' cy='440' r='2.5' fill='#2b6cb0'/>
+<line x1='577.6' y1='440' x2='581.3' y2='380.0' stroke='#c53030' stroke-width='1.5' stroke-dasharray='4 3'><title>#307 c1 -&gt; n2: search query_id=27 shard=S3 vector=[0.454822, 0.951, 0.00248, 0.58392, 0.665541] k=5
+sent @ 3350 ms, dropped by partition({c1})</title></line>
+<path d='M577.3,376.0 l8,8 M585.3,376.0 l-8,8' stroke='#c53030' stroke-width='2'><title>#307 c1 -&gt; n2: search query_id=27 shard=S3 vector=[0.454822, 0.951, 0.00248, 0.58392, 0.665541] k=5
+sent @ 3350 ms, dropped by partition({c1})</title></path>
+<circle cx='608.2' cy='440' r='2.5' fill='#2b6cb0'/>
+<line x1='608.2' y1='440' x2='611.4' y2='380.0' stroke='#c53030' stroke-width='1.5' stroke-dasharray='4 3'><title>#308 c1 -&gt; n1: search query_id=33 shard=S1 vector=[0.903553, 0.63, 0.008795, 0.832161, 0.428168] k=5
+sent @ 3450 ms, dropped by partition({c1})</title></line>
+<path d='M607.4,376.0 l8,8 M615.4,376.0 l-8,8' stroke='#c53030' stroke-width='2'><title>#308 c1 -&gt; n1: search query_id=33 shard=S1 vector=[0.903553, 0.63, 0.008795, 0.832161, 0.428168] k=5
+sent @ 3450 ms, dropped by partition({c1})</title></path>
+<circle cx='608.2' cy='440' r='2.5' fill='#2b6cb0'/>
+<line x1='608.2' y1='440' x2='612.9' y2='380.0' stroke='#c53030' stroke-width='1.5' stroke-dasharray='4 3'><title>#309 c1 -&gt; n2: search query_id=33 shard=S2 vector=[0.903553, 0.63, 0.008795, 0.832161, 0.428168] k=5
+sent @ 3450 ms, dropped by partition({c1})</title></line>
+<path d='M608.9,376.0 l8,8 M616.9,376.0 l-8,8' stroke='#c53030' stroke-width='2'><title>#309 c1 -&gt; n2: search query_id=33 shard=S2 vector=[0.903553, 0.63, 0.008795, 0.832161, 0.428168] k=5
+sent @ 3450 ms, dropped by partition({c1})</title></path>
+<circle cx='608.2' cy='440' r='2.5' fill='#2b6cb0'/>
+<line x1='608.2' y1='440' x2='613.0' y2='380.0' stroke='#c53030' stroke-width='1.5' stroke-dasharray='4 3'><title>#310 c1 -&gt; n3: search query_id=33 shard=S3 vector=[0.903553, 0.63, 0.008795, 0.832161, 0.428168] k=5
+sent @ 3450 ms, dropped by partition({c1})</title></line>
+<path d='M609.0,376.0 l8,8 M617.0,376.0 l-8,8' stroke='#c53030' stroke-width='2'><title>#310 c1 -&gt; n3: search query_id=33 shard=S3 vector=[0.903553, 0.63, 0.008795, 0.832161, 0.428168] k=5
+sent @ 3450 ms, dropped by partition({c1})</title></path>
+<circle cx='608.2' cy='440' r='2.5' fill='#2b6cb0'/>
+<line x1='608.2' y1='440' x2='610.8' y2='380.0' stroke='#c53030' stroke-width='1.5' stroke-dasharray='4 3'><title>#311 c1 -&gt; n1: search query_id=28 shard=S2 vector=[0.662944, 0.238, 0.105422, 0.237186, 0.504187] k=5
+sent @ 3450 ms, dropped by partition({c1})</title></line>
+<path d='M606.8,376.0 l8,8 M614.8,376.0 l-8,8' stroke='#c53030' stroke-width='2'><title>#311 c1 -&gt; n1: search query_id=28 shard=S2 vector=[0.662944, 0.238, 0.105422, 0.237186, 0.504187] k=5
+sent @ 3450 ms, dropped by partition({c1})</title></path>
+<circle cx='608.2' cy='440' r='2.5' fill='#2b6cb0'/>
+<line x1='608.2' y1='440' x2='618.8' y2='380.0' stroke='#c53030' stroke-width='1.5' stroke-dasharray='4 3'><title>#312 c1 -&gt; n3: search query_id=28 shard=S1 vector=[0.662944, 0.238, 0.105422, 0.237186, 0.504187] k=5
+sent @ 3450 ms, dropped by partition({c1})</title></line>
+<path d='M614.8,376.0 l8,8 M622.8,376.0 l-8,8' stroke='#c53030' stroke-width='2'><title>#312 c1 -&gt; n3: search query_id=28 shard=S1 vector=[0.662944, 0.238, 0.105422, 0.237186, 0.504187] k=5
+sent @ 3450 ms, dropped by partition({c1})</title></path>
+<circle cx='608.2' cy='440' r='2.5' fill='#2b6cb0'/>
+<line x1='608.2' y1='440' x2='612.5' y2='380.0' stroke='#c53030' stroke-width='1.5' stroke-dasharray='4 3'><title>#313 c1 -&gt; n2: search query_id=28 shard=S3 vector=[0.662944, 0.238, 0.105422, 0.237186, 0.504187] k=5
+sent @ 3450 ms, dropped by partition({c1})</title></line>
+<path d='M608.5,376.0 l8,8 M616.5,376.0 l-8,8' stroke='#c53030' stroke-width='2'><title>#313 c1 -&gt; n2: search query_id=28 shard=S3 vector=[0.662944, 0.238, 0.105422, 0.237186, 0.504187] k=5
+sent @ 3450 ms, dropped by partition({c1})</title></path>
+<circle cx='638.9' cy='440' r='2.5' fill='#2b6cb0'/>
+<line x1='638.9' y1='440' x2='641.4' y2='380.0' stroke='#c53030' stroke-width='1.5' stroke-dasharray='4 3'><title>#318 c1 -&gt; n1: search query_id=34 shard=S1 vector=[0.646701, 0.89, 0.131526, 0.862312, 0.486149] k=5
+sent @ 3550 ms, dropped by partition({c1})</title></line>
+<path d='M637.4,376.0 l8,8 M645.4,376.0 l-8,8' stroke='#c53030' stroke-width='2'><title>#318 c1 -&gt; n1: search query_id=34 shard=S1 vector=[0.646701, 0.89, 0.131526, 0.862312, 0.486149] k=5
+sent @ 3550 ms, dropped by partition({c1})</title></path>
+<circle cx='638.9' cy='440' r='2.5' fill='#2b6cb0'/>
+<line x1='638.9' y1='440' x2='643.9' y2='380.0' stroke='#c53030' stroke-width='1.5' stroke-dasharray='4 3'><title>#319 c1 -&gt; n2: search query_id=34 shard=S2 vector=[0.646701, 0.89, 0.131526, 0.862312, 0.486149] k=5
+sent @ 3550 ms, dropped by partition({c1})</title></line>
+<path d='M639.9,376.0 l8,8 M647.9,376.0 l-8,8' stroke='#c53030' stroke-width='2'><title>#319 c1 -&gt; n2: search query_id=34 shard=S2 vector=[0.646701, 0.89, 0.131526, 0.862312, 0.486149] k=5
+sent @ 3550 ms, dropped by partition({c1})</title></path>
+<circle cx='638.9' cy='440' r='2.5' fill='#2b6cb0'/>
+<line x1='638.9' y1='440' x2='651.1' y2='380.0' stroke='#c53030' stroke-width='1.5' stroke-dasharray='4 3'><title>#320 c1 -&gt; n3: search query_id=34 shard=S3 vector=[0.646701, 0.89, 0.131526, 0.862312, 0.486149] k=5
+sent @ 3550 ms, dropped by partition({c1})</title></line>
+<path d='M647.1,376.0 l8,8 M655.1,376.0 l-8,8' stroke='#c53030' stroke-width='2'><title>#320 c1 -&gt; n3: search query_id=34 shard=S3 vector=[0.646701, 0.89, 0.131526, 0.862312, 0.486149] k=5
+sent @ 3550 ms, dropped by partition({c1})</title></path>
+<circle cx='638.9' cy='440' r='2.5' fill='#2b6cb0'/>
+<line x1='638.9' y1='440' x2='640.8' y2='380.0' stroke='#c53030' stroke-width='1.5' stroke-dasharray='4 3'><title>#321 c1 -&gt; n1: search query_id=29 shard=S2 vector=[0.159391, 0.226, 0.876506, 0.055276, 0.247313] k=5
+sent @ 3550 ms, dropped by partition({c1})</title></line>
+<path d='M636.8,376.0 l8,8 M644.8,376.0 l-8,8' stroke='#c53030' stroke-width='2'><title>#321 c1 -&gt; n1: search query_id=29 shard=S2 vector=[0.159391, 0.226, 0.876506, 0.055276, 0.247313] k=5
+sent @ 3550 ms, dropped by partition({c1})</title></path>
+<circle cx='638.9' cy='440' r='2.5' fill='#2b6cb0'/>
+<line x1='638.9' y1='440' x2='646.7' y2='380.0' stroke='#c53030' stroke-width='1.5' stroke-dasharray='4 3'><title>#322 c1 -&gt; n3: search query_id=29 shard=S1 vector=[0.159391, 0.226, 0.876506, 0.055276, 0.247313] k=5
+sent @ 3550 ms, dropped by partition({c1})</title></line>
+<path d='M642.7,376.0 l8,8 M650.7,376.0 l-8,8' stroke='#c53030' stroke-width='2'><title>#322 c1 -&gt; n3: search query_id=29 shard=S1 vector=[0.159391, 0.226, 0.876506, 0.055276, 0.247313] k=5
+sent @ 3550 ms, dropped by partition({c1})</title></path>
+<circle cx='638.9' cy='440' r='2.5' fill='#2b6cb0'/>
+<line x1='638.9' y1='440' x2='643.3' y2='380.0' stroke='#c53030' stroke-width='1.5' stroke-dasharray='4 3'><title>#323 c1 -&gt; n2: search query_id=29 shard=S3 vector=[0.159391, 0.226, 0.876506, 0.055276, 0.247313] k=5
+sent @ 3550 ms, dropped by partition({c1})</title></line>
+<path d='M639.3,376.0 l8,8 M647.3,376.0 l-8,8' stroke='#c53030' stroke-width='2'><title>#323 c1 -&gt; n2: search query_id=29 shard=S3 vector=[0.159391, 0.226, 0.876506, 0.055276, 0.247313] k=5
+sent @ 3550 ms, dropped by partition({c1})</title></path>
+<circle cx='669.5' cy='440' r='2.5' fill='#2b6cb0'/>
+<line x1='669.5' y1='440' x2='671.7' y2='380.0' stroke='#c53030' stroke-width='1.5' stroke-dasharray='4 3'><title>#324 c1 -&gt; n1: search query_id=35 shard=S1 vector=[0.766497, 0.614, 0.528112, 0.891457, 0.410853] k=5
+sent @ 3650 ms, dropped by partition({c1})</title></line>
+<path d='M667.7,376.0 l8,8 M675.7,376.0 l-8,8' stroke='#c53030' stroke-width='2'><title>#324 c1 -&gt; n1: search query_id=35 shard=S1 vector=[0.766497, 0.614, 0.528112, 0.891457, 0.410853] k=5
+sent @ 3650 ms, dropped by partition({c1})</title></path>
+<circle cx='669.5' cy='440' r='2.5' fill='#2b6cb0'/>
+<line x1='669.5' y1='440' x2='673.1' y2='380.0' stroke='#c53030' stroke-width='1.5' stroke-dasharray='4 3'><title>#325 c1 -&gt; n2: search query_id=35 shard=S2 vector=[0.766497, 0.614, 0.528112, 0.891457, 0.410853] k=5
+sent @ 3650 ms, dropped by partition({c1})</title></line>
+<path d='M669.1,376.0 l8,8 M677.1,376.0 l-8,8' stroke='#c53030' stroke-width='2'><title>#325 c1 -&gt; n2: search query_id=35 shard=S2 vector=[0.766497, 0.614, 0.528112, 0.891457, 0.410853] k=5
+sent @ 3650 ms, dropped by partition({c1})</title></path>
+<circle cx='669.5' cy='440' r='2.5' fill='#2b6cb0'/>
+<line x1='669.5' y1='440' x2='680.7' y2='380.0' stroke='#c53030' stroke-width='1.5' stroke-dasharray='4 3'><title>#326 c1 -&gt; n3: search query_id=35 shard=S3 vector=[0.766497, 0.614, 0.528112, 0.891457, 0.410853] k=5
+sent @ 3650 ms, dropped by partition({c1})</title></line>
+<path d='M676.7,376.0 l8,8 M684.7,376.0 l-8,8' stroke='#c53030' stroke-width='2'><title>#326 c1 -&gt; n3: search query_id=35 shard=S3 vector=[0.766497, 0.614, 0.528112, 0.891457, 0.410853] k=5
+sent @ 3650 ms, dropped by partition({c1})</title></path>
+<circle cx='669.5' cy='440' r='2.5' fill='#2b6cb0'/>
+<line x1='669.5' y1='440' x2='671.4' y2='380.0' stroke='#c53030' stroke-width='1.5' stroke-dasharray='4 3'><title>#327 c1 -&gt; n1: search query_id=30 shard=S2 vector=[0.769543, 0.887, 0.086747, 0.973869, 0.627007] k=5
+sent @ 3650 ms, dropped by partition({c1})</title></line>
+<path d='M667.4,376.0 l8,8 M675.4,376.0 l-8,8' stroke='#c53030' stroke-width='2'><title>#327 c1 -&gt; n1: search query_id=30 shard=S2 vector=[0.769543, 0.887, 0.086747, 0.973869, 0.627007] k=5
+sent @ 3650 ms, dropped by partition({c1})</title></path>
+<circle cx='669.5' cy='440' r='2.5' fill='#2b6cb0'/>
+<line x1='669.5' y1='440' x2='677.8' y2='380.0' stroke='#c53030' stroke-width='1.5' stroke-dasharray='4 3'><title>#328 c1 -&gt; n3: search query_id=30 shard=S1 vector=[0.769543, 0.887, 0.086747, 0.973869, 0.627007] k=5
+sent @ 3650 ms, dropped by partition({c1})</title></line>
+<path d='M673.8,376.0 l8,8 M681.8,376.0 l-8,8' stroke='#c53030' stroke-width='2'><title>#328 c1 -&gt; n3: search query_id=30 shard=S1 vector=[0.769543, 0.887, 0.086747, 0.973869, 0.627007] k=5
+sent @ 3650 ms, dropped by partition({c1})</title></path>
+<circle cx='669.5' cy='440' r='2.5' fill='#2b6cb0'/>
+<line x1='669.5' y1='440' x2='674.5' y2='380.0' stroke='#c53030' stroke-width='1.5' stroke-dasharray='4 3'><title>#329 c1 -&gt; n2: search query_id=30 shard=S3 vector=[0.769543, 0.887, 0.086747, 0.973869, 0.627007] k=5
+sent @ 3650 ms, dropped by partition({c1})</title></line>
+<path d='M670.5,376.0 l8,8 M678.5,376.0 l-8,8' stroke='#c53030' stroke-width='2'><title>#329 c1 -&gt; n2: search query_id=30 shard=S3 vector=[0.769543, 0.887, 0.086747, 0.973869, 0.627007] k=5
+sent @ 3650 ms, dropped by partition({c1})</title></path>
+<circle cx='700.2' cy='440' r='2.5' fill='#2b6cb0'/>
+<line x1='700.2' y1='440' x2='702.8' y2='380.0' stroke='#c53030' stroke-width='1.5' stroke-dasharray='4 3'><title>#330 c1 -&gt; n1: search query_id=36 shard=S1 vector=[0.273096, 0.913, 0.000232, 0.155779, 0.403107] k=5
+sent @ 3750 ms, dropped by partition({c1})</title></line>
+<path d='M698.8,376.0 l8,8 M706.8,376.0 l-8,8' stroke='#c53030' stroke-width='2'><title>#330 c1 -&gt; n1: search query_id=36 shard=S1 vector=[0.273096, 0.913, 0.000232, 0.155779, 0.403107] k=5
+sent @ 3750 ms, dropped by partition({c1})</title></path>
+<circle cx='700.2' cy='440' r='2.5' fill='#2b6cb0'/>
+<line x1='700.2' y1='440' x2='705.8' y2='380.0' stroke='#c53030' stroke-width='1.5' stroke-dasharray='4 3'><title>#331 c1 -&gt; n2: search query_id=36 shard=S2 vector=[0.273096, 0.913, 0.000232, 0.155779, 0.403107] k=5
+sent @ 3750 ms, dropped by partition({c1})</title></line>
+<path d='M701.8,376.0 l8,8 M709.8,376.0 l-8,8' stroke='#c53030' stroke-width='2'><title>#331 c1 -&gt; n2: search query_id=36 shard=S2 vector=[0.273096, 0.913, 0.000232, 0.155779, 0.403107] k=5
+sent @ 3750 ms, dropped by partition({c1})</title></path>
+<circle cx='700.2' cy='440' r='2.5' fill='#2b6cb0'/>
+<line x1='700.2' y1='440' x2='710.0' y2='380.0' stroke='#c53030' stroke-width='1.5' stroke-dasharray='4 3'><title>#332 c1 -&gt; n3: search query_id=36 shard=S3 vector=[0.273096, 0.913, 0.000232, 0.155779, 0.403107] k=5
+sent @ 3750 ms, dropped by partition({c1})</title></line>
+<path d='M706.0,376.0 l8,8 M714.0,376.0 l-8,8' stroke='#c53030' stroke-width='2'><title>#332 c1 -&gt; n3: search query_id=36 shard=S3 vector=[0.273096, 0.913, 0.000232, 0.155779, 0.403107] k=5
+sent @ 3750 ms, dropped by partition({c1})</title></path>
+<circle cx='700.2' cy='440' r='2.5' fill='#2b6cb0'/>
+<line x1='700.2' y1='440' x2='703.3' y2='380.0' stroke='#c53030' stroke-width='1.5' stroke-dasharray='4 3'><title>#333 c1 -&gt; n1: search query_id=31 shard=S2 vector=[0.549239, 0.193, 0.824297, 0.535678, 0.482677] k=5
+sent @ 3750 ms, dropped by partition({c1})</title></line>
+<path d='M699.3,376.0 l8,8 M707.3,376.0 l-8,8' stroke='#c53030' stroke-width='2'><title>#333 c1 -&gt; n1: search query_id=31 shard=S2 vector=[0.549239, 0.193, 0.824297, 0.535678, 0.482677] k=5
+sent @ 3750 ms, dropped by partition({c1})</title></path>
+<circle cx='700.2' cy='440' r='2.5' fill='#2b6cb0'/>
+<line x1='700.2' y1='440' x2='712.3' y2='380.0' stroke='#c53030' stroke-width='1.5' stroke-dasharray='4 3'><title>#334 c1 -&gt; n3: search query_id=31 shard=S1 vector=[0.549239, 0.193, 0.824297, 0.535678, 0.482677] k=5
+sent @ 3750 ms, dropped by partition({c1})</title></line>
+<path d='M708.3,376.0 l8,8 M716.3,376.0 l-8,8' stroke='#c53030' stroke-width='2'><title>#334 c1 -&gt; n3: search query_id=31 shard=S1 vector=[0.549239, 0.193, 0.824297, 0.535678, 0.482677] k=5
+sent @ 3750 ms, dropped by partition({c1})</title></path>
+<circle cx='700.2' cy='440' r='2.5' fill='#2b6cb0'/>
+<line x1='700.2' y1='440' x2='705.1' y2='380.0' stroke='#c53030' stroke-width='1.5' stroke-dasharray='4 3'><title>#335 c1 -&gt; n2: search query_id=31 shard=S3 vector=[0.549239, 0.193, 0.824297, 0.535678, 0.482677] k=5
+sent @ 3750 ms, dropped by partition({c1})</title></line>
+<path d='M701.1,376.0 l8,8 M709.1,376.0 l-8,8' stroke='#c53030' stroke-width='2'><title>#335 c1 -&gt; n2: search query_id=31 shard=S3 vector=[0.549239, 0.193, 0.824297, 0.535678, 0.482677] k=5
+sent @ 3750 ms, dropped by partition({c1})</title></path>
+<circle cx='730.8' cy='440' r='2.5' fill='#2b6cb0'/>
+<line x1='730.8' y1='440' x2='733.1' y2='380.0' stroke='#c53030' stroke-width='1.5' stroke-dasharray='4 3'><title>#336 c1 -&gt; n1: search query_id=37 shard=S1 vector=[0.51066, 0.37, 0.771084, 0.102513, 0.324454] k=5
+sent @ 3850 ms, dropped by partition({c1})</title></line>
+<path d='M729.1,376.0 l8,8 M737.1,376.0 l-8,8' stroke='#c53030' stroke-width='2'><title>#336 c1 -&gt; n1: search query_id=37 shard=S1 vector=[0.51066, 0.37, 0.771084, 0.102513, 0.324454] k=5
+sent @ 3850 ms, dropped by partition({c1})</title></path>
+<circle cx='730.8' cy='440' r='2.5' fill='#2b6cb0'/>
+<line x1='730.8' y1='440' x2='733.4' y2='380.0' stroke='#c53030' stroke-width='1.5' stroke-dasharray='4 3'><title>#337 c1 -&gt; n2: search query_id=37 shard=S2 vector=[0.51066, 0.37, 0.771084, 0.102513, 0.324454] k=5
+sent @ 3850 ms, dropped by partition({c1})</title></line>
+<path d='M729.4,376.0 l8,8 M737.4,376.0 l-8,8' stroke='#c53030' stroke-width='2'><title>#337 c1 -&gt; n2: search query_id=37 shard=S2 vector=[0.51066, 0.37, 0.771084, 0.102513, 0.324454] k=5
+sent @ 3850 ms, dropped by partition({c1})</title></path>
+<circle cx='730.8' cy='440' r='2.5' fill='#2b6cb0'/>
+<line x1='730.8' y1='440' x2='742.5' y2='380.0' stroke='#c53030' stroke-width='1.5' stroke-dasharray='4 3'><title>#338 c1 -&gt; n3: search query_id=37 shard=S3 vector=[0.51066, 0.37, 0.771084, 0.102513, 0.324454] k=5
+sent @ 3850 ms, dropped by partition({c1})</title></line>
+<path d='M738.5,376.0 l8,8 M746.5,376.0 l-8,8' stroke='#c53030' stroke-width='2'><title>#338 c1 -&gt; n3: search query_id=37 shard=S3 vector=[0.51066, 0.37, 0.771084, 0.102513, 0.324454] k=5
+sent @ 3850 ms, dropped by partition({c1})</title></path>
+<circle cx='730.8' cy='440' r='2.5' fill='#2b6cb0'/>
+<line x1='730.8' y1='440' x2='732.5' y2='380.0' stroke='#c53030' stroke-width='1.5' stroke-dasharray='4 3'><title>#339 c1 -&gt; n1: search query_id=32 shard=S2 vector=[0.486294, 0.57, 0.410643, 0.250251, 0.576126] k=5
+sent @ 3850 ms, dropped by partition({c1})</title></line>
+<path d='M728.5,376.0 l8,8 M736.5,376.0 l-8,8' stroke='#c53030' stroke-width='2'><title>#339 c1 -&gt; n1: search query_id=32 shard=S2 vector=[0.486294, 0.57, 0.410643, 0.250251, 0.576126] k=5
+sent @ 3850 ms, dropped by partition({c1})</title></path>
+<circle cx='730.8' cy='440' r='2.5' fill='#2b6cb0'/>
+<line x1='730.8' y1='440' x2='736.2' y2='380.0' stroke='#c53030' stroke-width='1.5' stroke-dasharray='4 3'><title>#340 c1 -&gt; n3: search query_id=32 shard=S1 vector=[0.486294, 0.57, 0.410643, 0.250251, 0.576126] k=5
+sent @ 3850 ms, dropped by partition({c1})</title></line>
+<path d='M732.2,376.0 l8,8 M740.2,376.0 l-8,8' stroke='#c53030' stroke-width='2'><title>#340 c1 -&gt; n3: search query_id=32 shard=S1 vector=[0.486294, 0.57, 0.410643, 0.250251, 0.576126] k=5
+sent @ 3850 ms, dropped by partition({c1})</title></path>
+<circle cx='730.8' cy='440' r='2.5' fill='#2b6cb0'/>
+<line x1='730.8' y1='440' x2='733.7' y2='380.0' stroke='#c53030' stroke-width='1.5' stroke-dasharray='4 3'><title>#341 c1 -&gt; n2: search query_id=32 shard=S3 vector=[0.486294, 0.57, 0.410643, 0.250251, 0.576126] k=5
+sent @ 3850 ms, dropped by partition({c1})</title></line>
+<path d='M729.7,376.0 l8,8 M737.7,376.0 l-8,8' stroke='#c53030' stroke-width='2'><title>#341 c1 -&gt; n2: search query_id=32 shard=S3 vector=[0.486294, 0.57, 0.410643, 0.250251, 0.576126] k=5
+sent @ 3850 ms, dropped by partition({c1})</title></path>
+<circle cx='761.5' cy='440' r='2.5' fill='#2b6cb0'/>
+<line x1='761.5' y1='440' x2='763.5' y2='380.0' stroke='#c53030' stroke-width='1.5' stroke-dasharray='4 3'><title>#342 c1 -&gt; n1: search query_id=38 shard=S1 vector=[0.970558, 0.519, 0.071486, 0.531658, 0.542618] k=5
+sent @ 3950 ms, dropped by partition({c1})</title></line>
+<path d='M759.5,376.0 l8,8 M767.5,376.0 l-8,8' stroke='#c53030' stroke-width='2'><title>#342 c1 -&gt; n1: search query_id=38 shard=S1 vector=[0.970558, 0.519, 0.071486, 0.531658, 0.542618] k=5
+sent @ 3950 ms, dropped by partition({c1})</title></path>
+<circle cx='761.5' cy='440' r='2.5' fill='#2b6cb0'/>
+<line x1='761.5' y1='440' x2='764.5' y2='380.0' stroke='#c53030' stroke-width='1.5' stroke-dasharray='4 3'><title>#343 c1 -&gt; n2: search query_id=38 shard=S2 vector=[0.970558, 0.519, 0.071486, 0.531658, 0.542618] k=5
+sent @ 3950 ms, dropped by partition({c1})</title></line>
+<path d='M760.5,376.0 l8,8 M768.5,376.0 l-8,8' stroke='#c53030' stroke-width='2'><title>#343 c1 -&gt; n2: search query_id=38 shard=S2 vector=[0.970558, 0.519, 0.071486, 0.531658, 0.542618] k=5
+sent @ 3950 ms, dropped by partition({c1})</title></path>
+<circle cx='761.5' cy='440' r='2.5' fill='#2b6cb0'/>
+<line x1='761.5' y1='440' x2='771.3' y2='380.0' stroke='#c53030' stroke-width='1.5' stroke-dasharray='4 3'><title>#344 c1 -&gt; n3: search query_id=38 shard=S3 vector=[0.970558, 0.519, 0.071486, 0.531658, 0.542618] k=5
+sent @ 3950 ms, dropped by partition({c1})</title></line>
+<path d='M767.3,376.0 l8,8 M775.3,376.0 l-8,8' stroke='#c53030' stroke-width='2'><title>#344 c1 -&gt; n3: search query_id=38 shard=S3 vector=[0.970558, 0.519, 0.071486, 0.531658, 0.542618] k=5
+sent @ 3950 ms, dropped by partition({c1})</title></path>
+<circle cx='761.5' cy='440' r='2.5' fill='#2b6cb0'/>
+<line x1='761.5' y1='440' x2='763.7' y2='380.0' stroke='#c53030' stroke-width='1.5' stroke-dasharray='4 3'><title>#345 c1 -&gt; n1: search query_id=33 shard=S2 vector=[0.903553, 0.63, 0.008795, 0.832161, 0.428168] k=5
+sent @ 3950 ms, dropped by partition({c1})</title></line>
+<path d='M759.7,376.0 l8,8 M767.7,376.0 l-8,8' stroke='#c53030' stroke-width='2'><title>#345 c1 -&gt; n1: search query_id=33 shard=S2 vector=[0.903553, 0.63, 0.008795, 0.832161, 0.428168] k=5
+sent @ 3950 ms, dropped by partition({c1})</title></path>
+<circle cx='761.5' cy='440' r='2.5' fill='#2b6cb0'/>
+<line x1='761.5' y1='440' x2='768.7' y2='380.0' stroke='#c53030' stroke-width='1.5' stroke-dasharray='4 3'><title>#346 c1 -&gt; n3: search query_id=33 shard=S1 vector=[0.903553, 0.63, 0.008795, 0.832161, 0.428168] k=5
+sent @ 3950 ms, dropped by partition({c1})</title></line>
+<path d='M764.7,376.0 l8,8 M772.7,376.0 l-8,8' stroke='#c53030' stroke-width='2'><title>#346 c1 -&gt; n3: search query_id=33 shard=S1 vector=[0.903553, 0.63, 0.008795, 0.832161, 0.428168] k=5
+sent @ 3950 ms, dropped by partition({c1})</title></path>
+<circle cx='761.5' cy='440' r='2.5' fill='#2b6cb0'/>
+<line x1='761.5' y1='440' x2='767.4' y2='380.0' stroke='#c53030' stroke-width='1.5' stroke-dasharray='4 3'><title>#347 c1 -&gt; n2: search query_id=33 shard=S3 vector=[0.903553, 0.63, 0.008795, 0.832161, 0.428168] k=5
+sent @ 3950 ms, dropped by partition({c1})</title></line>
+<path d='M763.4,376.0 l8,8 M771.4,376.0 l-8,8' stroke='#c53030' stroke-width='2'><title>#347 c1 -&gt; n2: search query_id=33 shard=S3 vector=[0.903553, 0.63, 0.008795, 0.832161, 0.428168] k=5
+sent @ 3950 ms, dropped by partition({c1})</title></path>
+<circle cx='792.1' cy='560' r='2.5' fill='#2b6cb0'/>
+<circle cx='792.1' cy='560' r='2.5' fill='#2b6cb0'/>
+<circle cx='792.1' cy='560' r='2.5' fill='#2b6cb0'/>
+<circle cx='807.4' cy='560' r='2.5' fill='#2b6cb0'/>
+<line x1='792.1' y1='560' x2='807.7' y2='200' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#353 c2 -&gt; n2: search query_id=10 shard=S2 vector=[0.662944, 0.238, 0.105422, 0.237186, 0.504187] k=5
+sent @ 4050 ms, delivered @ 4101 ms (+51 ms)</title></line>
+<circle cx='807.7' cy='200' r='2.5' fill='#2b6cb0'/>
+<line x1='792.1' y1='560' x2='807.7' y2='320' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#354 c2 -&gt; n3: search query_id=10 shard=S3 vector=[0.662944, 0.238, 0.105422, 0.237186, 0.504187] k=5
+sent @ 4050 ms, delivered @ 4101 ms (+51 ms)</title></line>
+<circle cx='807.7' cy='320' r='2.5' fill='#2b6cb0'/>
+<line x1='792.1' y1='560' x2='808.3' y2='80' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#352 c2 -&gt; n1: search query_id=10 shard=S1 vector=[0.662944, 0.238, 0.105422, 0.237186, 0.504187] k=5
+sent @ 4050 ms, delivered @ 4103 ms (+53 ms)</title></line>
+<circle cx='808.3' cy='80' r='2.5' fill='#2b6cb0'/>
+<line x1='807.4' y1='560' x2='818.8' y2='80' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#355 c2 -&gt; n1: put song={&#x27;id&#x27;: &#x27;5NDUmScXpBPg6NQS50bVTR&#x27;, &#x27;name&#x27;: &#x27;Amsterdam&#x27;, &#x27;artist&#x27;: &#x27;Eno&#x27;, &#x27;genre&#x27;: &#x27;german&#x27;, &#x27;vector&#x27;: [0.819289, 0.495, 0.276104, 0.603015, 0.422875]} write_id=11 shard=S1 wait_for=[&#x27;n1&#x27;, &#x27;n3&#x27;] epoch=1 coord_epoch=2
+sent @ 4100 ms, delivered @ 4137 ms (+37 ms)</title></line>
+<circle cx='818.8' cy='80' r='2.5' fill='#2b6cb0'/>
+<line x1='807.7' y1='320' x2='821.5' y2='560' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#357 n3 -&gt; c2: results query_id=10 shard=S3 hits=[[&#x27;6dUUIDkS5ELSG3c6jAAdSN&#x27;, 0.1464343200004698], [&#x27;2BzDh1kitD9Zliv03YtKtL&#x27;, 0.23842440010410007], [&#x27;45widsiUmyfH9XLK7seWTG&#x27;, 0.29012149524811154], [&#x27;06Ff1LSvn5WUw2EHPMSzcg&#x27;, 0.2943440437736086], [&#x27;4OGn0e78ezPoLBGgVMPNtH&#x27;, 0.30458469912489033]]
+sent @ 4101 ms, delivered @ 4146 ms (+45 ms)</title></line>
+<line x1='807.7' y1='200' x2='822.4' y2='560' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#356 n2 -&gt; c2: results query_id=10 shard=S2 hits=[[&#x27;2qlv4y8WQN10vGEGoH2FHW&#x27;, 0.18635922459057402], [&#x27;3jMLZmglAXlcw9c6gUpx3b&#x27;, 0.21216915058980654], [&#x27;5j7FeEzvAhUG8XbhzQk3i0&#x27;, 0.2548566176088037], [&#x27;5AqNUScERfTOTto1b5Mycg&#x27;, 0.2881858727019768], [&#x27;0KzY8h4ReWfvp6QruM4hof&#x27;, 0.300864496459785]]
+sent @ 4101 ms, delivered @ 4149 ms (+48 ms)</title></line>
+<circle cx='822.8' cy='560' r='2.5' fill='#2b6cb0'/>
+<circle cx='822.8' cy='560' r='2.5' fill='#2b6cb0'/>
+<circle cx='822.8' cy='560' r='2.5' fill='#2b6cb0'/>
+<line x1='808.3' y1='80' x2='829.2' y2='560' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#358 n1 -&gt; c2: results query_id=10 shard=S1 hits=[[&#x27;6ISmTommsQb47avYPq79yZ&#x27;, 0.11431779941898815], [&#x27;6C0wbB5MMFHgTPyWuZoLV4&#x27;, 0.2615902836842378], [&#x27;32IGREEfY97uQ19npMKIlO&#x27;, 0.2641342912043039], [&#x27;1fbjqiXopUoZiXt5JQnhLv&#x27;, 0.2925403043650567], [&#x27;6qnSA1GSwRtgHCqaD1jQin&#x27;, 0.32135700721627347]]
+sent @ 4103 ms, delivered @ 4171 ms (+68 ms)</title></line>
+<line x1='822.8' y1='560' x2='834.4' y2='320' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#362 c2 -&gt; n3: search query_id=11 shard=S3 vector=[0.159391, 0.226, 0.876506, 0.055276, 0.247313] k=5
+sent @ 4150 ms, delivered @ 4188 ms (+38 ms)</title></line>
+<circle cx='834.4' cy='320' r='2.5' fill='#2b6cb0'/>
+<circle cx='838.1' cy='560' r='2.5' fill='#2b6cb0'/>
+<line x1='822.8' y1='560' x2='841.4' y2='200' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#361 c2 -&gt; n2: search query_id=11 shard=S2 vector=[0.159391, 0.226, 0.876506, 0.055276, 0.247313] k=5
+sent @ 4150 ms, delivered @ 4211 ms (+61 ms)</title></line>
+<circle cx='841.4' cy='200' r='2.5' fill='#2b6cb0'/>
+<line x1='818.8' y1='80' x2='843.0' y2='560' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#359 n1 -&gt; c2: write_result write_id=11 shard=S1 status=ok
+sent @ 4137 ms, delivered @ 4216 ms (+79 ms)</title></line>
+<line x1='822.8' y1='560' x2='845.7' y2='80' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#360 c2 -&gt; n1: search query_id=11 shard=S1 vector=[0.159391, 0.226, 0.876506, 0.055276, 0.247313] k=5
+sent @ 4150 ms, delivered @ 4225 ms (+75 ms)</title></line>
+<circle cx='845.7' cy='80' r='2.5' fill='#2b6cb0'/>
+<circle cx='849.4' cy='80' r='2.5' fill='#2b6cb0'/>
+<circle cx='853.4' cy='560' r='2.5' fill='#2b6cb0'/>
+<circle cx='853.4' cy='560' r='2.5' fill='#2b6cb0'/>
+<circle cx='853.4' cy='560' r='2.5' fill='#2b6cb0'/>
+<line x1='834.4' y1='320' x2='854.9' y2='560' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#363 n3 -&gt; c2: results query_id=11 shard=S3 hits=[[&#x27;3P0X3hU3NF6Hj5TL6z8OPR&#x27;, 0.22887480155316353], [&#x27;2wmQki14Gwt1gZUQdrWI1W&#x27;, 0.24125266391897104], [&#x27;6U3Gz3tlljM3F9nIk4bzWY&#x27;, 0.24499238034273635], [&#x27;4ux7902I2z2k6CAmdRYXm7&#x27;, 0.33073814477166075], [&#x27;5EnVWiDYhHRSVbcYw16Fo7&#x27;, 0.37373684601334134]]
+sent @ 4188 ms, delivered @ 4255 ms (+67 ms)</title></line>
+<line x1='845.7' y1='80' x2='856.8' y2='560' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#366 n1 -&gt; c2: results query_id=11 shard=S1 hits=[[&#x27;1ewrD3hYHITiHpwEuQBOSQ&#x27;, 0.1103574903031054], [&#x27;7zY46aSULMG2pDG2fMlaI7&#x27;, 0.11918113517247601], [&#x27;04JGyy8CHRDXyh5Cfso5sv&#x27;, 0.1277134539976114], [&#x27;4qZ3qGSX3SdFMuAfKfaTrc&#x27;, 0.17699735356778645], [&#x27;5Kbk6C4AiUFB15XxDMtG0e&#x27;, 0.2201215460671672]]
+sent @ 4225 ms, delivered @ 4261 ms (+36 ms)</title></line>
+<line x1='838.1' y1='560' x2='858.0' y2='80' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#364 c2 -&gt; n1: put song={&#x27;id&#x27;: &#x27;7wOWGkw4WdV2uSnr5hvy6E&#x27;, &#x27;name&#x27;: &#x27;Punish My Love VIP&#x27;, &#x27;artist&#x27;: &#x27;Delta Heavy&#x27;, &#x27;genre&#x27;: &#x27;drum-and-bass&#x27;, &#x27;vector&#x27;: [0.698477, 0.962, 0.000368, 0.451256, 0.525927]} write_id=12 shard=S1 wait_for=[&#x27;n1&#x27;, &#x27;n3&#x27;] epoch=1 coord_epoch=2
+sent @ 4200 ms, delivered @ 4265 ms (+65 ms)</title></line>
+<circle cx='858.0' cy='80' r='2.5' fill='#2b6cb0'/>
+<line x1='853.4' y1='560' x2='863.2' y2='80' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#368 c2 -&gt; n1: search query_id=12 shard=S1 vector=[0.769543, 0.887, 0.086747, 0.973869, 0.627007] k=5
+sent @ 4250 ms, delivered @ 4282 ms (+32 ms)</title></line>
+<circle cx='863.2' cy='80' r='2.5' fill='#2b6cb0'/>
+<line x1='853.4' y1='560' x2='863.8' y2='320' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#370 c2 -&gt; n3: search query_id=12 shard=S3 vector=[0.769543, 0.887, 0.086747, 0.973869, 0.627007] k=5
+sent @ 4250 ms, delivered @ 4284 ms (+34 ms)</title></line>
+<circle cx='863.8' cy='320' r='2.5' fill='#2b6cb0'/>
+<line x1='849.4' y1='80' x2='864.7' y2='320' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#367 n1 -&gt; n3: replicate shard=S1 epoch=1 entry={&#x27;seq&#x27;: 7, &#x27;op&#x27;: &#x27;put&#x27;, &#x27;song_id&#x27;: &#x27;5NDUmScXpBPg6NQS50bVTR&#x27;, &#x27;vector&#x27;: [0.819289, 0.495, 0.276104, 0.603015, 0.422875]}
+sent @ 4237 ms, delivered @ 4287 ms (+50 ms)</title></line>
+<circle cx='864.7' cy='320' r='2.5' fill='#2b6cb0'/>
+<line x1='841.4' y1='200' x2='865.7' y2='560' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#365 n2 -&gt; c2: results query_id=11 shard=S2 hits=[[&#x27;2gMfOAs6YdVpZsunYWjpUM&#x27;, 0.1862702484161118], [&#x27;0TCQVIvfxdmwEbswLAJPl4&#x27;, 0.19191734825700363], [&#x27;3RbAhVb297X0g0dQVN03L1&#x27;, 0.2565792878039847], [&#x27;1WEMtHLpmeV1jmCCYmeHHB&#x27;, 0.2606654269710504], [&#x27;2kyEgPaAW8wdpvevPnkf0Z&#x27;, 0.26991053042258284]]
+sent @ 4211 ms, delivered @ 4290 ms (+79 ms)</title></line>
+<circle cx='868.7' cy='560' r='2.5' fill='#2b6cb0'/>
+<line x1='853.4' y1='560' x2='870.6' y2='200' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#369 c2 -&gt; n2: search query_id=12 shard=S2 vector=[0.769543, 0.887, 0.086747, 0.973869, 0.627007] k=5
+sent @ 4250 ms, delivered @ 4306 ms (+56 ms)</title></line>
+<circle cx='870.6' cy='200' r='2.5' fill='#2b6cb0'/>
+<line x1='858.0' y1='80' x2='874.5' y2='560' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#371 n1 -&gt; c2: write_result write_id=12 shard=S1 status=ok
+sent @ 4265 ms, delivered @ 4319 ms (+54 ms)</title></line>
+<line x1='863.8' y1='320' x2='875.8' y2='560' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#373 n3 -&gt; c2: results query_id=12 shard=S3 hits=[[&#x27;0Sdf3I1NiG3LH7QedbQm2t&#x27;, 0.13602256063977033], [&#x27;21AziTMaZwcLflGMAj85o5&#x27;, 0.14297366842184614], [&#x27;5jR2lmFzDVVahRlBzuV4HP&#x27;, 0.14317479393035631], [&#x27;59wVkfF56di2L5g3KMCLH1&#x27;, 0.16541855520466864], [&#x27;5aQoLhwKz5Vxjh63P7XfYi&#x27;, 0.1671895982530013]]
+sent @ 4284 ms, delivered @ 4323 ms (+39 ms)</title></line>
+<line x1='864.7' y1='320' x2='876.4' y2='80' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#374 n3 -&gt; n1: replicate_ack shard=S1 seq=7
+sent @ 4287 ms, delivered @ 4325 ms (+38 ms)</title></line>
+<line x1='870.6' y1='200' x2='881.9' y2='560' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#376 n2 -&gt; c2: results query_id=12 shard=S2 hits=[[&#x27;14o6crwwu4mZ9BN6RDOuMw&#x27;, 0.1185671377153045], [&#x27;67ZZqOrQH4Bshguxw9GPkh&#x27;, 0.14307326792591263], [&#x27;7EDhnC7KDEWhEf8usTF20d&#x27;, 0.15039929756484896], [&#x27;3egSwvRPqL8BaaGkUaxqOc&#x27;, 0.16129779271273362], [&#x27;5yf7KwimprrLD0k9ERKo3B&#x27;, 0.17146700282561655]]
+sent @ 4306 ms, delivered @ 4343 ms (+37 ms)</title></line>
+<circle cx='884.0' cy='560' r='2.5' fill='#2b6cb0'/>
+<circle cx='884.0' cy='560' r='2.5' fill='#2b6cb0'/>
+<circle cx='884.0' cy='560' r='2.5' fill='#2b6cb0'/>
+<line x1='868.7' y1='560' x2='884.3' y2='200' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#375 c2 -&gt; n2: put song={&#x27;id&#x27;: &#x27;3oIWJujQwLjGBG8kZGnJkg&#x27;, &#x27;name&#x27;: &#x27;Salaam-E-Ishq&#x27;, &#x27;artist&#x27;: &#x27;Sonu Nigam;Shreya Ghoshal;Kunal Ganjawala;Sadhana Sargam;Shankar Mahadevan&#x27;, &#x27;genre&#x27;: &#x27;pop-film&#x27;, &#x27;vector&#x27;: [0.77665, 0.796, 0.036345, 0.763819, 0.423356]} write_id=13 shard=S2 wait_for=[&#x27;n2&#x27;, &#x27;n1&#x27;] epoch=1 coord_epoch=2
+sent @ 4300 ms, delivered @ 4351 ms (+51 ms)</title></line>
+<circle cx='884.3' cy='200' r='2.5' fill='#2b6cb0'/>
+<line x1='863.2' y1='80' x2='887.7' y2='560' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#372 n1 -&gt; c2: results query_id=12 shard=S1 hits=[[&#x27;7963PdJLGFUHyc4a0qydqI&#x27;, 0.0938292966402285], [&#x27;1fVZxmQ9PqxcbMqTUFIVHx&#x27;, 0.15114650859348353], [&#x27;3AQbm1gIpyyqIV1MSyERkE&#x27;, 0.17425649609125043], [&#x27;6o7RI92scC7x0d0exhdyvA&#x27;, 0.18782787540192214], [&#x27;3sHEKLFX5F1cmQNDzlsvZp&#x27;, 0.20467182043701077]]
+sent @ 4282 ms, delivered @ 4362 ms (+80 ms)</title></line>
+<circle cx='888.6' cy='80' r='2.5' fill='#2b6cb0'/>
+<line x1='888.6' y1='80' x2='899.1' y2='320' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#381 n1 -&gt; n3: replicate shard=S1 epoch=1 entry={&#x27;seq&#x27;: 8, &#x27;op&#x27;: &#x27;put&#x27;, &#x27;song_id&#x27;: &#x27;7wOWGkw4WdV2uSnr5hvy6E&#x27;, &#x27;vector&#x27;: [0.698477, 0.962, 0.000368, 0.451256, 0.525927]}
+sent @ 4365 ms, delivered @ 4399 ms (+34 ms)</title></line>
+<circle cx='899.1' cy='320' r='2.5' fill='#2b6cb0'/>
+<circle cx='899.4' cy='560' r='2.5' fill='#2b6cb0'/>
+<line x1='884.3' y1='200' x2='900.9' y2='560' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#380 n2 -&gt; c2: write_result write_id=13 shard=S2 status=ok
+sent @ 4351 ms, delivered @ 4405 ms (+54 ms)</title></line>
+<line x1='884.0' y1='560' x2='904.6' y2='200' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#378 c2 -&gt; n2: search query_id=13 shard=S2 vector=[0.549239, 0.193, 0.824297, 0.535678, 0.482677] k=5
+sent @ 4350 ms, delivered @ 4417 ms (+67 ms)</title></line>
+<circle cx='904.6' cy='200' r='2.5' fill='#2b6cb0'/>
+<line x1='884.0' y1='560' x2='905.2' y2='80' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#377 c2 -&gt; n1: search query_id=13 shard=S1 vector=[0.549239, 0.193, 0.824297, 0.535678, 0.482677] k=5
+sent @ 4350 ms, delivered @ 4419 ms (+69 ms)</title></line>
+<circle cx='905.2' cy='80' r='2.5' fill='#2b6cb0'/>
+<line x1='884.0' y1='560' x2='908.5' y2='320' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#379 c2 -&gt; n3: search query_id=13 shard=S3 vector=[0.549239, 0.193, 0.824297, 0.535678, 0.482677] k=5
+sent @ 4350 ms, delivered @ 4430 ms (+80 ms)</title></line>
+<circle cx='908.5' cy='320' r='2.5' fill='#2b6cb0'/>
+<circle cx='914.7' cy='560' r='2.5' fill='#2b6cb0'/>
+<circle cx='914.7' cy='560' r='2.5' fill='#2b6cb0'/>
+<circle cx='914.7' cy='560' r='2.5' fill='#2b6cb0'/>
+<circle cx='915.0' cy='200' r='2.5' fill='#2b6cb0'/>
+<line x1='904.6' y1='200' x2='918.0' y2='560' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#384 n2 -&gt; c2: results query_id=13 shard=S2 hits=[[&#x27;5BagMLXQRdSzbzzK5oRwzv&#x27;, 0.07489232650278663], [&#x27;6VScORohpeHSfdLkPUZuZX&#x27;, 0.13704269327476024], [&#x27;3qgUOxcOSf5Lf6MfUCkThu&#x27;, 0.163844868027656], [&#x27;2FOHl882HZGCdnetbhiEFE&#x27;, 0.1905126678071566], [&#x27;5fSCYh1lTUep7vxSJKKrmp&#x27;, 0.21093217618466847]]
+sent @ 4417 ms, delivered @ 4461 ms (+44 ms)</title></line>
+<line x1='899.1' y1='320' x2='919.3' y2='80' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#382 n3 -&gt; n1: replicate_ack shard=S1 seq=8
+sent @ 4399 ms, delivered @ 4465 ms (+66 ms)</title></line>
+<line x1='899.4' y1='560' x2='919.3' y2='320' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#383 c2 -&gt; n3: put song={&#x27;id&#x27;: &#x27;5SamB3c4eezfqLNmGb5KMx&#x27;, &#x27;name&#x27;: &#x27;Blues Dance Raid&#x27;, &#x27;artist&#x27;: &#x27;Steel Pulse&#x27;, &#x27;genre&#x27;: &#x27;dub&#x27;, &#x27;vector&#x27;: [0.804061, 0.542, 0.001657, 0.863317, 0.677654]} write_id=14 shard=S3 wait_for=[&#x27;n3&#x27;, &#x27;n2&#x27;] epoch=1 coord_epoch=2
+sent @ 4400 ms, delivered @ 4465 ms (+65 ms)</title></line>
+<circle cx='919.3' cy='320' r='2.5' fill='#2b6cb0'/>
+<line x1='908.5' y1='320' x2='919.3' y2='560' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#386 n3 -&gt; c2: results query_id=13 shard=S3 hits=[[&#x27;6aNMGfwdGyELNGCuqs5ldU&#x27;, 0.06769013660792837], [&#x27;20A2Xe76p9wxUFLbbzZjTM&#x27;, 0.11905915947544739], [&#x27;2y9tVVMuq6c6o7NtIf88Jd&#x27;, 0.17901984402573917], [&#x27;6md0jXzz5rg8WJxG80lcPG&#x27;, 0.22777080784639633], [&#x27;4oyjyN00E3VDWcguBoZ85o&#x27;, 0.23104485507580558]]
+sent @ 4430 ms, delivered @ 4465 ms (+35 ms)</title></line>
+<line x1='905.2' y1='80' x2='925.4' y2='560' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#385 n1 -&gt; c2: results query_id=13 shard=S1 hits=[[&#x27;0wuFmpRrUeadc71MuEYPgl&#x27;, 0.09862748172289502], [&#x27;5s0M5MAHdkOBTxMBCBOHFr&#x27;, 0.12952909387855685], [&#x27;4YWeZa7AfJArkijVVq8ayc&#x27;, 0.14559927555451638], [&#x27;1GGPUkn7gZtsxoMdLqwHms&#x27;, 0.19738722916389503], [&#x27;2U2goWDTnxAYwFJDSrRy4a&#x27;, 0.2093771343461363]]
+sent @ 4419 ms, delivered @ 4485 ms (+66 ms)</title></line>
+<line x1='914.7' y1='560' x2='929.1' y2='80' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#387 c2 -&gt; n1: search query_id=14 shard=S1 vector=[0.486294, 0.57, 0.410643, 0.250251, 0.576126] k=5
+sent @ 4450 ms, delivered @ 4497 ms (+47 ms)</title></line>
+<circle cx='929.1' cy='80' r='2.5' fill='#2b6cb0'/>
+<line x1='914.7' y1='560' x2='929.4' y2='320' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#389 c2 -&gt; n3: search query_id=14 shard=S3 vector=[0.486294, 0.57, 0.410643, 0.250251, 0.576126] k=5
+sent @ 4450 ms, delivered @ 4498 ms (+48 ms)</title></line>
+<circle cx='929.4' cy='320' r='2.5' fill='#2b6cb0'/>
+<circle cx='930.0' cy='560' r='2.5' fill='#2b6cb0'/>
+<line x1='914.7' y1='560' x2='930.9' y2='200' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#388 c2 -&gt; n2: search query_id=14 shard=S2 vector=[0.486294, 0.57, 0.410643, 0.250251, 0.576126] k=5
+sent @ 4450 ms, delivered @ 4503 ms (+53 ms)</title></line>
+<line x1='915.0' y1='200' x2='935.2' y2='80' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#390 n2 -&gt; n1: replicate shard=S2 epoch=1 entry={&#x27;seq&#x27;: 9, &#x27;op&#x27;: &#x27;put&#x27;, &#x27;song_id&#x27;: &#x27;3oIWJujQwLjGBG8kZGnJkg&#x27;, &#x27;vector&#x27;: [0.77665, 0.796, 0.036345, 0.763819, 0.423356]}
+sent @ 4451 ms, delivered @ 4517 ms (+66 ms)</title></line>
+<line x1='919.3' y1='320' x2='938.9' y2='560' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#391 n3 -&gt; c2: write_result write_id=14 shard=S3 status=ok
+sent @ 4465 ms, delivered @ 4529 ms (+64 ms)</title></line>
+<line x1='929.1' y1='80' x2='940.4' y2='560' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#392 n1 -&gt; c2: results query_id=14 shard=S1 hits=[[&#x27;58GqU6yKrt3JqJMmNGT7ZZ&#x27;, 0.13309797505597148], [&#x27;2mZEu8RtvC35q1Lwjg1zMd&#x27;, 0.16741928223773986], [&#x27;2hxkbjPVAtDs2PCjvF56di&#x27;, 0.21146002396197727], [&#x27;2cTaSKEc8OZdF6Tpg2QQsS&#x27;, 0.22396784408035006], [&#x27;3nqqDo8CcCLke3ZoTgiOKf&#x27;, 0.22714879603026739]]
+sent @ 4497 ms, delivered @ 4534 ms (+37 ms)</title></line>
+<line x1='930.0' y1='560' x2='944.4' y2='80' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#394 c2 -&gt; n1: put song={&#x27;id&#x27;: &#x27;5NnqBhxSQGgEkvT6sRt2zF&#x27;, &#x27;name&#x27;: &#x27;Nains de jardins&#x27;, &#x27;artist&#x27;: &#x27;Merzhin&#x27;, &#x27;genre&#x27;: &#x27;french&#x27;, &#x27;vector&#x27;: [0.634518, 0.977, 0.026406, 0.80402, 0.558684]} write_id=15 shard=S1 wait_for=[&#x27;n1&#x27;, &#x27;n3&#x27;] epoch=1 coord_epoch=2
+sent @ 4500 ms, delivered @ 4547 ms (+47 ms)</title></line>
+<line x1='929.4' y1='320' x2='947.5' y2='560' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#393 n3 -&gt; c2: results query_id=14 shard=S3 hits=[[&#x27;0X7Rp8TOCxPGjqq5c9MD1r&#x27;, 0.08013449297275178], [&#x27;6HbysdF4MEKMSH7hphe8XW&#x27;, 0.1747091459912731], [&#x27;21TKHZHZb4FWeJJjPYFqPb&#x27;, 0.18435704432974617], [&#x27;3qxNT7aipw9k0RSFxbzV8O&#x27;, 0.1867898987820273], [&#x27;2xzrwtnHmDyezhpjl9IQia&#x27;, 0.2247398825598163]]
+sent @ 4498 ms, delivered @ 4557 ms (+59 ms)</title></line>
+<text x='166.9' y='494.0' text-anchor='start' font-size='10' fill='#4a5568' class='dsl-lbl' style='font-style:italic;'><title>2000 ms: crashed</title>crashed</text>
+<text x='473.4' y='494.0' text-anchor='start' font-size='10' fill='#4a5568' class='dsl-lbl' style='font-style:italic;'><title>3000 ms: n1: alive -&gt; suspected</title>n1: alive -&gt; suspected</text>
+<text x='473.4' y='494.0' text-anchor='start' font-size='10' fill='#4a5568' class='dsl-lbl' style='font-style:italic;'><title>3000 ms: n2: alive -&gt; suspected</title>n2: alive -&gt; suspected</text>
+<text x='473.4' y='494.0' text-anchor='start' font-size='10' fill='#4a5568' class='dsl-lbl' style='font-style:italic;'><title>3000 ms: n3: alive -&gt; suspected</title>n3: alive -&gt; suspected</text>
+<text x='473.4' y='614.0' text-anchor='start' font-size='10' fill='#4a5568' class='dsl-lbl' style='font-style:italic;'><title>3000 ms: c1: alive -&gt; suspected</title>c1: alive -&gt; suspected</text>
+<text x='779.8' y='494.0' text-anchor='start' font-size='10' fill='#4a5568' class='dsl-lbl' style='font-style:italic;'><title>4000 ms: n1: suspected -&gt; dead</title>n1: suspected -&gt; dead</text>
+<text x='779.8' y='494.0' text-anchor='start' font-size='10' fill='#4a5568' class='dsl-lbl' style='font-style:italic;'><title>4000 ms: n2: suspected -&gt; dead</title>n2: suspected -&gt; dead</text>
+<text x='779.8' y='494.0' text-anchor='start' font-size='10' fill='#4a5568' class='dsl-lbl' style='font-style:italic;'><title>4000 ms: n3: suspected -&gt; dead</title>n3: suspected -&gt; dead</text>
+<text x='779.8' y='494.0' text-anchor='start' font-size='10' fill='#4a5568' class='dsl-lbl' style='font-style:italic;'><title>4000 ms: S1: no live copy to promote</title>S1: no live copy to promote</text>
+<text x='779.8' y='494.0' text-anchor='start' font-size='10' fill='#4a5568' class='dsl-lbl' style='font-style:italic;'><title>4000 ms: S2: no live copy to promote</title>S2: no live copy to promote</text>
+<text x='779.8' y='494.0' text-anchor='start' font-size='10' fill='#4a5568' class='dsl-lbl' style='font-style:italic;'><title>4000 ms: S3: no live copy to promote</title>S3: no live copy to promote</text>
+<text x='779.8' y='614.0' text-anchor='start' font-size='10' fill='#4a5568' class='dsl-lbl' style='font-style:italic;'><title>4000 ms: c1: suspected -&gt; dead</title>c1: suspected -&gt; dead</text>
+<text x='779.8' y='614.0' text-anchor='start' font-size='10' fill='#4a5568' class='dsl-lbl' style='font-style:italic;'><title>4000 ms: c2: taking over, coord_epoch 2</title>c2: taking over, coord_epoch 2</text>
+</g>
+<line x1='72' y1='662' x2='98' y2='662' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'/>
+<text x='103.0' y='665.5' text-anchor='start' font-size='10' fill='#2b6cb0' class='dsl-lbl' style=''>delivered</text>
+<line x1='176.8' y1='662' x2='202.8' y2='662' stroke='#dd6b20' stroke-width='1.5' marker-end='url(#dsl4-duplicate)'/>
+<text x='207.8' y='665.5' text-anchor='start' font-size='10' fill='#dd6b20' class='dsl-lbl' style=''>duplicate</text>
+<g><line x1='281.6' y1='662' x2='299.6' y2='662' stroke='#c53030' stroke-width='1.5' stroke-dasharray='4 3'/><path d='M296.6,658 l8,8 M304.6,658 l-8,8' stroke='#c53030' stroke-width='2'/></g>
+<text x='312.6' y='665.5' text-anchor='start' font-size='10' fill='#c53030' class='dsl-lbl' style=''>dropped</text>
+<circle cx='374.0' cy='662' r='4' fill='#2f855a' transform='translate(4,0)'/>
+<text x='387.0' y='665.5' text-anchor='start' font-size='10' fill='#2f855a' class='dsl-lbl' style=''>client request</text>
+<line x1='491.8' y1='662' x2='517.8' y2='662' stroke='#805ad5' stroke-dasharray='2 3'/>
+<text x='522.8' y='665.5' text-anchor='start' font-size='10' fill='#805ad5' class='dsl-lbl' style=''>timer</text>
+<text x='571.8' y='665.5' font-size='10' fill='#1a202c'>x=1</text>
+<text x='596.8' y='665.5' text-anchor='start' font-size='10' fill='#1a202c' class='dsl-lbl' style=''>node state</text>
+<text x='676.8' y='665.5' font-size='10' fill='#4a5568' style='font-style:italic'>note</text>
+<text x='703.8' y='665.5' text-anchor='start' font-size='10' fill='#4a5568' class='dsl-lbl' style=''>note</text>
+</svg>

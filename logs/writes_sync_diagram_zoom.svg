@@ -1,0 +1,875 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='960' height='680' viewBox='0 0 960 680' font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size='11'>
+<style>.dsl-lbl{paint-order:stroke;stroke:#ffffff;stroke-width:3px;stroke-linejoin:round}</style>
+<defs>
+<marker id='dsl4-deliver' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto'><path d='M0,0 L10,5 L0,10 z' fill='#2b6cb0'/></marker>
+<marker id='dsl4-duplicate' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto'><path d='M0,0 L10,5 L0,10 z' fill='#dd6b20'/></marker>
+<clipPath id='dsl4-clip'><rect x='66' y='40' width='870' height='588'/></clipPath>
+</defs>
+<rect width='960' height='680' fill='#ffffff'/>
+<line x1='72' y1='30' x2='930' y2='30' stroke='#718096'/>
+<line x1='163.9' y1='26' x2='163.9' y2='34' stroke='#718096'/>
+<text x='163.9' y='22.0' text-anchor='middle' font-size='10' fill='#718096' class='dsl-lbl' style=''>1000 ms</text>
+<line x1='317.1' y1='26' x2='317.1' y2='34' stroke='#718096'/>
+<text x='317.1' y='22.0' text-anchor='middle' font-size='10' fill='#718096' class='dsl-lbl' style=''>1500 ms</text>
+<line x1='470.4' y1='26' x2='470.4' y2='34' stroke='#718096'/>
+<text x='470.4' y='22.0' text-anchor='middle' font-size='10' fill='#718096' class='dsl-lbl' style=''>2000 ms</text>
+<line x1='623.6' y1='26' x2='623.6' y2='34' stroke='#718096'/>
+<text x='623.6' y='22.0' text-anchor='middle' font-size='10' fill='#718096' class='dsl-lbl' style=''>2500 ms</text>
+<line x1='776.8' y1='26' x2='776.8' y2='34' stroke='#718096'/>
+<text x='776.8' y='22.0' text-anchor='middle' font-size='10' fill='#718096' class='dsl-lbl' style=''>3000 ms</text>
+<line x1='930.0' y1='26' x2='930.0' y2='34' stroke='#718096'/>
+<text x='930.0' y='22.0' text-anchor='middle' font-size='10' fill='#718096' class='dsl-lbl' style=''>3500 ms</text>
+<line x1='72' y1='80' x2='930' y2='80' stroke='#cbd5e0' stroke-width='1.5'/>
+<text x='60.0' y='84.0' text-anchor='end' font-size='12' fill='#1a202c' class='dsl-lbl' style='font-weight:bold;'>n1</text>
+<line x1='72' y1='200' x2='930' y2='200' stroke='#cbd5e0' stroke-width='1.5'/>
+<text x='60.0' y='204.0' text-anchor='end' font-size='12' fill='#1a202c' class='dsl-lbl' style='font-weight:bold;'>n2</text>
+<line x1='72' y1='320' x2='930' y2='320' stroke='#cbd5e0' stroke-width='1.5'/>
+<text x='60.0' y='324.0' text-anchor='end' font-size='12' fill='#1a202c' class='dsl-lbl' style='font-weight:bold;'>n3</text>
+<line x1='72' y1='440' x2='930' y2='440' stroke='#cbd5e0' stroke-width='1.5'/>
+<text x='60.0' y='444.0' text-anchor='end' font-size='12' fill='#1a202c' class='dsl-lbl' style='font-weight:bold;'>c1</text>
+<line x1='72' y1='560' x2='930' y2='560' stroke='#cbd5e0' stroke-width='1.5'/>
+<text x='60.0' y='564.0' text-anchor='end' font-size='12' fill='#1a202c' class='dsl-lbl' style='font-weight:bold;'>c2</text>
+<g clip-path='url(#dsl4-clip)'>
+<circle cx='72.0' cy='440' r='2.5' fill='#2b6cb0'/>
+<line x1='55.8' y1='200' x2='72.0' y2='80' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#92 n2 -&gt; n1: replicate shard=S2 epoch=1 entry={&#x27;seq&#x27;: 9, &#x27;op&#x27;: &#x27;put&#x27;, &#x27;song_id&#x27;: &#x27;7ASYsUj4MYg5WP42xIvrkg&#x27;, &#x27;vector&#x27;: [0.371574, 0.612, 0.7249, 0.904523, 0.403822]}
+sent @ 647 ms, delivered @ 700 ms (+53 ms)</title></line>
+<circle cx='72.0' cy='80' r='2.5' fill='#2b6cb0'/>
+<line x1='50.2' y1='200' x2='72.3' y2='440' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#90 n2 -&gt; c1: write_result write_id=14 shard=S2 status=ok
+sent @ 629 ms, delivered @ 701 ms (+72 ms)</title></line>
+<line x1='64.3' y1='80' x2='75.1' y2='320' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#99 n1 -&gt; n3: replicate shard=S1 epoch=1 entry={&#x27;seq&#x27;: 7, &#x27;op&#x27;: &#x27;put&#x27;, &#x27;song_id&#x27;: &#x27;47uFA64u70EIIAda7rdItD&#x27;, &#x27;vector&#x27;: [0.655838, 0.811, 0.671687, 0.933668, 0.467827]}
+sent @ 675 ms, delivered @ 710 ms (+35 ms)</title></line>
+<circle cx='75.1' cy='320' r='2.5' fill='#2b6cb0'/>
+<line x1='57.3' y1='200' x2='77.2' y2='320' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#93 n2 -&gt; n3: replicate_ack shard=S3 seq=5
+sent @ 652 ms, delivered @ 717 ms (+65 ms)</title></line>
+<circle cx='77.2' cy='320' r='2.5' fill='#2b6cb0'/>
+<circle cx='78.1' cy='440' r='2.5' fill='#2b6cb0'/>
+<line x1='62.8' y1='200' x2='79.0' y2='80' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#98 n2 -&gt; n1: catch_up_reply shard=S2 epoch=1 entries=[{&#x27;seq&#x27;: 6, &#x27;op&#x27;: &#x27;put&#x27;, &#x27;song_id&#x27;: &#x27;2cbFotGJZ5FoT50oItc6BB&#x27;, &#x27;vector&#x27;: [0.662944, 0.804, 3.4e-05, 0.635176, 0.608229]}, {&#x27;seq&#x27;: 7, &#x27;op&#x27;: &#x27;put&#x27;, &#x27;song_id&#x27;: &#x27;4AQujgKKlS7R02rw3R3JYy&#x27;, &#x27;vector&#x27;: [0.570558, 0.514, 0.065462, 0.21608, 0.312748]}, {&#x27;seq&#x27;: 8, &#x27;op&#x27;: &#x27;put&#x27;, &#x27;song_id&#x27;: &#x27;3Ebx5xEUEoB6iod7vSak8R&#x27;, &#x27;vector&#x27;: [0.614213, 0.316, 0.87249, 0.345729, 0.550819]}, {&#x27;seq&#x27;: 9, &#x27;op&#x27;: &#x27;put&#x27;, &#x27;song_id&#x27;: &#x27;7ASYsUj4MYg5WP42xIvrkg&#x27;, &#x27;vector&#x27;: [0.371574, 0.612, 0.7249, 0.904523, 0.403822]}, {&#x27;seq&#x27;: 10, &#x27;op&#x27;: &#x27;put&#x27;, &#x27;song_id&#x27;: &#x27;4cG7HUWYHBV6R6tHn1gxrl&#x27;, &#x27;vector&#x27;: [0.836548, 0.862, 0.007631, 0.805025, 0.505317]}] full=False
+sent @ 670 ms, delivered @ 723 ms (+53 ms)</title></line>
+<circle cx='79.0' cy='80' r='2.5' fill='#2b6cb0'/>
+<line x1='58.2' y1='200' x2='80.9' y2='80' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#94 n2 -&gt; n1: replicate shard=S2 epoch=1 entry={&#x27;seq&#x27;: 10, &#x27;op&#x27;: &#x27;put&#x27;, &#x27;song_id&#x27;: &#x27;4cG7HUWYHBV6R6tHn1gxrl&#x27;, &#x27;vector&#x27;: [0.836548, 0.862, 0.007631, 0.805025, 0.505317]}
+sent @ 655 ms, delivered @ 729 ms (+74 ms)</title></line>
+<circle cx='80.9' cy='80' r='2.5' fill='#2b6cb0'/>
+<line x1='60.7' y1='200' x2='83.0' y2='440' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#96 n2 -&gt; c1: write_result write_id=16 shard=S2 status=ok
+sent @ 663 ms, delivered @ 736 ms (+73 ms)</title></line>
+<line x1='65.3' y1='80' x2='83.0' y2='200' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#100 n1 -&gt; n2: replicate_ack shard=S2 seq=8
+sent @ 678 ms, delivered @ 736 ms (+58 ms)</title></line>
+<circle cx='83.0' cy='200' r='2.5' fill='#2b6cb0'/>
+<line x1='72.0' y1='440' x2='83.0' y2='320' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#103 c1 -&gt; n3: put song={&#x27;id&#x27;: &#x27;0BEkmbZtuVZj8LWgw56d0S&#x27;, &#x27;name&#x27;: &#x27;さよなら秘密基地&#x27;, &#x27;artist&#x27;: &#x27;Shiritsu Ebisu Chugaku&#x27;, &#x27;genre&#x27;: &#x27;j-idol&#x27;, &#x27;vector&#x27;: [0.586802, 0.787, 0.045482, 0.41005, 0.654747]} write_id=26 shard=S3 wait_for=[&#x27;n3&#x27;, &#x27;n2&#x27;] epoch=1 coord_epoch=1
+sent @ 700 ms, delivered @ 736 ms (+36 ms)</title></line>
+<circle cx='83.0' cy='320' r='2.5' fill='#2b6cb0'/>
+<line x1='59.7' y1='440' x2='84.0' y2='200' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#95 c1 -&gt; n2: put song={&#x27;id&#x27;: &#x27;3j56pKoPJO2Jhr4SFN1M1S&#x27;, &#x27;name&#x27;: &#x27;Muthuchippi&#x27;, &#x27;artist&#x27;: &#x27;Sachin Warrier;Ramya Nambessan&#x27;, &#x27;genre&#x27;: &#x27;malay&#x27;, &#x27;vector&#x27;: [0.793909, 0.405, 0.461847, 0.658291, 0.472499]} write_id=24 shard=S2 wait_for=[&#x27;n2&#x27;, &#x27;n1&#x27;] epoch=1 coord_epoch=1
+sent @ 660 ms, delivered @ 739 ms (+79 ms)</title></line>
+<circle cx='84.0' cy='200' r='2.5' fill='#2b6cb0'/>
+<circle cx='84.3' cy='440' r='2.5' fill='#2b6cb0'/>
+<line x1='60.7' y1='200' x2='84.3' y2='440' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#97 n2 -&gt; c1: write_result write_id=17 shard=S2 status=ok
+sent @ 663 ms, delivered @ 740 ms (+77 ms)</title></line>
+<line x1='66.2' y1='320' x2='85.2' y2='200' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#102 n3 -&gt; n2: replicate shard=S3 epoch=1 entry={&#x27;seq&#x27;: 6, &#x27;op&#x27;: &#x27;put&#x27;, &#x27;song_id&#x27;: &#x27;0P4PBrTrYiS1Bn6oYXIskf&#x27;, &#x27;vector&#x27;: [0.401015, 0.843, 8e-06, 0.203015, 0.373708]}
+sent @ 681 ms, delivered @ 743 ms (+62 ms)</title></line>
+<circle cx='85.2' cy='200' r='2.5' fill='#2b6cb0'/>
+<line x1='75.1' y1='320' x2='87.3' y2='80' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#105 n3 -&gt; n1: replicate_ack shard=S1 seq=7
+sent @ 710 ms, delivered @ 750 ms (+40 ms)</title></line>
+<circle cx='87.3' cy='80' r='2.5' fill='#2b6cb0'/>
+<line x1='65.9' y1='440' x2='87.9' y2='200' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#101 c1 -&gt; n2: put song={&#x27;id&#x27;: &#x27;3lbJXoFLpQkQ9XipJ8cRME&#x27;, &#x27;name&#x27;: &#x27;Youngstown&#x27;, &#x27;artist&#x27;: &#x27;Blue Moon Rising&#x27;, &#x27;genre&#x27;: &#x27;bluegrass&#x27;, &#x27;vector&#x27;: [0.478173, 0.482, 0.817269, 0.484422, 0.608003]} write_id=25 shard=S2 wait_for=[&#x27;n2&#x27;, &#x27;n1&#x27;] epoch=1 coord_epoch=1
+sent @ 680 ms, delivered @ 752 ms (+72 ms)</title></line>
+<circle cx='87.9' cy='200' r='2.5' fill='#2b6cb0'/>
+<circle cx='90.4' cy='440' r='2.5' fill='#2b6cb0'/>
+<line x1='83.0' y1='320' x2='92.5' y2='200' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#111 n3 -&gt; n2: replicate shard=S3 epoch=1 entry={&#x27;seq&#x27;: 7, &#x27;op&#x27;: &#x27;put&#x27;, &#x27;song_id&#x27;: &#x27;0BEkmbZtuVZj8LWgw56d0S&#x27;, &#x27;vector&#x27;: [0.586802, 0.787, 0.045482, 0.41005, 0.654747]}
+sent @ 736 ms, delivered @ 767 ms (+31 ms)</title></line>
+<circle cx='92.5' cy='200' r='2.5' fill='#2b6cb0'/>
+<line x1='84.3' y1='440' x2='94.1' y2='200' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#113 c1 -&gt; n2: put song={&#x27;id&#x27;: &#x27;0AQnCv1a4nk0lhutSLS7f7&#x27;, &#x27;name&#x27;: &#x27;Ketchup vs Mustard&#x27;, &#x27;artist&#x27;: &#x27;Onyx Kids&#x27;, &#x27;genre&#x27;: &#x27;kids&#x27;, &#x27;vector&#x27;: [0.928934, 0.536, 0.01003, 0.649246, 0.575378]} write_id=28 shard=S2 wait_for=[&#x27;n2&#x27;, &#x27;n1&#x27;] epoch=1 coord_epoch=1
+sent @ 740 ms, delivered @ 772 ms (+32 ms)</title></line>
+<circle cx='94.1' cy='200' r='2.5' fill='#2b6cb0'/>
+<line x1='78.1' y1='440' x2='95.0' y2='200' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#107 c1 -&gt; n2: put song={&#x27;id&#x27;: &#x27;4rvn5djkLdm5AT6b58pVS5&#x27;, &#x27;name&#x27;: &#x27;Om Jai Jagdish Hare&#x27;, &#x27;artist&#x27;: &#x27;Anuradha Paudwal&#x27;, &#x27;genre&#x27;: &#x27;k-pop&#x27;, &#x27;vector&#x27;: [0.539086, 0.837, 0.769076, 0.779899, 0.39576]} write_id=27 shard=S2 wait_for=[&#x27;n2&#x27;, &#x27;n1&#x27;] epoch=1 coord_epoch=1
+sent @ 720 ms, delivered @ 775 ms (+55 ms)</title></line>
+<circle cx='95.0' cy='200' r='2.5' fill='#2b6cb0'/>
+<line x1='79.0' y1='80' x2='95.3' y2='200' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#108 n1 -&gt; n2: replicate_ack shard=S2 seq=10
+sent @ 723 ms, delivered @ 776 ms (+53 ms)</title></line>
+<circle cx='95.3' cy='200' r='2.5' fill='#2b6cb0'/>
+<circle cx='95.3' cy='200' r='2.5' fill='#2b6cb0'/>
+<line x1='72.0' y1='80' x2='96.2' y2='200' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#104 n1 -&gt; n2: replicate_ack shard=S2 seq=9
+sent @ 700 ms, delivered @ 779 ms (+79 ms)</title></line>
+<circle cx='96.5' cy='440' r='2.5' fill='#2b6cb0'/>
+<line x1='77.2' y1='320' x2='96.5' y2='440' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#106 n3 -&gt; c1: write_result write_id=18 shard=S3 status=ok
+sent @ 717 ms, delivered @ 780 ms (+63 ms)</title></line>
+<line x1='80.9' y1='80' x2='99.6' y2='200' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#109 n1 -&gt; n2: replicate_ack shard=S2 seq=10
+sent @ 729 ms, delivered @ 790 ms (+61 ms)</title></line>
+<line x1='85.2' y1='200' x2='100.2' y2='320' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#114 n2 -&gt; n3: replicate_ack shard=S3 seq=6
+sent @ 743 ms, delivered @ 792 ms (+49 ms)</title></line>
+<circle cx='100.2' cy='320' r='2.5' fill='#2b6cb0'/>
+<line x1='84.0' y1='200' x2='102.3' y2='80' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#112 n2 -&gt; n1: replicate shard=S2 epoch=1 entry={&#x27;seq&#x27;: 11, &#x27;op&#x27;: &#x27;put&#x27;, &#x27;song_id&#x27;: &#x27;3j56pKoPJO2Jhr4SFN1M1S&#x27;, &#x27;vector&#x27;: [0.793909, 0.405, 0.461847, 0.658291, 0.472499]}
+sent @ 739 ms, delivered @ 799 ms (+60 ms)</title></line>
+<circle cx='102.3' cy='80' r='2.5' fill='#2b6cb0'/>
+<circle cx='102.6' cy='440' r='2.5' fill='#2b6cb0'/>
+<line x1='83.0' y1='200' x2='106.3' y2='440' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#110 n2 -&gt; c1: write_result write_id=19 shard=S2 status=ok
+sent @ 736 ms, delivered @ 812 ms (+76 ms)</title></line>
+<line x1='95.3' y1='200' x2='107.5' y2='440' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#121 n2 -&gt; c1: write_result write_id=20 shard=S2 status=ok
+sent @ 776 ms, delivered @ 816 ms (+40 ms)</title></line>
+<line x1='95.3' y1='200' x2='107.5' y2='440' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#122 n2 -&gt; c1: write_result write_id=21 shard=S2 status=ok
+sent @ 776 ms, delivered @ 816 ms (+40 ms)</title></line>
+<circle cx='108.8' cy='440' r='2.5' fill='#2b6cb0'/>
+<line x1='87.9' y1='200' x2='109.1' y2='80' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#116 n2 -&gt; n1: replicate shard=S2 epoch=1 entry={&#x27;seq&#x27;: 12, &#x27;op&#x27;: &#x27;put&#x27;, &#x27;song_id&#x27;: &#x27;3lbJXoFLpQkQ9XipJ8cRME&#x27;, &#x27;vector&#x27;: [0.478173, 0.482, 0.817269, 0.484422, 0.608003]}
+sent @ 752 ms, delivered @ 821 ms (+69 ms)</title></line>
+<circle cx='109.1' cy='80' r='2.5' fill='#2b6cb0'/>
+<line x1='87.3' y1='80' x2='110.3' y2='440' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#115 n1 -&gt; c1: write_result write_id=22 shard=S1 status=ok
+sent @ 750 ms, delivered @ 825 ms (+75 ms)</title></line>
+<line x1='90.4' y1='440' x2='110.9' y2='80' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#117 c1 -&gt; n1: put song={&#x27;id&#x27;: &#x27;5NDUmScXpBPg6NQS50bVTR&#x27;, &#x27;name&#x27;: &#x27;Amsterdam&#x27;, &#x27;artist&#x27;: &#x27;Eno&#x27;, &#x27;genre&#x27;: &#x27;german&#x27;, &#x27;vector&#x27;: [0.819289, 0.495, 0.276104, 0.603015, 0.422875]} write_id=29 shard=S1 wait_for=[&#x27;n1&#x27;, &#x27;n3&#x27;] epoch=1 coord_epoch=1
+sent @ 760 ms, delivered @ 827 ms (+67 ms)</title></line>
+<circle cx='110.9' cy='80' r='2.5' fill='#2b6cb0'/>
+<line x1='94.1' y1='200' x2='110.9' y2='80' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#119 n2 -&gt; n1: replicate shard=S2 epoch=1 entry={&#x27;seq&#x27;: 13, &#x27;op&#x27;: &#x27;put&#x27;, &#x27;song_id&#x27;: &#x27;0AQnCv1a4nk0lhutSLS7f7&#x27;, &#x27;vector&#x27;: [0.928934, 0.536, 0.01003, 0.649246, 0.575378]}
+sent @ 772 ms, delivered @ 827 ms (+55 ms)</title></line>
+<circle cx='110.9' cy='80' r='2.5' fill='#2b6cb0'/>
+<line x1='102.3' y1='80' x2='111.5' y2='200' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#125 n1 -&gt; n2: replicate_ack shard=S2 seq=11
+sent @ 799 ms, delivered @ 829 ms (+30 ms)</title></line>
+<circle cx='111.5' cy='200' r='2.5' fill='#2b6cb0'/>
+<line x1='92.5' y1='200' x2='113.1' y2='320' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#118 n2 -&gt; n3: replicate_ack shard=S3 seq=7
+sent @ 767 ms, delivered @ 834 ms (+67 ms)</title></line>
+<circle cx='113.1' cy='320' r='2.5' fill='#2b6cb0'/>
+<line x1='100.2' y1='320' x2='113.7' y2='440' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#124 n3 -&gt; c1: write_result write_id=23 shard=S3 status=ok
+sent @ 792 ms, delivered @ 836 ms (+44 ms)</title></line>
+<circle cx='114.9' cy='440' r='2.5' fill='#2b6cb0'/>
+<line x1='96.5' y1='440' x2='115.5' y2='80' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#123 c1 -&gt; n1: put song={&#x27;id&#x27;: &#x27;7wOWGkw4WdV2uSnr5hvy6E&#x27;, &#x27;name&#x27;: &#x27;Punish My Love VIP&#x27;, &#x27;artist&#x27;: &#x27;Delta Heavy&#x27;, &#x27;genre&#x27;: &#x27;drum-and-bass&#x27;, &#x27;vector&#x27;: [0.698477, 0.962, 0.000368, 0.451256, 0.525927]} write_id=30 shard=S1 wait_for=[&#x27;n1&#x27;, &#x27;n3&#x27;] epoch=1 coord_epoch=1
+sent @ 780 ms, delivered @ 842 ms (+62 ms)</title></line>
+<circle cx='115.5' cy='80' r='2.5' fill='#2b6cb0'/>
+<line x1='95.0' y1='200' x2='116.7' y2='80' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#120 n2 -&gt; n1: replicate shard=S2 epoch=1 entry={&#x27;seq&#x27;: 14, &#x27;op&#x27;: &#x27;put&#x27;, &#x27;song_id&#x27;: &#x27;4rvn5djkLdm5AT6b58pVS5&#x27;, &#x27;vector&#x27;: [0.539086, 0.837, 0.769076, 0.779899, 0.39576]}
+sent @ 775 ms, delivered @ 846 ms (+71 ms)</title></line>
+<circle cx='116.7' cy='80' r='2.5' fill='#2b6cb0'/>
+<circle cx='121.0' cy='440' r='2.5' fill='#2b6cb0'/>
+<line x1='108.8' y1='440' x2='121.6' y2='320' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#127 c1 -&gt; n3: put song={&#x27;id&#x27;: &#x27;5SamB3c4eezfqLNmGb5KMx&#x27;, &#x27;name&#x27;: &#x27;Blues Dance Raid&#x27;, &#x27;artist&#x27;: &#x27;Steel Pulse&#x27;, &#x27;genre&#x27;: &#x27;dub&#x27;, &#x27;vector&#x27;: [0.804061, 0.542, 0.001657, 0.863317, 0.677654]} write_id=32 shard=S3 wait_for=[&#x27;n3&#x27;, &#x27;n2&#x27;] epoch=1 coord_epoch=1
+sent @ 820 ms, delivered @ 862 ms (+42 ms)</title></line>
+<circle cx='121.6' cy='320' r='2.5' fill='#2b6cb0'/>
+<line x1='110.9' y1='80' x2='124.4' y2='200' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#130 n1 -&gt; n2: replicate_ack shard=S2 seq=13
+sent @ 827 ms, delivered @ 871 ms (+44 ms)</title></line>
+<circle cx='124.4' cy='200' r='2.5' fill='#2b6cb0'/>
+<circle cx='124.4' cy='200' r='2.5' fill='#2b6cb0'/>
+<line x1='102.6' y1='440' x2='126.9' y2='200' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#126 c1 -&gt; n2: put song={&#x27;id&#x27;: &#x27;3oIWJujQwLjGBG8kZGnJkg&#x27;, &#x27;name&#x27;: &#x27;Salaam-E-Ishq&#x27;, &#x27;artist&#x27;: &#x27;Sonu Nigam;Shreya Ghoshal;Kunal Ganjawala;Sadhana Sargam;Shankar Mahadevan&#x27;, &#x27;genre&#x27;: &#x27;pop-film&#x27;, &#x27;vector&#x27;: [0.77665, 0.796, 0.036345, 0.763819, 0.423356]} write_id=31 shard=S2 wait_for=[&#x27;n2&#x27;, &#x27;n1&#x27;] epoch=1 coord_epoch=1
+sent @ 800 ms, delivered @ 879 ms (+79 ms)</title></line>
+<circle cx='126.9' cy='200' r='2.5' fill='#2b6cb0'/>
+<circle cx='127.2' cy='440' r='2.5' fill='#2b6cb0'/>
+<line x1='111.5' y1='200' x2='128.4' y2='440' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#131 n2 -&gt; c1: write_result write_id=24 shard=S2 status=ok
+sent @ 829 ms, delivered @ 884 ms (+55 ms)</title></line>
+<line x1='109.1' y1='80' x2='128.7' y2='200' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#128 n1 -&gt; n2: replicate_ack shard=S2 seq=12
+sent @ 821 ms, delivered @ 885 ms (+64 ms)</title></line>
+<line x1='110.9' y1='80' x2='130.8' y2='320' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#129 n1 -&gt; n3: replicate shard=S1 epoch=1 entry={&#x27;seq&#x27;: 8, &#x27;op&#x27;: &#x27;put&#x27;, &#x27;song_id&#x27;: &#x27;5NDUmScXpBPg6NQS50bVTR&#x27;, &#x27;vector&#x27;: [0.819289, 0.495, 0.276104, 0.603015, 0.422875]}
+sent @ 827 ms, delivered @ 892 ms (+65 ms)</title></line>
+<circle cx='130.8' cy='320' r='2.5' fill='#2b6cb0'/>
+<line x1='114.9' y1='440' x2='130.8' y2='80' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#133 c1 -&gt; n1: put song={&#x27;id&#x27;: &#x27;5NnqBhxSQGgEkvT6sRt2zF&#x27;, &#x27;name&#x27;: &#x27;Nains de jardins&#x27;, &#x27;artist&#x27;: &#x27;Merzhin&#x27;, &#x27;genre&#x27;: &#x27;french&#x27;, &#x27;vector&#x27;: [0.634518, 0.977, 0.026406, 0.80402, 0.558684]} write_id=33 shard=S1 wait_for=[&#x27;n1&#x27;, &#x27;n3&#x27;] epoch=1 coord_epoch=1
+sent @ 840 ms, delivered @ 892 ms (+52 ms)</title></line>
+<circle cx='130.8' cy='80' r='2.5' fill='#2b6cb0'/>
+<line x1='113.1' y1='320' x2='132.1' y2='440' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#132 n3 -&gt; c1: write_result write_id=26 shard=S3 status=ok
+sent @ 834 ms, delivered @ 896 ms (+62 ms)</title></line>
+<line x1='116.7' y1='80' x2='132.7' y2='200' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#135 n1 -&gt; n2: replicate_ack shard=S2 seq=14
+sent @ 846 ms, delivered @ 898 ms (+52 ms)</title></line>
+<circle cx='132.7' cy='200' r='2.5' fill='#2b6cb0'/>
+<circle cx='133.3' cy='440' r='2.5' fill='#2b6cb0'/>
+<line x1='115.5' y1='80' x2='135.7' y2='320' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#134 n1 -&gt; n3: replicate shard=S1 epoch=1 entry={&#x27;seq&#x27;: 9, &#x27;op&#x27;: &#x27;put&#x27;, &#x27;song_id&#x27;: &#x27;7wOWGkw4WdV2uSnr5hvy6E&#x27;, &#x27;vector&#x27;: [0.698477, 0.962, 0.000368, 0.451256, 0.525927]}
+sent @ 842 ms, delivered @ 908 ms (+66 ms)</title></line>
+<circle cx='135.7' cy='320' r='2.5' fill='#2b6cb0'/>
+<line x1='121.6' y1='320' x2='136.0' y2='200' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#137 n3 -&gt; n2: replicate shard=S3 epoch=1 entry={&#x27;seq&#x27;: 8, &#x27;op&#x27;: &#x27;put&#x27;, &#x27;song_id&#x27;: &#x27;5SamB3c4eezfqLNmGb5KMx&#x27;, &#x27;vector&#x27;: [0.804061, 0.542, 0.001657, 0.863317, 0.677654]}
+sent @ 862 ms, delivered @ 909 ms (+47 ms)</title></line>
+<circle cx='136.0' cy='200' r='2.5' fill='#2b6cb0'/>
+<line x1='121.0' y1='440' x2='139.1' y2='80' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#136 c1 -&gt; n1: put song={&#x27;id&#x27;: &#x27;4l1APBZCbhhaAmSBZ23neL&#x27;, &#x27;name&#x27;: &#x27;Llegará tu final&#x27;, &#x27;artist&#x27;: &quot;Los Freddy&#x27;s&quot;, &#x27;genre&#x27;: &#x27;rock-n-roll&#x27;, &#x27;vector&#x27;: [0.674112, 0.385, 0.335341, 0.721608, 0.407056]} write_id=34 shard=S1 wait_for=[&#x27;n1&#x27;, &#x27;n3&#x27;] epoch=1 coord_epoch=1
+sent @ 860 ms, delivered @ 919 ms (+59 ms)</title></line>
+<circle cx='139.1' cy='80' r='2.5' fill='#2b6cb0'/>
+<circle cx='139.4' cy='440' r='2.5' fill='#2b6cb0'/>
+<line x1='130.8' y1='320' x2='140.0' y2='80' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#142 n3 -&gt; n1: replicate_ack shard=S1 seq=8
+sent @ 892 ms, delivered @ 922 ms (+30 ms)</title></line>
+<circle cx='140.0' cy='80' r='2.5' fill='#2b6cb0'/>
+<line x1='124.4' y1='200' x2='144.3' y2='440' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#139 n2 -&gt; c1: write_result write_id=28 shard=S2 status=ok
+sent @ 871 ms, delivered @ 936 ms (+65 ms)</title></line>
+<circle cx='145.5' cy='440' r='2.5' fill='#2b6cb0'/>
+<line x1='124.4' y1='200' x2='146.5' y2='440' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#138 n2 -&gt; c1: write_result write_id=25 shard=S2 status=ok
+sent @ 871 ms, delivered @ 943 ms (+72 ms)</title></line>
+<line x1='130.8' y1='80' x2='147.4' y2='320' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#143 n1 -&gt; n3: replicate shard=S1 epoch=1 entry={&#x27;seq&#x27;: 10, &#x27;op&#x27;: &#x27;put&#x27;, &#x27;song_id&#x27;: &#x27;5NnqBhxSQGgEkvT6sRt2zF&#x27;, &#x27;vector&#x27;: [0.634518, 0.977, 0.026406, 0.80402, 0.558684]}
+sent @ 892 ms, delivered @ 946 ms (+54 ms)</title></line>
+<circle cx='147.4' cy='320' r='2.5' fill='#2b6cb0'/>
+<line x1='126.9' y1='200' x2='147.7' y2='80' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#140 n2 -&gt; n1: replicate shard=S2 epoch=1 entry={&#x27;seq&#x27;: 15, &#x27;op&#x27;: &#x27;put&#x27;, &#x27;song_id&#x27;: &#x27;3oIWJujQwLjGBG8kZGnJkg&#x27;, &#x27;vector&#x27;: [0.77665, 0.796, 0.036345, 0.763819, 0.423356]}
+sent @ 879 ms, delivered @ 947 ms (+68 ms)</title></line>
+<circle cx='147.7' cy='80' r='2.5' fill='#2b6cb0'/>
+<line x1='136.0' y1='200' x2='147.7' y2='320' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#147 n2 -&gt; n3: replicate_ack shard=S3 seq=8
+sent @ 909 ms, delivered @ 947 ms (+38 ms)</title></line>
+<circle cx='147.7' cy='320' r='2.5' fill='#2b6cb0'/>
+<line x1='127.2' y1='440' x2='150.4' y2='80' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#141 c1 -&gt; n1: put song={&#x27;id&#x27;: &#x27;3ddHcqV0TBPAdBiIqqa3YL&#x27;, &#x27;name&#x27;: &#x27;Cuartito Azul - Remasterizado&#x27;, &#x27;artist&#x27;: &#x27;Ignacio Corsini&#x27;, &#x27;genre&#x27;: &#x27;tango&#x27;, &#x27;vector&#x27;: [0.477157, 0.109, 0.995984, 0.463317, 0.218472]} write_id=35 shard=S1 wait_for=[&#x27;n1&#x27;, &#x27;n3&#x27;] epoch=1 coord_epoch=1
+sent @ 880 ms, delivered @ 956 ms (+76 ms)</title></line>
+<circle cx='150.4' cy='80' r='2.5' fill='#2b6cb0'/>
+<circle cx='151.7' cy='440' r='2.5' fill='#2b6cb0'/>
+<line x1='135.7' y1='320' x2='154.7' y2='80' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#146 n3 -&gt; n1: replicate_ack shard=S1 seq=9
+sent @ 908 ms, delivered @ 970 ms (+62 ms)</title></line>
+<circle cx='154.7' cy='80' r='2.5' fill='#2b6cb0'/>
+<line x1='133.3' y1='440' x2='156.9' y2='320' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#145 c1 -&gt; n3: put song={&#x27;id&#x27;: &#x27;5GmhrrcziQz36B3R4AyJYE&#x27;, &#x27;name&#x27;: &#x27;Freesol&#x27;, &#x27;artist&#x27;: &#x27;Seven Lions;Skyler Stonestreet&#x27;, &#x27;genre&#x27;: &#x27;dub&#x27;, &#x27;vector&#x27;: [0.449746, 0.727, 0.099096, 0.426131, 0.307459]} write_id=36 shard=S3 wait_for=[&#x27;n3&#x27;, &#x27;n2&#x27;] epoch=1 coord_epoch=1
+sent @ 900 ms, delivered @ 977 ms (+77 ms)</title></line>
+<circle cx='156.9' cy='320' r='2.5' fill='#2b6cb0'/>
+<line x1='132.7' y1='200' x2='157.2' y2='440' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#144 n2 -&gt; c1: write_result write_id=27 shard=S2 status=ok
+sent @ 898 ms, delivered @ 978 ms (+80 ms)</title></line>
+<circle cx='157.8' cy='440' r='2.5' fill='#2b6cb0'/>
+<line x1='147.7' y1='80' x2='157.8' y2='200' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#153 n1 -&gt; n2: replicate_ack shard=S2 seq=15
+sent @ 947 ms, delivered @ 980 ms (+33 ms)</title></line>
+<circle cx='157.8' cy='200' r='2.5' fill='#2b6cb0'/>
+<line x1='139.1' y1='80' x2='158.4' y2='320' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#148 n1 -&gt; n3: replicate shard=S1 epoch=1 entry={&#x27;seq&#x27;: 11, &#x27;op&#x27;: &#x27;put&#x27;, &#x27;song_id&#x27;: &#x27;4l1APBZCbhhaAmSBZ23neL&#x27;, &#x27;vector&#x27;: [0.674112, 0.385, 0.335341, 0.721608, 0.407056]}
+sent @ 919 ms, delivered @ 982 ms (+63 ms)</title></line>
+<circle cx='158.4' cy='320' r='2.5' fill='#2b6cb0'/>
+<line x1='145.5' y1='440' x2='158.7' y2='80' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#151 c1 -&gt; n1: put song={&#x27;id&#x27;: &#x27;1ctzNIXPvcj8hfoW4fHy8Q&#x27;, &#x27;name&#x27;: &quot;Hi&#x27;ilawe&quot;, &#x27;artist&#x27;: &#x27;Cindy Combs&#x27;, &#x27;genre&#x27;: &#x27;guitar&#x27;, &#x27;vector&#x27;: [0.369543, 0.307, 0.912651, 0.677387, 0.554583]} write_id=38 shard=S1 wait_for=[&#x27;n1&#x27;, &#x27;n3&#x27;] epoch=1 coord_epoch=1
+sent @ 940 ms, delivered @ 983 ms (+43 ms)</title></line>
+<circle cx='158.7' cy='80' r='2.5' fill='#2b6cb0'/>
+<line x1='140.0' y1='80' x2='159.9' y2='440' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#150 n1 -&gt; c1: write_result write_id=29 shard=S1 status=ok
+sent @ 922 ms, delivered @ 987 ms (+65 ms)</title></line>
+<line x1='139.4' y1='440' x2='163.6' y2='320' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#149 c1 -&gt; n3: put song={&#x27;id&#x27;: &#x27;6NqXKTLj0wwvaqoFhBsgCq&#x27;, &#x27;name&#x27;: &#x27;Boobies6942069&#x27;, &#x27;artist&#x27;: &#x27;Blake Rules&#x27;, &#x27;genre&#x27;: &#x27;kids&#x27;, &#x27;vector&#x27;: [0.626396, 0.51, 0.778112, 0.923618, 0.325555]} write_id=37 shard=S3 wait_for=[&#x27;n3&#x27;, &#x27;n2&#x27;] epoch=1 coord_epoch=1
+sent @ 920 ms, delivered @ 999 ms (+79 ms)</title></line>
+<circle cx='163.6' cy='320' r='2.5' fill='#2b6cb0'/>
+<circle cx='163.9' cy='440' r='2.5' fill='#2b6cb0'/>
+<line x1='147.4' y1='320' x2='164.8' y2='80' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#152 n3 -&gt; n1: replicate_ack shard=S1 seq=10
+sent @ 946 ms, delivered @ 1003 ms (+57 ms)</title></line>
+<circle cx='164.8' cy='80' r='2.5' fill='#2b6cb0'/>
+<line x1='164.8' y1='80' x2='168.9' y2='140.0' stroke='#c53030' stroke-width='1.5' stroke-dasharray='4 3'><title>#169 n1 -&gt; c1: write_result write_id=33 shard=S1 status=ok
+sent @ 1003 ms, dropped by partition({n1})</title></line>
+<path d='M164.9,136.0 l8,8 M172.9,136.0 l-8,8' stroke='#c53030' stroke-width='2'><title>#169 n1 -&gt; c1: write_result write_id=33 shard=S1 status=ok
+sent @ 1003 ms, dropped by partition({n1})</title></path>
+<line x1='147.7' y1='320' x2='166.1' y2='440' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#154 n3 -&gt; c1: write_result write_id=32 shard=S3 status=ok
+sent @ 947 ms, delivered @ 1007 ms (+60 ms)</title></line>
+<line x1='150.4' y1='80' x2='166.7' y2='320' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#155 n1 -&gt; n3: replicate shard=S1 epoch=1 entry={&#x27;seq&#x27;: 12, &#x27;op&#x27;: &#x27;put&#x27;, &#x27;song_id&#x27;: &#x27;3ddHcqV0TBPAdBiIqqa3YL&#x27;, &#x27;vector&#x27;: [0.477157, 0.109, 0.995984, 0.463317, 0.218472]}
+sent @ 956 ms, delivered @ 1009 ms (+53 ms)</title></line>
+<circle cx='166.7' cy='320' r='2.5' fill='#2b6cb0'/>
+<line x1='166.7' y1='320' x2='172.0' y2='260.0' stroke='#c53030' stroke-width='1.5' stroke-dasharray='4 3'><title>#170 n3 -&gt; n1: replicate_ack shard=S1 seq=12
+sent @ 1009 ms, dropped by partition({n1})</title></line>
+<path d='M168.0,256.0 l8,8 M176.0,256.0 l-8,8' stroke='#c53030' stroke-width='2'><title>#170 n3 -&gt; n1: replicate_ack shard=S1 seq=12
+sent @ 1009 ms, dropped by partition({n1})</title></path>
+<line x1='156.9' y1='320' x2='169.8' y2='200' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#158 n3 -&gt; n2: replicate shard=S3 epoch=1 entry={&#x27;seq&#x27;: 9, &#x27;op&#x27;: &#x27;put&#x27;, &#x27;song_id&#x27;: &#x27;5GmhrrcziQz36B3R4AyJYE&#x27;, &#x27;vector&#x27;: [0.449746, 0.727, 0.099096, 0.426131, 0.307459]}
+sent @ 977 ms, delivered @ 1019 ms (+42 ms)</title></line>
+<circle cx='169.8' cy='200' r='2.5' fill='#2b6cb0'/>
+<circle cx='170.1' cy='440' r='2.5' fill='#2b6cb0'/>
+<line x1='151.7' y1='440' x2='171.9' y2='80' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#156 c1 -&gt; n1: put song={&#x27;id&#x27;: &#x27;4DtRUY8w4s2LQFz1ObFMOK&#x27;, &#x27;name&#x27;: &#x27;Notion&#x27;, &#x27;artist&#x27;: &#x27;The Rare Occasions&#x27;, &#x27;genre&#x27;: &#x27;indie&#x27;, &#x27;vector&#x27;: [0.313706, 0.883, 0.06757, 0.313568, 0.655326]} write_id=39 shard=S1 wait_for=[&#x27;n1&#x27;, &#x27;n3&#x27;] epoch=1 coord_epoch=1
+sent @ 960 ms, delivered @ 1026 ms (+66 ms)</title></line>
+<circle cx='171.9' cy='80' r='2.5' fill='#2b6cb0'/>
+<line x1='171.9' y1='80' x2='177.1' y2='140.0' stroke='#c53030' stroke-width='1.5' stroke-dasharray='4 3'><title>#173 n1 -&gt; n3: replicate shard=S1 epoch=1 entry={&#x27;seq&#x27;: 14, &#x27;op&#x27;: &#x27;put&#x27;, &#x27;song_id&#x27;: &#x27;4DtRUY8w4s2LQFz1ObFMOK&#x27;, &#x27;vector&#x27;: [0.313706, 0.883, 0.06757, 0.313568, 0.655326]}
+sent @ 1026 ms, dropped by partition({n1})</title></line>
+<path d='M173.1,136.0 l8,8 M181.1,136.0 l-8,8' stroke='#c53030' stroke-width='2'><title>#173 n1 -&gt; n3: replicate shard=S1 epoch=1 entry={&#x27;seq&#x27;: 14, &#x27;op&#x27;: &#x27;put&#x27;, &#x27;song_id&#x27;: &#x27;4DtRUY8w4s2LQFz1ObFMOK&#x27;, &#x27;vector&#x27;: [0.313706, 0.883, 0.06757, 0.313568, 0.655326]}
+sent @ 1026 ms, dropped by partition({n1})</title></path>
+<line x1='154.7' y1='80' x2='174.7' y2='440' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#157 n1 -&gt; c1: write_result write_id=30 shard=S1 status=ok
+sent @ 970 ms, delivered @ 1035 ms (+65 ms)</title></line>
+<line x1='158.7' y1='80' x2='174.7' y2='320' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#162 n1 -&gt; n3: replicate shard=S1 epoch=1 entry={&#x27;seq&#x27;: 13, &#x27;op&#x27;: &#x27;put&#x27;, &#x27;song_id&#x27;: &#x27;1ctzNIXPvcj8hfoW4fHy8Q&#x27;, &#x27;vector&#x27;: [0.369543, 0.307, 0.912651, 0.677387, 0.554583]}
+sent @ 983 ms, delivered @ 1035 ms (+52 ms)</title></line>
+<circle cx='174.7' cy='320' r='2.5' fill='#2b6cb0'/>
+<line x1='174.7' y1='320' x2='177.0' y2='260.0' stroke='#c53030' stroke-width='1.5' stroke-dasharray='4 3'><title>#174 n3 -&gt; n1: replicate_ack shard=S1 seq=13
+sent @ 1035 ms, dropped by partition({n1})</title></line>
+<path d='M173.0,256.0 l8,8 M181.0,256.0 l-8,8' stroke='#c53030' stroke-width='2'><title>#174 n3 -&gt; n1: replicate_ack shard=S1 seq=13
+sent @ 1035 ms, dropped by partition({n1})</title></path>
+<line x1='157.8' y1='200' x2='175.0' y2='440' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#160 n2 -&gt; c1: write_result write_id=31 shard=S2 status=ok
+sent @ 980 ms, delivered @ 1036 ms (+56 ms)</title></line>
+<circle cx='176.2' cy='440' r='2.5' fill='#2b6cb0'/>
+<line x1='157.8' y1='440' x2='176.8' y2='80' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#159 c1 -&gt; n1: put song={&#x27;id&#x27;: &#x27;7yYm7J1kvfMcn9GRwnBjmx&#x27;, &#x27;name&#x27;: &#x27;Ein Weihnachtslied, das dir gehört&#x27;, &#x27;artist&#x27;: &#x27;Nockis&#x27;, &#x27;genre&#x27;: &#x27;disco&#x27;, &#x27;vector&#x27;: [0.564467, 0.649, 0.540161, 0.579899, 0.439779]} write_id=40 shard=S1 wait_for=[&#x27;n1&#x27;, &#x27;n3&#x27;] epoch=1 coord_epoch=1
+sent @ 980 ms, delivered @ 1042 ms (+62 ms)</title></line>
+<circle cx='176.8' cy='80' r='2.5' fill='#2b6cb0'/>
+<line x1='176.8' y1='80' x2='182.2' y2='140.0' stroke='#c53030' stroke-width='1.5' stroke-dasharray='4 3'><title>#176 n1 -&gt; n3: replicate shard=S1 epoch=1 entry={&#x27;seq&#x27;: 15, &#x27;op&#x27;: &#x27;put&#x27;, &#x27;song_id&#x27;: &#x27;7yYm7J1kvfMcn9GRwnBjmx&#x27;, &#x27;vector&#x27;: [0.564467, 0.649, 0.540161, 0.579899, 0.439779]}
+sent @ 1042 ms, dropped by partition({n1})</title></line>
+<path d='M178.2,136.0 l8,8 M186.2,136.0 l-8,8' stroke='#c53030' stroke-width='2'><title>#176 n1 -&gt; n3: replicate shard=S1 epoch=1 entry={&#x27;seq&#x27;: 15, &#x27;op&#x27;: &#x27;put&#x27;, &#x27;song_id&#x27;: &#x27;7yYm7J1kvfMcn9GRwnBjmx&#x27;, &#x27;vector&#x27;: [0.564467, 0.649, 0.540161, 0.579899, 0.439779]}
+sent @ 1042 ms, dropped by partition({n1})</title></path>
+<line x1='158.4' y1='320' x2='177.1' y2='80' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#161 n3 -&gt; n1: replicate_ack shard=S1 seq=11
+sent @ 982 ms, delivered @ 1043 ms (+61 ms)</title></line>
+<circle cx='177.1' cy='80' r='2.5' fill='#2b6cb0'/>
+<line x1='177.1' y1='80' x2='179.2' y2='140.0' stroke='#c53030' stroke-width='1.5' stroke-dasharray='4 3'><title>#177 n1 -&gt; c1: write_result write_id=34 shard=S1 status=ok
+sent @ 1043 ms, dropped by partition({n1})</title></line>
+<path d='M175.2,136.0 l8,8 M183.2,136.0 l-8,8' stroke='#c53030' stroke-width='2'><title>#177 n1 -&gt; c1: write_result write_id=34 shard=S1 status=ok
+sent @ 1043 ms, dropped by partition({n1})</title></path>
+<line x1='163.9' y1='440' x2='179.9' y2='80' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#164 c1 -&gt; n1: put song={&#x27;id&#x27;: &#x27;3NHMcWKPWJrBgbrHFtOoXK&#x27;, &#x27;name&#x27;: &#x27;Infinite Beauty&#x27;, &#x27;artist&#x27;: &#x27;Darko US&#x27;, &#x27;genre&#x27;: &#x27;death-metal&#x27;, &#x27;vector&#x27;: [0.451777, 0.927, 0.001275, 0.078995, 0.382119]} write_id=41 shard=S1 wait_for=[&#x27;n1&#x27;, &#x27;n3&#x27;] epoch=1 coord_epoch=1
+sent @ 1000 ms, delivered @ 1052 ms (+52 ms)</title></line>
+<circle cx='179.9' cy='80' r='2.5' fill='#2b6cb0'/>
+<line x1='179.9' y1='80' x2='184.8' y2='140.0' stroke='#c53030' stroke-width='1.5' stroke-dasharray='4 3'><title>#178 n1 -&gt; n3: replicate shard=S1 epoch=1 entry={&#x27;seq&#x27;: 16, &#x27;op&#x27;: &#x27;put&#x27;, &#x27;song_id&#x27;: &#x27;3NHMcWKPWJrBgbrHFtOoXK&#x27;, &#x27;vector&#x27;: [0.451777, 0.927, 0.001275, 0.078995, 0.382119]}
+sent @ 1052 ms, dropped by partition({n1})</title></line>
+<path d='M180.8,136.0 l8,8 M188.8,136.0 l-8,8' stroke='#c53030' stroke-width='2'><title>#178 n1 -&gt; n3: replicate shard=S1 epoch=1 entry={&#x27;seq&#x27;: 16, &#x27;op&#x27;: &#x27;put&#x27;, &#x27;song_id&#x27;: &#x27;3NHMcWKPWJrBgbrHFtOoXK&#x27;, &#x27;vector&#x27;: [0.451777, 0.927, 0.001275, 0.078995, 0.382119]}
+sent @ 1052 ms, dropped by partition({n1})</title></path>
+<line x1='163.6' y1='320' x2='180.8' y2='200' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#163 n3 -&gt; n2: replicate shard=S3 epoch=1 entry={&#x27;seq&#x27;: 10, &#x27;op&#x27;: &#x27;put&#x27;, &#x27;song_id&#x27;: &#x27;6NqXKTLj0wwvaqoFhBsgCq&#x27;, &#x27;vector&#x27;: [0.626396, 0.51, 0.778112, 0.923618, 0.325555]}
+sent @ 999 ms, delivered @ 1055 ms (+56 ms)</title></line>
+<circle cx='180.8' cy='200' r='2.5' fill='#2b6cb0'/>
+<circle cx='182.3' cy='440' r='2.5' fill='#2b6cb0'/>
+<line x1='182.3' y1='440' x2='184.4' y2='380.0' stroke='#c53030' stroke-width='1.5' stroke-dasharray='4 3'><title>#180 c1 -&gt; n1: put song={&#x27;id&#x27;: &#x27;777d6GAlkF9F1foHyg8v77&#x27;, &#x27;name&#x27;: &#x27;Dangerous&#x27;, &#x27;artist&#x27;: &#x27;Royal Deluxe&#x27;, &#x27;genre&#x27;: &#x27;blues&#x27;, &#x27;vector&#x27;: [0.528934, 0.484, 0.027309, 0.761809, 0.327174]} write_id=44 shard=S1 wait_for=[&#x27;n1&#x27;, &#x27;n3&#x27;] epoch=1 coord_epoch=1
+sent @ 1060 ms, dropped by partition({n1})</title></line>
+<path d='M180.4,376.0 l8,8 M188.4,376.0 l-8,8' stroke='#c53030' stroke-width='2'><title>#180 c1 -&gt; n1: put song={&#x27;id&#x27;: &#x27;777d6GAlkF9F1foHyg8v77&#x27;, &#x27;name&#x27;: &#x27;Dangerous&#x27;, &#x27;artist&#x27;: &#x27;Royal Deluxe&#x27;, &#x27;genre&#x27;: &#x27;blues&#x27;, &#x27;vector&#x27;: [0.528934, 0.484, 0.027309, 0.761809, 0.327174]} write_id=44 shard=S1 wait_for=[&#x27;n1&#x27;, &#x27;n3&#x27;] epoch=1 coord_epoch=1
+sent @ 1060 ms, dropped by partition({n1})</title></path>
+<line x1='169.8' y1='200' x2='185.4' y2='320' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#171 n2 -&gt; n3: replicate_ack shard=S3 seq=9
+sent @ 1019 ms, delivered @ 1070 ms (+51 ms)</title></line>
+<circle cx='185.4' cy='320' r='2.5' fill='#2b6cb0'/>
+<line x1='170.1' y1='440' x2='188.1' y2='200' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#172 c1 -&gt; n2: put song={&#x27;id&#x27;: &#x27;3mpF3RIt6EfMnQPuFqcTwI&#x27;, &#x27;name&#x27;: &#x27;180 Gram&#x27;, &#x27;artist&#x27;: &#x27;Dusty Decks&#x27;, &#x27;genre&#x27;: &#x27;study&#x27;, &#x27;vector&#x27;: [0.624365, 0.344, 0.913655, 0.179899, 0.275286]} write_id=42 shard=S2 wait_for=[&#x27;n2&#x27;, &#x27;n1&#x27;] epoch=1 coord_epoch=1
+sent @ 1020 ms, delivered @ 1079 ms (+59 ms)</title></line>
+<circle cx='188.1' cy='200' r='2.5' fill='#2b6cb0'/>
+<line x1='188.1' y1='200' x2='199.3' y2='140.0' stroke='#c53030' stroke-width='1.5' stroke-dasharray='4 3'><title>#185 n2 -&gt; n1: replicate shard=S2 epoch=1 entry={&#x27;seq&#x27;: 16, &#x27;op&#x27;: &#x27;put&#x27;, &#x27;song_id&#x27;: &#x27;3mpF3RIt6EfMnQPuFqcTwI&#x27;, &#x27;vector&#x27;: [0.624365, 0.344, 0.913655, 0.179899, 0.275286]}
+sent @ 1079 ms, dropped by partition({n1})</title></line>
+<path d='M195.3,136.0 l8,8 M203.3,136.0 l-8,8' stroke='#c53030' stroke-width='2'><title>#185 n2 -&gt; n1: replicate shard=S2 epoch=1 entry={&#x27;seq&#x27;: 16, &#x27;op&#x27;: &#x27;put&#x27;, &#x27;song_id&#x27;: &#x27;3mpF3RIt6EfMnQPuFqcTwI&#x27;, &#x27;vector&#x27;: [0.624365, 0.344, 0.913655, 0.179899, 0.275286]}
+sent @ 1079 ms, dropped by partition({n1})</title></path>
+<circle cx='188.4' cy='440' r='2.5' fill='#2b6cb0'/>
+<line x1='176.2' y1='440' x2='189.7' y2='320' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#175 c1 -&gt; n3: put song={&#x27;id&#x27;: &#x27;53fKnF8od08TnCuDGYPQ9v&#x27;, &#x27;name&#x27;: &#x27;Für die Ewigkeit&#x27;, &#x27;artist&#x27;: &#x27;Mickie Krause&#x27;, &#x27;genre&#x27;: &#x27;party&#x27;, &#x27;vector&#x27;: [0.595939, 0.967, 0.001948, 0.865327, 0.62464]} write_id=43 shard=S3 wait_for=[&#x27;n3&#x27;, &#x27;n2&#x27;] epoch=1 coord_epoch=1
+sent @ 1040 ms, delivered @ 1084 ms (+44 ms)</title></line>
+<circle cx='189.7' cy='320' r='2.5' fill='#2b6cb0'/>
+<circle cx='194.6' cy='440' r='2.5' fill='#2b6cb0'/>
+<line x1='185.4' y1='320' x2='195.2' y2='440' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#184 n3 -&gt; c1: write_result write_id=36 shard=S3 status=ok
+sent @ 1070 ms, delivered @ 1102 ms (+32 ms)</title></line>
+<line x1='188.4' y1='440' x2='198.9' y2='320' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#186 c1 -&gt; n3: put song={&#x27;id&#x27;: &#x27;1WsHKAuN9vDthcmimdqqaY&#x27;, &#x27;name&#x27;: &#x27;Your Mind&#x27;, &#x27;artist&#x27;: &#x27;Adam Beyer;Bart Skils&#x27;, &#x27;genre&#x27;: &#x27;minimal-techno&#x27;, &#x27;vector&#x27;: [0.762437, 0.721, 0.000253, 0.038995, 0.517808]} write_id=45 shard=S3 wait_for=[&#x27;n3&#x27;, &#x27;n2&#x27;] epoch=1 coord_epoch=1
+sent @ 1080 ms, delivered @ 1114 ms (+34 ms)</title></line>
+<circle cx='198.9' cy='320' r='2.5' fill='#2b6cb0'/>
+<line x1='189.7' y1='320' x2='200.4' y2='200' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#187 n3 -&gt; n2: replicate shard=S3 epoch=1 entry={&#x27;seq&#x27;: 11, &#x27;op&#x27;: &#x27;put&#x27;, &#x27;song_id&#x27;: &#x27;53fKnF8od08TnCuDGYPQ9v&#x27;, &#x27;vector&#x27;: [0.595939, 0.967, 0.001948, 0.865327, 0.62464]}
+sent @ 1084 ms, delivered @ 1119 ms (+35 ms)</title></line>
+<circle cx='200.4' cy='200' r='2.5' fill='#2b6cb0'/>
+<circle cx='200.7' cy='440' r='2.5' fill='#2b6cb0'/>
+<line x1='180.8' y1='200' x2='201.3' y2='320' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#179 n2 -&gt; n3: replicate_ack shard=S3 seq=10
+sent @ 1055 ms, delivered @ 1122 ms (+67 ms)</title></line>
+<circle cx='201.3' cy='320' r='2.5' fill='#2b6cb0'/>
+<line x1='194.6' y1='440' x2='204.1' y2='200' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#188 c1 -&gt; n2: put song={&#x27;id&#x27;: &#x27;3zaQRBaW4ebS0zZtBWaDmg&#x27;, &#x27;name&#x27;: &#x27;Best of Friends&#x27;, &#x27;artist&#x27;: &#x27;Jon Sarta&#x27;, &#x27;genre&#x27;: &#x27;disney&#x27;, &#x27;vector&#x27;: [0.573604, 0.108, 0.986948, 0.159799, 0.722359]} write_id=46 shard=S2 wait_for=[&#x27;n2&#x27;, &#x27;n1&#x27;] epoch=1 coord_epoch=1
+sent @ 1100 ms, delivered @ 1131 ms (+31 ms)</title></line>
+<circle cx='204.1' cy='200' r='2.5' fill='#2b6cb0'/>
+<line x1='204.1' y1='200' x2='211.3' y2='140.0' stroke='#c53030' stroke-width='1.5' stroke-dasharray='4 3'><title>#193 n2 -&gt; n1: replicate shard=S2 epoch=1 entry={&#x27;seq&#x27;: 17, &#x27;op&#x27;: &#x27;put&#x27;, &#x27;song_id&#x27;: &#x27;3zaQRBaW4ebS0zZtBWaDmg&#x27;, &#x27;vector&#x27;: [0.573604, 0.108, 0.986948, 0.159799, 0.722359]}
+sent @ 1131 ms, dropped by partition({n1})</title></line>
+<path d='M207.3,136.0 l8,8 M215.3,136.0 l-8,8' stroke='#c53030' stroke-width='2'><title>#193 n2 -&gt; n1: replicate shard=S2 epoch=1 entry={&#x27;seq&#x27;: 17, &#x27;op&#x27;: &#x27;put&#x27;, &#x27;song_id&#x27;: &#x27;3zaQRBaW4ebS0zZtBWaDmg&#x27;, &#x27;vector&#x27;: [0.573604, 0.108, 0.986948, 0.159799, 0.722359]}
+sent @ 1131 ms, dropped by partition({n1})</title></path>
+<circle cx='206.8' cy='440' r='2.5' fill='#2b6cb0'/>
+<line x1='206.8' y1='440' x2='209.1' y2='380.0' stroke='#c53030' stroke-width='1.5' stroke-dasharray='4 3'><title>#194 c1 -&gt; n1: put song={&#x27;id&#x27;: &#x27;4v42walHHdnuqi9RONgLbw&#x27;, &#x27;name&#x27;: &#x27;Me Tira Pra Dançar - Ao Vivo&#x27;, &#x27;artist&#x27;: &#x27;TIAGO IORC;Jorge Drexler&#x27;, &#x27;genre&#x27;: &#x27;r-n-b&#x27;, &#x27;vector&#x27;: [0.658883, 0.586, 0.25, 0.824121, 0.357708]} write_id=48 shard=S1 wait_for=[&#x27;n1&#x27;, &#x27;n3&#x27;] epoch=1 coord_epoch=1
+sent @ 1140 ms, dropped by partition({n1})</title></line>
+<path d='M205.1,376.0 l8,8 M213.1,376.0 l-8,8' stroke='#c53030' stroke-width='2'><title>#194 c1 -&gt; n1: put song={&#x27;id&#x27;: &#x27;4v42walHHdnuqi9RONgLbw&#x27;, &#x27;name&#x27;: &#x27;Me Tira Pra Dançar - Ao Vivo&#x27;, &#x27;artist&#x27;: &#x27;TIAGO IORC;Jorge Drexler&#x27;, &#x27;genre&#x27;: &#x27;r-n-b&#x27;, &#x27;vector&#x27;: [0.658883, 0.586, 0.25, 0.824121, 0.357708]} write_id=48 shard=S1 wait_for=[&#x27;n1&#x27;, &#x27;n3&#x27;] epoch=1 coord_epoch=1
+sent @ 1140 ms, dropped by partition({n1})</title></path>
+<line x1='200.4' y1='200' x2='209.6' y2='320' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#190 n2 -&gt; n3: replicate_ack shard=S3 seq=11
+sent @ 1119 ms, delivered @ 1149 ms (+30 ms)</title></line>
+<circle cx='209.6' cy='320' r='2.5' fill='#2b6cb0'/>
+<circle cx='213.0' cy='440' r='2.5' fill='#2b6cb0'/>
+<line x1='213.0' y1='440' x2='214.8' y2='380.0' stroke='#c53030' stroke-width='1.5' stroke-dasharray='4 3'><title>#196 c1 -&gt; n1: put song={&#x27;id&#x27;: &#x27;7qFW8kp1WUn3nvWYDjhqI6&#x27;, &#x27;name&#x27;: &#x27;D.S.C.P&#x27;, &#x27;artist&#x27;: &#x27;100 Blaze&#x27;, &#x27;genre&#x27;: &#x27;french&#x27;, &#x27;vector&#x27;: [0.782741, 0.456, 0.12249, 0.61005, 0.608377]} write_id=49 shard=S1 wait_for=[&#x27;n1&#x27;, &#x27;n3&#x27;] epoch=1 coord_epoch=1
+sent @ 1160 ms, dropped by partition({n1})</title></line>
+<path d='M210.8,376.0 l8,8 M218.8,376.0 l-8,8' stroke='#c53030' stroke-width='2'><title>#196 c1 -&gt; n1: put song={&#x27;id&#x27;: &#x27;7qFW8kp1WUn3nvWYDjhqI6&#x27;, &#x27;name&#x27;: &#x27;D.S.C.P&#x27;, &#x27;artist&#x27;: &#x27;100 Blaze&#x27;, &#x27;genre&#x27;: &#x27;french&#x27;, &#x27;vector&#x27;: [0.782741, 0.456, 0.12249, 0.61005, 0.608377]} write_id=49 shard=S1 wait_for=[&#x27;n1&#x27;, &#x27;n3&#x27;] epoch=1 coord_epoch=1
+sent @ 1160 ms, dropped by partition({n1})</title></path>
+<line x1='198.9' y1='320' x2='216.6' y2='200' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#189 n3 -&gt; n2: replicate shard=S3 epoch=1 entry={&#x27;seq&#x27;: 12, &#x27;op&#x27;: &#x27;put&#x27;, &#x27;song_id&#x27;: &#x27;1WsHKAuN9vDthcmimdqqaY&#x27;, &#x27;vector&#x27;: [0.762437, 0.721, 0.000253, 0.038995, 0.517808]}
+sent @ 1114 ms, delivered @ 1172 ms (+58 ms)</title></line>
+<circle cx='216.6' cy='200' r='2.5' fill='#2b6cb0'/>
+<circle cx='219.1' cy='440' r='2.5' fill='#2b6cb0'/>
+<line x1='209.6' y1='320' x2='224.0' y2='440' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#195 n3 -&gt; c1: write_result write_id=43 shard=S3 status=ok
+sent @ 1149 ms, delivered @ 1196 ms (+47 ms)</title></line>
+<line x1='200.7' y1='440' x2='224.6' y2='320' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#191 c1 -&gt; n3: put song={&#x27;id&#x27;: &#x27;582JLMTy2WCHPgKFJ4xCq7&#x27;, &#x27;name&#x27;: &#x27;Pressure - Alesso Remix&#x27;, &#x27;artist&#x27;: &#x27;Nadia Ali;Starkillers;Alex Kenji;Alesso&#x27;, &#x27;genre&#x27;: &#x27;trance&#x27;, &#x27;vector&#x27;: [0.649746, 0.792, 0.00054, 0.384925, 0.525948]} write_id=47 shard=S3 wait_for=[&#x27;n3&#x27;, &#x27;n2&#x27;] epoch=1 coord_epoch=1
+sent @ 1120 ms, delivered @ 1198 ms (+78 ms)</title></line>
+<circle cx='224.6' cy='320' r='2.5' fill='#2b6cb0'/>
+<circle cx='225.2' cy='440' r='2.5' fill='#2b6cb0'/>
+<line x1='225.2' y1='440' x2='227.7' y2='380.0' stroke='#c53030' stroke-width='1.5' stroke-dasharray='4 3'><title>#200 c1 -&gt; n1: put song={&#x27;id&#x27;: &#x27;7jeRSPactmZ4MdwsbgszdG&#x27;, &#x27;name&#x27;: &#x27;Chamaca&#x27;, &#x27;artist&#x27;: &#x27;Los Tres Caballeros&#x27;, &#x27;genre&#x27;: &#x27;guitar&#x27;, &#x27;vector&#x27;: [0.811168, 0.353, 0.934739, 0.716583, 0.359803]} write_id=51 shard=S1 wait_for=[&#x27;n1&#x27;, &#x27;n3&#x27;] epoch=1 coord_epoch=1
+sent @ 1200 ms, dropped by partition({n1})</title></line>
+<path d='M223.7,376.0 l8,8 M231.7,376.0 l-8,8' stroke='#c53030' stroke-width='2'><title>#200 c1 -&gt; n1: put song={&#x27;id&#x27;: &#x27;7jeRSPactmZ4MdwsbgszdG&#x27;, &#x27;name&#x27;: &#x27;Chamaca&#x27;, &#x27;artist&#x27;: &#x27;Los Tres Caballeros&#x27;, &#x27;genre&#x27;: &#x27;guitar&#x27;, &#x27;vector&#x27;: [0.811168, 0.353, 0.934739, 0.716583, 0.359803]} write_id=51 shard=S1 wait_for=[&#x27;n1&#x27;, &#x27;n3&#x27;] epoch=1 coord_epoch=1
+sent @ 1200 ms, dropped by partition({n1})</title></path>
+<line x1='201.3' y1='320' x2='225.2' y2='440' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#192 n3 -&gt; c1: write_result write_id=37 shard=S3 status=ok
+sent @ 1122 ms, delivered @ 1200 ms (+78 ms)</title></line>
+<circle cx='231.3' cy='440' r='2.5' fill='#2b6cb0'/>
+<line x1='219.1' y1='440' x2='231.6' y2='320' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#198 c1 -&gt; n3: put song={&#x27;id&#x27;: &#x27;1TU0mvRvhjKV3CVo18Ffol&#x27;, &#x27;name&#x27;: &#x27;夢伴&#x27;, &#x27;artist&#x27;: &#x27;Shirley Kwan&#x27;, &#x27;genre&#x27;: &#x27;cantopop&#x27;, &#x27;vector&#x27;: [0.722843, 0.728, 0.797189, 0.566834, 0.525981]} write_id=50 shard=S3 wait_for=[&#x27;n3&#x27;, &#x27;n2&#x27;] epoch=1 coord_epoch=1
+sent @ 1180 ms, delivered @ 1221 ms (+41 ms)</title></line>
+<circle cx='231.6' cy='320' r='2.5' fill='#2b6cb0'/>
+<circle cx='237.5' cy='440' r='2.5' fill='#2b6cb0'/>
+<line x1='216.6' y1='200' x2='237.8' y2='320' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#197 n2 -&gt; n3: replicate_ack shard=S3 seq=12
+sent @ 1172 ms, delivered @ 1241 ms (+69 ms)</title></line>
+<circle cx='237.8' cy='320' r='2.5' fill='#2b6cb0'/>
+<line x1='224.6' y1='320' x2='240.5' y2='200' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#199 n3 -&gt; n2: replicate shard=S3 epoch=1 entry={&#x27;seq&#x27;: 13, &#x27;op&#x27;: &#x27;put&#x27;, &#x27;song_id&#x27;: &#x27;582JLMTy2WCHPgKFJ4xCq7&#x27;, &#x27;vector&#x27;: [0.649746, 0.792, 0.00054, 0.384925, 0.525948]}
+sent @ 1198 ms, delivered @ 1250 ms (+52 ms)</title></line>
+<circle cx='240.5' cy='200' r='2.5' fill='#2b6cb0'/>
+<line x1='231.3' y1='440' x2='241.8' y2='200' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#201 c1 -&gt; n2: put song={&#x27;id&#x27;: &#x27;2N4lCwOeFRX7qrbMPRcZ7d&#x27;, &#x27;name&#x27;: &#x27;ベルベットの詩&#x27;, &#x27;artist&#x27;: &#x27;back number&#x27;, &#x27;genre&#x27;: &#x27;j-pop&#x27;, &#x27;vector&#x27;: [0.502538, 0.71, 0.009508, 0.61206, 0.607938]} write_id=52 shard=S2 wait_for=[&#x27;n2&#x27;, &#x27;n1&#x27;] epoch=1 coord_epoch=1
+sent @ 1220 ms, delivered @ 1254 ms (+34 ms)</title></line>
+<circle cx='241.8' cy='200' r='2.5' fill='#2b6cb0'/>
+<line x1='241.8' y1='200' x2='247.9' y2='140.0' stroke='#c53030' stroke-width='1.5' stroke-dasharray='4 3'><title>#206 n2 -&gt; n1: replicate shard=S2 epoch=1 entry={&#x27;seq&#x27;: 18, &#x27;op&#x27;: &#x27;put&#x27;, &#x27;song_id&#x27;: &#x27;2N4lCwOeFRX7qrbMPRcZ7d&#x27;, &#x27;vector&#x27;: [0.502538, 0.71, 0.009508, 0.61206, 0.607938]}
+sent @ 1254 ms, dropped by partition({n1})</title></line>
+<path d='M243.9,136.0 l8,8 M251.9,136.0 l-8,8' stroke='#c53030' stroke-width='2'><title>#206 n2 -&gt; n1: replicate shard=S2 epoch=1 entry={&#x27;seq&#x27;: 18, &#x27;op&#x27;: &#x27;put&#x27;, &#x27;song_id&#x27;: &#x27;2N4lCwOeFRX7qrbMPRcZ7d&#x27;, &#x27;vector&#x27;: [0.502538, 0.71, 0.009508, 0.61206, 0.607938]}
+sent @ 1254 ms, dropped by partition({n1})</title></path>
+<circle cx='243.6' cy='440' r='2.5' fill='#2b6cb0'/>
+<line x1='231.6' y1='320' x2='243.9' y2='200' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#202 n3 -&gt; n2: replicate shard=S3 epoch=1 entry={&#x27;seq&#x27;: 14, &#x27;op&#x27;: &#x27;put&#x27;, &#x27;song_id&#x27;: &#x27;1TU0mvRvhjKV3CVo18Ffol&#x27;, &#x27;vector&#x27;: [0.722843, 0.728, 0.797189, 0.566834, 0.525981]}
+sent @ 1221 ms, delivered @ 1261 ms (+40 ms)</title></line>
+<circle cx='243.9' cy='200' r='2.5' fill='#2b6cb0'/>
+<circle cx='249.7' cy='440' r='2.5' fill='#2b6cb0'/>
+<line x1='237.5' y1='440' x2='249.7' y2='200' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#203 c1 -&gt; n2: put song={&#x27;id&#x27;: &#x27;27ZE9wQ9apnPqfbfT7YjBq&#x27;, &#x27;name&#x27;: &#x27;Big Thunder With Rain&#x27;, &#x27;artist&#x27;: &#x27;Silent Knights&#x27;, &#x27;genre&#x27;: &#x27;sleep&#x27;, &#x27;vector&#x27;: [0.147208, 0.997, 0.100402, 0.019397, 0.338626]} write_id=53 shard=S2 wait_for=[&#x27;n2&#x27;, &#x27;n1&#x27;] epoch=1 coord_epoch=1
+sent @ 1240 ms, delivered @ 1280 ms (+40 ms)</title></line>
+<circle cx='249.7' cy='200' r='2.5' fill='#2b6cb0'/>
+<line x1='249.7' y1='200' x2='261.2' y2='140.0' stroke='#c53030' stroke-width='1.5' stroke-dasharray='4 3'><title>#210 n2 -&gt; n1: replicate shard=S2 epoch=1 entry={&#x27;seq&#x27;: 19, &#x27;op&#x27;: &#x27;put&#x27;, &#x27;song_id&#x27;: &#x27;27ZE9wQ9apnPqfbfT7YjBq&#x27;, &#x27;vector&#x27;: [0.147208, 0.997, 0.100402, 0.019397, 0.338626]}
+sent @ 1280 ms, dropped by partition({n1})</title></line>
+<path d='M257.2,136.0 l8,8 M265.2,136.0 l-8,8' stroke='#c53030' stroke-width='2'><title>#210 n2 -&gt; n1: replicate shard=S2 epoch=1 entry={&#x27;seq&#x27;: 19, &#x27;op&#x27;: &#x27;put&#x27;, &#x27;song_id&#x27;: &#x27;27ZE9wQ9apnPqfbfT7YjBq&#x27;, &#x27;vector&#x27;: [0.147208, 0.997, 0.100402, 0.019397, 0.338626]}
+sent @ 1280 ms, dropped by partition({n1})</title></path>
+<line x1='237.8' y1='320' x2='251.9' y2='440' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#204 n3 -&gt; c1: write_result write_id=45 shard=S3 status=ok
+sent @ 1241 ms, delivered @ 1287 ms (+46 ms)</title></line>
+<circle cx='255.9' cy='440' r='2.5' fill='#2b6cb0'/>
+<line x1='243.9' y1='200' x2='258.3' y2='320' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#208 n2 -&gt; n3: replicate_ack shard=S3 seq=14
+sent @ 1261 ms, delivered @ 1308 ms (+47 ms)</title></line>
+<circle cx='258.3' cy='320' r='2.5' fill='#2b6cb0'/>
+<circle cx='258.3' cy='320' r='2.5' fill='#2b6cb0'/>
+<line x1='240.5' y1='200' x2='259.8' y2='320' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#205 n2 -&gt; n3: replicate_ack shard=S3 seq=13
+sent @ 1250 ms, delivered @ 1313 ms (+63 ms)</title></line>
+<circle cx='262.0' cy='440' r='2.5' fill='#2b6cb0'/>
+<line x1='243.6' y1='440' x2='265.7' y2='200' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#207 c1 -&gt; n2: put song={&#x27;id&#x27;: &#x27;3R24hJQ88Zo6gWYNHFqDdn&#x27;, &#x27;name&#x27;: &#x27;The Cleaner - From Toy Story Midway Mania!&#x27;, &#x27;artist&#x27;: &#x27;Randy Newman&#x27;, &#x27;genre&#x27;: &#x27;disney&#x27;, &#x27;vector&#x27;: [0.433503, 0.471, 0.649598, 0.929648, 0.754976]} write_id=54 shard=S2 wait_for=[&#x27;n2&#x27;, &#x27;n1&#x27;] epoch=1 coord_epoch=1
+sent @ 1260 ms, delivered @ 1332 ms (+72 ms)</title></line>
+<circle cx='265.7' cy='200' r='2.5' fill='#2b6cb0'/>
+<line x1='265.7' y1='200' x2='275.0' y2='140.0' stroke='#c53030' stroke-width='1.5' stroke-dasharray='4 3'><title>#215 n2 -&gt; n1: replicate shard=S2 epoch=1 entry={&#x27;seq&#x27;: 20, &#x27;op&#x27;: &#x27;put&#x27;, &#x27;song_id&#x27;: &#x27;3R24hJQ88Zo6gWYNHFqDdn&#x27;, &#x27;vector&#x27;: [0.433503, 0.471, 0.649598, 0.929648, 0.754976]}
+sent @ 1332 ms, dropped by partition({n1})</title></line>
+<path d='M271.0,136.0 l8,8 M279.0,136.0 l-8,8' stroke='#c53030' stroke-width='2'><title>#215 n2 -&gt; n1: replicate shard=S2 epoch=1 entry={&#x27;seq&#x27;: 20, &#x27;op&#x27;: &#x27;put&#x27;, &#x27;song_id&#x27;: &#x27;3R24hJQ88Zo6gWYNHFqDdn&#x27;, &#x27;vector&#x27;: [0.433503, 0.471, 0.649598, 0.929648, 0.754976]}
+sent @ 1332 ms, dropped by partition({n1})</title></path>
+<circle cx='268.1' cy='440' r='2.5' fill='#2b6cb0'/>
+<line x1='268.1' y1='440' x2='271.2' y2='380.0' stroke='#c53030' stroke-width='1.5' stroke-dasharray='4 3'><title>#216 c1 -&gt; n1: put song={&#x27;id&#x27;: &#x27;1OBQNbhJ8jysbZFnL4FnRB&#x27;, &#x27;name&#x27;: &#x27;Fruit Loops&#x27;, &#x27;artist&#x27;: &#x27;Crate Diggers&#x27;, &#x27;genre&#x27;: &#x27;study&#x27;, &#x27;vector&#x27;: [0.680203, 0.425, 0.376506, 0.506533, 0.343832]} write_id=58 shard=S1 wait_for=[&#x27;n1&#x27;, &#x27;n3&#x27;] epoch=1 coord_epoch=1
+sent @ 1340 ms, dropped by partition({n1})</title></line>
+<path d='M267.2,376.0 l8,8 M275.2,376.0 l-8,8' stroke='#c53030' stroke-width='2'><title>#216 c1 -&gt; n1: put song={&#x27;id&#x27;: &#x27;1OBQNbhJ8jysbZFnL4FnRB&#x27;, &#x27;name&#x27;: &#x27;Fruit Loops&#x27;, &#x27;artist&#x27;: &#x27;Crate Diggers&#x27;, &#x27;genre&#x27;: &#x27;study&#x27;, &#x27;vector&#x27;: [0.680203, 0.425, 0.376506, 0.506533, 0.343832]} write_id=58 shard=S1 wait_for=[&#x27;n1&#x27;, &#x27;n3&#x27;] epoch=1 coord_epoch=1
+sent @ 1340 ms, dropped by partition({n1})</title></path>
+<line x1='255.9' y1='440' x2='270.6' y2='320' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#211 c1 -&gt; n3: put song={&#x27;id&#x27;: &#x27;5s0AxcVJJD2YYPstMb61ro&#x27;, &#x27;name&#x27;: &#x27;Goya No Machiawase&#x27;, &#x27;artist&#x27;: &#x27;Hello Sleepwalkers&#x27;, &#x27;genre&#x27;: &#x27;anime&#x27;, &#x27;vector&#x27;: [0.412183, 0.959, 0.000895, 0.573869, 0.387378]} write_id=56 shard=S3 wait_for=[&#x27;n3&#x27;, &#x27;n2&#x27;] epoch=1 coord_epoch=1
+sent @ 1300 ms, delivered @ 1348 ms (+48 ms)</title></line>
+<circle cx='270.6' cy='320' r='2.5' fill='#2b6cb0'/>
+<line x1='249.7' y1='440' x2='271.5' y2='200' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#209 c1 -&gt; n2: put song={&#x27;id&#x27;: &#x27;7MoPVyB6vUWwzGoo2EMGD4&#x27;, &#x27;name&#x27;: &quot;I Don&#x27;t Like To Sleep Alone&quot;, &#x27;artist&#x27;: &#x27;Paul Anka;Odia Coates&#x27;, &#x27;genre&#x27;: &#x27;r-n-b&#x27;, &#x27;vector&#x27;: [0.478173, 0.557, 0.414659, 0.261307, 0.522509]} write_id=55 shard=S2 wait_for=[&#x27;n2&#x27;, &#x27;n1&#x27;] epoch=1 coord_epoch=1
+sent @ 1280 ms, delivered @ 1351 ms (+71 ms)</title></line>
+<circle cx='271.5' cy='200' r='2.5' fill='#2b6cb0'/>
+<line x1='271.5' y1='200' x2='276.2' y2='140.0' stroke='#c53030' stroke-width='1.5' stroke-dasharray='4 3'><title>#218 n2 -&gt; n1: replicate shard=S2 epoch=1 entry={&#x27;seq&#x27;: 21, &#x27;op&#x27;: &#x27;put&#x27;, &#x27;song_id&#x27;: &#x27;7MoPVyB6vUWwzGoo2EMGD4&#x27;, &#x27;vector&#x27;: [0.478173, 0.557, 0.414659, 0.261307, 0.522509]}
+sent @ 1351 ms, dropped by partition({n1})</title></line>
+<path d='M272.2,136.0 l8,8 M280.2,136.0 l-8,8' stroke='#c53030' stroke-width='2'><title>#218 n2 -&gt; n1: replicate shard=S2 epoch=1 entry={&#x27;seq&#x27;: 21, &#x27;op&#x27;: &#x27;put&#x27;, &#x27;song_id&#x27;: &#x27;7MoPVyB6vUWwzGoo2EMGD4&#x27;, &#x27;vector&#x27;: [0.478173, 0.557, 0.414659, 0.261307, 0.522509]}
+sent @ 1351 ms, dropped by partition({n1})</title></path>
+<circle cx='274.2' cy='440' r='2.5' fill='#2b6cb0'/>
+<line x1='258.3' y1='320' x2='276.4' y2='440' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#212 n3 -&gt; c1: write_result write_id=47 shard=S3 status=ok
+sent @ 1308 ms, delivered @ 1367 ms (+59 ms)</title></line>
+<line x1='262.0' y1='440' x2='277.3' y2='320' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#214 c1 -&gt; n3: put song={&#x27;id&#x27;: &#x27;7AgfismnOelCQaBAyRy5Pl&#x27;, &#x27;name&#x27;: &#x27;Uma Estrela&#x27;, &#x27;artist&#x27;: &#x27;Desejo De Menina&#x27;, &#x27;genre&#x27;: &#x27;forro&#x27;, &#x27;vector&#x27;: [0.425381, 0.607, 0.649598, 0.424121, 0.647877]} write_id=57 shard=S3 wait_for=[&#x27;n3&#x27;, &#x27;n2&#x27;] epoch=1 coord_epoch=1
+sent @ 1320 ms, delivered @ 1370 ms (+50 ms)</title></line>
+<circle cx='277.3' cy='320' r='2.5' fill='#2b6cb0'/>
+<circle cx='280.4' cy='440' r='2.5' fill='#2b6cb0'/>
+<line x1='258.3' y1='320' x2='281.0' y2='440' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#213 n3 -&gt; c1: write_result write_id=50 shard=S3 status=ok
+sent @ 1308 ms, delivered @ 1382 ms (+74 ms)</title></line>
+<line x1='270.6' y1='320' x2='281.9' y2='200' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#217 n3 -&gt; n2: replicate shard=S3 epoch=1 entry={&#x27;seq&#x27;: 15, &#x27;op&#x27;: &#x27;put&#x27;, &#x27;song_id&#x27;: &#x27;5s0AxcVJJD2YYPstMb61ro&#x27;, &#x27;vector&#x27;: [0.412183, 0.959, 0.000895, 0.573869, 0.387378]}
+sent @ 1348 ms, delivered @ 1385 ms (+37 ms)</title></line>
+<circle cx='281.9' cy='200' r='2.5' fill='#2b6cb0'/>
+<circle cx='286.5' cy='440' r='2.5' fill='#2b6cb0'/>
+<line x1='274.2' y1='440' x2='289.3' y2='200' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#219 c1 -&gt; n2: put song={&#x27;id&#x27;: &#x27;7FTU46fy8Aqje9Emmx1P7M&#x27;, &#x27;name&#x27;: &#x27;Ácido - En Vivo&#x27;, &#x27;artist&#x27;: &#x27;Carajo&#x27;, &#x27;genre&#x27;: &#x27;heavy-metal&#x27;, &#x27;vector&#x27;: [0.368528, 0.983, 7.1e-05, 0.41206, 0.508127]} write_id=59 shard=S2 wait_for=[&#x27;n2&#x27;, &#x27;n1&#x27;] epoch=1 coord_epoch=1
+sent @ 1360 ms, delivered @ 1409 ms (+49 ms)</title></line>
+<circle cx='289.3' cy='200' r='2.5' fill='#2b6cb0'/>
+<line x1='289.3' y1='200' x2='295.7' y2='140.0' stroke='#c53030' stroke-width='1.5' stroke-dasharray='4 3'><title>#224 n2 -&gt; n1: replicate shard=S2 epoch=1 entry={&#x27;seq&#x27;: 22, &#x27;op&#x27;: &#x27;put&#x27;, &#x27;song_id&#x27;: &#x27;7FTU46fy8Aqje9Emmx1P7M&#x27;, &#x27;vector&#x27;: [0.368528, 0.983, 7.1e-05, 0.41206, 0.508127]}
+sent @ 1409 ms, dropped by partition({n1})</title></line>
+<path d='M291.7,136.0 l8,8 M299.7,136.0 l-8,8' stroke='#c53030' stroke-width='2'><title>#224 n2 -&gt; n1: replicate shard=S2 epoch=1 entry={&#x27;seq&#x27;: 22, &#x27;op&#x27;: &#x27;put&#x27;, &#x27;song_id&#x27;: &#x27;7FTU46fy8Aqje9Emmx1P7M&#x27;, &#x27;vector&#x27;: [0.368528, 0.983, 7.1e-05, 0.41206, 0.508127]}
+sent @ 1409 ms, dropped by partition({n1})</title></path>
+<circle cx='292.6' cy='440' r='2.5' fill='#2b6cb0'/>
+<line x1='292.6' y1='440' x2='295.0' y2='380.0' stroke='#c53030' stroke-width='1.5' stroke-dasharray='4 3'><title>#225 c1 -&gt; n1: put song={&#x27;id&#x27;: &#x27;2qKkC9cODRjIlsdyEkSJLQ&#x27;, &#x27;name&#x27;: &#x27;Only You&#x27;, &#x27;artist&#x27;: &#x27;Portishead&#x27;, &#x27;genre&#x27;: &#x27;trip-hop&#x27;, &#x27;vector&#x27;: [0.589848, 0.316, 0.335341, 0.108543, 0.494506]} write_id=62 shard=S1 wait_for=[&#x27;n1&#x27;, &#x27;n3&#x27;] epoch=1 coord_epoch=1
+sent @ 1420 ms, dropped by partition({n1})</title></line>
+<path d='M291.0,376.0 l8,8 M299.0,376.0 l-8,8' stroke='#c53030' stroke-width='2'><title>#225 c1 -&gt; n1: put song={&#x27;id&#x27;: &#x27;2qKkC9cODRjIlsdyEkSJLQ&#x27;, &#x27;name&#x27;: &#x27;Only You&#x27;, &#x27;artist&#x27;: &#x27;Portishead&#x27;, &#x27;genre&#x27;: &#x27;trip-hop&#x27;, &#x27;vector&#x27;: [0.589848, 0.316, 0.335341, 0.108543, 0.494506]} write_id=62 shard=S1 wait_for=[&#x27;n1&#x27;, &#x27;n3&#x27;] epoch=1 coord_epoch=1
+sent @ 1420 ms, dropped by partition({n1})</title></path>
+<line x1='277.3' y1='320' x2='293.9' y2='200' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#220 n3 -&gt; n2: replicate shard=S3 epoch=1 entry={&#x27;seq&#x27;: 16, &#x27;op&#x27;: &#x27;put&#x27;, &#x27;song_id&#x27;: &#x27;7AgfismnOelCQaBAyRy5Pl&#x27;, &#x27;vector&#x27;: [0.425381, 0.607, 0.649598, 0.424121, 0.647877]}
+sent @ 1370 ms, delivered @ 1424 ms (+54 ms)</title></line>
+<circle cx='293.9' cy='200' r='2.5' fill='#2b6cb0'/>
+<line x1='280.4' y1='440' x2='296.0' y2='200' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#221 c1 -&gt; n2: put song={&#x27;id&#x27;: &#x27;5eqZWYQ5tbIehx00NeKXz7&#x27;, &#x27;name&#x27;: &#x27;The Robots - 2009 Remaster&#x27;, &#x27;artist&#x27;: &#x27;Kraftwerk&#x27;, &#x27;genre&#x27;: &#x27;techno&#x27;, &#x27;vector&#x27;: [0.818274, 0.765, 0.023695, 0.354774, 0.472622]} write_id=60 shard=S2 wait_for=[&#x27;n2&#x27;, &#x27;n1&#x27;] epoch=1 coord_epoch=1
+sent @ 1380 ms, delivered @ 1431 ms (+51 ms)</title></line>
+<circle cx='296.0' cy='200' r='2.5' fill='#2b6cb0'/>
+<line x1='296.0' y1='200' x2='303.0' y2='140.0' stroke='#c53030' stroke-width='1.5' stroke-dasharray='4 3'><title>#227 n2 -&gt; n1: replicate shard=S2 epoch=1 entry={&#x27;seq&#x27;: 23, &#x27;op&#x27;: &#x27;put&#x27;, &#x27;song_id&#x27;: &#x27;5eqZWYQ5tbIehx00NeKXz7&#x27;, &#x27;vector&#x27;: [0.818274, 0.765, 0.023695, 0.354774, 0.472622]}
+sent @ 1431 ms, dropped by partition({n1})</title></line>
+<path d='M299.0,136.0 l8,8 M307.0,136.0 l-8,8' stroke='#c53030' stroke-width='2'><title>#227 n2 -&gt; n1: replicate shard=S2 epoch=1 entry={&#x27;seq&#x27;: 23, &#x27;op&#x27;: &#x27;put&#x27;, &#x27;song_id&#x27;: &#x27;5eqZWYQ5tbIehx00NeKXz7&#x27;, &#x27;vector&#x27;: [0.818274, 0.765, 0.023695, 0.354774, 0.472622]}
+sent @ 1431 ms, dropped by partition({n1})</title></path>
+<circle cx='298.8' cy='440' r='2.5' fill='#2b6cb0'/>
+<line x1='281.9' y1='200' x2='299.1' y2='320' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#222 n2 -&gt; n3: replicate_ack shard=S3 seq=15
+sent @ 1385 ms, delivered @ 1441 ms (+56 ms)</title></line>
+<circle cx='299.1' cy='320' r='2.5' fill='#2b6cb0'/>
+<circle cx='304.9' cy='440' r='2.5' fill='#2b6cb0'/>
+<line x1='293.9' y1='200' x2='304.9' y2='320' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#226 n2 -&gt; n3: replicate_ack shard=S3 seq=16
+sent @ 1424 ms, delivered @ 1460 ms (+36 ms)</title></line>
+<circle cx='304.9' cy='320' r='2.5' fill='#2b6cb0'/>
+<circle cx='311.0' cy='440' r='2.5' fill='#2b6cb0'/>
+<line x1='286.5' y1='440' x2='311.0' y2='320' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#223 c1 -&gt; n3: put song={&#x27;id&#x27;: &#x27;1wuULYQgIl0JfgP2bAW7B8&#x27;, &#x27;name&#x27;: &#x27;Thaïs / Acte Deux: Meditation&#x27;, &#x27;artist&#x27;: &#x27;Jules Massenet;Michel Schwalbé;Berliner Philharmoniker;Herbert von Karajan&#x27;, &#x27;genre&#x27;: &#x27;french&#x27;, &#x27;vector&#x27;: [0.163452, 0.0825, 0.798193, 0.037286, 0.54475]} write_id=61 shard=S3 wait_for=[&#x27;n3&#x27;, &#x27;n2&#x27;] epoch=1 coord_epoch=1
+sent @ 1400 ms, delivered @ 1480 ms (+80 ms)</title></line>
+<circle cx='311.0' cy='320' r='2.5' fill='#2b6cb0'/>
+<circle cx='317.1' cy='440' r='2.5' fill='#2b6cb0'/>
+<line x1='317.1' y1='440' x2='319.4' y2='380.0' stroke='#c53030' stroke-width='1.5' stroke-dasharray='4 3'><title>#234 c1 -&gt; n1: put song={&#x27;id&#x27;: &#x27;1NusKS8mt2l04BYk4DMhub&#x27;, &#x27;name&#x27;: &#x27;Joko &amp; Klaas&#x27;, &#x27;artist&#x27;: &#x27;Das Lumpenpack&#x27;, &#x27;genre&#x27;: &#x27;ska&#x27;, &#x27;vector&#x27;: [0.736041, 0.72, 0.295181, 0.619095, 0.558355]} write_id=66 shard=S1 wait_for=[&#x27;n1&#x27;, &#x27;n3&#x27;] epoch=1 coord_epoch=1
+sent @ 1500 ms, dropped by partition({n1})</title></line>
+<path d='M315.4,376.0 l8,8 M323.4,376.0 l-8,8' stroke='#c53030' stroke-width='2'><title>#234 c1 -&gt; n1: put song={&#x27;id&#x27;: &#x27;1NusKS8mt2l04BYk4DMhub&#x27;, &#x27;name&#x27;: &#x27;Joko &amp; Klaas&#x27;, &#x27;artist&#x27;: &#x27;Das Lumpenpack&#x27;, &#x27;genre&#x27;: &#x27;ska&#x27;, &#x27;vector&#x27;: [0.736041, 0.72, 0.295181, 0.619095, 0.558355]} write_id=66 shard=S1 wait_for=[&#x27;n1&#x27;, &#x27;n3&#x27;] epoch=1 coord_epoch=1
+sent @ 1500 ms, dropped by partition({n1})</title></path>
+<line x1='299.1' y1='320' x2='318.1' y2='440' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#229 n3 -&gt; c1: write_result write_id=56 shard=S3 status=ok
+sent @ 1441 ms, delivered @ 1503 ms (+62 ms)</title></line>
+<line x1='304.9' y1='440' x2='318.1' y2='320' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#230 c1 -&gt; n3: put song={&#x27;id&#x27;: &#x27;19KiI0QSV1PmzWmPYgpVf2&#x27;, &#x27;name&#x27;: &#x27;Temple of Light&#x27;, &#x27;artist&#x27;: &#x27;Negator&#x27;, &#x27;genre&#x27;: &#x27;black-metal&#x27;, &#x27;vector&#x27;: [0.42335, 0.927, 1.6e-05, 0.107538, 0.521654]} write_id=64 shard=S3 wait_for=[&#x27;n3&#x27;, &#x27;n2&#x27;] epoch=1 coord_epoch=1
+sent @ 1460 ms, delivered @ 1503 ms (+43 ms)</title></line>
+<circle cx='318.1' cy='320' r='2.5' fill='#2b6cb0'/>
+<line x1='311.0' y1='320' x2='320.5' y2='200' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#233 n3 -&gt; n2: replicate shard=S3 epoch=1 entry={&#x27;seq&#x27;: 17, &#x27;op&#x27;: &#x27;put&#x27;, &#x27;song_id&#x27;: &#x27;1wuULYQgIl0JfgP2bAW7B8&#x27;, &#x27;vector&#x27;: [0.163452, 0.0825, 0.798193, 0.037286, 0.54475]}
+sent @ 1480 ms, delivered @ 1511 ms (+31 ms)</title></line>
+<circle cx='320.5' cy='200' r='2.5' fill='#2b6cb0'/>
+<line x1='298.8' y1='440' x2='322.0' y2='320' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#228 c1 -&gt; n3: put song={&#x27;id&#x27;: &#x27;0YbVj1WuvwWwhS6cQZHH53&#x27;, &#x27;name&#x27;: &#x27;Mostra&#x27;, &#x27;artist&#x27;: &#x27;Henry Freitas&#x27;, &#x27;genre&#x27;: &#x27;forro&#x27;, &#x27;vector&#x27;: [0.551269, 0.933, 0.558233, 0.765829, 0.657483]} write_id=63 shard=S3 wait_for=[&#x27;n3&#x27;, &#x27;n2&#x27;] epoch=1 coord_epoch=1
+sent @ 1440 ms, delivered @ 1516 ms (+76 ms)</title></line>
+<circle cx='322.0' cy='320' r='2.5' fill='#2b6cb0'/>
+<circle cx='323.3' cy='440' r='2.5' fill='#2b6cb0'/>
+<line x1='323.3' y1='440' x2='327.1' y2='380.0' stroke='#c53030' stroke-width='1.5' stroke-dasharray='4 3'><title>#242 c1 -&gt; n1: put song={&#x27;id&#x27;: &#x27;6LLNU2a29JY8OiwAecBuph&#x27;, &#x27;name&#x27;: &#x27;Aakasam Maaruthalli&#x27;, &#x27;artist&#x27;: &#x27;Yuvan Shankar Raja;Senthil Dass&#x27;, &#x27;genre&#x27;: &#x27;k-pop&#x27;, &#x27;vector&#x27;: [0.702538, 0.431, 0.337349, 0.41809, 0.410692]} write_id=67 shard=S1 wait_for=[&#x27;n1&#x27;, &#x27;n3&#x27;] epoch=1 coord_epoch=1
+sent @ 1520 ms, dropped by partition({n1})</title></line>
+<path d='M323.1,376.0 l8,8 M331.1,376.0 l-8,8' stroke='#c53030' stroke-width='2'><title>#242 c1 -&gt; n1: put song={&#x27;id&#x27;: &#x27;6LLNU2a29JY8OiwAecBuph&#x27;, &#x27;name&#x27;: &#x27;Aakasam Maaruthalli&#x27;, &#x27;artist&#x27;: &#x27;Yuvan Shankar Raja;Senthil Dass&#x27;, &#x27;genre&#x27;: &#x27;k-pop&#x27;, &#x27;vector&#x27;: [0.702538, 0.431, 0.337349, 0.41809, 0.410692]} write_id=67 shard=S1 wait_for=[&#x27;n1&#x27;, &#x27;n3&#x27;] epoch=1 coord_epoch=1
+sent @ 1520 ms, dropped by partition({n1})</title></path>
+<line x1='304.9' y1='320' x2='325.7' y2='440' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#231 n3 -&gt; c1: write_result write_id=57 shard=S3 status=ok
+sent @ 1460 ms, delivered @ 1528 ms (+68 ms)</title></line>
+<line x1='311.0' y1='440' x2='328.5' y2='320' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#232 c1 -&gt; n3: put song={&#x27;id&#x27;: &#x27;7IMmfaOsJemYqmGqUfLOHc&#x27;, &#x27;name&#x27;: &#x27;Ven Devórame Otra Vez&#x27;, &#x27;artist&#x27;: &#x27;Lalo Rodriguez&#x27;, &#x27;genre&#x27;: &#x27;salsa&#x27;, &#x27;vector&#x27;: [0.714721, 0.719, 0.635542, 0.965829, 0.346864]} write_id=65 shard=S3 wait_for=[&#x27;n3&#x27;, &#x27;n2&#x27;] epoch=1 coord_epoch=1
+sent @ 1480 ms, delivered @ 1537 ms (+57 ms)</title></line>
+<circle cx='328.5' cy='320' r='2.5' fill='#2b6cb0'/>
+<circle cx='329.4' cy='440' r='2.5' fill='#2b6cb0'/>
+<line x1='329.4' y1='440' x2='332.7' y2='380.0' stroke='#c53030' stroke-width='1.5' stroke-dasharray='4 3'><title>#246 c1 -&gt; n1: put song={&#x27;id&#x27;: &#x27;6ygQkrkKbm656Zk4jfZDAM&#x27;, &#x27;name&#x27;: &#x27;Bumbum Dela Mexe (feat. Mc Neto)&#x27;, &#x27;artist&#x27;: &#x27;JS o Mão de Ouro;Avine Vinny;Mc DLL;Mc Neto&#x27;, &#x27;genre&#x27;: &#x27;funk&#x27;, &#x27;vector&#x27;: [0.737056, 0.772, 0.201807, 0.966834, 0.657808]} write_id=68 shard=S1 wait_for=[&#x27;n1&#x27;, &#x27;n3&#x27;] epoch=1 coord_epoch=1
+sent @ 1540 ms, dropped by partition({n1})</title></line>
+<path d='M328.7,376.0 l8,8 M336.7,376.0 l-8,8' stroke='#c53030' stroke-width='2'><title>#246 c1 -&gt; n1: put song={&#x27;id&#x27;: &#x27;6ygQkrkKbm656Zk4jfZDAM&#x27;, &#x27;name&#x27;: &#x27;Bumbum Dela Mexe (feat. Mc Neto)&#x27;, &#x27;artist&#x27;: &#x27;JS o Mão de Ouro;Avine Vinny;Mc DLL;Mc Neto&#x27;, &#x27;genre&#x27;: &#x27;funk&#x27;, &#x27;vector&#x27;: [0.737056, 0.772, 0.201807, 0.966834, 0.657808]} write_id=68 shard=S1 wait_for=[&#x27;n1&#x27;, &#x27;n3&#x27;] epoch=1 coord_epoch=1
+sent @ 1540 ms, dropped by partition({n1})</title></path>
+<line x1='320.5' y1='200' x2='332.8' y2='320' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#240 n2 -&gt; n3: replicate_ack shard=S3 seq=17
+sent @ 1511 ms, delivered @ 1551 ms (+40 ms)</title></line>
+<circle cx='332.8' cy='320' r='2.5' fill='#2b6cb0'/>
+<circle cx='335.5' cy='440' r='2.5' fill='#2b6cb0'/>
+<line x1='322.0' y1='320' x2='339.8' y2='200' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#241 n3 -&gt; n2: replicate shard=S3 epoch=1 entry={&#x27;seq&#x27;: 19, &#x27;op&#x27;: &#x27;put&#x27;, &#x27;song_id&#x27;: &#x27;0YbVj1WuvwWwhS6cQZHH53&#x27;, &#x27;vector&#x27;: [0.551269, 0.933, 0.558233, 0.765829, 0.657483]}
+sent @ 1516 ms, delivered @ 1574 ms (+58 ms)</title></line>
+<circle cx='339.8' cy='200' r='2.5' fill='#2b6cb0'/>
+<circle cx='339.8' cy='200' r='2.5' fill='#2b6cb0'/>
+<line x1='318.1' y1='320' x2='341.4' y2='200' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#239 n3 -&gt; n2: replicate shard=S3 epoch=1 entry={&#x27;seq&#x27;: 18, &#x27;op&#x27;: &#x27;put&#x27;, &#x27;song_id&#x27;: &#x27;19KiI0QSV1PmzWmPYgpVf2&#x27;, &#x27;vector&#x27;: [0.42335, 0.927, 1.6e-05, 0.107538, 0.521654]}
+sent @ 1503 ms, delivered @ 1579 ms (+76 ms)</title></line>
+<circle cx='341.4' cy='200' r='2.5' fill='#2b6cb0'/>
+<circle cx='341.7' cy='440' r='2.5' fill='#2b6cb0'/>
+<line x1='341.7' y1='440' x2='344.9' y2='380.0' stroke='#c53030' stroke-width='1.5' stroke-dasharray='4 3'><title>#253 c1 -&gt; n1: put song={&#x27;id&#x27;: &#x27;603N4XGJUTbK760GLCvIIs&#x27;, &#x27;name&#x27;: &#x27;Come Softly To Me&#x27;, &#x27;artist&#x27;: &#x27;The Fleetwoods&#x27;, &#x27;genre&#x27;: &#x27;rock-n-roll&#x27;, &#x27;vector&#x27;: [0.610152, 0.095, 0.933735, 0.675377, 0.505296]} write_id=70 shard=S1 wait_for=[&#x27;n1&#x27;, &#x27;n3&#x27;] epoch=1 coord_epoch=1
+sent @ 1580 ms, dropped by partition({n1})</title></line>
+<path d='M340.9,376.0 l8,8 M348.9,376.0 l-8,8' stroke='#c53030' stroke-width='2'><title>#253 c1 -&gt; n1: put song={&#x27;id&#x27;: &#x27;603N4XGJUTbK760GLCvIIs&#x27;, &#x27;name&#x27;: &#x27;Come Softly To Me&#x27;, &#x27;artist&#x27;: &#x27;The Fleetwoods&#x27;, &#x27;genre&#x27;: &#x27;rock-n-roll&#x27;, &#x27;vector&#x27;: [0.610152, 0.095, 0.933735, 0.675377, 0.505296]} write_id=70 shard=S1 wait_for=[&#x27;n1&#x27;, &#x27;n3&#x27;] epoch=1 coord_epoch=1
+sent @ 1580 ms, dropped by partition({n1})</title></path>
+<line x1='332.8' y1='320' x2='346.3' y2='440' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#247 n3 -&gt; c1: write_result write_id=61 shard=S3 status=ok
+sent @ 1551 ms, delivered @ 1595 ms (+44 ms)</title></line>
+<circle cx='347.8' cy='440' r='2.5' fill='#2b6cb0'/>
+<line x1='347.8' y1='440' x2='351.4' y2='380.0' stroke='#c53030' stroke-width='1.5' stroke-dasharray='4 3'><title>#254 c1 -&gt; n1: put song={&#x27;id&#x27;: &#x27;2HXLb6ZEaqKrxuZpVJekYR&#x27;, &#x27;name&#x27;: &#x27;Herzblut&#x27;, &#x27;artist&#x27;: &#x27;Doro&#x27;, &#x27;genre&#x27;: &#x27;heavy-metal&#x27;, &#x27;vector&#x27;: [0.298477, 0.453, 0.053012, 0.122613, 0.549521]} write_id=71 shard=S1 wait_for=[&#x27;n1&#x27;, &#x27;n3&#x27;] epoch=1 coord_epoch=1
+sent @ 1600 ms, dropped by partition({n1})</title></line>
+<path d='M347.4,376.0 l8,8 M355.4,376.0 l-8,8' stroke='#c53030' stroke-width='2'><title>#254 c1 -&gt; n1: put song={&#x27;id&#x27;: &#x27;2HXLb6ZEaqKrxuZpVJekYR&#x27;, &#x27;name&#x27;: &#x27;Herzblut&#x27;, &#x27;artist&#x27;: &#x27;Doro&#x27;, &#x27;genre&#x27;: &#x27;heavy-metal&#x27;, &#x27;vector&#x27;: [0.298477, 0.453, 0.053012, 0.122613, 0.549521]} write_id=71 shard=S1 wait_for=[&#x27;n1&#x27;, &#x27;n3&#x27;] epoch=1 coord_epoch=1
+sent @ 1600 ms, dropped by partition({n1})</title></path>
+<line x1='328.5' y1='320' x2='350.9' y2='200' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#244 n3 -&gt; n2: replicate shard=S3 epoch=1 entry={&#x27;seq&#x27;: 20, &#x27;op&#x27;: &#x27;put&#x27;, &#x27;song_id&#x27;: &#x27;7IMmfaOsJemYqmGqUfLOHc&#x27;, &#x27;vector&#x27;: [0.714721, 0.719, 0.635542, 0.965829, 0.346864]}
+sent @ 1537 ms, delivered @ 1610 ms (+73 ms)</title></line>
+<circle cx='350.9' cy='200' r='2.5' fill='#2b6cb0'/>
+<circle cx='353.9' cy='440' r='2.5' fill='#2b6cb0'/>
+<line x1='341.4' y1='200' x2='354.8' y2='320' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#252 n2 -&gt; n3: replicate_ack shard=S3 seq=19
+sent @ 1579 ms, delivered @ 1623 ms (+44 ms)</title></line>
+<circle cx='354.8' cy='320' r='2.5' fill='#2b6cb0'/>
+<circle cx='354.8' cy='320' r='2.5' fill='#2b6cb0'/>
+<line x1='339.8' y1='200' x2='357.6' y2='320' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#251 n2 -&gt; n3: replicate_ack shard=S3 seq=17
+sent @ 1574 ms, delivered @ 1632 ms (+58 ms)</title></line>
+<line x1='335.5' y1='440' x2='358.2' y2='200' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#249 c1 -&gt; n2: put song={&#x27;id&#x27;: &#x27;5voGwQrvBz8ZlhU05NZvw4&#x27;, &#x27;name&#x27;: &#x27;Daryaa&#x27;, &#x27;artist&#x27;: &#x27;Ammy Virk;Shahid Mallya&#x27;, &#x27;genre&#x27;: &#x27;pop&#x27;, &#x27;vector&#x27;: [0.575635, 0.526, 0.153614, 0.232161, 0.378018]} write_id=69 shard=S2 wait_for=[&#x27;n2&#x27;, &#x27;n1&#x27;] epoch=1 coord_epoch=1
+sent @ 1560 ms, delivered @ 1634 ms (+74 ms)</title></line>
+<circle cx='358.2' cy='200' r='2.5' fill='#2b6cb0'/>
+<line x1='358.2' y1='200' x2='365.9' y2='140.0' stroke='#c53030' stroke-width='1.5' stroke-dasharray='4 3'><title>#259 n2 -&gt; n1: replicate shard=S2 epoch=1 entry={&#x27;seq&#x27;: 24, &#x27;op&#x27;: &#x27;put&#x27;, &#x27;song_id&#x27;: &#x27;5voGwQrvBz8ZlhU05NZvw4&#x27;, &#x27;vector&#x27;: [0.575635, 0.526, 0.153614, 0.232161, 0.378018]}
+sent @ 1634 ms, dropped by partition({n1})</title></line>
+<path d='M361.9,136.0 l8,8 M369.9,136.0 l-8,8' stroke='#c53030' stroke-width='2'><title>#259 n2 -&gt; n1: replicate shard=S2 epoch=1 entry={&#x27;seq&#x27;: 24, &#x27;op&#x27;: &#x27;put&#x27;, &#x27;song_id&#x27;: &#x27;5voGwQrvBz8ZlhU05NZvw4&#x27;, &#x27;vector&#x27;: [0.575635, 0.526, 0.153614, 0.232161, 0.378018]}
+sent @ 1634 ms, dropped by partition({n1})</title></path>
+<line x1='339.8' y1='200' x2='359.1' y2='320' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#250 n2 -&gt; n3: catch_up shard=S3 epoch=1 last_seq=17
+sent @ 1574 ms, delivered @ 1637 ms (+63 ms)</title></line>
+<circle cx='359.1' cy='320' r='2.5' fill='#2b6cb0'/>
+<circle cx='360.0' cy='440' r='2.5' fill='#2b6cb0'/>
+<line x1='350.9' y1='200' x2='360.3' y2='320' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#255 n2 -&gt; n3: replicate_ack shard=S3 seq=20
+sent @ 1610 ms, delivered @ 1641 ms (+31 ms)</title></line>
+<circle cx='360.3' cy='320' r='2.5' fill='#2b6cb0'/>
+<circle cx='366.2' cy='440' r='2.5' fill='#2b6cb0'/>
+<line x1='353.9' y1='440' x2='370.8' y2='320' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#256 c1 -&gt; n3: put song={&#x27;id&#x27;: &#x27;6wXp2FcJh7Q75Uw3aWRCzj&#x27;, &#x27;name&#x27;: &#x27;Defect&#x27;, &#x27;artist&#x27;: &#x27;Strangled;Pintglass&#x27;, &#x27;genre&#x27;: &#x27;death-metal&#x27;, &#x27;vector&#x27;: [0.272081, 0.923, 0.000496, 0.117588, 0.405651]} write_id=72 shard=S3 wait_for=[&#x27;n3&#x27;, &#x27;n2&#x27;] epoch=1 coord_epoch=1
+sent @ 1620 ms, delivered @ 1675 ms (+55 ms)</title></line>
+<circle cx='370.8' cy='320' r='2.5' fill='#2b6cb0'/>
+<circle cx='372.3' cy='440' r='2.5' fill='#2b6cb0'/>
+<line x1='354.8' y1='320' x2='375.1' y2='440' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#258 n3 -&gt; c1: write_result write_id=63 shard=S3 status=ok
+sent @ 1623 ms, delivered @ 1689 ms (+66 ms)</title></line>
+<line x1='366.2' y1='440' x2='376.3' y2='320' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#263 c1 -&gt; n3: put song={&#x27;id&#x27;: &#x27;4Cgedth1L3nBdVLU5Z42m1&#x27;, &#x27;name&#x27;: &#x27;Sweettalk my Heart&#x27;, &#x27;artist&#x27;: &#x27;Tove Lo&#x27;, &#x27;genre&#x27;: &#x27;synth-pop&#x27;, &#x27;vector&#x27;: [0.80203, 0.684, 0.082831, 0.237186, 0.456026]} write_id=74 shard=S3 wait_for=[&#x27;n3&#x27;, &#x27;n2&#x27;] epoch=1 coord_epoch=1
+sent @ 1660 ms, delivered @ 1693 ms (+33 ms)</title></line>
+<circle cx='376.3' cy='320' r='2.5' fill='#2b6cb0'/>
+<line x1='354.8' y1='320' x2='377.2' y2='440' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#257 n3 -&gt; c1: write_result write_id=64 shard=S3 status=ok
+sent @ 1623 ms, delivered @ 1696 ms (+73 ms)</title></line>
+<line x1='360.3' y1='320' x2='377.8' y2='440' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#262 n3 -&gt; c1: write_result write_id=65 shard=S3 status=ok
+sent @ 1641 ms, delivered @ 1698 ms (+57 ms)</title></line>
+<circle cx='378.4' cy='440' r='2.5' fill='#2b6cb0'/>
+<line x1='359.1' y1='320' x2='381.2' y2='200' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#260 n3 -&gt; n2: catch_up_reply shard=S3 epoch=1 entries=[{&#x27;seq&#x27;: 18, &#x27;op&#x27;: &#x27;put&#x27;, &#x27;song_id&#x27;: &#x27;19KiI0QSV1PmzWmPYgpVf2&#x27;, &#x27;vector&#x27;: [0.42335, 0.927, 1.6e-05, 0.107538, 0.521654]}, {&#x27;seq&#x27;: 19, &#x27;op&#x27;: &#x27;put&#x27;, &#x27;song_id&#x27;: &#x27;0YbVj1WuvwWwhS6cQZHH53&#x27;, &#x27;vector&#x27;: [0.551269, 0.933, 0.558233, 0.765829, 0.657483]}, {&#x27;seq&#x27;: 20, &#x27;op&#x27;: &#x27;put&#x27;, &#x27;song_id&#x27;: &#x27;7IMmfaOsJemYqmGqUfLOHc&#x27;, &#x27;vector&#x27;: [0.714721, 0.719, 0.635542, 0.965829, 0.346864]}] full=False
+sent @ 1637 ms, delivered @ 1709 ms (+72 ms)</title></line>
+<circle cx='381.2' cy='200' r='2.5' fill='#2b6cb0'/>
+<line x1='360.0' y1='440' x2='381.5' y2='320' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#261 c1 -&gt; n3: put song={&#x27;id&#x27;: &#x27;7frCrDossv6MCH1ZdUWEhm&#x27;, &#x27;name&#x27;: &#x27;Zakochane Oczy&#x27;, &#x27;artist&#x27;: &#x27;Boys&#x27;, &#x27;genre&#x27;: &#x27;disco&#x27;, &#x27;vector&#x27;: [0.791878, 0.95, 0.03012, 0.840201, 0.575255]} write_id=73 shard=S3 wait_for=[&#x27;n3&#x27;, &#x27;n2&#x27;] epoch=1 coord_epoch=1
+sent @ 1640 ms, delivered @ 1710 ms (+70 ms)</title></line>
+<circle cx='381.5' cy='320' r='2.5' fill='#2b6cb0'/>
+<circle cx='384.6' cy='440' r='2.5' fill='#2b6cb0'/>
+<line x1='384.6' y1='440' x2='386.3' y2='380.0' stroke='#c53030' stroke-width='1.5' stroke-dasharray='4 3'><title>#270 c1 -&gt; n1: put song={&#x27;id&#x27;: &#x27;0kltHDULdtIKai2IcVHfu4&#x27;, &#x27;name&#x27;: &#x27;What You Got&#x27;, &#x27;artist&#x27;: &#x27;Frontliner;Sik-Wit-It&#x27;, &#x27;genre&#x27;: &#x27;hardstyle&#x27;, &#x27;vector&#x27;: [0.460914, 0.952, 0.04488, 0.234171, 0.69856]} write_id=77 shard=S1 wait_for=[&#x27;n1&#x27;, &#x27;n3&#x27;] epoch=1 coord_epoch=1
+sent @ 1720 ms, dropped by partition({n1})</title></line>
+<path d='M382.3,376.0 l8,8 M390.3,376.0 l-8,8' stroke='#c53030' stroke-width='2'><title>#270 c1 -&gt; n1: put song={&#x27;id&#x27;: &#x27;0kltHDULdtIKai2IcVHfu4&#x27;, &#x27;name&#x27;: &#x27;What You Got&#x27;, &#x27;artist&#x27;: &#x27;Frontliner;Sik-Wit-It&#x27;, &#x27;genre&#x27;: &#x27;hardstyle&#x27;, &#x27;vector&#x27;: [0.460914, 0.952, 0.04488, 0.234171, 0.69856]} write_id=77 shard=S1 wait_for=[&#x27;n1&#x27;, &#x27;n3&#x27;] epoch=1 coord_epoch=1
+sent @ 1720 ms, dropped by partition({n1})</title></path>
+<line x1='372.3' y1='440' x2='387.3' y2='200' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#265 c1 -&gt; n2: put song={&#x27;id&#x27;: &#x27;0bXeqAJeMZ8U0WTYj0ieNI&#x27;, &#x27;name&#x27;: &#x27;The Christmas Song (Chestnuts Roasting On An Open Fire)&#x27;, &#x27;artist&#x27;: &#x27;Nat King Cole;John Legend&#x27;, &#x27;genre&#x27;: &#x27;jazz&#x27;, &#x27;vector&#x27;: [0.229442, 0.382, 0.848394, 0.165829, 0.336699]} write_id=75 shard=S2 wait_for=[&#x27;n2&#x27;, &#x27;n1&#x27;] epoch=1 coord_epoch=1
+sent @ 1680 ms, delivered @ 1729 ms (+49 ms)</title></line>
+<circle cx='387.3' cy='200' r='2.5' fill='#2b6cb0'/>
+<line x1='387.3' y1='200' x2='392.5' y2='140.0' stroke='#c53030' stroke-width='1.5' stroke-dasharray='4 3'><title>#271 n2 -&gt; n1: replicate shard=S2 epoch=1 entry={&#x27;seq&#x27;: 25, &#x27;op&#x27;: &#x27;put&#x27;, &#x27;song_id&#x27;: &#x27;0bXeqAJeMZ8U0WTYj0ieNI&#x27;, &#x27;vector&#x27;: [0.229442, 0.382, 0.848394, 0.165829, 0.336699]}
+sent @ 1729 ms, dropped by partition({n1})</title></line>
+<path d='M388.5,136.0 l8,8 M396.5,136.0 l-8,8' stroke='#c53030' stroke-width='2'><title>#271 n2 -&gt; n1: replicate shard=S2 epoch=1 entry={&#x27;seq&#x27;: 25, &#x27;op&#x27;: &#x27;put&#x27;, &#x27;song_id&#x27;: &#x27;0bXeqAJeMZ8U0WTYj0ieNI&#x27;, &#x27;vector&#x27;: [0.229442, 0.382, 0.848394, 0.165829, 0.336699]}
+sent @ 1729 ms, dropped by partition({n1})</title></path>
+<line x1='376.3' y1='320' x2='387.9' y2='200' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#266 n3 -&gt; n2: replicate shard=S3 epoch=1 entry={&#x27;seq&#x27;: 22, &#x27;op&#x27;: &#x27;put&#x27;, &#x27;song_id&#x27;: &#x27;4Cgedth1L3nBdVLU5Z42m1&#x27;, &#x27;vector&#x27;: [0.80203, 0.684, 0.082831, 0.237186, 0.456026]}
+sent @ 1693 ms, delivered @ 1731 ms (+38 ms)</title></line>
+<circle cx='387.9' cy='200' r='2.5' fill='#2b6cb0'/>
+<circle cx='387.9' cy='200' r='2.5' fill='#2b6cb0'/>
+<circle cx='390.7' cy='440' r='2.5' fill='#2b6cb0'/>
+<line x1='381.2' y1='200' x2='391.3' y2='320' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#268 n2 -&gt; n3: replicate_ack shard=S3 seq=20
+sent @ 1709 ms, delivered @ 1742 ms (+33 ms)</title></line>
+<line x1='378.4' y1='440' x2='391.6' y2='200' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#267 c1 -&gt; n2: put song={&#x27;id&#x27;: &#x27;0t3oBzyCujukURmeDes4Zv&#x27;, &#x27;name&#x27;: &#x27;Bewegtes weißes Rauschen vom Ozean&#x27;, &#x27;artist&#x27;: &#x27;Weißes Rauschen HD&#x27;, &#x27;genre&#x27;: &#x27;sleep&#x27;, &#x27;vector&#x27;: [0.076954, 0.485, 0.771084, 1e-05, 0.343022]} write_id=76 shard=S2 wait_for=[&#x27;n2&#x27;, &#x27;n1&#x27;] epoch=1 coord_epoch=1
+sent @ 1700 ms, delivered @ 1743 ms (+43 ms)</title></line>
+<circle cx='391.6' cy='200' r='2.5' fill='#2b6cb0'/>
+<line x1='391.6' y1='200' x2='397.7' y2='140.0' stroke='#c53030' stroke-width='1.5' stroke-dasharray='4 3'><title>#275 n2 -&gt; n1: replicate shard=S2 epoch=1 entry={&#x27;seq&#x27;: 26, &#x27;op&#x27;: &#x27;put&#x27;, &#x27;song_id&#x27;: &#x27;0t3oBzyCujukURmeDes4Zv&#x27;, &#x27;vector&#x27;: [0.076954, 0.485, 0.771084, 1e-05, 0.343022]}
+sent @ 1743 ms, dropped by partition({n1})</title></line>
+<path d='M393.7,136.0 l8,8 M401.7,136.0 l-8,8' stroke='#c53030' stroke-width='2'><title>#275 n2 -&gt; n1: replicate shard=S2 epoch=1 entry={&#x27;seq&#x27;: 26, &#x27;op&#x27;: &#x27;put&#x27;, &#x27;song_id&#x27;: &#x27;0t3oBzyCujukURmeDes4Zv&#x27;, &#x27;vector&#x27;: [0.076954, 0.485, 0.771084, 1e-05, 0.343022]}
+sent @ 1743 ms, dropped by partition({n1})</title></path>
+<line x1='370.8' y1='320' x2='394.4' y2='200' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#264 n3 -&gt; n2: replicate shard=S3 epoch=1 entry={&#x27;seq&#x27;: 21, &#x27;op&#x27;: &#x27;put&#x27;, &#x27;song_id&#x27;: &#x27;6wXp2FcJh7Q75Uw3aWRCzj&#x27;, &#x27;vector&#x27;: [0.272081, 0.923, 0.000496, 0.117588, 0.405651]}
+sent @ 1675 ms, delivered @ 1752 ms (+77 ms)</title></line>
+<circle cx='394.4' cy='200' r='2.5' fill='#2b6cb0'/>
+<line x1='381.5' y1='320' x2='396.5' y2='200' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#269 n3 -&gt; n2: replicate shard=S3 epoch=1 entry={&#x27;seq&#x27;: 23, &#x27;op&#x27;: &#x27;put&#x27;, &#x27;song_id&#x27;: &#x27;7frCrDossv6MCH1ZdUWEhm&#x27;, &#x27;vector&#x27;: [0.791878, 0.95, 0.03012, 0.840201, 0.575255]}
+sent @ 1710 ms, delivered @ 1759 ms (+49 ms)</title></line>
+<circle cx='396.5' cy='200' r='2.5' fill='#2b6cb0'/>
+<circle cx='396.8' cy='440' r='2.5' fill='#2b6cb0'/>
+<line x1='396.8' y1='440' x2='399.2' y2='380.0' stroke='#c53030' stroke-width='1.5' stroke-dasharray='4 3'><title>#278 c1 -&gt; n1: put song={&#x27;id&#x27;: &#x27;4SKBaun9EERfPsuLYqF1Fm&#x27;, &#x27;name&#x27;: &#x27;Blue Boi&#x27;, &#x27;artist&#x27;: &#x27;LAKEY INSPIRED&#x27;, &#x27;genre&#x27;: &#x27;chill&#x27;, &#x27;vector&#x27;: [0.819289, 0.229, 0.741968, 0.349749, 0.575115]} write_id=79 shard=S1 wait_for=[&#x27;n1&#x27;, &#x27;n3&#x27;] epoch=1 coord_epoch=1
+sent @ 1760 ms, dropped by partition({n1})</title></line>
+<path d='M395.2,376.0 l8,8 M403.2,376.0 l-8,8' stroke='#c53030' stroke-width='2'><title>#278 c1 -&gt; n1: put song={&#x27;id&#x27;: &#x27;4SKBaun9EERfPsuLYqF1Fm&#x27;, &#x27;name&#x27;: &#x27;Blue Boi&#x27;, &#x27;artist&#x27;: &#x27;LAKEY INSPIRED&#x27;, &#x27;genre&#x27;: &#x27;chill&#x27;, &#x27;vector&#x27;: [0.819289, 0.229, 0.741968, 0.349749, 0.575115]} write_id=79 shard=S1 wait_for=[&#x27;n1&#x27;, &#x27;n3&#x27;] epoch=1 coord_epoch=1
+sent @ 1760 ms, dropped by partition({n1})</title></path>
+<circle cx='402.9' cy='440' r='2.5' fill='#2b6cb0'/>
+<line x1='402.9' y1='440' x2='404.9' y2='380.0' stroke='#c53030' stroke-width='1.5' stroke-dasharray='4 3'><title>#279 c1 -&gt; n1: put song={&#x27;id&#x27;: &#x27;3K3rDGY3giQzCIprR4v3BW&#x27;, &#x27;name&#x27;: &#x27;Naturalmente&#x27;, &#x27;artist&#x27;: &#x27;Vitória Souza;Sued Silva&#x27;, &#x27;genre&#x27;: &#x27;gospel&#x27;, &#x27;vector&#x27;: [0.636548, 0.527, 0.407631, 0.435176, 0.484423]} write_id=80 shard=S1 wait_for=[&#x27;n1&#x27;, &#x27;n3&#x27;] epoch=1 coord_epoch=1
+sent @ 1780 ms, dropped by partition({n1})</title></line>
+<path d='M400.9,376.0 l8,8 M408.9,376.0 l-8,8' stroke='#c53030' stroke-width='2'><title>#279 c1 -&gt; n1: put song={&#x27;id&#x27;: &#x27;3K3rDGY3giQzCIprR4v3BW&#x27;, &#x27;name&#x27;: &#x27;Naturalmente&#x27;, &#x27;artist&#x27;: &#x27;Vitória Souza;Sued Silva&#x27;, &#x27;genre&#x27;: &#x27;gospel&#x27;, &#x27;vector&#x27;: [0.636548, 0.527, 0.407631, 0.435176, 0.484423]} write_id=80 shard=S1 wait_for=[&#x27;n1&#x27;, &#x27;n3&#x27;] epoch=1 coord_epoch=1
+sent @ 1780 ms, dropped by partition({n1})</title></path>
+<line x1='387.9' y1='200' x2='402.9' y2='320' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#272 n2 -&gt; n3: catch_up shard=S3 epoch=1 last_seq=20
+sent @ 1731 ms, delivered @ 1780 ms (+49 ms)</title></line>
+<circle cx='402.9' cy='320' r='2.5' fill='#2b6cb0'/>
+<line x1='387.9' y1='200' x2='402.9' y2='320' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#273 n2 -&gt; n3: replicate_ack shard=S3 seq=20
+sent @ 1731 ms, delivered @ 1780 ms (+49 ms)</title></line>
+<circle cx='409.1' cy='440' r='2.5' fill='#2b6cb0'/>
+<line x1='394.4' y1='200' x2='411.5' y2='320' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#276 n2 -&gt; n3: replicate_ack shard=S3 seq=22
+sent @ 1752 ms, delivered @ 1808 ms (+56 ms)</title></line>
+<circle cx='411.5' cy='320' r='2.5' fill='#2b6cb0'/>
+<circle cx='411.5' cy='320' r='2.5' fill='#2b6cb0'/>
+<line x1='402.9' y1='320' x2='412.1' y2='200' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#280 n3 -&gt; n2: catch_up_reply shard=S3 epoch=1 entries=[{&#x27;seq&#x27;: 21, &#x27;op&#x27;: &#x27;put&#x27;, &#x27;song_id&#x27;: &#x27;6wXp2FcJh7Q75Uw3aWRCzj&#x27;, &#x27;vector&#x27;: [0.272081, 0.923, 0.000496, 0.117588, 0.405651]}, {&#x27;seq&#x27;: 22, &#x27;op&#x27;: &#x27;put&#x27;, &#x27;song_id&#x27;: &#x27;4Cgedth1L3nBdVLU5Z42m1&#x27;, &#x27;vector&#x27;: [0.80203, 0.684, 0.082831, 0.237186, 0.456026]}, {&#x27;seq&#x27;: 23, &#x27;op&#x27;: &#x27;put&#x27;, &#x27;song_id&#x27;: &#x27;7frCrDossv6MCH1ZdUWEhm&#x27;, &#x27;vector&#x27;: [0.791878, 0.95, 0.03012, 0.840201, 0.575255]}] full=False
+sent @ 1780 ms, delivered @ 1810 ms (+30 ms)</title></line>
+<circle cx='412.1' cy='200' r='2.5' fill='#2b6cb0'/>
+<line x1='390.7' y1='440' x2='414.3' y2='200' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#274 c1 -&gt; n2: put song={&#x27;id&#x27;: &#x27;0vOgafMoTwYqrecmVOTUCi&#x27;, &#x27;name&#x27;: &quot;Wayne County Hill Cop&#x27;s - Omar S Mix&quot;, &#x27;artist&#x27;: &#x27;Omar S;Ob Ignitt&#x27;, &#x27;genre&#x27;: &#x27;detroit-techno&#x27;, &#x27;vector&#x27;: [0.753299, 0.975, 0.000141, 0.672362, 0.497226]} write_id=78 shard=S2 wait_for=[&#x27;n2&#x27;, &#x27;n1&#x27;] epoch=1 coord_epoch=1
+sent @ 1740 ms, delivered @ 1817 ms (+77 ms)</title></line>
+<circle cx='414.3' cy='200' r='2.5' fill='#2b6cb0'/>
+<line x1='414.3' y1='200' x2='424.4' y2='140.0' stroke='#c53030' stroke-width='1.5' stroke-dasharray='4 3'><title>#285 n2 -&gt; n1: replicate shard=S2 epoch=1 entry={&#x27;seq&#x27;: 27, &#x27;op&#x27;: &#x27;put&#x27;, &#x27;song_id&#x27;: &#x27;0vOgafMoTwYqrecmVOTUCi&#x27;, &#x27;vector&#x27;: [0.753299, 0.975, 0.000141, 0.672362, 0.497226]}
+sent @ 1817 ms, dropped by partition({n1})</title></line>
+<path d='M420.4,136.0 l8,8 M428.4,136.0 l-8,8' stroke='#c53030' stroke-width='2'><title>#285 n2 -&gt; n1: replicate shard=S2 epoch=1 entry={&#x27;seq&#x27;: 27, &#x27;op&#x27;: &#x27;put&#x27;, &#x27;song_id&#x27;: &#x27;0vOgafMoTwYqrecmVOTUCi&#x27;, &#x27;vector&#x27;: [0.753299, 0.975, 0.000141, 0.672362, 0.497226]}
+sent @ 1817 ms, dropped by partition({n1})</title></path>
+<circle cx='415.2' cy='440' r='2.5' fill='#2b6cb0'/>
+<line x1='415.2' y1='440' x2='418.2' y2='380.0' stroke='#c53030' stroke-width='1.5' stroke-dasharray='4 3'><title>#286 c1 -&gt; n1: put song={&#x27;id&#x27;: &#x27;5eGsHi6RcL33gb9k89UYaB&#x27;, &#x27;name&#x27;: &#x27;Schedule&#x27;, &#x27;artist&#x27;: &#x27;Tegi Pannu;Manni Sandhu&#x27;, &#x27;genre&#x27;: &#x27;hip-hop&#x27;, &#x27;vector&#x27;: [0.838579, 0.581, 0.52008, 0.790955, 0.379805]} write_id=82 shard=S1 wait_for=[&#x27;n1&#x27;, &#x27;n3&#x27;] epoch=1 coord_epoch=1
+sent @ 1820 ms, dropped by partition({n1})</title></line>
+<path d='M414.2,376.0 l8,8 M422.2,376.0 l-8,8' stroke='#c53030' stroke-width='2'><title>#286 c1 -&gt; n1: put song={&#x27;id&#x27;: &#x27;5eGsHi6RcL33gb9k89UYaB&#x27;, &#x27;name&#x27;: &#x27;Schedule&#x27;, &#x27;artist&#x27;: &#x27;Tegi Pannu;Manni Sandhu&#x27;, &#x27;genre&#x27;: &#x27;hip-hop&#x27;, &#x27;vector&#x27;: [0.838579, 0.581, 0.52008, 0.790955, 0.379805]} write_id=82 shard=S1 wait_for=[&#x27;n1&#x27;, &#x27;n3&#x27;] epoch=1 coord_epoch=1
+sent @ 1820 ms, dropped by partition({n1})</title></path>
+<line x1='396.5' y1='200' x2='416.7' y2='320' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#277 n2 -&gt; n3: replicate_ack shard=S3 seq=23
+sent @ 1759 ms, delivered @ 1825 ms (+66 ms)</title></line>
+<circle cx='416.7' cy='320' r='2.5' fill='#2b6cb0'/>
+<circle cx='421.3' cy='440' r='2.5' fill='#2b6cb0'/>
+<line x1='421.3' y1='440' x2='425.4' y2='380.0' stroke='#c53030' stroke-width='1.5' stroke-dasharray='4 3'><title>#288 c1 -&gt; n1: put song={&#x27;id&#x27;: &#x27;6I8FUsqR02Wh3SNhlOEc6y&#x27;, &#x27;name&#x27;: &#x27;Dit Is Mijn Leven - Edit&#x27;, &#x27;artist&#x27;: &#x27;Neophyte;Drokz&#x27;, &#x27;genre&#x27;: &#x27;happy&#x27;, &#x27;vector&#x27;: [0.551269, 0.999, 0.086847, 0.046834, 0.410853]} write_id=83 shard=S1 wait_for=[&#x27;n1&#x27;, &#x27;n3&#x27;] epoch=1 coord_epoch=1
+sent @ 1840 ms, dropped by partition({n1})</title></line>
+<path d='M421.4,376.0 l8,8 M429.4,376.0 l-8,8' stroke='#c53030' stroke-width='2'><title>#288 c1 -&gt; n1: put song={&#x27;id&#x27;: &#x27;6I8FUsqR02Wh3SNhlOEc6y&#x27;, &#x27;name&#x27;: &#x27;Dit Is Mijn Leven - Edit&#x27;, &#x27;artist&#x27;: &#x27;Neophyte;Drokz&#x27;, &#x27;genre&#x27;: &#x27;happy&#x27;, &#x27;vector&#x27;: [0.551269, 0.999, 0.086847, 0.046834, 0.410853]} write_id=83 shard=S1 wait_for=[&#x27;n1&#x27;, &#x27;n3&#x27;] epoch=1 coord_epoch=1
+sent @ 1840 ms, dropped by partition({n1})</title></path>
+<line x1='411.5' y1='320' x2='421.3' y2='440' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#282 n3 -&gt; c1: write_result write_id=72 shard=S3 status=ok
+sent @ 1808 ms, delivered @ 1840 ms (+32 ms)</title></line>
+<line x1='412.1' y1='200' x2='425.3' y2='320' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#284 n2 -&gt; n3: replicate_ack shard=S3 seq=23
+sent @ 1810 ms, delivered @ 1853 ms (+43 ms)</title></line>
+<circle cx='427.5' cy='440' r='2.5' fill='#2b6cb0'/>
+<line x1='427.5' y1='440' x2='431.3' y2='380.0' stroke='#c53030' stroke-width='1.5' stroke-dasharray='4 3'><title>#289 c1 -&gt; n1: put song={&#x27;id&#x27;: &#x27;5wdkKS3kWXBU9bklLVsAFs&#x27;, &#x27;name&#x27;: &#x27;Ilahi (Reprise)&#x27;, &#x27;artist&#x27;: &#x27;Pritam;Mohit Chauhan&#x27;, &#x27;genre&#x27;: &#x27;indian&#x27;, &#x27;vector&#x27;: [0.57665, 0.921, 0.278112, 0.650251, 0.541981]} write_id=84 shard=S1 wait_for=[&#x27;n1&#x27;, &#x27;n3&#x27;] epoch=1 coord_epoch=1
+sent @ 1860 ms, dropped by partition({n1})</title></line>
+<path d='M427.3,376.0 l8,8 M435.3,376.0 l-8,8' stroke='#c53030' stroke-width='2'><title>#289 c1 -&gt; n1: put song={&#x27;id&#x27;: &#x27;5wdkKS3kWXBU9bklLVsAFs&#x27;, &#x27;name&#x27;: &#x27;Ilahi (Reprise)&#x27;, &#x27;artist&#x27;: &#x27;Pritam;Mohit Chauhan&#x27;, &#x27;genre&#x27;: &#x27;indian&#x27;, &#x27;vector&#x27;: [0.57665, 0.921, 0.278112, 0.650251, 0.541981]} write_id=84 shard=S1 wait_for=[&#x27;n1&#x27;, &#x27;n3&#x27;] epoch=1 coord_epoch=1
+sent @ 1860 ms, dropped by partition({n1})</title></path>
+<line x1='409.1' y1='440' x2='429.0' y2='200' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#281 c1 -&gt; n2: put song={&#x27;id&#x27;: &#x27;4CWP7Zw5iq6Pwy69xlhpvl&#x27;, &#x27;name&#x27;: &#x27;Hurts So Good - Slow + Reverb&#x27;, &#x27;artist&#x27;: &#x27;Astrid S&#x27;, &#x27;genre&#x27;: &#x27;house&#x27;, &#x27;vector&#x27;: [0.620305, 0.533, 0.056426, 0.289447, 0.390538]} write_id=81 shard=S2 wait_for=[&#x27;n2&#x27;, &#x27;n1&#x27;] epoch=1 coord_epoch=1
+sent @ 1800 ms, delivered @ 1865 ms (+65 ms)</title></line>
+<circle cx='429.0' cy='200' r='2.5' fill='#2b6cb0'/>
+<line x1='429.0' y1='200' x2='439.6' y2='140.0' stroke='#c53030' stroke-width='1.5' stroke-dasharray='4 3'><title>#290 n2 -&gt; n1: replicate shard=S2 epoch=1 entry={&#x27;seq&#x27;: 28, &#x27;op&#x27;: &#x27;put&#x27;, &#x27;song_id&#x27;: &#x27;4CWP7Zw5iq6Pwy69xlhpvl&#x27;, &#x27;vector&#x27;: [0.620305, 0.533, 0.056426, 0.289447, 0.390538]}
+sent @ 1865 ms, dropped by partition({n1})</title></line>
+<path d='M435.6,136.0 l8,8 M443.6,136.0 l-8,8' stroke='#c53030' stroke-width='2'><title>#290 n2 -&gt; n1: replicate shard=S2 epoch=1 entry={&#x27;seq&#x27;: 28, &#x27;op&#x27;: &#x27;put&#x27;, &#x27;song_id&#x27;: &#x27;4CWP7Zw5iq6Pwy69xlhpvl&#x27;, &#x27;vector&#x27;: [0.620305, 0.533, 0.056426, 0.289447, 0.390538]}
+sent @ 1865 ms, dropped by partition({n1})</title></path>
+<line x1='416.7' y1='320' x2='429.0' y2='440' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#287 n3 -&gt; c1: write_result write_id=73 shard=S3 status=ok
+sent @ 1825 ms, delivered @ 1865 ms (+40 ms)</title></line>
+<line x1='411.5' y1='320' x2='432.1' y2='440' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#283 n3 -&gt; c1: write_result write_id=74 shard=S3 status=ok
+sent @ 1808 ms, delivered @ 1875 ms (+67 ms)</title></line>
+<circle cx='433.6' cy='440' r='2.5' fill='#2b6cb0'/>
+<circle cx='439.7' cy='440' r='2.5' fill='#2b6cb0'/>
+<line x1='439.7' y1='440' x2='441.3' y2='380.0' stroke='#c53030' stroke-width='1.5' stroke-dasharray='4 3'><title>#292 c1 -&gt; n1: put song={&#x27;id&#x27;: &#x27;5Vzq5NlVAseTtN60KnN4X3&#x27;, &#x27;name&#x27;: &#x27;Palms Of Victory&#x27;, &#x27;artist&#x27;: &#x27;Ralph Stanley&#x27;, &#x27;genre&#x27;: &#x27;bluegrass&#x27;, &#x27;vector&#x27;: [0.427411, 0.474, 0.676707, 0.676382, 0.429778]} write_id=86 shard=S1 wait_for=[&#x27;n1&#x27;, &#x27;n3&#x27;] epoch=1 coord_epoch=1
+sent @ 1900 ms, dropped by partition({n1})</title></line>
+<path d='M437.3,376.0 l8,8 M445.3,376.0 l-8,8' stroke='#c53030' stroke-width='2'><title>#292 c1 -&gt; n1: put song={&#x27;id&#x27;: &#x27;5Vzq5NlVAseTtN60KnN4X3&#x27;, &#x27;name&#x27;: &#x27;Palms Of Victory&#x27;, &#x27;artist&#x27;: &#x27;Ralph Stanley&#x27;, &#x27;genre&#x27;: &#x27;bluegrass&#x27;, &#x27;vector&#x27;: [0.427411, 0.474, 0.676707, 0.676382, 0.429778]} write_id=86 shard=S1 wait_for=[&#x27;n1&#x27;, &#x27;n3&#x27;] epoch=1 coord_epoch=1
+sent @ 1900 ms, dropped by partition({n1})</title></path>
+<circle cx='445.8' cy='440' r='2.5' fill='#2b6cb0'/>
+<circle cx='452.0' cy='440' r='2.5' fill='#2b6cb0'/>
+<line x1='452.0' y1='440' x2='454.1' y2='380.0' stroke='#c53030' stroke-width='1.5' stroke-dasharray='4 3'><title>#294 c1 -&gt; n1: put song={&#x27;id&#x27;: &#x27;492wMRnTmFeTRAlAiW1tRn&#x27;, &#x27;name&#x27;: &quot;Sheryl I Love You - TP&#x27;s Something Here Mix&quot;, &#x27;artist&#x27;: &#x27;Terrence Parker&#x27;, &#x27;genre&#x27;: &#x27;detroit-techno&#x27;, &#x27;vector&#x27;: [0.864975, 0.658, 0.000331, 0.939698, 0.534236]} write_id=88 shard=S1 wait_for=[&#x27;n1&#x27;, &#x27;n3&#x27;] epoch=1 coord_epoch=1
+sent @ 1940 ms, dropped by partition({n1})</title></line>
+<path d='M450.1,376.0 l8,8 M458.1,376.0 l-8,8' stroke='#c53030' stroke-width='2'><title>#294 c1 -&gt; n1: put song={&#x27;id&#x27;: &#x27;492wMRnTmFeTRAlAiW1tRn&#x27;, &#x27;name&#x27;: &quot;Sheryl I Love You - TP&#x27;s Something Here Mix&quot;, &#x27;artist&#x27;: &#x27;Terrence Parker&#x27;, &#x27;genre&#x27;: &#x27;detroit-techno&#x27;, &#x27;vector&#x27;: [0.864975, 0.658, 0.000331, 0.939698, 0.534236]} write_id=88 shard=S1 wait_for=[&#x27;n1&#x27;, &#x27;n3&#x27;] epoch=1 coord_epoch=1
+sent @ 1940 ms, dropped by partition({n1})</title></path>
+<line x1='433.6' y1='440' x2='452.6' y2='200' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#291 c1 -&gt; n2: put song={&#x27;id&#x27;: &#x27;5DGSkCuKfU95P87QI3s6bu&#x27;, &#x27;name&#x27;: &#x27;Silent Skies&#x27;, &#x27;artist&#x27;: &#x27;Seven Lions;Karra&#x27;, &#x27;genre&#x27;: &#x27;dubstep&#x27;, &#x27;vector&#x27;: [0.440609, 0.788, 0.004367, 0.307538, 0.574799]} write_id=85 shard=S2 wait_for=[&#x27;n2&#x27;, &#x27;n1&#x27;] epoch=1 coord_epoch=1
+sent @ 1880 ms, delivered @ 1942 ms (+62 ms)</title></line>
+<circle cx='452.6' cy='200' r='2.5' fill='#2b6cb0'/>
+<line x1='452.6' y1='200' x2='460.6' y2='140.0' stroke='#c53030' stroke-width='1.5' stroke-dasharray='4 3'><title>#295 n2 -&gt; n1: replicate shard=S2 epoch=1 entry={&#x27;seq&#x27;: 29, &#x27;op&#x27;: &#x27;put&#x27;, &#x27;song_id&#x27;: &#x27;5DGSkCuKfU95P87QI3s6bu&#x27;, &#x27;vector&#x27;: [0.440609, 0.788, 0.004367, 0.307538, 0.574799]}
+sent @ 1942 ms, dropped by partition({n1})</title></line>
+<path d='M456.6,136.0 l8,8 M464.6,136.0 l-8,8' stroke='#c53030' stroke-width='2'><title>#295 n2 -&gt; n1: replicate shard=S2 epoch=1 entry={&#x27;seq&#x27;: 29, &#x27;op&#x27;: &#x27;put&#x27;, &#x27;song_id&#x27;: &#x27;5DGSkCuKfU95P87QI3s6bu&#x27;, &#x27;vector&#x27;: [0.440609, 0.788, 0.004367, 0.307538, 0.574799]}
+sent @ 1942 ms, dropped by partition({n1})</title></path>
+<circle cx='458.1' cy='440' r='2.5' fill='#2b6cb0'/>
+<line x1='445.8' y1='440' x2='462.4' y2='200' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#293 c1 -&gt; n2: put song={&#x27;id&#x27;: &#x27;0mLzs7HA6ERXy1RZuivjBO&#x27;, &#x27;name&#x27;: &#x27;Bury My Troubles&#x27;, &#x27;artist&#x27;: &#x27;Imelda May&#x27;, &#x27;genre&#x27;: &#x27;rockabilly&#x27;, &#x27;vector&#x27;: [0.809137, 0.562, 0.335341, 0.843216, 0.460304]} write_id=87 shard=S2 wait_for=[&#x27;n2&#x27;, &#x27;n1&#x27;] epoch=1 coord_epoch=1
+sent @ 1920 ms, delivered @ 1974 ms (+54 ms)</title></line>
+<circle cx='462.4' cy='200' r='2.5' fill='#2b6cb0'/>
+<line x1='462.4' y1='200' x2='469.0' y2='140.0' stroke='#c53030' stroke-width='1.5' stroke-dasharray='4 3'><title>#297 n2 -&gt; n1: replicate shard=S2 epoch=1 entry={&#x27;seq&#x27;: 30, &#x27;op&#x27;: &#x27;put&#x27;, &#x27;song_id&#x27;: &#x27;0mLzs7HA6ERXy1RZuivjBO&#x27;, &#x27;vector&#x27;: [0.809137, 0.562, 0.335341, 0.843216, 0.460304]}
+sent @ 1974 ms, dropped by partition({n1})</title></line>
+<path d='M465.0,136.0 l8,8 M473.0,136.0 l-8,8' stroke='#c53030' stroke-width='2'><title>#297 n2 -&gt; n1: replicate shard=S2 epoch=1 entry={&#x27;seq&#x27;: 30, &#x27;op&#x27;: &#x27;put&#x27;, &#x27;song_id&#x27;: &#x27;0mLzs7HA6ERXy1RZuivjBO&#x27;, &#x27;vector&#x27;: [0.809137, 0.562, 0.335341, 0.843216, 0.460304]}
+sent @ 1974 ms, dropped by partition({n1})</title></path>
+<circle cx='464.2' cy='440' r='2.5' fill='#2b6cb0'/>
+<line x1='464.2' y1='440' x2='467.6' y2='380.0' stroke='#c53030' stroke-width='1.5' stroke-dasharray='4 3'><title>#298 c1 -&gt; n1: put song={&#x27;id&#x27;: &#x27;1RV3TcbizOzPaNXBEwIsVS&#x27;, &#x27;name&#x27;: &#x27;Drifting Away&#x27;, &#x27;artist&#x27;: &#x27;Audien;Joe Jury&#x27;, &#x27;genre&#x27;: &#x27;progressive-house&#x27;, &#x27;vector&#x27;: [0.556345, 0.622, 0.210843, 0.174874, 0.525377]} write_id=90 shard=S1 wait_for=[&#x27;n1&#x27;, &#x27;n3&#x27;] epoch=1 coord_epoch=1
+sent @ 1980 ms, dropped by partition({n1})</title></line>
+<path d='M463.6,376.0 l8,8 M471.6,376.0 l-8,8' stroke='#c53030' stroke-width='2'><title>#298 c1 -&gt; n1: put song={&#x27;id&#x27;: &#x27;1RV3TcbizOzPaNXBEwIsVS&#x27;, &#x27;name&#x27;: &#x27;Drifting Away&#x27;, &#x27;artist&#x27;: &#x27;Audien;Joe Jury&#x27;, &#x27;genre&#x27;: &#x27;progressive-house&#x27;, &#x27;vector&#x27;: [0.556345, 0.622, 0.210843, 0.174874, 0.525377]} write_id=90 shard=S1 wait_for=[&#x27;n1&#x27;, &#x27;n3&#x27;] epoch=1 coord_epoch=1
+sent @ 1980 ms, dropped by partition({n1})</title></path>
+<line x1='458.1' y1='440' x2='469.1' y2='200' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#296 c1 -&gt; n2: put song={&#x27;id&#x27;: &#x27;6V2SKZhymLim16ri8A7K6h&#x27;, &#x27;name&#x27;: &#x27;Ungodly Hour&#x27;, &#x27;artist&#x27;: &#x27;The Fray&#x27;, &#x27;genre&#x27;: &#x27;piano&#x27;, &#x27;vector&#x27;: [0.571574, 0.274, 0.483936, 0.18392, 0.336637]} write_id=89 shard=S2 wait_for=[&#x27;n2&#x27;, &#x27;n1&#x27;] epoch=1 coord_epoch=1
+sent @ 1960 ms, delivered @ 1996 ms (+36 ms)</title></line>
+<circle cx='469.1' cy='200' r='2.5' fill='#2b6cb0'/>
+<line x1='469.1' y1='200' x2='480.3' y2='140.0' stroke='#c53030' stroke-width='1.5' stroke-dasharray='4 3'><title>#299 n2 -&gt; n1: replicate shard=S2 epoch=1 entry={&#x27;seq&#x27;: 31, &#x27;op&#x27;: &#x27;put&#x27;, &#x27;song_id&#x27;: &#x27;6V2SKZhymLim16ri8A7K6h&#x27;, &#x27;vector&#x27;: [0.571574, 0.274, 0.483936, 0.18392, 0.336637]}
+sent @ 1996 ms, dropped by partition({n1})</title></line>
+<path d='M476.3,136.0 l8,8 M484.3,136.0 l-8,8' stroke='#c53030' stroke-width='2'><title>#299 n2 -&gt; n1: replicate shard=S2 epoch=1 entry={&#x27;seq&#x27;: 31, &#x27;op&#x27;: &#x27;put&#x27;, &#x27;song_id&#x27;: &#x27;6V2SKZhymLim16ri8A7K6h&#x27;, &#x27;vector&#x27;: [0.571574, 0.274, 0.483936, 0.18392, 0.336637]}
+sent @ 1996 ms, dropped by partition({n1})</title></path>
+<circle cx='470.4' cy='440' r='2.5' fill='#2b6cb0'/>
+<line x1='470.4' y1='440' x2='473.3' y2='380.0' stroke='#c53030' stroke-width='1.5' stroke-dasharray='4 3'><title>#300 c1 -&gt; n1: put song={&#x27;id&#x27;: &#x27;07DUduE5T1kAlkIU7Hjv3Z&#x27;, &#x27;name&#x27;: &#x27;Dubi Dam Dam&#x27;, &#x27;artist&#x27;: &#x27;Pazoo;NoooN;Hello Ellie&#x27;, &#x27;genre&#x27;: &#x27;party&#x27;, &#x27;vector&#x27;: [0.718782, 0.928, 0.003313, 0.907538, 0.575341]} write_id=91 shard=S1 wait_for=[&#x27;n1&#x27;, &#x27;n3&#x27;] epoch=1 coord_epoch=1
+sent @ 2000 ms, dropped by partition({n1})</title></line>
+<path d='M469.3,376.0 l8,8 M477.3,376.0 l-8,8' stroke='#c53030' stroke-width='2'><title>#300 c1 -&gt; n1: put song={&#x27;id&#x27;: &#x27;07DUduE5T1kAlkIU7Hjv3Z&#x27;, &#x27;name&#x27;: &#x27;Dubi Dam Dam&#x27;, &#x27;artist&#x27;: &#x27;Pazoo;NoooN;Hello Ellie&#x27;, &#x27;genre&#x27;: &#x27;party&#x27;, &#x27;vector&#x27;: [0.718782, 0.928, 0.003313, 0.907538, 0.575341]} write_id=91 shard=S1 wait_for=[&#x27;n1&#x27;, &#x27;n3&#x27;] epoch=1 coord_epoch=1
+sent @ 2000 ms, dropped by partition({n1})</title></path>
+<circle cx='482.6' cy='440' r='2.5' fill='#2b6cb0'/>
+<circle cx='494.9' cy='440' r='2.5' fill='#2b6cb0'/>
+<line x1='482.6' y1='440' x2='499.2' y2='320' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#306 c1 -&gt; n3: put song={&#x27;id&#x27;: &#x27;31ozGHhggcfQ0bHJLArvG7&#x27;, &#x27;name&#x27;: &#x27;Pour la vie - Instrumental&#x27;, &#x27;artist&#x27;: &#x27;Lin-Manuel Miranda&#x27;, &#x27;genre&#x27;: &#x27;show-tunes&#x27;, &#x27;vector&#x27;: [0.499492, 0.38, 0.461847, 0.257286, 0.472273]} write_id=93 shard=S3 wait_for=[&#x27;n3&#x27;, &#x27;n2&#x27;] epoch=1 coord_epoch=1
+sent @ 2040 ms, delivered @ 2094 ms (+54 ms)</title></line>
+<circle cx='499.2' cy='320' r='2.5' fill='#2b6cb0'/>
+<circle cx='501.0' cy='440' r='2.5' fill='#2b6cb0'/>
+<line x1='499.2' y1='320' x2='508.7' y2='200' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#310 n3 -&gt; n2: replicate shard=S3 epoch=1 entry={&#x27;seq&#x27;: 24, &#x27;op&#x27;: &#x27;put&#x27;, &#x27;song_id&#x27;: &#x27;31ozGHhggcfQ0bHJLArvG7&#x27;, &#x27;vector&#x27;: [0.499492, 0.38, 0.461847, 0.257286, 0.472273]}
+sent @ 2094 ms, delivered @ 2125 ms (+31 ms)</title></line>
+<circle cx='508.7' cy='200' r='2.5' fill='#2b6cb0'/>
+<circle cx='513.3' cy='440' r='2.5' fill='#2b6cb0'/>
+<line x1='494.9' y1='440' x2='513.6' y2='320' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#309 c1 -&gt; n3: put song={&#x27;id&#x27;: &#x27;7wPG9nhX746x5qlnzjxl6J&#x27;, &#x27;name&#x27;: &#x27;キミを忘れないよ&#x27;, &#x27;artist&#x27;: &#x27;Sakurako Ohara&#x27;, &#x27;genre&#x27;: &#x27;j-idol&#x27;, &#x27;vector&#x27;: [0.450761, 0.674, 0.081928, 0.339698, 0.599366]} write_id=95 shard=S3 wait_for=[&#x27;n3&#x27;, &#x27;n2&#x27;] epoch=1 coord_epoch=1
+sent @ 2080 ms, delivered @ 2141 ms (+61 ms)</title></line>
+<circle cx='513.6' cy='320' r='2.5' fill='#2b6cb0'/>
+<line x1='501.0' y1='440' x2='516.3' y2='320' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#311 c1 -&gt; n3: put song={&#x27;id&#x27;: &#x27;7eL0pC73XR5EF940YEk79k&#x27;, &#x27;name&#x27;: &#x27;Mandrake&#x27;, &#x27;artist&#x27;: &#x27;Kyan&#x27;, &#x27;genre&#x27;: &#x27;funk&#x27;, &#x27;vector&#x27;: [0.897462, 0.77, 0.121486, 0.750754, 0.356364]} write_id=96 shard=S3 wait_for=[&#x27;n3&#x27;, &#x27;n2&#x27;] epoch=1 coord_epoch=1
+sent @ 2100 ms, delivered @ 2150 ms (+50 ms)</title></line>
+<circle cx='516.3' cy='320' r='2.5' fill='#2b6cb0'/>
+<circle cx='519.4' cy='440' r='2.5' fill='#2b6cb0'/>
+<circle cx='525.5' cy='440' r='2.5' fill='#2b6cb0'/>
+<line x1='516.3' y1='320' x2='525.8' y2='200' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#315 n3 -&gt; n2: replicate shard=S3 epoch=1 entry={&#x27;seq&#x27;: 26, &#x27;op&#x27;: &#x27;put&#x27;, &#x27;song_id&#x27;: &#x27;7eL0pC73XR5EF940YEk79k&#x27;, &#x27;vector&#x27;: [0.897462, 0.77, 0.121486, 0.750754, 0.356364]}
+sent @ 2150 ms, delivered @ 2181 ms (+31 ms)</title></line>
+<circle cx='525.8' cy='200' r='2.5' fill='#2b6cb0'/>
+<circle cx='525.8' cy='200' r='2.5' fill='#2b6cb0'/>
+<line x1='513.6' y1='320' x2='528.3' y2='200' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#314 n3 -&gt; n2: replicate shard=S3 epoch=1 entry={&#x27;seq&#x27;: 25, &#x27;op&#x27;: &#x27;put&#x27;, &#x27;song_id&#x27;: &#x27;7wPG9nhX746x5qlnzjxl6J&#x27;, &#x27;vector&#x27;: [0.450761, 0.674, 0.081928, 0.339698, 0.599366]}
+sent @ 2141 ms, delivered @ 2189 ms (+48 ms)</title></line>
+<circle cx='528.3' cy='200' r='2.5' fill='#2b6cb0'/>
+<line x1='508.7' y1='200' x2='529.8' y2='320' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#312 n2 -&gt; n3: replicate_ack shard=S3 seq=24
+sent @ 2125 ms, delivered @ 2194 ms (+69 ms)</title></line>
+<circle cx='529.8' cy='320' r='2.5' fill='#2b6cb0'/>
+<line x1='513.3' y1='440' x2='530.1' y2='320' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#313 c1 -&gt; n3: put song={&#x27;id&#x27;: &#x27;7DvR34weBiIehUpND2sN6O&#x27;, &#x27;name&#x27;: &#x27;Mind&#x27;, &#x27;artist&#x27;: &#x27;From Alfie&#x27;, &#x27;genre&#x27;: &#x27;sleep&#x27;, &#x27;vector&#x27;: [0.172589, 0.000603, 0.988956, 0.120603, 0.483815]} write_id=98 shard=S3 wait_for=[&#x27;n3&#x27;, &#x27;n2&#x27;] epoch=1 coord_epoch=1
+sent @ 2140 ms, delivered @ 2195 ms (+55 ms)</title></line>
+<circle cx='530.1' cy='320' r='2.5' fill='#2b6cb0'/>
+<line x1='519.4' y1='440' x2='531.6' y2='320' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#316 c1 -&gt; n3: put song={&#x27;id&#x27;: &#x27;0lx5rQiUNmW8fVWLgI8HlE&#x27;, &#x27;name&#x27;: &#x27;讓世界暫停一分鐘&#x27;, &#x27;artist&#x27;: &#x27;G.E.M.&#x27;, &#x27;genre&#x27;: &#x27;mandopop&#x27;, &#x27;vector&#x27;: [0.336041, 0.269, 0.860442, 0.076382, 0.611973]} write_id=99 shard=S3 wait_for=[&#x27;n3&#x27;, &#x27;n2&#x27;] epoch=1 coord_epoch=1
+sent @ 2160 ms, delivered @ 2200 ms (+40 ms)</title></line>
+<circle cx='531.6' cy='320' r='2.5' fill='#2b6cb0'/>
+<line x1='525.5' y1='440' x2='538.4' y2='200' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#317 c1 -&gt; n2: put song={&#x27;id&#x27;: &#x27;3vkQehpUmpIPXNeuQeFeDC&#x27;, &#x27;name&#x27;: &#x27;Never Leave Me&#x27;, &#x27;artist&#x27;: &#x27;Sarah Téibo&#x27;, &#x27;genre&#x27;: &#x27;afrobeat&#x27;, &#x27;vector&#x27;: [0.73401, 0.558, 0.345382, 0.549749, 0.42726]} write_id=100 shard=S2 wait_for=[&#x27;n2&#x27;] epoch=1 coord_epoch=1
+sent @ 2180 ms, delivered @ 2222 ms (+42 ms)</title></line>
+<circle cx='538.4' cy='200' r='2.5' fill='#2b6cb0'/>
+<line x1='538.4' y1='200' x2='545.0' y2='140.0' stroke='#c53030' stroke-width='1.5' stroke-dasharray='4 3'><title>#324 n2 -&gt; n1: replicate shard=S2 epoch=1 entry={&#x27;seq&#x27;: 32, &#x27;op&#x27;: &#x27;put&#x27;, &#x27;song_id&#x27;: &#x27;3vkQehpUmpIPXNeuQeFeDC&#x27;, &#x27;vector&#x27;: [0.73401, 0.558, 0.345382, 0.549749, 0.42726]}
+sent @ 2222 ms, dropped by partition({n1})</title></line>
+<path d='M541.0,136.0 l8,8 M549.0,136.0 l-8,8' stroke='#c53030' stroke-width='2'><title>#324 n2 -&gt; n1: replicate shard=S2 epoch=1 entry={&#x27;seq&#x27;: 32, &#x27;op&#x27;: &#x27;put&#x27;, &#x27;song_id&#x27;: &#x27;3vkQehpUmpIPXNeuQeFeDC&#x27;, &#x27;vector&#x27;: [0.73401, 0.558, 0.345382, 0.549749, 0.42726]}
+sent @ 2222 ms, dropped by partition({n1})</title></path>
+<circle cx='538.4' cy='200' r='2.5' fill='#2b6cb0'/>
+<line x1='525.8' y1='200' x2='541.1' y2='320' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#318 n2 -&gt; n3: catch_up shard=S3 epoch=1 last_seq=24
+sent @ 2181 ms, delivered @ 2231 ms (+50 ms)</title></line>
+<circle cx='541.1' cy='320' r='2.5' fill='#2b6cb0'/>
+<line x1='529.8' y1='320' x2='541.4' y2='440' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#321 n3 -&gt; c1: write_result write_id=93 shard=S3 status=ok
+sent @ 2194 ms, delivered @ 2232 ms (+38 ms)</title></line>
+<line x1='530.1' y1='320' x2='545.7' y2='200' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#322 n3 -&gt; n2: replicate shard=S3 epoch=1 entry={&#x27;seq&#x27;: 27, &#x27;op&#x27;: &#x27;put&#x27;, &#x27;song_id&#x27;: &#x27;7DvR34weBiIehUpND2sN6O&#x27;, &#x27;vector&#x27;: [0.172589, 0.000603, 0.988956, 0.120603, 0.483815]}
+sent @ 2195 ms, delivered @ 2246 ms (+51 ms)</title></line>
+<circle cx='545.7' cy='200' r='2.5' fill='#2b6cb0'/>
+<line x1='525.8' y1='200' x2='546.0' y2='320' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#319 n2 -&gt; n3: replicate_ack shard=S3 seq=24
+sent @ 2181 ms, delivered @ 2247 ms (+66 ms)</title></line>
+<line x1='531.6' y1='320' x2='549.1' y2='200' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#323 n3 -&gt; n2: replicate shard=S3 epoch=1 entry={&#x27;seq&#x27;: 28, &#x27;op&#x27;: &#x27;put&#x27;, &#x27;song_id&#x27;: &#x27;0lx5rQiUNmW8fVWLgI8HlE&#x27;, &#x27;vector&#x27;: [0.336041, 0.269, 0.860442, 0.076382, 0.611973]}
+sent @ 2200 ms, delivered @ 2257 ms (+57 ms)</title></line>
+<circle cx='549.1' cy='200' r='2.5' fill='#2b6cb0'/>
+<line x1='528.3' y1='200' x2='552.8' y2='320' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#320 n2 -&gt; n3: replicate_ack shard=S3 seq=26
+sent @ 2189 ms, delivered @ 2269 ms (+80 ms)</title></line>
+<circle cx='552.8' cy='320' r='2.5' fill='#2b6cb0'/>
+<circle cx='552.8' cy='320' r='2.5' fill='#2b6cb0'/>
+<line x1='538.4' y1='200' x2='552.8' y2='440' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#325 n2 -&gt; c1: write_result write_id=100 shard=S2 status=ok
+sent @ 2222 ms, delivered @ 2269 ms (+47 ms)</title></line>
+<line x1='545.7' y1='200' x2='556.8' y2='320' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#327 n2 -&gt; n3: replicate_ack shard=S3 seq=27
+sent @ 2246 ms, delivered @ 2282 ms (+36 ms)</title></line>
+<circle cx='556.8' cy='320' r='2.5' fill='#2b6cb0'/>
+<line x1='541.1' y1='320' x2='563.5' y2='200' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#326 n3 -&gt; n2: catch_up_reply shard=S3 epoch=1 entries=[{&#x27;seq&#x27;: 25, &#x27;op&#x27;: &#x27;put&#x27;, &#x27;song_id&#x27;: &#x27;7wPG9nhX746x5qlnzjxl6J&#x27;, &#x27;vector&#x27;: [0.450761, 0.674, 0.081928, 0.339698, 0.599366]}, {&#x27;seq&#x27;: 26, &#x27;op&#x27;: &#x27;put&#x27;, &#x27;song_id&#x27;: &#x27;7eL0pC73XR5EF940YEk79k&#x27;, &#x27;vector&#x27;: [0.897462, 0.77, 0.121486, 0.750754, 0.356364]}, {&#x27;seq&#x27;: 27, &#x27;op&#x27;: &#x27;put&#x27;, &#x27;song_id&#x27;: &#x27;7DvR34weBiIehUpND2sN6O&#x27;, &#x27;vector&#x27;: [0.172589, 0.000603, 0.988956, 0.120603, 0.483815]}, {&#x27;seq&#x27;: 28, &#x27;op&#x27;: &#x27;put&#x27;, &#x27;song_id&#x27;: &#x27;0lx5rQiUNmW8fVWLgI8HlE&#x27;, &#x27;vector&#x27;: [0.336041, 0.269, 0.860442, 0.076382, 0.611973]}] full=False
+sent @ 2231 ms, delivered @ 2304 ms (+73 ms)</title></line>
+<circle cx='563.5' cy='200' r='2.5' fill='#2b6cb0'/>
+<line x1='549.1' y1='200' x2='565.7' y2='320' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#328 n2 -&gt; n3: replicate_ack shard=S3 seq=28
+sent @ 2257 ms, delivered @ 2311 ms (+54 ms)</title></line>
+<circle cx='565.7' cy='320' r='2.5' fill='#2b6cb0'/>
+<line x1='552.8' y1='320' x2='568.7' y2='440' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#330 n3 -&gt; c1: write_result write_id=96 shard=S3 status=ok
+sent @ 2269 ms, delivered @ 2321 ms (+52 ms)</title></line>
+<line x1='552.8' y1='320' x2='572.7' y2='440' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#329 n3 -&gt; c1: write_result write_id=95 shard=S3 status=ok
+sent @ 2269 ms, delivered @ 2334 ms (+65 ms)</title></line>
+<line x1='556.8' y1='320' x2='579.1' y2='440' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#331 n3 -&gt; c1: write_result write_id=98 shard=S3 status=ok
+sent @ 2282 ms, delivered @ 2355 ms (+73 ms)</title></line>
+<line x1='563.5' y1='200' x2='583.1' y2='320' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#332 n2 -&gt; n3: replicate_ack shard=S3 seq=28
+sent @ 2304 ms, delivered @ 2368 ms (+64 ms)</title></line>
+<line x1='565.7' y1='320' x2='584.3' y2='440' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#333 n3 -&gt; c1: write_result write_id=99 shard=S3 status=ok
+sent @ 2311 ms, delivered @ 2372 ms (+61 ms)</title></line>
+<circle cx='776.8' cy='440' r='2.5' fill='#2b6cb0'/>
+<line x1='776.8' y1='440' x2='796.4' y2='320' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'><title>#344 c1 -&gt; n3: promote shard=S1 epoch=2 replicas=[&#x27;n1&#x27;] coord_epoch=1
+sent @ 3000 ms, delivered @ 3064 ms (+64 ms)</title></line>
+<circle cx='72.0' cy='440' r='4' fill='#2f855a'><title>700 ms: upload: さよなら秘密基地</title></circle>
+<circle cx='78.1' cy='440' r='4' fill='#2f855a'><title>720 ms: upload: Om Jai Jagdish Hare</title></circle>
+<circle cx='84.3' cy='440' r='4' fill='#2f855a'><title>740 ms: upload: Ketchup vs Mustard</title></circle>
+<circle cx='90.4' cy='440' r='4' fill='#2f855a'><title>760 ms: upload: Amsterdam</title></circle>
+<circle cx='96.5' cy='440' r='4' fill='#2f855a'><title>780 ms: upload: Punish My Love VIP</title></circle>
+<circle cx='102.6' cy='440' r='4' fill='#2f855a'><title>800 ms: upload: Salaam-E-Ishq</title></circle>
+<circle cx='108.8' cy='440' r='4' fill='#2f855a'><title>820 ms: upload: Blues Dance Raid</title></circle>
+<circle cx='114.9' cy='440' r='4' fill='#2f855a'><title>840 ms: upload: Nains de jardins</title></circle>
+<circle cx='121.0' cy='440' r='4' fill='#2f855a'><title>860 ms: upload: Llegará tu final</title></circle>
+<circle cx='127.2' cy='440' r='4' fill='#2f855a'><title>880 ms: upload: Cuartito Azul - Remasterizado</title></circle>
+<circle cx='133.3' cy='440' r='4' fill='#2f855a'><title>900 ms: upload: Freesol</title></circle>
+<circle cx='139.4' cy='440' r='4' fill='#2f855a'><title>920 ms: upload: Boobies6942069</title></circle>
+<circle cx='145.5' cy='440' r='4' fill='#2f855a'><title>940 ms: upload: Hi&#x27;ilawe</title></circle>
+<circle cx='151.7' cy='440' r='4' fill='#2f855a'><title>960 ms: upload: Notion</title></circle>
+<circle cx='157.8' cy='440' r='4' fill='#2f855a'><title>980 ms: upload: Ein Weihnachtslied, das dir gehört</title></circle>
+<circle cx='163.9' cy='440' r='4' fill='#2f855a'><title>1000 ms: upload: Infinite Beauty</title></circle>
+<text x='166.9' y='134.0' text-anchor='start' font-size='10' fill='#4a5568' class='dsl-lbl' style='font-style:italic;'><title>1000 ms: crashed</title>crashed</text>
+<circle cx='170.1' cy='440' r='4' fill='#2f855a'><title>1020 ms: upload: 180 Gram</title></circle>
+<circle cx='176.2' cy='440' r='4' fill='#2f855a'><title>1040 ms: upload: Für die Ewigkeit</title></circle>
+<circle cx='182.3' cy='440' r='4' fill='#2f855a'><title>1060 ms: upload: Dangerous</title></circle>
+<circle cx='188.4' cy='440' r='4' fill='#2f855a'><title>1080 ms: upload: Your Mind</title></circle>
+<circle cx='194.6' cy='440' r='4' fill='#2f855a'><title>1100 ms: upload: Best of Friends</title></circle>
+<circle cx='200.7' cy='440' r='4' fill='#2f855a'><title>1120 ms: upload: Pressure - Alesso Remix</title></circle>
+<circle cx='206.8' cy='440' r='4' fill='#2f855a'><title>1140 ms: upload: Me Tira Pra Dançar - Ao Vivo</title></circle>
+<circle cx='213.0' cy='440' r='4' fill='#2f855a'><title>1160 ms: upload: D.S.C.P</title></circle>
+<circle cx='219.1' cy='440' r='4' fill='#2f855a'><title>1180 ms: upload: 夢伴</title></circle>
+<circle cx='225.2' cy='440' r='4' fill='#2f855a'><title>1200 ms: upload: Chamaca</title></circle>
+<circle cx='231.3' cy='440' r='4' fill='#2f855a'><title>1220 ms: upload: ベルベットの詩</title></circle>
+<circle cx='237.5' cy='440' r='4' fill='#2f855a'><title>1240 ms: upload: Big Thunder With Rain</title></circle>
+<circle cx='243.6' cy='440' r='4' fill='#2f855a'><title>1260 ms: upload: The Cleaner - From Toy Story Midway Mania!</title></circle>
+<circle cx='249.7' cy='440' r='4' fill='#2f855a'><title>1280 ms: upload: I Don&#x27;t Like To Sleep Alone</title></circle>
+<circle cx='255.9' cy='440' r='4' fill='#2f855a'><title>1300 ms: upload: Goya No Machiawase</title></circle>
+<circle cx='262.0' cy='440' r='4' fill='#2f855a'><title>1320 ms: upload: Uma Estrela</title></circle>
+<circle cx='268.1' cy='440' r='4' fill='#2f855a'><title>1340 ms: upload: Fruit Loops</title></circle>
+<circle cx='274.2' cy='440' r='4' fill='#2f855a'><title>1360 ms: upload: Ácido - En Vivo</title></circle>
+<circle cx='280.4' cy='440' r='4' fill='#2f855a'><title>1380 ms: upload: The Robots - 2009 Remaster</title></circle>
+<circle cx='286.5' cy='440' r='4' fill='#2f855a'><title>1400 ms: upload: Thaïs / Acte Deux: Meditation</title></circle>
+<circle cx='292.6' cy='440' r='4' fill='#2f855a'><title>1420 ms: upload: Only You</title></circle>
+<circle cx='298.8' cy='440' r='4' fill='#2f855a'><title>1440 ms: upload: Mostra</title></circle>
+<circle cx='304.9' cy='440' r='4' fill='#2f855a'><title>1460 ms: upload: Temple of Light</title></circle>
+<circle cx='311.0' cy='440' r='4' fill='#2f855a'><title>1480 ms: upload: Ven Devórame Otra Vez</title></circle>
+<circle cx='317.1' cy='440' r='4' fill='#2f855a'><title>1500 ms: upload: Joko &amp; Klaas</title></circle>
+<circle cx='323.3' cy='440' r='4' fill='#2f855a'><title>1520 ms: upload: Aakasam Maaruthalli</title></circle>
+<circle cx='329.4' cy='440' r='4' fill='#2f855a'><title>1540 ms: upload: Bumbum Dela Mexe (feat. Mc Neto)</title></circle>
+<circle cx='335.5' cy='440' r='4' fill='#2f855a'><title>1560 ms: upload: Daryaa</title></circle>
+<circle cx='341.7' cy='440' r='4' fill='#2f855a'><title>1580 ms: upload: Come Softly To Me</title></circle>
+<circle cx='347.8' cy='440' r='4' fill='#2f855a'><title>1600 ms: upload: Herzblut</title></circle>
+<circle cx='353.9' cy='440' r='4' fill='#2f855a'><title>1620 ms: upload: Defect</title></circle>
+<circle cx='360.0' cy='440' r='4' fill='#2f855a'><title>1640 ms: upload: Zakochane Oczy</title></circle>
+<circle cx='366.2' cy='440' r='4' fill='#2f855a'><title>1660 ms: upload: Sweettalk my Heart</title></circle>
+<circle cx='372.3' cy='440' r='4' fill='#2f855a'><title>1680 ms: upload: The Christmas Song (Chestnuts Roasting On An Open Fire)</title></circle>
+<circle cx='378.4' cy='440' r='4' fill='#2f855a'><title>1700 ms: upload: Bewegtes weißes Rauschen vom Ozean</title></circle>
+<circle cx='384.6' cy='440' r='4' fill='#2f855a'><title>1720 ms: upload: What You Got</title></circle>
+<circle cx='390.7' cy='440' r='4' fill='#2f855a'><title>1740 ms: upload: Wayne County Hill Cop&#x27;s - Omar S Mix</title></circle>
+<circle cx='396.8' cy='440' r='4' fill='#2f855a'><title>1760 ms: upload: Blue Boi</title></circle>
+<circle cx='402.9' cy='440' r='4' fill='#2f855a'><title>1780 ms: upload: Naturalmente</title></circle>
+<circle cx='409.1' cy='440' r='4' fill='#2f855a'><title>1800 ms: upload: Hurts So Good - Slow + Reverb</title></circle>
+<circle cx='415.2' cy='440' r='4' fill='#2f855a'><title>1820 ms: upload: Schedule</title></circle>
+<circle cx='421.3' cy='440' r='4' fill='#2f855a'><title>1840 ms: upload: Dit Is Mijn Leven - Edit</title></circle>
+<circle cx='427.5' cy='440' r='4' fill='#2f855a'><title>1860 ms: upload: Ilahi (Reprise)</title></circle>
+<circle cx='433.6' cy='440' r='4' fill='#2f855a'><title>1880 ms: upload: Silent Skies</title></circle>
+<circle cx='439.7' cy='440' r='4' fill='#2f855a'><title>1900 ms: upload: Palms Of Victory</title></circle>
+<circle cx='445.8' cy='440' r='4' fill='#2f855a'><title>1920 ms: upload: Bury My Troubles</title></circle>
+<circle cx='452.0' cy='440' r='4' fill='#2f855a'><title>1940 ms: upload: Sheryl I Love You - TP&#x27;s Something Here Mix</title></circle>
+<circle cx='458.1' cy='440' r='4' fill='#2f855a'><title>1960 ms: upload: Ungodly Hour</title></circle>
+<circle cx='464.2' cy='440' r='4' fill='#2f855a'><title>1980 ms: upload: Drifting Away</title></circle>
+<circle cx='470.4' cy='440' r='4' fill='#2f855a'><title>2000 ms: upload: Dubi Dam Dam</title></circle>
+<text x='473.4' y='494.0' text-anchor='start' font-size='10' fill='#4a5568' class='dsl-lbl' style='font-style:italic;'><title>2000 ms: n1: alive -&gt; suspected</title>n1: alive -&gt; suspected</text>
+<circle cx='476.5' cy='440' r='4' fill='#2f855a'><title>2020 ms: upload: Crazy for You</title></circle>
+<circle cx='482.6' cy='440' r='4' fill='#2f855a'><title>2040 ms: upload: Pour la vie - Instrumental</title></circle>
+<circle cx='488.7' cy='440' r='4' fill='#2f855a'><title>2060 ms: upload: when things were awkward</title></circle>
+<circle cx='494.9' cy='440' r='4' fill='#2f855a'><title>2080 ms: upload: キミを忘れないよ</title></circle>
+<circle cx='501.0' cy='440' r='4' fill='#2f855a'><title>2100 ms: upload: Mandrake</title></circle>
+<circle cx='507.1' cy='440' r='4' fill='#2f855a'><title>2120 ms: upload: Sadystyczny Masowy Mord</title></circle>
+<circle cx='513.3' cy='440' r='4' fill='#2f855a'><title>2140 ms: upload: Mind</title></circle>
+<circle cx='519.4' cy='440' r='4' fill='#2f855a'><title>2160 ms: upload: 讓世界暫停一分鐘</title></circle>
+<circle cx='525.5' cy='440' r='4' fill='#2f855a'><title>2180 ms: upload: Never Leave Me</title></circle>
+<text x='779.8' y='494.0' text-anchor='start' font-size='10' fill='#4a5568' class='dsl-lbl' style='font-style:italic;'><title>3000 ms: n1: suspected -&gt; dead</title>n1: suspected -&gt; dead</text>
+<text x='779.8' y='494.0' text-anchor='start' font-size='10' fill='#4a5568' class='dsl-lbl' style='font-style:italic;'><title>3000 ms: S1: promote n3, epoch 2</title>S1: promote n3, epoch 2</text>
+<text x='799.4' y='374.0' text-anchor='start' font-size='10' fill='#4a5568' class='dsl-lbl' style='font-style:italic;'><title>3064 ms: S1: promoted to primary, epoch 2</title>S1: promoted to primary, epoch 2</text>
+</g>
+<line x1='72' y1='662' x2='98' y2='662' stroke='#2b6cb0' stroke-width='1.5' marker-end='url(#dsl4-deliver)'/>
+<text x='103.0' y='665.5' text-anchor='start' font-size='10' fill='#2b6cb0' class='dsl-lbl' style=''>delivered</text>
+<line x1='176.8' y1='662' x2='202.8' y2='662' stroke='#dd6b20' stroke-width='1.5' marker-end='url(#dsl4-duplicate)'/>
+<text x='207.8' y='665.5' text-anchor='start' font-size='10' fill='#dd6b20' class='dsl-lbl' style=''>duplicate</text>
+<g><line x1='281.6' y1='662' x2='299.6' y2='662' stroke='#c53030' stroke-width='1.5' stroke-dasharray='4 3'/><path d='M296.6,658 l8,8 M304.6,658 l-8,8' stroke='#c53030' stroke-width='2'/></g>
+<text x='312.6' y='665.5' text-anchor='start' font-size='10' fill='#c53030' class='dsl-lbl' style=''>dropped</text>
+<circle cx='374.0' cy='662' r='4' fill='#2f855a' transform='translate(4,0)'/>
+<text x='387.0' y='665.5' text-anchor='start' font-size='10' fill='#2f855a' class='dsl-lbl' style=''>client request</text>
+<line x1='491.8' y1='662' x2='517.8' y2='662' stroke='#805ad5' stroke-dasharray='2 3'/>
+<text x='522.8' y='665.5' text-anchor='start' font-size='10' fill='#805ad5' class='dsl-lbl' style=''>timer</text>
+<text x='571.8' y='665.5' font-size='10' fill='#1a202c'>x=1</text>
+<text x='596.8' y='665.5' text-anchor='start' font-size='10' fill='#1a202c' class='dsl-lbl' style=''>node state</text>
+<text x='676.8' y='665.5' font-size='10' fill='#4a5568' style='font-style:italic'>note</text>
+<text x='703.8' y='665.5' text-anchor='start' font-size='10' fill='#4a5568' class='dsl-lbl' style=''>note</text>
+</svg>
