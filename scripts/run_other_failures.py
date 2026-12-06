@@ -12,6 +12,7 @@ from pathlib import Path
 from scripts.run_crash import RESULTS_DIR, run_phase
 from src.cluster_setup import build_cluster
 from src.faults import lose_messages, remove_fault, slow_down
+from src.logs import save_run
 
 SCENARIOS = [  # (name, how to cause the failure)
     ("slow_n2", lambda cluster: slow_down(cluster, "n2", 600)),
@@ -43,7 +44,7 @@ def run_scenario(songs, queries, name, cause_failure):
     after = run_phase(cluster, queries)
 
     RESULTS_DIR.mkdir(exist_ok=True)
-    cluster.scheduler.trace.save_viewer(RESULTS_DIR / f"{name}.html")
+    save_run(cluster, name)
     return before, during, after
 
 

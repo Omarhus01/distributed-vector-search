@@ -12,6 +12,7 @@ from pathlib import Path
 from src.cluster_setup import build_cluster
 from src.faults import crash, recover
 from src.metrics import recall_at_k
+from src.logs import save_run
 
 K = 5
 GAP_MS = 300
@@ -79,7 +80,7 @@ def run_scenario(songs, queries, replication_factor, crashed_nodes):
 
     name = f"crash_{replication_factor}_copies_{'_'.join(crashed_nodes)}_down"
     RESULTS_DIR.mkdir(exist_ok=True)
-    cluster.scheduler.trace.save_viewer(RESULTS_DIR / f"{name}.html")
+    save_run(cluster, name)
     return before, during, after
 
 

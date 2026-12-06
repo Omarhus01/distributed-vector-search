@@ -17,6 +17,7 @@ from pathlib import Path
 from src.cluster_setup import build_cluster
 from src.coordinator import shard_for
 from src.faults import crash, recover
+from src.logs import save_run
 
 RESULTS_DIR = Path("results")
 CLIENT_WAIT_MS = 1100  # a bit longer than the coordinator's timeouts
@@ -53,7 +54,7 @@ def primary_crash(songs, uploads):
     print(f"   n1 S1: {old.brief_state()['S1']}")
     print(f"   n3 S1: {new.brief_state()['S1']}")
     print(f"   n1 holds every S1 song n3 holds: {old.shards['S1'] == new.shards['S1']}")
-    cluster.scheduler.trace.save_viewer(RESULTS_DIR / "failover_primary.html")
+    save_run(cluster, "failover_primary")
 
 
 def coordinator_crash(songs, uploads, queries):
@@ -106,7 +107,7 @@ def coordinator_crash(songs, uploads, queries):
     for outcome, count in sorted(outcomes.items()):
         print(f"   {outcome}: {count}")
     print(f"   c2: {cluster.standby.brief_state()['role']}")
-    cluster.scheduler.trace.save_viewer(RESULTS_DIR / "failover_coordinator.html")
+    save_run(cluster, "failover_coordinator")
 
 
 def main():

@@ -7,6 +7,7 @@ from pathlib import Path
 
 from src.cluster_setup import build_cluster
 from src.metrics import recall_at_k
+from src.logs import save_run
 
 K = 5
 GAP_MS = 300  # time between queries
@@ -36,7 +37,7 @@ def main():
     print(f"recall@{K}: {sum(recalls) / len(recalls):.2f} over {len(recalls)} queries")
 
     RESULTS_DIR.mkdir(exist_ok=True)
-    viewer = cluster.scheduler.trace.save_viewer(RESULTS_DIR / "first_run.html")
+    viewer = save_run(cluster, "first_run")
     print(f"viewer saved to {viewer}")
 
 

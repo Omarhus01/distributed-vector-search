@@ -13,6 +13,7 @@ from pathlib import Path
 from src.cluster_setup import build_cluster
 from src.coordinator import shard_for
 from src.faults import crash
+from src.logs import save_run
 
 N_UPLOADS = 100
 FIRST_UPLOAD_MS = 200
@@ -73,7 +74,7 @@ def main():
             statuses.update(cluster.coordinator.finished_writes.values())
             lost += count_lost(cluster, writes)
             if seed == SEEDS[0]:
-                cluster.scheduler.trace.save_viewer(RESULTS_DIR / f"writes_{ack_mode}.html")
+                save_run(cluster, f"writes_{ack_mode}")
         print(f"{ack_mode:<6} {statuses['ok']:>5} {statuses['timeout']:>8} {statuses['retry_later']:>12} "
               f"{lost:>5} {lost / len(SEEDS):>13.1f}")
         print(f"viewers saved to {RESULTS_DIR}/writes_async.html and writes_sync.html")
