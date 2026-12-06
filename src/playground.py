@@ -5,15 +5,16 @@ one or two lines. Simulated time only moves when a helper waits, so add_song,
 delete_song and search wait until their answer is back before returning.
 """
 import json
-import tempfile
 from html import escape
 from pathlib import Path
+import warnings
 
 import pandas as pd
 
 from src import faults
 from src.cluster_setup import build_cluster
 from src.coordinator import shard_for
+from src.viewer import viewer_html
 
 DATA_DIR = Path(__file__).resolve().parent.parent / "data"
 STEP_MS = 5        # how far time moves per step while waiting for an answer
@@ -170,10 +171,8 @@ def status(cluster):
                           for shard, nodes in coordinator.shard_map.items()}}
 
 
-def show_viewer(cluster, height=650):
-    """Show the dslabs viewer for everything that happened so far, inside the notebook."""
+def show_viewer(cluster, height=900):
+    """Show the viewer for everything that happened so far, inside the notebook."""
     from IPython.display import HTML, display
-    path = Path(tempfile.mkdtemp()) / "viewer.html"
-    cluster.scheduler.trace.save_viewer(path)
-    page = escape(path.read_text(), quote=True)
+    page = escape(viewer_html(cluster.scheduler.trace, "What happened in your cluster so far"), quote=True)
     display(HTML(f'<iframe srcdoc="{page}" style="width:100%;height:{height}px;border:0"></iframe>'))

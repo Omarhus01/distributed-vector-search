@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>__TITLE__</title>
+<style>
+  :root { --ink:#1a202c; --muted:#718096; --line:#e2e8f0; --panel:#f7fafc; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:-apple-system,"Segoe UI",Helvetica,Arial,sans-serif; color:var(--ink); background:#fff; font-size:14px; }
+  header { padding:12px 18px 6px; }
+  h1 { font-size:17px; margin:0 0 6px; }
+  #banner { display:flex; gap:8px; flex-wrap:wrap; min-height:26px; }
+  .chip { padding:3px 10px; border-radius:12px; font-size:12px; font-weight:600; }
+  .chip.ok { background:#f0fff4; color:#276749; }
+  .chip.down { background:#1a202c; color:#fff; }
+  .chip.slow { background:#feebc8; color:#9c4221; }
+  .chip.loss { background:#fefcbf; color:#744210; }
+  .chip.lead { background:#bee3f8; color:#2a4365; }
+  main { display:flex; gap:12px; padding:0 18px; }
+  #stage { flex:1; min-width:0; }
+  svg { width:100%; height:auto; display:block; }
+  aside { width:300px; flex:none; display:flex; flex-direction:column; gap:10px; }
+  .box { background:var(--panel); border:1px solid var(--line); border-radius:8px; }
+  .box h2 { font-size:12px; text-transform:uppercase; letter-spacing:.04em; color:var(--muted); margin:0; padding:8px 12px; border-bottom:1px solid var(--line); }
+  #events { list-style:none; margin:0; padding:4px 0; max-height:330px; overflow-y:auto; font-size:12px; }
+  #events li { padding:3px 12px; cursor:pointer; color:#a0aec0; display:flex; gap:8px; }
+  #events li.past { color:var(--ink); }
+  #events li.now { background:#ebf8ff; }
+  #events li .t { width:68px; text-align:right; flex:none; color:var(--muted); font-variant-numeric:tabular-nums; }
+  #details { padding:8px 12px; font-size:12px; line-height:1.5; min-height:70px; }
+  #legend { padding:8px 12px; font-size:12px; display:grid; grid-template-columns:1fr 1fr; gap:4px 10px; }
+  .sw { display:inline-block; width:10px; height:10px; border-radius:50%; margin-right:6px; vertical-align:-1px; }
+  footer { padding:8px 18px 14px; }
+  #controls { display:flex; align-items:center; gap:10px; flex-wrap:wrap; font-size:13px; }
+  button { font:inherit; padding:4px 12px; border:1px solid #cbd5e0; background:#fff; border-radius:6px; cursor:pointer; }
+  button:hover { background:#edf2f7; }
+  #clock { font-variant-numeric:tabular-nums; font-weight:600; width:90px; }
+  #track { position:relative; height:34px; margin-top:8px; }
+  #slider { width:100%; margin:0; position:absolute; top:14px; }
+  .mark { position:absolute; top:0; width:2px; height:12px; transform:translateX(-1px); cursor:pointer; }
+  .mark:hover::after { content:attr(data-label); position:absolute; bottom:14px; left:4px; white-space:nowrap; background:#1a202c; color:#fff; font-size:11px; padding:2px 6px; border-radius:4px; }
+  label { color:var(--muted); display:flex; align-items:center; gap:4px; }
+  .node-name { font-weight:700; font-size:17px; }
+  .node-line { font-size:10.5px; fill:#4a5568; }
+  .msg-label { font-size:10px; paint-order:stroke; stroke:#fff; stroke-width:3px; }
+  #tip { position:fixed; display:none; pointer-events:none; background:#1a202c; color:#fff; font-size:12px; line-height:1.45;
+         padding:8px 10px; border-radius:6px; max-width:340px; z-index:10; box-shadow:0 4px 12px rgba(0,0,0,.2); }
+  #details .k { color:var(--muted); }
+</style>
+</head>
+<body>
+<header>
+  <h1 id="title"></h1>
+  <div id="banner"></div>
+</header>
+<main>
+  <div id="stage"><svg id="svg" viewBox="0 0 900 585"></svg></div>
+  <aside>
+    <div class="box"><h2>What happened</h2><ul id="events"></ul></div>
+    <div class="box"><h2>Selected node or message</h2><div id="details">Click a node to see its shards, or a moving message to pause and read it.</div></div>
+    <div class="box"><h2>Legend</h2><div id="legend"></div></div>
+  </aside>
+</main>
+<div id="tip"></div>
+<footer>
+  <div id="controls">
+    <button id="play">Play</button>
+    <button id="back">&larr; Previous event</button>
+    <button id="next">Next event &rarr;</button>
+    <span id="clock">0 ms</span>
+    <label>speed <select id="speed"><option value="0.01">0.01x</option><option value="0.02" selected>0.02x</option><option value="0.05">0.05x</option><option value="0.1">0.1x</option><option value="0.25">0.25x</option><option value="0.5">0.5x</option><option value="1">1x</option><option value="2">2x</option></select></label>
+    <label><input type="checkbox" id="beats" checked> heartbeats</label>
+    <label><input type="checkbox" id="labels"> message names</label>
+    <label><input type="checkbox" id="requests"> client requests in the list</label>
+  </div>
+  <div id="track"><input type="range" id="slider" min="0" step="1"></div>
+</footer>
+<script>
+const DATA = __DATA__;
+const run = DATA.run, END = run.end_ms;
+const NS = "http://www.w3.org/2000/svg";
+const $ = id => document.getElementById(id);
+const POS = { c1:[300,100], c2:[600,100], n1:[150,390], n2:[450,465], n3:[750,390] };
+const R = 62;
+const KIND_COLOR = DATA.kind_colors, KINDS = DATA.kinds;
+const SEEN = { alive:"#38a169", suspected:"#ed8936", dead:"#e53e3e", "no coordinator":"#cbd5e0", standby:"#a0aec0", active:"#3182ce" };
+const SEEN_WORD = { alive:"seen as alive", suspected:"suspected", dead:"seen as dead", "no coordinator":"no coordinator in charge", standby:"standby", active:"in charge" };
+const DROP = "#e53e3e";
+
+// ---------- precompute ----------
+const msgs = new Map();
+for (const e of run.events) {
+  if (e.kind === "send") msgs.set(e.msg_id, { id:e.msg_id, frm:e.frm, to:e.to, msg:e.msg, t0:e.t_ms, t1:null, dropped:null });
+  else if (e.kind === "deliver") { const m = msgs.get(e.msg_id); if (m && m.t1 === null) m.t1 = e.t_ms; }
+  else if (e.kind === "drop") { const m = msgs.get(e.msg_id); if (m) { m.dropped = e.rule; m.t1 = e.t_ms + e.delay_ms; } }
+}
+const messages = [...msgs.values()].filter(m => m.t1 !== null);
+const kindOf = m => KINDS[m.msg.type] || "failover and catch-up";
+const states = {}; for (const n of run.nodes) states[n] = [];
+for (const e of run.events) if (e.kind === "state") states[e.node].push(e);
+const allNotes = run.events.filter(e => e.kind === "note" || e.kind === "client");
+let notes = allNotes.filter(e => e.kind === "note");
+
+function stateAt(node, t) { let s = null; for (const e of states[node]) { if (e.t_ms <= t) s = e.state; else break; } return s || {}; }
+function pieceAt(pieces, t) { for (const p of pieces) if (p[0] <= t && t < p[1]) return p[2]; return pieces.length ? pieces[pieces.length - 1][2] : null; }
+function silence(node, t) {
+  const list = DATA.pongs[node] || []; let last = null;
+  for (const x of list) { if (x <= t) last = x; else break; }
+  return last === null ? 0 : t - last;
+}
+const songName = id => (DATA.names && DATA.names[id]) || id;
+const short = text => text.length > 28 ? text.slice(0, 27) + "…" : text;
+function describe(m) {
+  const x = m.msg, t = x.type;
+  if (t === "search") return `search ${x.shard}`;
+  if (t === "results") return `results ${x.shard}: ${(x.hits || []).length} songs`;
+  if (t === "put") return `upload: ${songName(x.song && x.song.id)}`;
+  if (t === "delete") return `delete: ${songName(x.song_id)}`;
+  if (t === "write_result") return `upload ${x.status || "result"} (${x.shard})`;
+  if (t === "replicate") return `replicate ${x.shard} seq ${x.entry ? x.entry.seq : ""}: ${songName(x.entry && x.entry.song_id)}`;
+  if (t === "replicate_ack") return `ack ${x.shard} seq ${x.seq}`;
+  if (t === "promote") return `promote ${x.shard} epoch ${x.epoch}`;
+  if (t === "follow") return `follow ${x.primary} for ${x.shard}`;
+  if (t === "catch_up") return `catch up ${x.shard} after seq ${x.last_seq}`;
+  if (t === "catch_up_reply") return `catch-up ${x.shard}: ${(x.entries || []).length} writes`;
+  return t.replace("_", " ");
+}
+const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;");
+function details(m) {
+  const x = m.msg, rows = [];
+  const add = (k, v) => { if (v !== undefined && v !== null && v !== "") rows.push(`<span class="k">${k}:</span> ${esc(v)}`); };
+  add("message", describe(m));
+  add("from → to", `${m.frm} → ${m.to}`);
+  add("sent at", `${m.t0} ms`);
+  add(m.dropped ? "dropped by" : "arrives at", m.dropped ? m.dropped : `${m.t1} ms (took ${m.t1 - m.t0} ms)`);
+  add("shard", x.shard); add("epoch", x.epoch); add("coordinator epoch", x.coord_epoch);
+  add("query id", x.query_id); add("write id", x.write_id); add("status", x.status); add("role", x.role);
+  if (x.song) { add("song", `${songName(x.song.id)} (${x.song.id})`); add("vector", (x.song.vector || []).join(", ")); }
+  if (x.entry) { add("seq", x.entry.seq); add("operation", x.entry.op); add("song", `${songName(x.entry.song_id)} (${x.entry.song_id})`); }
+  if (x.seq !== undefined) add("seq", x.seq);
+  if (x.last_seq !== undefined) add("last seq it has", x.last_seq);
+  if (x.wait_for) add("waits for", x.wait_for.join(", "));
+  if (x.replicas) add("replicas", x.replicas.join(", "));
+  if (x.primary) add("new primary", x.primary);
+  if (x.vector && !x.song) add("query vector", x.vector.join(", "));
+  if (x.k) add("k", x.k);
+  if (x.hits) rows.push(`<span class="k">top ${x.hits.length}:</span><br>` +
+    x.hits.map(([id, d], i) => `&nbsp;&nbsp;${i + 1}. ${esc(songName(id))} <span class="k">(${d.toFixed(3)})</span>`).join("<br>"));
+  if (x.entries) rows.push(`<span class="k">writes sent:</span><br>` +
+    x.entries.slice(0, 8).map(e => `&nbsp;&nbsp;seq ${e.seq} ${e.op}: ${esc(songName(e.song_id))}`).join("<br>") +
+    (x.entries.length > 8 ? `<br>&nbsp;&nbsp;… and ${x.entries.length - 8} more` : ""));
+  return rows.join("<br>");
+}
+
+// ---------- drawing ----------
+const svg = $("svg");
+function el(tag, attrs, parent) { const n = document.createElementNS(NS, tag); for (const k in attrs) n.setAttribute(k, attrs[k]); (parent || svg).appendChild(n); return n; }
+const linkLayer = el("g", {}), nodeLayer = el("g", {}), msgLayer = el("g", {});
+for (const a of run.nodes) for (const b of run.nodes) if (a < b) el("line", { x1:POS[a][0], y1:POS[a][1], x2:POS[b][0], y2:POS[b][1], stroke:"#edf2f7", "stroke-width":2 }, linkLayer);
+
+const nodeEls = {};
+for (const n of run.nodes) {
+  const [x, y] = POS[n], g = el("g", { transform:`translate(${x},${y})`, style:"cursor:pointer" }, nodeLayer);
+  const halo = el("circle", { r:R + 15, fill:"none", stroke:"#dd6b20", "stroke-width":6, "stroke-dasharray":"6 5", opacity:0 }, g);
+  const ring = el("circle", { r:R + 6, fill:"none", stroke:"#38a169", "stroke-width":6 }, g);
+  const arc = el("path", { fill:"none", stroke:"#e53e3e", "stroke-width":6, "stroke-linecap":"round", opacity:.9 }, g);
+  const body = el("circle", { r:R, fill:"#fff", stroke:n[0] === "c" ? "#3182ce" : "#4a5568", "stroke-width":2 }, g);
+  const name = el("text", { y:-22, "text-anchor":"middle", class:"node-name" }, g); name.textContent = n;
+  const l1 = el("text", { y:-3, "text-anchor":"middle", class:"node-line" }, g);
+  const l2 = el("text", { y:12, "text-anchor":"middle", class:"node-line" }, g);
+  const l3 = el("text", { y:27, "text-anchor":"middle", class:"node-line" }, g);
+  const seenTxt = el("text", { y:R + 34, "text-anchor":"middle", "font-size":11, "font-weight":600 }, g);
+  const cross = el("g", { opacity:0 }, g);
+  el("line", { x1:-30, y1:-30, x2:30, y2:30, stroke:"#e53e3e", "stroke-width":7, "stroke-linecap":"round" }, cross);
+  el("line", { x1:30, y1:-30, x2:-30, y2:30, stroke:"#e53e3e", "stroke-width":7, "stroke-linecap":"round" }, cross);
+  g.addEventListener("click", () => { selected = n; selectedMsg = null; render(); });
+  nodeEls[n] = { halo, ring, arc, body, l1, l2, l3, seenTxt, cross };
+}
+function arcPath(frac) {
+  if (frac <= 0) return "";
+  const r = R + 6, a = Math.min(frac, 0.999) * 2 * Math.PI;
+  const x = r * Math.sin(a), y = -r * Math.cos(a);
+  return `M 0 ${-r} A ${r} ${r} 0 ${a > Math.PI ? 1 : 0} 1 ${x} ${y}`;
+}
+function nodeLines(n, s) {
+  if (n[0] === "c") return [s.role || "", s.down && s.down !== "none" ? `down: ${s.down}` : "", ""];
+  const lines = Object.entries(s).map(([shard, v]) => {
+    const p = String(v).split(","); return `${shard} ${p[0]} (${(p[1] || "").trim().replace(" songs", "")})`;
+  });
+  return [lines[0] || "", lines[1] || "", lines[2] || ""];
+}
+
+let t = 0, playing = false, selected = null, selectedMsg = null, last = null, dots = [];
+const slider = $("slider"); slider.max = END;
+
+function render() {
+  slider.value = t; $("clock").textContent = `${Math.round(t)} ms`;
+  const beats = $("beats").checked, labels = $("labels").checked;
+  // nodes
+  for (const n of run.nodes) {
+    const E = nodeEls[n], really = pieceAt(DATA.really[n], t), seen = pieceAt(DATA.seen[n], t);
+    const s = stateAt(n, t), [a, b, c] = nodeLines(n, s);
+    E.l1.textContent = a; E.l2.textContent = b; E.l3.textContent = c;
+    const down = really === "crashed";
+    E.body.setAttribute("fill", down ? "#e2e8f0" : "#fff");
+    E.cross.setAttribute("opacity", down ? 0.85 : 0);
+    E.halo.setAttribute("opacity", really === "slowed" ? 1 : 0);
+    E.ring.setAttribute("stroke", SEEN[seen] || "#38a169");
+    E.seenTxt.textContent = n === "c2" ? (seen === "active" ? "in charge" : "on standby")
+      : n === "c1" ? `c2 sees it as ${seen}` : (SEEN_WORD[seen] || "");
+    E.seenTxt.setAttribute("fill", SEEN[seen] || "#38a169");
+    const watched = n !== "c2" && (seen === "alive" || seen === "suspected");
+    const frac = watched ? silence(n, t) / DATA.dead_ms : 0;
+    E.arc.setAttribute("d", arcPath(frac));
+    E.arc.setAttribute("stroke", frac < 0.5 ? "#718096" : frac < 1 ? "#dd6b20" : "#e53e3e");
+  }
+  // messages
+  msgLayer.innerHTML = ""; dots = [];
+  for (const m of messages) {
+    const isBeat = m.msg.type === "ping" || m.msg.type === "pong";
+    if (isBeat && !beats) continue;
+    const fade = m.dropped ? 350 : 0;
+    if (t < m.t0 || t > m.t1 + fade) continue;
+    const [x1, y1] = POS[m.frm], [x2, y2] = POS[m.to];
+    let f = (t - m.t0) / Math.max(m.t1 - m.t0, 1);
+    if (m.dropped) {
+      const stop = 0.5, ff = Math.min(f, stop), x = x1 + (x2 - x1) * ff, y = y1 + (y2 - y1) * ff;
+      dots.push({ x, y, m });
+      if (f < stop) {
+        el("circle", { cx:x, cy:y, r:isBeat ? 4 : 7, fill:KIND_COLOR[kindOf(m)], opacity:isBeat ? .6 : 1 }, msgLayer);
+      } else {
+        const o = Math.max(0, 1 - (t - (m.t0 + (m.t1 - m.t0) * stop)) / (fade + (m.t1 - m.t0) * stop));
+        const g = el("g", { opacity:o.toFixed(2) }, msgLayer);
+        el("line", { x1:x - 8, y1:y - 8, x2:x + 8, y2:y + 8, stroke:DROP, "stroke-width":3.5 }, g);
+        el("line", { x1:x + 8, y1:y - 8, x2:x - 8, y2:y + 8, stroke:DROP, "stroke-width":3.5 }, g);
+        if (labels) { const tx = el("text", { x:x + 11, y:y - 8, class:"msg-label", fill:DROP }, g); tx.textContent = `${short(describe(m))} dropped`; }
+      }
+      continue;
+    }
+    f = Math.min(1, Math.max(0, f));
+    const x = x1 + (x2 - x1) * f, y = y1 + (y2 - y1) * f;
+    dots.push({ x, y, m });
+    const picked = selectedMsg === m;
+    el("circle", { cx:x, cy:y, r:isBeat ? 4 : 7, fill:KIND_COLOR[kindOf(m)], opacity:isBeat ? .55 : 1,
+                   stroke:picked ? "#1a202c" : "none", "stroke-width":picked ? 3 : 0 }, msgLayer);
+    if (labels && !isBeat) { const tx = el("text", { x:x + 10, y:y - 8, class:"msg-label", fill:KIND_COLOR[kindOf(m)] }, msgLayer); tx.textContent = short(describe(m)); }
+  }
+  // banner
+  const chips = [];
+  for (const n of run.nodes) {
+    const really = pieceAt(DATA.really[n], t);
+    if (really === "crashed") chips.push(["down", `${n} is down`]);
+    if (really === "slowed") chips.push(["slow", `${n} is slowed by ${DATA.slow_ms[n] || "?"} ms`]);
+  }
+  for (const [a, b, label] of DATA.faults) if (a <= t && t < b) chips.push(["loss", `${label} lost`]);
+  if (pieceAt(DATA.seen.c2, t) === "active") chips.push(["lead", "c2 is in charge"]);
+  if (!chips.length) chips.push(["ok", "no faults right now"]);
+  $("banner").innerHTML = chips.map(([k, s]) => `<span class="chip ${k}">${s}</span>`).join("");
+  // event list
+  const items = $("events").children; let current = null;
+  for (let i = 0; i < notes.length && i < items.length; i++) {
+    const past = notes[i].t_ms <= t; items[i].classList.toggle("past", past);
+    items[i].classList.remove("now"); if (past) current = items[i];
+  }
+  if (current) { current.classList.add("now"); if (current !== last) { current.scrollIntoView({ block:"nearest" }); last = current; } }
+  // details
+  if (selectedMsg) {
+    $("details").innerHTML = details(selectedMsg);
+  } else if (selected) {
+    const s = stateAt(selected, t), really = pieceAt(DATA.really[selected], t), seen = pieceAt(DATA.seen[selected], t);
+    $("details").innerHTML = `<b>${selected}</b> · really ${really}${selected === "c2" ? "" : ` · ${SEEN_WORD[seen] || seen}`}<br>` +
+      Object.entries(s).map(([k, v]) => `${k}: ${v}`).join("<br>");
+  }
+}
+
+// ---------- side panels ----------
+function plain(e) {
+  if (e.kind === "client") return `client asks ${e.node}: ${e.text}`;
+  const x = e.text;
+  let m = x.match(/^(\w+): (\w+) -> (\w+)$/);
+  if (m) return `${e.node} now sees ${m[1]} as ${m[3]}`;
+  if (x === "crashed") return `${e.node} crashes`;
+  if (x === "recovered") return `${e.node} comes back`;
+  if (x.startsWith("fault removed")) return `fault removed: ${x.split(": ")[1]}`;
+  return `${e.node}: ${x}`;
+}
+const KEY = /crash|recover|promot|demot|taking over|dead|suspected|slowed|loses|removed/;
+function fillEvents() {
+  notes = $("requests").checked ? allNotes : allNotes.filter(e => e.kind === "note");
+  $("events").innerHTML = notes.length ? notes.map(e => `<li><span class="t">${e.t_ms} ms</span><span>${plain(e)}</span></li>`).join("")
+    : `<li class="past"><span>nothing went wrong in this run</span></li>`;
+  [...$("events").children].forEach((li, i) => li.addEventListener("click", () => { if (notes[i]) { t = notes[i].t_ms; render(); } }));
+  last = null;
+}
+$("requests").addEventListener("change", () => { fillEvents(); render(); });
+const track = $("track");
+for (const e of allNotes) if (e.kind === "note" && KEY.test(e.text)) {
+  const mk = document.createElement("div"); mk.className = "mark";
+  mk.style.left = `${100 * e.t_ms / END}%`;
+  mk.style.background = /crash|dead|loses|slowed/.test(e.text) ? "#e53e3e" : /promot|taking over|demot/.test(e.text) ? "#805ad5" : "#ed8936";
+  mk.dataset.label = `${e.t_ms} ms: ${plain(e)}`;
+  mk.addEventListener("click", () => { t = e.t_ms; render(); });
+  track.appendChild(mk);
+}
+$("legend").innerHTML = Object.entries(KIND_COLOR).map(([k, c]) => `<span><span class="sw" style="background:${c}"></span>${k}</span>`).join("") +
+  `<span><span class="sw" style="background:${DROP}"></span>dropped (✗)</span>` +
+  `<span><span class="sw" style="background:${SEEN.alive}"></span>ring: seen as alive</span>` +
+  `<span><span class="sw" style="background:${SEEN.suspected}"></span>ring: suspected</span>` +
+  `<span><span class="sw" style="background:${SEEN.dead}"></span>ring: seen as dead</span>` +
+  `<span><span class="sw" style="background:#cbd5e0"></span>gray + ✗: really down</span>` +
+  `<span><span class="sw" style="background:#dd6b20"></span>dashed halo: slowed</span>` +
+  `<span style="grid-column:1 / span 2;color:#718096">The arc on a ring grows while the coordinator hears nothing from that node. It turns orange at half (suspected) and a full circle means ${DATA.dead_ms} ms of silence: declared dead.</span>`;
+$("title").textContent = DATA.title;
+fillEvents();
+
+// ---------- playback ----------
+const times = [...new Set(allNotes.filter(e => e.kind === "note").map(e => e.t_ms))].sort((a, b) => a - b);
+let prev = null;
+function tick(now) {
+  if (!playing) return;
+  if (prev !== null) t = Math.min(END, t + (now - prev) * Number($("speed").value));
+  prev = now; render();
+  if (t >= END) { playing = false; $("play").textContent = "Play"; return; }
+  requestAnimationFrame(tick);
+}
+$("play").addEventListener("click", () => {
+  playing = !playing; $("play").textContent = playing ? "Pause" : "Play";
+  if (playing) { if (t >= END) t = 0; prev = null; requestAnimationFrame(tick); }
+});
+$("next").addEventListener("click", () => { const n = times.find(x => x > t + 0.5); if (n !== undefined) { t = n; render(); } });
+$("back").addEventListener("click", () => { const p = [...times].reverse().find(x => x < t - 0.5); t = p !== undefined ? p : 0; render(); });
+slider.addEventListener("input", () => { t = Number(slider.value); render(); });
+
+// ---------- hover and click on messages ----------
+function nearestDot(ev) {
+  const p = svg.createSVGPoint(); p.x = ev.clientX; p.y = ev.clientY;
+  const q = p.matrixTransform(svg.getScreenCTM().inverse());
+  let best = null, bestD = 14;
+  for (const d of dots) { const dd = Math.hypot(d.x - q.x, d.y - q.y); if (dd < bestD) { best = d; bestD = dd; } }
+  return best;
+}
+svg.addEventListener("mousemove", ev => {
+  const d = nearestDot(ev), tip = $("tip");
+  if (!d) { tip.style.display = "none"; return; }
+  tip.innerHTML = details(d.m); tip.style.display = "block";
+  tip.style.left = `${Math.min(ev.clientX + 14, window.innerWidth - 360)}px`; tip.style.top = `${ev.clientY + 14}px`;
+});
+svg.addEventListener("mouseleave", () => { $("tip").style.display = "none"; });
+svg.addEventListener("click", ev => {
+  const d = nearestDot(ev);
+  if (!d) return;
+  selectedMsg = d.m; selected = null;
+  if (playing) { playing = false; $("play").textContent = "Play"; }
+  render();
+});
+$("beats").addEventListener("change", render); $("labels").addEventListener("change", render);
+render();
+</script>
+</body>
+</html>

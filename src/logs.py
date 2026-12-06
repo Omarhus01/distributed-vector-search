@@ -8,6 +8,7 @@ from collections import Counter
 from pathlib import Path
 
 from src.log_plots import draw_timeline, save_diagrams
+from src.viewer import save_viewer
 
 RESULTS_DIR = Path("results")
 LOG_DIR = Path("logs")
@@ -48,7 +49,7 @@ def save_run(cluster, name):
     trace = cluster.scheduler.trace
     RESULTS_DIR.mkdir(exist_ok=True)
     LOG_DIR.mkdir(exist_ok=True)
-    viewer = trace.save_viewer(RESULTS_DIR / f"{name}.html")
+    viewer = save_viewer(trace, RESULTS_DIR / f"{name}.html", name)
     trace.save_json(LOG_DIR / f"{name}.json")
     log = f"{summary(trace, name)}\n\nevery event, in time order:\n{trace.timeline()}\n"
     (LOG_DIR / f"{name}.log").write_text(log, encoding="utf-8")
