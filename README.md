@@ -56,7 +56,7 @@ graph TD
 
 The coordinator also pings every node every 500 ms. If a node is silent for 1 second, the coordinator suspects it and sends that shard's queries to the replica instead. If it is silent for 2 seconds, it marks the node dead, and if the dead node was a primary, the replica takes its place. It can't tell a slow node from a dead one, since both are just silent, so the suspected stage gives a node a chance to come back before it is written off. If a dead primary comes back, it does not take its old role back. It becomes a replica of the new primary and catches up from it.
 
-I used the [dslabs](https://github.com/cscheffler/dslabs) library from the first couple of classes as the simulator, and built the whole system on top of it: the nodes, sharding, replicas, writes, failure detection, failover, and the failure experiments. Every failure replays the same way from its seed, and I used the dslabs viewer to watch each the scenarios in the browser: the messages going out, the dropped ones, and the nodes changing status. 
+I used the [dslabs](https://github.com/cscheffler/dslabs) library from the first couple of classes as the simulator, and built the whole system on top of it: the nodes, sharding, replicas, writes, failure detection, failover, and the failure experiments. Every failure replays the same way from its seed, and I first watched each scenario in the dslabs viewer. Later I built my own viewer, along with logs and timelines for every scenario (see [Watching a run](#watching-a-run)).
 
 ## Install
 
@@ -98,11 +98,57 @@ This runs the cluster and sends the 20 test queries through it. For each query, 
 
 It also saves `results/first_run.html`. Open it in a browser and press Play to watch every query go out to the nodes and the answers come back.
 
-To run the tests (37 of them):
+To run the tests (44 of them):
 
 ```bash
 python -m pytest
 ```
+
+## Watching a run
+
+Every script saves two things for each scenario it runs: a viewer in `results/` that you open in the browser, and the logs in `logs/`. The logs are in git, so you can read them without running anything.
+
+### The viewer
+
+I started with the dslabs viewer, but it was hard to follow if you hadn't written the code. So I built my own, in the style of the [Raft visualization](https://raft.github.io/). Open any file in `results/`, for example `results/failover_primary.html`, and press Play.
+
+![2 copies, n2 crashed: c1 sees n2 as dead and promotes n1 to primary of S2](screenshots/phase2/crash_promote.png)
+
+| What you see | What it means |
+|---|---|
+| Circles | The nodes: c1 and c2 at the top, n1, n2 and n3 at the bottom. Inside each storage node: its shards, its role in each, the epoch, and the number of songs |
+| Color of the ring | What the coordinator in charge thinks of the node: green is alive, orange is suspected, red is dead |
+| Arc on the ring | Grows while the coordinator hears nothing from the node. It is gray up to half, orange after half, and a full red circle after 2 seconds, when the node is declared dead |
+| Gray circle with a red ✗ | The node is really down |
+| Dashed orange halo | The node is slowed down |
+| Moving dots | Messages, colored by kind: searches, uploads and replication, heartbeats (small and gray), failover and catch-up |
+| Red ✗ on a line | A dropped message |
+| Banner at the top | The faults that are on right now, and whether c2 is in charge |
+| "What happened" list | Crashes, status changes, and promotions in plain words. Click a line to jump there |
+| Marks on the time slider | The same moments: red for crashes and faults, orange for status changes, purple for promotions |
+
+The ring and the gray ✗ show two different things on purpose: what really happened to a node, and what the coordinator knows about it. The gap between the two is the time it takes to detect a failure.
+
+Hover a message to read everything in it, with song names: the song being uploaded, the 5 songs a node returned with their distances, or the writes sent in a catch-up. Click it to pause and keep those details on the side. "message names" puts a short label on every message, and the speed goes down to 0.01x, where one second of the run takes 100 seconds.
+
+### The logs
+
+For every scenario, `logs/` has five files:
+
+| File | What's in it |
+|---|---|
+| `<scenario>.log` | A summary at the top (messages sent, delivered, and dropped, by type and by reason, the client requests, and every crash, fault, status change, and promotion), then every event in time order |
+| `<scenario>.json` | The whole dslabs trace, which can be loaded back and replayed |
+| `<scenario>_timeline.png` | The timeline of the run (below) |
+| `<scenario>_diagram_full.svg` | The dslabs space-time diagram of the whole run: one line per node, one arrow per message |
+| `<scenario>_diagram_zoom.svg` | The same diagram zoomed in on the first fault, without the heartbeats, so the arrows can be read one by one |
+
+The scenarios are `first_run`, `crash_1_copies_n2_down`, `crash_2_copies_n2_down`, `crash_2_copies_n2_n3_down`, `crash_3_copies_n2_n3_down`, `slow_n2`, `lossy_network`, `failover_primary`, `failover_coordinator`, `writes_async`, and `writes_sync`.
+
+![Timeline of the primary failover: n1 is down from 1000 to 4000 ms, c1 suspects it at 2000 ms and marks it dead at 3000 ms](logs/failover_primary_timeline.png)
+
+The timeline has two parts. At the top, each node has two bars: the thin one is what really happened to it, and the thick one is what the coordinator in charge thought of it. In this run n1 goes down at 1000 ms, c1 suspects it at 2000 ms and marks it dead at 3000 ms, so for 2 seconds c1 still treats n1 as a node it can send to. n1 comes back at 4000 ms and c1 sees it as alive at 4109 ms. The bottom part counts the messages in every 250 ms, colored by kind, with a red line for the dropped ones. The purple at 3000 and 4000 ms is the promotion and the catch-up.
+
 ## Writes
 
 ```bash
@@ -195,11 +241,15 @@ This uses 2 copies of each shard and the same three rounds as the crash test, bu
 | n2 slow (every message to or from it takes 600 ms longer) | 0.65 | 1.00 |
 | 10% of all messages lost at random | 0.76 | 0.93 |
 
-The slow node was the result I didn't expect in phase 1. n2 still answers the pings, only late, so the coordinator thinks it is alive most of the time and keeps sending it S2's queries. But a search to n2 and back takes about 1.3 seconds, longer than the 1 second timeout, so S2 counted as missing on almost every query, even though n1 holds a full copy of S2. The heartbeats only check that a node answers, not that it answers in time (`screenshots/phase1/slow_n2.png`).
+The slow node was the result I didn't expect in phase 1. n2 still answers the pings, only late, so the coordinator thinks it is alive most of the time and keeps sending it S2's queries. But a search to n2 and back takes about 1.3 seconds, longer than the 1 second timeout, so S2 counted as missing on almost every query, even though n1 holds a full copy of S2. The heartbeats only check that a node answers, not that it answers in time.
+
+![n2 slowed down by 600 ms: c1 still sees it as alive and keeps sending it S2's queries](screenshots/phase2/slow_n2.png)
 
 In phase 2, a retry fixes it: after 500 ms without n2's answer, the coordinator asks n1, which answers in time, so recall goes back to 1.00.
 
 With 10% of messages lost, each shard's answer needs two messages to arrive: the query going out and the result coming back. In phase 1 about 1 in 5 shard answers never arrived (0.76). Now a lost answer gets a second chance on the other copy, so recall is 0.93. Lost writes are fixed too: when a replica sees a gap in the sequence numbers, it asks the primary for what it's missing, so every copy matches again once the loss stops.
+
+![10% of messages lost: two searches and one result dropped on the way](screenshots/phase2/lossy_network.png)
 
 ## Failover and the second coordinator
 
@@ -222,6 +272,8 @@ The first scenario uploads songs in sync mode, crashes n1 at 1000 ms, and brings
 The coordinator was the last single point of failure, so there are two now. c1 is active and c2 is on standby, and c2 only pings c1. When c1 is silent for 2 seconds, c2 takes over with coordinator epoch 2. c2 doesn't trust its own shard map, since c1 may have promoted someone since, so it waits until every node has answered or is dead and rebuilds the map from what the nodes say about themselves. The storage nodes are the source of truth, so nothing is lost when c1 dies. If c1 comes back, the nodes refuse its messages because its coordinator epoch is older, and c1 becomes the standby.
 
 ![c1 dead: c2 takes over with coordinator epoch 2](screenshots/phase2/coordinator_takeover.png)
+
+In the viewer, the list keeps showing c1's own conclusions after it crashes, marked "(cut off)". A crash cuts c1 off the network, but it keeps running, so it hears nothing and decides every node is dead. This is the case the coordinator epoch is for: if c1 comes back still believing that, the nodes refuse its messages.
 
 The second scenario uploads a song and searches every 100 ms and crashes c1 at 2000 ms. The client sends to c1, and if it doesn't get an answer in time, it tries c2. All 60 uploads and all 60 searches succeed: 18 of each through c1 before the crash, and 42 through c2 after it.
 
@@ -301,6 +353,10 @@ With hash placement, every new shard is one more message per search (6, 16, then
 | `similarity.py` | Distance and brute-force top-k, used by everything that ranks songs |
 | `faults.py` | Crash, recover, slow down, and lose messages |
 | `metrics.py` | recall@k and the answer key over the current songs |
+| `viewer.py`, `viewer.html` | The animated viewer of a run |
+| `logs.py` | Saves the viewer, the log, the trace, the timeline, and the diagrams for a run |
+| `log_plots.py` | Draws the timeline and the zoomed space-time diagram |
+| `playground.py` | Short helpers for the class notebook: start a cluster, add and search songs, crash and recover nodes |
 
 **The experiments (`scripts/`)**
 
@@ -319,7 +375,8 @@ With hash placement, every new shard is one more message per search (6, 16, then
 
 | Folder | What's in it |
 |---|---|
-| `tests/` | 37 tests, one file per part of the system |
+| `tests/` | 44 tests, one file per part of the system |
+| `logs/` | The log, trace, timeline, and diagrams of every scenario |
 | `data/` | The 1,000 songs, the test queries, and the 200 uploads, made by `prepare_data.py` |
 | `screenshots/` | Viewer screenshots and charts, split into `phase1/` (progress report) and `phase2/` (now) |
 | `diagrams/` | The shard placement diagram |
