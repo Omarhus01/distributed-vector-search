@@ -11,10 +11,12 @@ shows the 2.8 seconds around the first thing that went wrong, without heartbeats
 """
 import copy
 import re
+import sys
 from collections import Counter
 
 import matplotlib
-matplotlib.use("Agg")
+if "ipykernel" not in sys.modules:  # in a notebook, keep its inline charts
+    matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.patches import Patch
 from dslabs.diagram import Diagram
