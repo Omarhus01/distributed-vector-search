@@ -77,7 +77,7 @@ def main():
                 save_run(cluster, f"writes_{ack_mode}")
         print(f"{ack_mode:<6} {statuses['ok']:>5} {statuses['timeout']:>8} {statuses['retry_later']:>12} "
               f"{lost:>5} {lost / len(SEEDS):>13.1f}")
-        print(f"viewers saved to {RESULTS_DIR}/writes_async.html and writes_sync.html")
+    print(f"viewers saved to {RESULTS_DIR}/writes_async.html and writes_sync.html")
 
 
 if __name__ == "__main__":
