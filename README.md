@@ -1,8 +1,22 @@
 # Distributed Vector Search
 
-This is a vector search system. I am building it to find songs similar to a song that a user looks for. The songs are split into shards, and each node holds one shard plus a replica of another node's shard, so the search keeps working when some of those nodes fail. Anyone using the system can also upload and delete songs while it runs, and a second coordinator takes over if the first one dies.
+This is a vector search system I built to find songs similar to a song a user looks for. The songs are split into shards, and each node holds one shard plus a replica of another node's shard, so the search keeps working when some of those nodes fail. Anyone using the system can also upload and delete songs while it runs, and a second coordinator takes over if the first one dies.
 
 The simulated cluster holds a sample of 1,000 songs, with two coordinators and three storage nodes. Another 200 songs are held back so the write experiments have new songs to upload. The search experiments at the end run outside the simulator, on all 89,740 songs.
+
+## Results at a glance
+
+| What I tested | Result |
+|---|---|
+| Search with no failures | recall@5 of 1.00, the same answers as searching all songs on one machine |
+| 1 copy of each shard, one node crashed | 0.65, since that shard's songs are gone |
+| 2 copies, one node crashed | 1.00 with the retry on the other copy |
+| A slow node | 0.65 before the retry, 1.00 with it |
+| 10% of messages lost | 0.93 |
+| A primary crashes during uploads | async loses about 3 acked songs per run, sync loses none but gets 1.8x the timeouts |
+| The coordinator crashes | c2 takes over, and all 60 uploads and 60 searches succeed |
+| ANN on all 89,740 songs | HNSW keeps recall at 1.00 in about a third of the time of exact search |
+| Hash vs similarity placement, 16 shards | 32 messages per search and 1.00 recall, against 4 messages and 0.98 |
 
 ## Project history
 
@@ -33,7 +47,7 @@ A small example with three songs (after scaling):
 
 The distance between A and B is 0.09, and between A and C it is 1.31. So if A is the query, B comes back first and C is far down the list.
 
-Songs were split into three shards. Each shard lives on two nodes, a primary and a replica on a different node, so no shard depends on one machine. The nodes that hold the songs are storage nodes. Each one keeps its shards and, when the coordinator asks, searches only its own songs and sends back its top 5.
+The songs are split into three shards. Each shard lives on two nodes, a primary and a replica on a different node, so no shard depends on one machine. The nodes that hold the songs are storage nodes. Each one keeps its shards and, when the coordinator asks, searches only its own songs and sends back its top 5.
 
 ![Shard placement](diagrams/shard_placement.png)
 
@@ -62,12 +76,12 @@ I used the [dslabs](https://github.com/cscheffler/dslabs) library from the first
 
 You need Python 3.10 or newer.
 
-```bash
+git clone https://github.com/Omarhus01/distributed-vector-search.git
+cd distributed-vector-search
 python -m venv .venv
 .venv\Scripts\activate          # Windows
 source .venv/bin/activate       # Mac/Linux
 pip install -r requirements.txt
-```
 
 On Windows, run `$env:PYTHONUTF8 = "1"` first. dslabs reads its viewer file as UTF-8, and Windows doesn't by default, so saving the viewer crashes without it. If Windows blocks `pytest.exe`, run `python -m pytest` instead.
 
@@ -93,6 +107,49 @@ The script removes duplicate songs (the same song shows up once for every genre 
 ```bash
 python -m scripts.run_queries
 ```
+
+## What's in the repo
+
+`src/` is the system itself, `scripts/` are the experiments that run it and break it, and `tests/` check that the system does what it should.
+
+**The system (`src/`)**
+
+| File | What it does |
+|---|---|
+| `storage_node.py` | `StorageNode`: holds shards, answers searches, orders and replicates writes, promotes, follows, and catches up |
+| `coordinator.py` | `Coordinator`: routes searches and writes, merges replies, retries slow shards, tracks nodes with heartbeats, fails over dead primaries, and takes over as standby |
+| `cluster_setup.py` | Builds the cluster, splits the songs into shards, places the copies, and sets up c1 and c2 |
+| `similarity.py` | Distance and brute-force top-k, used by everything that ranks songs |
+| `faults.py` | Crash, recover, slow down, and lose messages |
+| `metrics.py` | recall@k and the answer key over the current songs |
+| `viewer.py`, `viewer.html` | The animated viewer of a run |
+| `logs.py` | Saves the viewer, the log, the trace, the timeline, and the diagrams for a run |
+| `log_plots.py` | Draws the timeline and the zoomed space-time diagram |
+| `playground.py` | Short helpers for the class notebook: start a cluster, add and search songs, crash and recover nodes |
+
+**The experiments (`scripts/`)**
+
+| Script | What it runs |
+|---|---|
+| `prepare_data.py` | Raw CSV to song vectors, test queries, uploads, and the answer key |
+| `run_queries.py` | The test queries through a healthy cluster, measuring recall |
+| `run_crash.py` | Crashes nodes with 1, 2, or 3 copies of each shard, measuring recall |
+| `run_other_failures.py` | A slow node and a lossy network |
+| `run_writes.py` | A primary crash during uploads, async vs sync, over 10 seeds |
+| `run_failover.py` | A primary crash during sync uploads, and a coordinator crash with client retry |
+| `run_ann.py` | Exact search vs HNSW and IVF on all 89,740 songs, with FAISS |
+| `run_placement.py` | Hash vs similarity placement with 3, 8, and 16 shards |
+
+**Everything else**
+
+| Folder | What's in it |
+|---|---|
+| `tests/` | 44 tests, one file per part of the system |
+| `logs/` | The log, trace, timeline, and diagrams of every scenario |
+| `data/` | The 1,000 songs, the test queries, and the 200 uploads, made by `prepare_data.py` |
+| `screenshots/` | Viewer screenshots and charts, split into `phase1/` (progress report) and `phase2/` (now) |
+| `diagrams/` | The shard placement diagram |
+| `results/` | Viewers and charts the scripts save when you run them (not in git) |
 
 This runs the cluster and sends the 20 test queries through it. For each query, it counts how many of the 5 returned songs are in the answer key, then prints the average as recall@5, where 1.00 means every query got all 5 right. With no failures I get 1.00, so splitting the songs across three nodes gives the same answers as searching all of them on one machine.
 
@@ -149,13 +206,63 @@ The scenarios are `first_run`, `crash_1_copies_n2_down`, `crash_2_copies_n2_down
 
 The timeline has two parts. At the top, each node has two bars: the thin one is what really happened to it, and the thick one is what the coordinator in charge thought of it. In this run n1 goes down at 1000 ms, c1 suspects it at 2000 ms and marks it dead at 3000 ms, so for 2 seconds c1 still treats n1 as a node it can send to. n1 comes back at 4000 ms and c1 sees it as alive at 4109 ms. The bottom part counts the messages in every 250 ms, colored by kind, with a red line for the dropped ones. The purple at 3000 and 4000 ms is the promotion and the catch-up.
 
+## Breaking it
+
+### Crashes
+
+```bash
+python -m scripts.run_crash
+```
+
+This script runs the 20 test queries in three rounds: first with all nodes working, then again while one or two nodes are crashed, and then again after the nodes recover. A crash cuts the node off from the network, so every message to it or from it is dropped. Recall is 1.00 before and after every crash, so the table only shows the middle round.
+
+| Copies of each shard (replication factor) | Crashed nodes | Recall during the crash, before the retry | Recall during the crash, with the retry |
+|---|---|---|---|
+| 1 | n2 | 0.65 | 0.65 |
+| 2 | n2 | 0.97 | 1.00 |
+| 2 | n2, n3 | 0.67 | 0.72 |
+| 3 | n2, n3 | 0.88 | 0.93 |
+
+The three cases (1, 2, and 3 copies) are: each node holds only one shard, each node holds one shard and a replica of another, and each node holds one shard along with replicas of the other two.
+
+With 1 copy and n2 crashed, recall drops to 0.65 in both phases. n2 is the only node holding S2, which has around 319 of the 1,000 songs. While n2 is down, the cluster still returns 5 songs for every query, but only from S1 and S3. Whenever some of the true 5 songs are in S2, they are replaced by worse matches from the other shards, so 5 songs returned yes, but worse matches. No retry can fix this, since there is no other copy to ask.
+
+Before the retry, with 2 or 3 copies, recall still dropped a bit during the crash, and that came from timing, not from missing data. Right after a crash, the coordinator doesn't know about it yet: it only suspects a node after 1 second without an answer. In that first second it kept sending queries to the crashed node, and those queries waited for the 1 second timeout and came back without that shard's songs.
+
+With the retry, the coordinator asks a shard's other copy if the first one hasn't answered within 500 ms, so the queries in that first second get their answer from the replica. That's why 2 copies with n2 down is now 1.00. With n2 and n3 both down and 2 copies, S3 still has no live copy at all, so 0.72 is as high as it can go. With 3 copies, n1 holds every shard, but recall is 0.93, not 1.00. The retry only asks the next copy in the list, and for S3 that is n2, which is also down but not marked dead yet. Those queries wait for the timeout before the coordinator knows to ask n1.
+
+The phase 1 screenshots of these runs are in `screenshots/phase1/` (`crash_drops.png`, `crash_two_down.png`, `crash_failover.png`).
+
+### Other failures
+
+```bash
+python -m scripts.run_other_failures
+```
+
+This uses 2 copies of each shard and the same three rounds as the crash test, but instead of crashing a node, it causes a different failure in the middle round.
+
+| Failure | Recall during the failure, before the retry | Recall during the failure, with the retry |
+|---|---|---|
+| n2 slow (every message to or from it takes 600 ms longer) | 0.65 | 1.00 |
+| 10% of all messages lost at random | 0.76 | 0.93 |
+
+The slow node was the result I didn't expect in phase 1. n2 still answers the pings, only late, so the coordinator thinks it is alive most of the time and keeps sending it S2's queries. But a search to n2 and back takes about 1.3 seconds, longer than the 1 second timeout, so S2 counted as missing on almost every query, even though n1 holds a full copy of S2. The heartbeats only check that a node answers, not that it answers in time.
+
+![n2 slowed down by 600 ms: c1 still sees it as alive and keeps sending it S2's queries](screenshots/phase2/slow_n2.png)
+
+The retry fixes it: after 500 ms without n2's answer, the coordinator asks n1, which answers in time, so recall goes back to 1.00.
+
+With 10% of messages lost, each shard's answer needs two messages to arrive: the query going out and the result coming back. Before the retry, about 1 in 5 shard answers never arrived (0.76). Now a lost answer gets a second chance on the other copy, so recall is 0.93. Lost writes are fixed too: when a replica sees a gap in the sequence numbers, it asks the primary for what it's missing, so every copy matches again once the loss stops.
+
+![10% of messages lost: two searches and one result dropped on the way](screenshots/phase2/lossy_network.png)
+
 ## Writes
 
 ```bash
 python -m scripts.run_writes
 ```
 
-Anyone can add and delete songs while others search: an artist, a label, and Minervans in the class as well. A write goes to the coordinator, which finds the song's shard with the same hash as the search and sends the write to that shard's primary. The primary gives the write the next sequence number, adds it to its log, applies it, and sends it to the replica. The replica applies writes in sequence order, and if one arrives early, it holds it back until the ones before it arrive. Adding a song that already exists returns "exists", and deleting a missing song returns "not_found", so if someone doesn't hear back and sends the same write again, nothing changes twice.
+Songs can be added and deleted while others search. A write goes to the coordinator, which finds the song's shard with the same hash as the search and sends the write to that shard's primary. The primary gives the write the next sequence number, adds it to its log, applies it, and sends it to the replica. The replica applies writes in sequence order, and if one arrives early, it holds it back until the ones before it arrive. Adding a song that already exists returns "exists", and deleting a missing song returns "not_found", so if someone doesn't hear back and sends the same write again, nothing changes twice.
 
 `tests/test_writes.py` checks that:
 
@@ -169,13 +276,10 @@ When the uploader gets "ok" depends on the ack mode:
 1) async: as soon as the primary has logged and applied the write. The replica gets it in the background, so it lags behind the primary.
 2) sync: only after every live replica has applied it too.
 
-To see how many writes are lost when a primary crashes in the middle of uploads, run:
-
-    python -m scripts.run_writes
 
 ![One async upload: put to the primary, ok back right away, replicate to the replica after](screenshots/phase2/async_write.png)
 
-The script runs the same test in both modes:
+To see how many writes are lost when a primary crashes in the middle of uploads, the script runs the same test in both modes:
 
 1) Upload 100 songs, one every 20 ms.
 2) Crash n1, the primary of S1, at 1000 ms, while the uploads are still going.
@@ -199,57 +303,9 @@ Sync loses nothing, but more uploads time out (309 against 173). n1 is also the 
 | Good at | answering fast, even when a replica is silent | never losing a write after "ok" |
 | Bad at | can lose writes when the primary crashes | writes stall until a silent replica is marked dead |
 
-Recalling what CAP theorem said that when the network fails, a system has to choose between consistency (every "ok" is safe on every copy) and availability (every request gets an answer). It can't have both, and we can see this here When n1 goes silent, the coordinator can't tell whether it crashed or the network is cut. Async picks availability: it keeps saying "ok", and some of those writes are gone after the crash. Sync picks consistency: it never loses an acked write, but S2's writes stop getting answers until n1 is marked dead.
+Recall what the CAP theorem says: when the network fails, a system has to choose between consistency (every "ok" is safe on every copy) and availability (every request gets an answer). It can't have both, and we can see this here. When n1 goes silent, the coordinator can't tell whether it crashed or the network is cut. Async picks availability: it keeps saying "ok", and some of those writes are gone after the crash. Sync picks consistency: it never loses an acked write, but S2's writes stop getting answers until n1 is marked dead.
 
-## Breaking it
 
-### Crashes
-
-```bash
-python -m scripts.run_crash
-```
-
-This script runs the 20 test queries in three rounds: first with all nodes working, then again while one or two nodes are crashed, and then again after nodes' recovery. A crash cuts the node off from the network, so every message to it or from it is dropped. Recall is 1.00 before and after every crash, so the table only shows the middle round.
-
-| Copies of each shard (replication factor) | Crashed nodes | Recall during the crash, phase 1 | Recall during the crash, phase 2 |
-|---|---|---|---|
-| 1 | n2 | 0.65 | 0.65 |
-| 2 | n2 | 0.97 | 1.00 |
-| 2 | n2, n3 | 0.67 | 0.72 |
-| 3 | n2, n3 | 0.88 | 0.93 |
-
-The three cases (1, 2, and 3 copies) are: each node holds only one shard, each node holds one shard and a replica of another, and each node holds one shard along with replicas of the other two.
-
-With 1 copy and n2 crashed, recall drops to 0.65 in both phases. n2 is the only node holding S2, which has around 319 of the 1,000 songs. While n2 is down, the cluster still returns 5 songs for every query, but only from S1 and S3. Whenever some of the true 5 songs are in S2, they are replaced by worse matches from the other shards, so 5 songs returned yes, but worse matches. No retry can fix this, since there is no other copy to ask.
-
-In phase 1, with 2 or 3 copies, recall still dropped a bit during the crash, and that came from timing, not from missing data. Right after a crash, the coordinator doesn't know about it yet: it only suspects a node after 1 second without an answer. In that first second it kept sending queries to the crashed node, and those queries waited for the 1 second timeout and came back without that shard's songs.
-
-In phase 2, the coordinator asks a shard's other copy if the first one hasn't answered within 500 ms, so the queries in that first second get their answer from the replica. That's why 2 copies with n2 down is now 1.00. With n2 and n3 both down and 2 copies, S3 still has no live copy at all, so 0.72 is as high as it can go. With 3 copies, n1 holds every shard, but recall is 0.93, not 1.00. The retry only asks the next copy in the list, and for S3 that is n2, which is also down but not marked dead yet. Those queries wait for the timeout before the coordinator knows to ask n1.
-
-The phase 1 screenshots of these runs are in `screenshots/phase1/` (`crash_drops.png`, `crash_two_down.png`, `crash_failover.png`).
-
-### Other failures
-
-```bash
-python -m scripts.run_other_failures
-```
-
-This uses 2 copies of each shard and the same three rounds as the crash test, but instead of crashing a node, it causes a different failure in the middle round.
-
-| Failure | Recall during the failure, phase 1 | Recall during the failure, phase 2 |
-|---|---|---|
-| n2 slow (every message to or from it takes 600 ms longer) | 0.65 | 1.00 |
-| 10% of all messages lost at random | 0.76 | 0.93 |
-
-The slow node was the result I didn't expect in phase 1. n2 still answers the pings, only late, so the coordinator thinks it is alive most of the time and keeps sending it S2's queries. But a search to n2 and back takes about 1.3 seconds, longer than the 1 second timeout, so S2 counted as missing on almost every query, even though n1 holds a full copy of S2. The heartbeats only check that a node answers, not that it answers in time.
-
-![n2 slowed down by 600 ms: c1 still sees it as alive and keeps sending it S2's queries](screenshots/phase2/slow_n2.png)
-
-In phase 2, a retry fixes it: after 500 ms without n2's answer, the coordinator asks n1, which answers in time, so recall goes back to 1.00.
-
-With 10% of messages lost, each shard's answer needs two messages to arrive: the query going out and the result coming back. In phase 1 about 1 in 5 shard answers never arrived (0.76). Now a lost answer gets a second chance on the other copy, so recall is 0.93. Lost writes are fixed too: when a replica sees a gap in the sequence numbers, it asks the primary for what it's missing, so every copy matches again once the loss stops.
-
-![10% of messages lost: two searches and one result dropped on the way](screenshots/phase2/lossy_network.png)
 
 ## Failover and the second coordinator
 
@@ -305,7 +361,7 @@ graph LR
 
 1) Flat compares the query with every song, like my own search. It's the baseline.
 2) HNSW links every song to nearby songs in a graph, and a search walks the graph toward the query. It finds the same songs as exact search, faster, but it takes the longest to build.
-3) IVF groups each shard's songs into 100 clusters and only looks in the nprobe closest ones. Looking in 1 cluster is the fastest and misses about 1 in 5 true neighbors. Looking in 10 finds all of them.
+3) IVF groups each shard's songs into 100 clusters and only looks in the nprobe closest ones. Looking in 1 cluster is the fastest and misses about 1 in 5 true neighbors. Looking in 10 finds all of them. The nprobe=1 number moves between runs and machines (I got 0.725 in another run), because the 100 clusters come from k-means, and small differences in how it runs change where the cluster borders fall. A song near a border can land in the next cluster, and nprobe=1 never looks there.
 
 ![Recall against time per query for each index](screenshots/phase2/ann_tradeoff.png)
 
@@ -339,48 +395,7 @@ The script runs both with 3, 8, and 16 shards. Every shard uses exact search, so
 
 With hash placement, every new shard is one more message per search (6, 16, then 32). With similarity placement, a search always costs 2 or 4 messages, but more shards means more borders between clusters, and a true neighbor sitting just across a border gets missed. Asking the 2 nearest shards keeps recall at 0.98 with 16 shards, using 4 messages instead of 32. The other cost is that the shards come out uneven: with 16 shards the biggest is 2.6 times the smallest, while hash shards stay within 5% of each other.
 
-## What's in the repo
 
-`src/` is the system itself, `scripts/` are the experiments that run it and break it, and `tests/` check that the system does what it should.
-
-**The system (`src/`)**
-
-| File | What it does |
-|---|---|
-| `storage_node.py` | `StorageNode`: holds shards, answers searches, orders and replicates writes, promotes, follows, and catches up |
-| `coordinator.py` | `Coordinator`: routes searches and writes, merges replies, retries slow shards, tracks nodes with heartbeats, fails over dead primaries, and takes over as standby |
-| `cluster_setup.py` | Builds the cluster, splits the songs into shards, places the copies, and sets up c1 and c2 |
-| `similarity.py` | Distance and brute-force top-k, used by everything that ranks songs |
-| `faults.py` | Crash, recover, slow down, and lose messages |
-| `metrics.py` | recall@k and the answer key over the current songs |
-| `viewer.py`, `viewer.html` | The animated viewer of a run |
-| `logs.py` | Saves the viewer, the log, the trace, the timeline, and the diagrams for a run |
-| `log_plots.py` | Draws the timeline and the zoomed space-time diagram |
-| `playground.py` | Short helpers for the class notebook: start a cluster, add and search songs, crash and recover nodes |
-
-**The experiments (`scripts/`)**
-
-| Script | What it runs |
-|---|---|
-| `prepare_data.py` | Raw CSV to song vectors, test queries, uploads, and the answer key |
-| `run_queries.py` | The test queries through a healthy cluster, measuring recall |
-| `run_crash.py` | Crashes nodes with 1, 2, or 3 copies of each shard, measuring recall |
-| `run_other_failures.py` | A slow node and a lossy network |
-| `run_writes.py` | A primary crash during uploads, async vs sync, over 10 seeds |
-| `run_failover.py` | A primary crash during sync uploads, and a coordinator crash with client retry |
-| `run_ann.py` | Exact search vs HNSW and IVF on all 89,740 songs, with FAISS |
-| `run_placement.py` | Hash vs similarity placement with 3, 8, and 16 shards |
-
-**Everything else**
-
-| Folder | What's in it |
-|---|---|
-| `tests/` | 44 tests, one file per part of the system |
-| `logs/` | The log, trace, timeline, and diagrams of every scenario |
-| `data/` | The 1,000 songs, the test queries, and the 200 uploads, made by `prepare_data.py` |
-| `screenshots/` | Viewer screenshots and charts, split into `phase1/` (progress report) and `phase2/` (now) |
-| `diagrams/` | The shard placement diagram |
-| `results/` | Viewers and charts the scripts save when you run them (not in git) |
 
 ## Normalization
 
