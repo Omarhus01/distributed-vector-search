@@ -76,12 +76,14 @@ I used the [dslabs](https://github.com/cscheffler/dslabs) library from the first
 
 You need Python 3.10 or newer.
 
+```bash
 git clone https://github.com/Omarhus01/distributed-vector-search.git
 cd distributed-vector-search
 python -m venv .venv
 .venv\Scripts\activate          # Windows
 source .venv/bin/activate       # Mac/Linux
 pip install -r requirements.txt
+```
 
 On Windows, run `$env:PYTHONUTF8 = "1"` first. dslabs reads its viewer file as UTF-8, and Windows doesn't by default, so saving the viewer crashes without it. If Windows blocks `pytest.exe`, run `python -m pytest` instead.
 
@@ -108,6 +110,17 @@ The script removes duplicate songs (the same song shows up once for every genre 
 python -m scripts.run_queries
 ```
 
+
+
+This runs the cluster and sends the 20 test queries through it. For each query, it counts how many of the 5 returned songs are in the answer key, then prints the average as recall@5, where 1.00 means every query got all 5 right. With no failures I get 1.00, so splitting the songs across three nodes gives the same answers as searching all of them on one machine.
+
+It also saves `results/first_run.html`. Open it in a browser and press Play to watch every query go out to the nodes and the answers come back.
+
+To run the tests (44 of them):
+
+```bash
+python -m pytest
+```
 ## What's in the repo
 
 `src/` is the system itself, `scripts/` are the experiments that run it and break it, and `tests/` check that the system does what it should.
@@ -151,15 +164,6 @@ python -m scripts.run_queries
 | `diagrams/` | The shard placement diagram |
 | `results/` | Viewers and charts the scripts save when you run them (not in git) |
 
-This runs the cluster and sends the 20 test queries through it. For each query, it counts how many of the 5 returned songs are in the answer key, then prints the average as recall@5, where 1.00 means every query got all 5 right. With no failures I get 1.00, so splitting the songs across three nodes gives the same answers as searching all of them on one machine.
-
-It also saves `results/first_run.html`. Open it in a browser and press Play to watch every query go out to the nodes and the answers come back.
-
-To run the tests (44 of them):
-
-```bash
-python -m pytest
-```
 
 ## Watching a run
 
@@ -225,7 +229,7 @@ This script runs the 20 test queries in three rounds: first with all nodes worki
 
 The three cases (1, 2, and 3 copies) are: each node holds only one shard, each node holds one shard and a replica of another, and each node holds one shard along with replicas of the other two.
 
-With 1 copy and n2 crashed, recall drops to 0.65 in both phases. n2 is the only node holding S2, which has around 319 of the 1,000 songs. While n2 is down, the cluster still returns 5 songs for every query, but only from S1 and S3. Whenever some of the true 5 songs are in S2, they are replaced by worse matches from the other shards, so 5 songs returned yes, but worse matches. No retry can fix this, since there is no other copy to ask.
+With 1 copy and n2 crashed, recall drops to 0.65 with or without the retry. n2 is the only node holding S2, which has around 319 of the 1,000 songs. While n2 is down, the cluster still returns 5 songs for every query, but only from S1 and S3. Whenever some of the true 5 songs are in S2, they are replaced by worse matches from the other shards. No retry can fix this, since there is no other copy to ask.
 
 Before the retry, with 2 or 3 copies, recall still dropped a bit during the crash, and that came from timing, not from missing data. Right after a crash, the coordinator doesn't know about it yet: it only suspects a node after 1 second without an answer. In that first second it kept sending queries to the crashed node, and those queries waited for the 1 second timeout and came back without that shard's songs.
 
