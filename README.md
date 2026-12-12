@@ -4,6 +4,8 @@ This is a vector search system I built to find songs similar to a song a user lo
 
 The simulated cluster holds a sample of 1,000 songs, with two coordinators and three storage nodes. Another 200 songs are held back so the write experiments have new songs to upload. The search experiments at the end run outside the simulator, on all 89,740 songs.
 
+Blog post: [How do you search millions of songs across machines? Distributed vector search explained](https://dev.to/omarhus01/how-do-you-search-millions-of-songs-across-machines-distributed-vector-search-explained-2eia)
+
 ## Results at a glance
 
 | What I tested | Result |
